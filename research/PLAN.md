@@ -16,3 +16,5 @@ The [original question](problem.md) specifies the quantifiers. Check prior work 
 ## Standalone check
 
 [A005](approaches/A005.md) gives the route, failure criteria and independence boundary.
+
+The [self-contained proof](claims/C004.md) and [syntax appendix](claims/C003.md) now have a separate [one-command check](../results/standalone.md). It uses the bundled standard library, 24 exact axiom checks and a second kernel.

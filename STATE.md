@@ -18,4 +18,4 @@ No open mathematical obligation for this scope. No assertion about chain-only va
 
 ## Independent route
 
-[A005](research/approaches/A005.md) is active. Issue #6 owns integration and the order proof. Issue #7 owns syntax and confluence. Both start at c2681fd.
+[A005](research/approaches/A005.md) is active. The proof at [85d51c3](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/tree/85d51c3/standalone) passed the [clean replay](results/standalone.md). Issues #7-9 released their paths to #6 for integration. The paper is in review.

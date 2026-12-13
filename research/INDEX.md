@@ -23,8 +23,8 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Next: Recheck only if the core or proof path changes.
 
 - [A005: An independent proof from the model laws](../research/approaches/A005.md) (active)
-  - Owner: TLCA-22 standalone and syntax
-  - Next: Prove and test the diagonal and the syntax independently.
+  - Owner: TLCA-22 standalone
+  - Next: Complete independent reviews and integrate the clean replay.
 
 ## Claims
 
@@ -35,6 +35,14 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C002: Prime separation and a direct maximum proof](../research/claims/C002.md) (established)
   - Owner: unassigned
   - Next: Keep the import exclusion test when upgrading the source pin.
+
+- [C003: Head divergence separates the two suffixes](../research/claims/C003.md) (supported)
+  - Owner: TLCA-22 standalone
+  - Next: Complete paper review.
+
+- [C004: A counter that forces a closed equation](../research/claims/C004.md) (supported)
+  - Owner: TLCA-22 standalone
+  - Next: Complete paper review.
 
 ## Experiments
 

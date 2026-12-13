@@ -94,11 +94,60 @@
       "title": "An independent proof from the model laws",
       "status": "active",
       "path": "research/approaches/A005.md",
-      "owner": "TLCA-22 standalone and syntax",
-      "next_step": "Prove and test the diagonal and the syntax independently.",
+      "owner": "TLCA-22 standalone",
+      "next_step": "Complete independent reviews and integrate the clean replay.",
       "depends_on": [],
-      "evidence": [],
+      "evidence": [
+        "standalone/Result.lean",
+        "results/standalone.md"
+      ],
       "reviews": []
+    },
+    {
+      "id": "C003",
+      "title": "Head divergence separates the two suffixes",
+      "status": "supported",
+      "path": "research/claims/C003.md",
+      "owner": "TLCA-22 standalone",
+      "next_step": "Complete paper review.",
+      "depends_on": [
+        "A005"
+      ],
+      "evidence": [
+        "standalone/Syntax.lean",
+        "standalone/Witness.lean",
+        "standalone/Diamond.lean",
+        "standalone/Head.lean",
+        "results/standalone.md",
+        "results/standalone.txt"
+      ],
+      "reviews": [
+        "reviews/standalone.md"
+      ]
+    },
+    {
+      "id": "C004",
+      "title": "A counter that forces a closed equation",
+      "status": "supported",
+      "path": "research/claims/C004.md",
+      "owner": "TLCA-22 standalone",
+      "next_step": "Complete paper review.",
+      "depends_on": [
+        "A005",
+        "C003"
+      ],
+      "evidence": [
+        "standalone/Model.lean",
+        "standalone/Maximum.lean",
+        "standalone/Clock.lean",
+        "standalone/Result.lean",
+        "research/claims/TLCA22.pdf",
+        "results/standalone.md",
+        "results/standalone.txt"
+      ],
+      "reviews": [
+        "reviews/standalone.md"
+      ]
     }
   ]
 }

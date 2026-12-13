@@ -13,13 +13,29 @@ Let I = λx.x. Peng constructs a closed term U that absorbs every closed argumen
 
 The result covers arbitrary directed joins and all Scott-continuous self-maps. Bottom follows from the model laws. Representatives need not be unique. The [1995 ω₁ construction](research/approaches/A003.md) uses different continuity requirements.
 
+## A self-contained proof
+
+[Read the paper](research/claims/TLCA22.pdf) · [Order and semantics](research/claims/C004.md) · [Syntax](research/claims/C003.md) · [Lean statements](standalone/Result.lean#L12)
+
+The new pair is **T K and T I**. T runs a counter forever. On input zero the test compares zero with itself and advances. On input one it strips a successor from both sides, compares zero with itself and advances again. The loop never reaches a lambda that could consume the final argument.
+
+In the models, continuity forces the loop to a value that absorbs both K and I. A two-step diagonal supplies a common lower bound when two points have a common upper bound in the set under study. A separate argument shows that descending sequences below compact small points stop. Together these give the value needed by the counter.
+
+The proof starts from the model laws and raw term syntax. It reuses ideas from Peng, with no dependence on Peng's lemmas, implementation, Mathlib or the earlier proof in this repository. With Python 3.11+ and Lean 4.36.0, check it using
+
+```sh
+python3 standalone/check.py
+```
+
+[Clean replay and axiom audit](results/standalone.md) · [Review](reviews/standalone.md)
+
 ## A shorter route through the order argument
 
 [The direct proof](research/claims/C002.md) performs Peng's finite tests in the original order. It removes the step that constructs a new complete lattice under each point and transfers compactness back. The same test gives a compact witness that detects any existing join of core elements. For models where the two Boolean selectors have a meet, [a separate shortcut](formal/Direct.lean#L310) gives the maximum immediately.
 
 [Lean proof](formal/Direct.lean) · [Import check](formal/Imports.lean) · [Review](reviews/direct.md) · [Replay](results/direct.md)
 
-## Check the result
+## Check the earlier Peng-based proof
 
 With Python 3.11+, Git and Lean 4.36.0, run
 
@@ -29,4 +45,4 @@ python3 scripts/check_formal.py
 
 [Direct Lean consequences](formal/TLCA22.lean) · [Reproduction](formal/README.md) · [Original verification](results/verification.md) · [Independent checks](reviews/2026-12-13.md) · [Sources and dates](sources/README.md) · [State](STATE.md) · [Index](research/INDEX.md)
 
-This repository verifies Peng's result. [Hexagon](https://hexagonmath.org/abs/2612.01328v1) records the 12 December 2026 preprint as primarily AI-generated with no human understanding reported at deposit. The reviews here are independent AI checks. The formal result concerns the [stated λ-model laws](research/problem.md).
+The two earlier proof paths verify Peng's result directly. [Hexagon](https://hexagonmath.org/abs/2612.01328v1) records the 12 December 2026 preprint as primarily AI-generated with no human understanding reported at deposit. The reviews here are independent AI checks. The formal result concerns the [stated λ-model laws](research/problem.md).
