@@ -1,0 +1,577 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{tlca22}
+\newcommand{\proofrev}{c67f9f2a2920c61bea7568fa31316e12418cd50e}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\Pp}{\mathcal P_{<}(V)}
+\newcommand{\im}{\operatorname{im}}
+\title{A finite characterization of first failures\\of continuous representation}
+\author{TLCA 22 verification project}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+How many values must a continuous self-map take before it can
+fail to be an application row? For ordered combinatory algebras
+on Scott domains with row order reflection and all continuous two-valued
+maps represented, we characterize the possible finite answers by
+a minimum on downward closed families of finite sets. A family
+arises from the triggers of incompatible step functions. Conversely
+one relation on a finite product yields a model for each family.
+In particular each proposed size admits a finite test. The proposed
+list $3,7,15,31,\ldots$ is exhaustive if and only if a uniform
+inequality holds for monotone maps on subsets. We leave that
+inequality open in general.
+\end{abstract}
+
+\section{The finite minimum}\label{sec:minimum}
+
+Write $R_j$ if for every Scott-continuous $f\colon D\to D$ taking at
+most $j$ distinct values there exists $p\in D$ such that $px=f(x)$
+for all $x$. We call $n$ a \emph{first failure} if $R_{n-1}$ holds
+and $R_n$ fails. The issue is the size of the range. A bounded range
+means a range with a common upper bound in $D$.
+
+A Scott domain here has a least element $\bot$, joins of all bounded
+subsets, and suprema of all nonempty directed sets. A directed set
+contains an upper bound for each pair of its elements. A point is
+compact if, when below a directed supremum, it is below a member.
+Each point is the directed supremum of the compact points below it.
+Continuous maps are monotone and preserve nonempty directed suprema.
+We assume separately continuous application, points $K,S,L$ with
+\[
+  Kxy=x,\qquad Sxyz=xz(yz),\qquad Lxy=y,
+\]
+and the following \emph{row order reflection} property.
+$\bigl(\forall x,\ px\le qx\bigr)\Rightarrow p\le q$.
+Throughout we assume $R_2$. No countability or fixed coherence
+bound is imposed. Separate continuity already gives joint Scott
+continuity here. For any directed family of pairs $(a_j,x_j)$,
+with supremum $(a,x)$, we have
+\[
+ ax=\bigvee_j a_jx=\bigvee_j\bigvee_l a_jx_l
+   =\bigvee_j a_jx_j .
+\]
+Every mixed term is below a diagonal one by directedness. In
+particular the mixed family is directed and the last supremum
+is its least upper bound.
+
+\begin{definition}\label{def:family}
+Let $V$ be a finite set with $|V|\ge2$. Write $\Pp$ for its
+proper subsets. A family $\A\subseteq\Pp$ is closed downwards
+and contains all singletons. Its members are called faces. Put
+\[
+ \mu(\A)=\min_C |\im C|,\qquad
+ C\colon\A\longrightarrow\Pp,\qquad
+ U\subseteq C(U),\quad U\subseteq W\Longrightarrow C(U)\subseteq C(W).
+\]
+Outputs need not be faces. Equality $C(U)=U$ is allowed, and
+$C(\varnothing)$ may be nonempty. The identity is an assignment,
+so the minimum exists.
+\end{definition}
+
+\begin{theorem}\label{th:main}
+A number $n$ is a first failure in some algebra satisfying the
+above hypotheses if and only if $n=\mu(\A)$ for some such family.
+For each $\A$ there is a nontrivial extensional $\lambda$-model
+on a Scott domain satisfying the same hypotheses, representing all
+continuous maps with bounded range, in which
+\[
+             R_j\quad\Longleftrightarrow\quad j<\mu(\A).
+\]
+\end{theorem}
+
+The key is to distinguish the conditions under which \emph{inputs}
+have a common bound from those under which \emph{codes} have one.
+The former conditions define $\A$. For a minimal incompatible
+family of codes every proper subset is bounded. Consequently any
+assignment in \cref{def:family} can turn inputs into joins of codes.
+
+\begin{example}\label{ex:three}
+Take $V=\{1,2,3\}$ with faces $\varnothing$, the singletons and
+$\{1,2\}$. The assignment $C(U)=U\cup\{2\}$ has values
+$\{2\},\{1,2\},\{2,3\}$. The last set is not a face. Every family
+has $\mu(\A)\ge3$. Choose $i$ outside $C(\varnothing)$ and $j$
+outside $C(\{i\})$. The outputs at $\varnothing,\{i\},\{j\}$
+are distinct by monotonicity and extensivity. Thus this example
+has minimum three, although the identity has five values.
+\end{example}
+
+Honsell's original question~\cite{honsell} concerns the theory on
+closed terms when \emph{all} continuous maps are represented.
+The present finite question has different hypotheses. The examples
+in~\cite{uniform} attain $2^k-1$ for each $k\ge2$, with additional
+rigidity properties. The estimates in~\cite{gaps,counts} exclude
+other first failures through 56. Our construction here need not
+have the additional rigidity properties. Its purpose is to realize
+arbitrary finite families. We derive a finite test and the exact
+remaining counting problem in \cref{sec:count}.
+
+\section{Extracting the family}\label{sec:extract}
+
+Let $f$ be continuous. For compact $u,b$ with $b\le f(u)$ the step
+at $u$ has value $b$ above $u$ and $\bot$ elsewhere. It is continuous
+by compactness. A code $a$ exists by $R_2$, and
+\begin{equation}\label{eq:step}
+                  a\le p\quad\Longleftrightarrow\quad b\le pu .
+\end{equation}
+Evaluate at $u$ for necessity. For sufficiency compare the two rows
+pointwise and use order reflection.
+
+\begin{lemma}\label{lem:conflict}
+If $f$ has no code, some finite family of its step codes has no
+common upper bound.
+\end{lemma}
+\begin{proof}
+Here is the argument of~\cite{cube,gaps}. If every finite
+subfamily has a bound, take the directed supremum $p$ of the
+finite joins, including the empty join. Then $p$ is the join of
+all the step codes. By \eqref{eq:step}, algebraicity and continuity,
+$px\ge f(x)$ for every $x$. Indeed take first the supremum over
+compact $b\le f(u)$, then over compact $u\le x$.
+
+Fix $t$ and put $q=p\wedge K(f(t))$, the join of the common lower
+bounds. By $R_2$ choose $d$ with $dx=q$ for $x\le t$ and $dx=p$
+otherwise. This map is continuous since the complement of the
+principal lower set of $t$ is Scott open. With $I=SKK$ we have
+$(SdI)x=(dx)x$. Every step code is below $SdI$. For $u\le t$
+it is below both $p$ and $K(f(t))$, hence below $q$.
+For $u\not\le t$ use $du=p$. In either case apply
+\eqref{eq:step} at $u$. It follows that $p\le SdI$ and
+$pt\le qt\le f(t)$. This gives a code for $f$.
+\end{proof}
+
+Choose a family $(a_i)_{i\in V}$ as in \cref{lem:conflict},
+minimal for inclusion. Denote its triggers and step heights by
+$u_i,b_i$. The tuple $(f(u_i))_{i\in V}$ has no common upper
+bound, since an upper bound $w$ would give the upper code $Kw$
+by \eqref{eq:step}. In particular the triggers are unbounded.
+Let $\A$ consist of all $U\subseteq V$ for which
+$\{u_i:i\in U\}$ is bounded. This satisfies \cref{def:family}.
+
+\begin{lemma}\label{lem:read}
+Suppose a tuple $x=(x_i)_{i\in V}$ is bounded on each face,
+and $f$ is monotone with $(f(x_i))_{i\in V}$ unbounded.
+Then $\mu(\A)\le|\im f|$.
+\end{lemma}
+\begin{proof}
+Define
+\[
+         C(U)=\{i:f(x_i)\le f(\bigvee_{j\in U}x_j)\}.
+\]
+The join exists, with $\bot$ for the empty face. The sets are
+proper by unboundedness, extensive and monotone. They are determined
+by the displayed values of $f$.
+\end{proof}
+
+Apply \cref{lem:read} to the triggers. Conversely, given any
+assignment $C$, define
+\[
+ T(x)=\{i:u_i\le x\},\qquad g(x)=\bigvee_{i\in C(T(x))} a_i .
+\]
+The active set $T(x)$ is a face. The selected codes have a join
+by minimality. The map $g$ is monotone and takes at most
+$|\im C|$ values. At a directed supremum the finitely many active
+compact triggers all occur at one member. This proves continuity.
+If $p$ codes $g$, then $(SpI)u_i=g(u_i)u_i\ge b_i$ for every $i$,
+since $i\in C(T(u_i))$. By \eqref{eq:step}, $SpI$ bounds every
+$a_i$, a contradiction. For a first failure $n$, start with a
+missing $f$ with $n$ values. The two inequalities give
+$\mu(\A)=n$.
+
+\section{Realizing every family}\label{sec:realize}
+
+We construct a domain in which precisely the continuous maps
+preserving one relation are rows. The method uses the classical
+inverse limit and logical relations~\cite{streicher}. The change
+from~\cite{uniform} is important. The relevant bounds are those
+on faces of $\A$. Deleting one label may still leave an unbounded
+tuple, as with $\{2,3\}$ in \cref{ex:three}.
+
+\subsection{The finite product and the test}
+
+At each stage $E$ use a relation $R$ on $V$-tuples. Require that
+$R$ is downward closed for pointwise order, contains all bounded
+tuples, and each related tuple is bounded on each face.
+Start with
+\[
+ E_0=\A\times\Pp,\qquad
+ x_i=(U_i,B_i),\qquad
+ R_0(x)\ \Longleftrightarrow\
+ \begin{cases}
+  x\text{ is bounded on each face},\\
+  i\notin B_i\text{ for some }i\in V .
+ \end{cases}
+\]
+Both factors have inclusion order. Bounded joins are unions in
+each factor, including the empty join. A common upper bound has a
+proper second component, so some label is absent from every
+second component of the tuple. This proves the bounded-tuple
+condition. The other requirements follow directly.
+
+For any assignment $C$ put $g(U,B)=(\varnothing,C(U))$.
+The tuple $x_i=(\{i\},\varnothing)$ is related. On a face $W$
+it is bounded by $(W,\varnothing)$. Its image under $g$ is not
+related, since $i\in C(\{i\})$ for every $i$.
+Thus a monotone map taking only $|\im C|$ values fails the test.
+In \cref{ex:three}, the second components of the image are
+$\{1,2\},\{2\},\{2,3\}$ in order.
+
+\subsection{A sequence of finite orders}
+
+Given $(E,R)$, let $E^+$ be the monotone self-maps preserving
+$R$, ordered pointwise. For a tuple of such maps put
+\begin{equation}\label{eq:plus}
+ R^+(a)\quad\Longleftrightarrow\quad
+ \begin{aligned}
+  &a\text{ is bounded on every face in }E^+,\\
+  &R(x)\ \Longrightarrow\ R\big((a_i(x_i))_{i\in V}\big)
+       \quad\text{for all }x .
+ \end{aligned}
+\end{equation}
+The order is finite with bottom the constant bottom map. If a
+family has a common upper map $w$ in $E^+$, its pointwise join
+is monotone and lies below $w$. It preserves $R$ by downward
+closure. Hence it is the join in $E^+$. Bounds at the individual arguments alone would not supply the
+required upper map in $E^+$.
+The same comparison with $w$ proves the bounded-tuple condition
+for $R^+$. The other two conditions follow from \eqref{eq:plus}.
+
+Iterate to form $(E_{n+1},R_{n+1})=(E_n^+,R_n^+)$.
+Use monotone, relation-preserving maps
+$e_n\colon E_n\to E_{n+1}$ and $p_n\colon E_{n+1}\to E_n$ with
+$p_ne_n=1$ and $e_np_n\le1$. At zero embed by constant maps and
+project by evaluation at bottom. A face bound gives a constant
+upper map on that face. Evaluation at bottom uses the related
+constant tuple. For the following links put
+\[
+ e_{n+1}(a)=e_n a p_n,\qquad
+ p_{n+1}(b)=p_n b e_n ,
+\]
+using composition in these formulas. For example, $p_{n+1} e_{n+1}(a)=p_n e_n a p_n e_n=a$, and
+$e_n p_n b e_n p_n\le b$ by monotonicity. To check either link,
+write it as $a\mapsto uav$, with $u$ and $v$ the two old links in
+the appropriate order. The composite is monotone and preserves
+the test because each factor does. If $w$ bounds the $a_i$ on
+a face then $uwv$ bounds the $ua_iv$ there. Given related $x$,
+the tuple $(v x_i)_i$ is related. Apply the evaluation clause
+to $(a_i)_i$ and then apply $u$ to the related result. This gives
+the required test for $(ua_iv)_i$.
+
+\subsection{Limit and application}
+
+Let $D$ consist of the sequences $x$ with $p_n x_{n+1}=x_n$,
+ordered pointwise. Write $\pi_n x=x_n$. The section
+$\iota_n\colon E_n\to D$ propagates a value down by the $p$'s and
+up by the $e$'s. Compatibility follows from $p_ne_n=1$.
+Each coordinate of $\iota_n$ is a finite composite of links, so
+it preserves the test. We have $\pi_n\iota_n=1$ and
+$\iota_n u\le x$ exactly when $u\le x_n$. The forward implication
+uses projection. The reverse propagates the inequality down by
+monotonicity and up by $e_j x_j=e_j p_j x_{j+1}\le x_{j+1}$.
+In particular
+$\alpha_n=\iota_n\pi_n$ increases to the identity.
+
+Directed suprema are pointwise. Indeed, at each finite coordinate
+the directed family attains its maximum, and any two coordinates
+attain their maxima simultaneously at some member. Thus the
+maxima commute with projection. It follows that $\iota_n u$ is
+compact, and the approximants $\alpha_n x$ establish algebraicity.
+Every compact below $x$ is below some approximant, so \emph{all}
+compact points below $x$ are directed. The section at zero of the
+least point is bottom.
+
+If a family is bounded separately in each coordinate, let $u_n$
+be the join there. Then $u_n\le p_n u_{n+1}$, since the right
+side is an upper bound. Hence $\iota_n u_n$ increases and its
+supremum is the join of the family by the section inequality.
+In particular $D$ is bounded complete. This argument avoids any
+assumption that the projections preserve bounded joins.
+
+A tuple in $D$ is related, written $R(x)$, when its projections
+are related at every level. The link conditions give preservation
+by all sections. The coordinate join argument supplies each face
+bound. Downward closure and the bounded-tuple condition are
+inherited pointwise. Define
+\begin{equation}\label{eq:app}
+ ax=\bigvee_{n\ge0}\iota_n\big(a_{n+1}(x_n)\big).
+\end{equation}
+The terms increase since
+$a_{n+1}=p_n a_{n+2}e_n$ and $e_n x_n\le x_{n+1}$.
+Application is separately continuous. Each term in the supremum
+is monotone and preserves directed suprema by finite-coordinate
+attainment. For $u\in E_n$ one has
+\begin{equation}\label{eq:exact}
+                  \pi_n(a(\iota_n u))=a_{n+1}(u).
+\end{equation}
+Indeed, in each term with index $m\ge n$ projection back to $n$
+cancels the intervening embeddings of the argument by the
+formula for the $p$'s on maps. More explicitly, for $m\ge n$ and
+$v=\pi_m\iota_n u$, the projection of $a_{m+2}(e_m v)$ is
+$p_m a_{m+2}e_m v=a_{m+1}(v)$. Induction back to $n$ proves
+the formula on this cofinal tail. This proves row order reflection
+at every positive coordinate, hence also at zero by projection.
+It implies extensionality.
+
+\begin{lemma}\label{lem:rows}
+For tuples $a$ of elements of $D$, $R(a)$ holds exactly when
+$a$ is bounded on each face and application by $a$ sends related
+tuples to related tuples, coordinate by coordinate. A self-map
+of $D$ is a row exactly when it is continuous and preserves $R$.
+\end{lemma}
+\begin{proof}
+For related $a,x$, each finite evaluation in \eqref{eq:app} is
+related by \eqref{eq:plus} and preservation by the section. In a
+fixed projection all the limits in the finite tuple are attained
+simultaneously. Thus the output tuple is related. Conversely
+project the given face bounds. To test the tuple of functions at
+level $n+1$, embed a related argument tuple from $E_n$ and use
+\eqref{eq:exact}. Project from level one to obtain the test at zero.
+
+Constant tuples are related, so each row preserves $R$.
+Conversely, for a continuous preserving $f$ take
+$a_{n+1}=\pi_n f\iota_n$. These maps belong to $E_{n+1}$ and
+are compatible because $\iota_{n+1}e_n=\iota_n$ and
+$p_n\pi_{n+1}=\pi_n$. Put $a_0=p_0 a_1$. Then
+\[
+ ax=\bigvee_n\alpha_n f(\alpha_n x)=f(x).
+\]
+Indeed every term is below $f(x)$. Conversely, for fixed $j$ the
+supremum over $i$ of $\alpha_i f(\alpha_j x)$ is $f(\alpha_j x)$.
+The term with indices $(i,j)$ lies below the diagonal term with
+index $\max(i,j)$. Taking the supremum over $j$ now gives $f(x)$
+by continuity.
+\end{proof}
+
+\subsection{Abstraction and the threshold}
+
+Interpret variables by lookup and application by \eqref{eq:app}.
+For abstraction use the unique row code for the body as a function
+of the new variable. To justify this recursion, let $M(\rho)$ denote the value of the current term for an
+environment $\rho\colon\mathbb N\to D$. Inductively we require
+monotonicity in the pointwise order and two further properties.
+If $\sigma\colon D\to D^{\mathbb N}$ has continuous components,
+then $x\mapsto M(\sigma(x))$ is continuous. If $R((\rho_i(j))_i)$
+for every variable $j$, then $R((M(\rho_i))_i)$. Variables
+are immediate. Application uses \cref{lem:rows} and continuity.
+For two varying arguments the two separate directed suprema can
+be taken on the diagonal, by directedness.
+
+For a body $M$ and old environment $\rho$, let $(z,\rho)$
+denote the environment with first value $z$ and remaining entries
+from $\rho$. The map $z\mapsto M(z,\rho)$ is continuous by the
+induction hypothesis, using the identity and constant components.
+It preserves $R$ since constants give related tuples. Hence it
+has a unique code $a(\rho)$.
+Order reflection gives monotonicity of the code in the old
+variables. It also proves continuity along the parameters. If $x_l$ increases along a directed family to $x$ and $b$ bounds
+all $a(\sigma(x_l))$, then, for each fixed argument $z$,
+\[
+ a(\sigma(x))z=M(z,\sigma(x))
+    =\bigvee_l M(z,\sigma(x_l))\le bz .
+\]
+Here the added component is constant. Thus $a(\sigma(x))\le b$
+and monotonicity makes it an upper bound.
+For related environments $(\rho_i)_i$ and related $(z_i)_i$,
+each component of $((z_i,\rho_i))_i$ is related. Induction gives
+the evaluation clause for $(a(\rho_i))_i$. On a face $U$ choose
+$\tau(j)$ above all $\rho_i(j)$ with $i\in U$, separately for
+each $j$. Then $a(\tau)$ bounds all $a(\rho_i)$ on $U$. Apply
+the first assertion of \cref{lem:rows}. This
+completes the induction without presupposing continuous choice
+of representatives. The defining row equation gives the
+$\beta$ law, and extensionality gives the $\eta$ law. Substitution
+follows by induction with the bound variable held fixed in the
+abstraction case. In particular the ordinary closed terms for
+$K,S,L$ give the required points.
+
+Every bounded-range continuous map preserves $R$. If a continuous
+$f$ fails preservation, a related input gives an unbounded output
+tuple, because every bounded tuple is related. By \cref{lem:read},
+$|\im f|\ge\mu(\A)$. Conversely lift the finite map $g$ above to
+$\iota_0g\pi_0$. It is continuous by attainment at zero, has the
+same number of values by the section identity, and fails the test
+on the embedded singleton tuple by projection back to zero.
+Choosing a minimizing assignment proves \cref{th:main}.
+
+\section{The remaining counting problem}\label{sec:count}
+
+\subsection{A finite test for each size}
+
+\begin{proposition}\label{prop:decide}
+To test whether $n$ is a first failure, it suffices to consider
+families on at most $n$ labels. If the fewest possible labels is
+$m\ge3$, then $2m+1\le n$.
+\end{proposition}
+\begin{proof}
+Fix a minimizer $C$ for $\A$. Take an inclusion-minimal
+$T\subseteq V$ contained in no one output. It has at least two
+labels, and for each $i\in T$ some output meets $T$ in
+$T\setminus\{i\}$. These are distinct witnesses, so $|T|\le n$.
+Use precisely the faces $\A_T=\{U\in\A:U\subseteq T\}$ and put
+$C_T(U)=C(U)\cap T$ on those faces. The resulting assignment is proper. Conversely
+an assignment $B$ for the restriction extends by
+\[
+              U\longmapsto B(U\cap T)\cup(V\setminus T).
+\]
+Neither operation increases the number of outputs. The minima
+are therefore equal.
+
+Now choose the fewest labels among all families with minimum
+$n$. The preceding proof shows that every minimizing assignment
+has all the values $V\setminus\{i\}$. To control singleton inputs,
+apply this to the new assignment
+\[
+                  U\longmapsto
+          \{j:C(\{j\})\subseteq C(U)\}.
+\]
+Its values lie between $U$ and $C(U)$, and it has no more
+values than $C$. When the new value is $V\setminus\{i\}$,
+so is $C(U)$. It follows that $i\notin C(\{j\})$ whenever
+$j\ne i$. Hence singletons are fixed and the empty value is empty.
+For $m\ge3$ these give $m+1$ further distinct values.
+\end{proof}
+
+Thus one may enumerate the finitely many families on $2$ through
+$n$ labels, enumerate all assignments, and compare each minimum
+with $n$. This proves termination in principle. It gives no
+practical time bound for the first unresolved sizes.
+
+\subsection{The uniform inequality}
+
+For $2\le k\le |V|$ write $\A_k(V)=\{U\subseteq V:|U|<k\}$.
+The following equivalence isolates the general question.
+
+\begin{theorem}\label{th:equiv}
+Under the assumptions of \cref{sec:minimum} these statements are
+equivalent.
+\begin{enumerate}
+\item Every finite first failure has the form $2^k-1$ for $k\ge2$.
+\item For every $V$ and $2\le k\le |V|$, each assignment on
+      $\A_k(V)$ has at least $2^k-1$ distinct outputs.
+\end{enumerate}
+In the second case every family has $\mu(\A)=2^k-1$ where $k$
+is the size of its smallest nonface.
+\end{theorem}
+\begin{proof}
+If $T$ is a smallest nonface, every assignment restricts to the
+uniform family of rank $k=|T|$. Conversely $U\mapsto U\cup(V\setminus T)$
+is an assignment with exactly $2^k-1$ outputs, because $U$ cannot
+contain $T$ while every proper subset of $T$ is a face.
+Thus (2) implies (1) by \cref{th:main}.
+
+Suppose (2) fails. Take the least failing rank $k$ and any
+corresponding label set $V$. By \cref{ex:three}, $k>2$. Minimize
+the output count on $\A_k(V)$ and take $i\notin C(\varnothing)$.
+On $\A_{k-1}(V\setminus\{i\})$ use
+\[
+                  U\longmapsto C(U\cup\{i\})\setminus\{i\}.
+\]
+Each old value used contains $i$ and omits a different label.
+Hence the new assignment is proper. Before deletion every
+selected output contains $i$, so the value $C(\varnothing)$ is
+absent. Deletion cannot increase the number of distinct values. Applying (2) at rank $k-1$ gives
+\[
+             2^{k-1}-1<\mu(\A_k(V))<2^k-1 .
+\]
+The model in \cref{th:main} now contradicts (1).
+\end{proof}
+
+In particular a counterexample table at the first failing rank
+would give an actual model outside the proposed list. Its first
+failure is determined by the \emph{minimum} on that family,
+which need not be the count in the supplied table. The same
+numerical question asks whether $R_{2^k-1}$ implies
+$R_{2^{k+1}-2}$ for every $k\ge2$. Indeed a failure of this
+implication has a least missing size in the intervening interval,
+and conversely such a size refutes the implication.
+
+\begin{remark}\label{rem:six}
+At a fixed failing rank one may choose the fewest labels for a
+counterexample. Restriction to a smaller ground set of size at
+least $k$ preserves uniformity. A smaller set of fewer than $k$
+labels is contained in its own output as a face. Thus the argument
+of \cref{prop:decide} gives all singletons and all sets missing
+one label among the outputs. In the inclusion order a value is
+then exactly the set of singleton labels it dominates. At rank
+six this is a reduced table in the sense of~\cite{counts}.
+By the bounds there and the one-extra-label case~\cite{pairs},
+a smallest-ground-set counterexample would require $8$ to $15$
+labels and $57$ to $62$ values. This is a necessary condition.
+We know no such example. An assignment giving fewer than all
+traces on every set of six labels would not by that fact give
+fewer than 63 outputs.
+\end{remark}
+
+\section{Formal verification}\label{sec:lean}
+
+The \href{\repository/tree/\proofrev/standalone}{Lean sources}
+at \texttt{c67f9f2} use Lean 4.36.0 and its standard library.
+With that release on the path and Python 3.11 or later run
+\begin{verbatim}
+python3 standalone/check.py
+\end{verbatim}
+The checker audits exact axiom sets and replays the export
+in the default kernel and Nanoda. The main proof uses propositional
+extensionality, classical choice and quotient soundness.
+
+Lean proves \cref{th:main}. The \lean{FamilyComplex}{49}{finite
+predicate} counts a covering list, allowing unused and repeated
+values. This is equivalent to an upper bound on the number of
+distinct values. The \lean{FamilyComplex}{57}{existence of a
+minimum}, \lean{FamilyComplex}{68}{lower bound of three} and
+\lean{FamilyComplex}{100}{reading of a tuple} are separate.
+The \lean{SpectrumConflict}{45}{finite obstruction},
+\lean{FamilyExtract}{49}{stabilization},
+\lean{FamilyExtract}{73}{joins of codes} and
+\lean{FamilyExtract}{97}{diagonal argument} give
+\lean{FamilyExtract}{123}{extraction} in every universe.
+
+For the converse see the \lean{FamilyGround}{83}{finite test},
+\lean{FamilyArrow}{44}{bounded joins of maps},
+\lean{FamilyTower}{49}{links},
+\lean{FamilyLimit}{63}{coordinate joins},
+\lean{FamilyLimit}{85}{Scott domain},
+\lean{FamilyApply}{62}{evaluation formula} and
+\lean{FamilyApply}{102}{order reflection}.
+The \lean{FamilyRel}{47}{application} and
+\lean{FamilyRel}{60}{converse} tests yield the
+\lean{FamilyCode}{52}{row criterion}. The
+\lean{FamilyBind}{93}{face bounds for abstractions} support the
+\lean{FamilyBind}{167}{term interpretation} and
+\lean{FamilyResult}{33}{soundness}. The
+\lean{FamilyResult}{41}{threshold}, \lean{FamilyResult}{56}{nontriviality}
+and both existence statements for
+\lean{FamilyResult}{66}{combinators} and
+\lean{FamilyResult}{77}{models} use small carriers.
+For the order definitions, directed families indexed in the
+carrier universe suffice. A family with a larger index type has
+the same upper bounds as its image subtype and the same witnesses
+for compactness. See the \lean{Order}{31}{supremum} and
+\lean{Order}{49}{continuity} proofs by reindexing. The application
+fields give separate continuity. The diagonal argument in
+\cref{sec:minimum} gives joint continuity on paper.
+The label bound, finite decision argument and equivalence in
+\cref{sec:count} are ordinary proofs. The universal numerical
+inequality remains open.
+
+\begin{thebibliography}{9}
+\bibitem{honsell} F.~Honsell.
+\href{https://tlca.di.unito.it/opltlca/problem22.pdf}{TLCA problem 22},
+submitted 2007, list updated 2014.
+\bibitem{streicher} T.~Streicher.
+\href{https://www2.mathematik.tu-darmstadt.de/~streicher/DFFP/MGFP.pdf}
+{Domain-Theoretic Foundations of Functional Programming}.
+World Scientific, 2006, Theorems 7.2 and 9.6.
+\bibitem{cube} TLCA 22 verification project.
+\claim{C011.pdf}{Finite tests for continuous representation}.
+\bibitem{uniform} TLCA 22 verification project.
+\claim{C013.pdf}{Sharp finite tests for continuous representation}.
+\bibitem{gaps} TLCA 22 verification project.
+\claim{C014.pdf}{Gaps in the finite representation spectrum}.
+\bibitem{pairs} TLCA 22 verification project.
+\claim{C016.pdf}{Counting the outputs of a monotone map by complementary pairs}.
+\bibitem{counts} TLCA 22 verification project.
+\claim{C017.pdf}{Finite ranges of continuous maps in ordered combinatory algebras}.
+\end{thebibliography}
+\end{document}
