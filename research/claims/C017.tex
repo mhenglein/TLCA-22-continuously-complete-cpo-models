@@ -1,0 +1,310 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{tlca22}
+\newcommand{\proofrev}{eb043d9b0ec18b60e46e90c9df704720463ff8ea}
+\newcommand{\supp}{\operatorname{supp}}
+\title{Representing continuous maps\\from thirty-one values to fifty-three}
+\author{TLCA 22 verification project}
+\date{13 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Consider a Scott domain with separately continuous application,
+combinators and order reflection for application rows. If every
+continuous self-map with at most $31$ values is represented by a
+row, then so is every such map with at most $53$ values.
+A missing map would give a finite table. We restrict the table to
+inputs containing one chosen label, reduce it again, and count
+the values that survive. A value attained at several input sizes
+has a smaller possible support. Using this restriction twice
+accounts for all overlaps. A first failure below $63$ and above
+$31$ would now require $54$ to $62$ outputs and a reduced table
+on $8$ to $16$ labels.
+\end{abstract}
+
+\section{The interval of representation}
+
+For a partial order $D$ with application, write $R_j$ if every
+Scott-continuous $f\colon D\to D$ with at most $j$ distinct values
+has a code $p\in D$, meaning $px=f(x)$ for every $x\in D$.
+A \emph{first failure} at $j$ means $R_{j-1}$ holds and $R_j$ fails.
+This question restricts the representation axiom in
+\href{https://tlca.di.unito.it/opltlca/problem22.pdf}{Honsell's
+problem}. It concerns the sizes of missing ranges.
+
+\begin{theorem}\label{th:main}
+Let $D$ be a Scott domain. Assume separately continuous application,
+points $K,S,L$ satisfying
+\[
+  Kxy=x,\qquad Sxyz=xz(yz),\qquad Lxy=y,
+\]
+and the order reflection property
+$(\forall x,\ px\le qx)\Rightarrow p\le q$.
+Then $R_{31}$ implies $R_{53}$.
+\end{theorem}
+
+Here a Scott domain has a least element, all nonempty directed
+suprema and all bounded joins. Each point is the directed supremum
+of the compact elements below it. A directed set contains an upper
+bound of every pair of its members. A compact element below a
+directed supremum is below a member. Continuous maps are monotone
+and preserve nonempty directed suprema. We impose no countability
+or fixed coherence bound.
+
+Earlier results give $R_3\Rightarrow R_6$ and the successive jumps
+from seven to fourteen and from fifteen to thirty~\cite{six,gaps}.
+Rigid extensional examples attain every first failure $2^r-1$
+for $r\ge2$~\cite{uniform}. Together with \cref{th:main} this makes
+$3,7,15,31$ the only possible first failures through $53$ under $R_2$.
+The next example fails at $63$. We leave open whether any of the
+nine intermediate sizes $54,\ldots,62$ can occur.
+
+\section{From a missing map to a table}\label{sec:table}
+
+We recall the finite obstruction used in~\cite{gaps,pairs}. The
+underlying truncated cubes are related to the characterization of
+coherence in~\cite[Proposition~3.1]{bps}. The following definition
+keeps the number of labels separate from the number of values.
+
+\begin{definition}
+A table of rank $k$ has a finite label set $V$, a finite set $X$
+of entries in a partial order, and a map
+\[
+ v\colon \{U\subseteq V:|U|<k\}\longrightarrow X
+\]
+monotone for inclusion. Put $a_i=v(\{i\})$ for $i\in V$ and
+$\supp(w)=\{i\in V:a_i\le w\}$. Require $\supp(w)\ne V$ for
+every $w\in X$. The table is \emph{reduced} if each
+$V\setminus\{i\}$ is the support of an entry. We allow entries
+outside the image of $v$.
+\end{definition}
+
+Any such table reduces by restricting to a smallest set of labels
+with no common bound among the entries of $X$. For each retained
+label the remaining labels then have a common bound in $X$. All
+reductions below keep $X$ fixed.
+
+\begin{lemma}\label{lem:input}
+Under the hypotheses of \cref{th:main} and $R_{31}$, a continuous
+map with fewer than $63$ values and no code gives a reduced table
+of rank six with $m=|V|\ge8$ and $X$ the range of the map.
+\end{lemma}
+\begin{proof}
+Apply the finite obstruction of~\cite[\S\S2--3]{gaps} as in
+\cite[Proposition~2.2]{pairs}. To recall the role of rank,
+an inclusion-minimal inconsistent family of step codes has a
+shortest subfamily with unbounded input triggers. If its size
+were $r\le5$, the transfer between two truncated cubes
+would give a missing map with $2^r-1\le31$ values. Hence every
+set of fewer than six triggers has a join. Evaluating the given
+map there defines $v$. A bound on all singleton values would
+give a constant row bounding all the codes. Reduce the table.
+Six labels require all $63$ proper supports. Seven require at
+least $63$ entries by the complementary pair count of~\cite{pairs}.
+Fewer than six would allow us to evaluate $v(V)$.
+\end{proof}
+
+In a reduced table of rank $k\ge3$, singleton supports are exact.
+Indeed an entry missing only $i$ shows that $a_i\nleq a_j$ for
+$j\ne i$. The empty input has empty support since its value lies
+below every $a_j$. These give $2m+1$ distinct entries with support
+sizes $0,1,m-1$. For every input $U$ we have
+\begin{equation}\label{eq:cap}
+ U\subseteq\supp(v(U)),\qquad |\supp(v(U))|\le m-k+|U|.
+\end{equation}
+The first assertion follows from monotonicity. For the second,
+adjoin to $U$ all labels outside its support. The result must
+have at least $k$ elements, since otherwise its value would bound
+all singleton values.
+
+\section{What survives above one label}
+
+Let $\mathcal Q,\mathcal P,\mathcal N$ consist of the distinct
+entries obtained on inputs of sizes $2$, $2$ to $3$, and $2$ to
+$4$, respectively. Denote their cardinalities by $Q,P,N$.
+These families are nested. The support of each member of
+$\mathcal N$ has size between $2$ and $m-2$ by \eqref{eq:cap}.
+In particular
+\begin{equation}\label{eq:outer}
+ |X|\ge 2m+1+N .
+\end{equation}
+
+\begin{lemma}\label{lem:local}
+For every label $i$ there are at least $14$ members of
+$\mathcal P$ and at least $23$ members of $\mathcal N$ whose
+supports contain $i$.
+\end{lemma}
+\begin{proof}
+On $V\setminus\{i\}$ put $v_i(U)=v(U\cup\{i\})$ for $|U|<5$.
+No $w\in X$ dominates all the new singleton values $v(\{i,j\})$.
+Otherwise $w$ would dominate every original singleton, including
+$a_i$. Reduce this rank-five table and let $r\ge5$ labels remain.
+
+In the reduced table let $q$ count its pair values and let $n$
+count its pair or triple values. By the rank-five inequalities
+of~\cite[\S4]{gaps},
+\begin{equation}\label{eq:local}
+ 4r\le q(r-3),\qquad 10r+q\le n(r-2).
+\end{equation}
+For clarity, the first bound uses four different pair values
+through each label. Starting with a label, add another outside
+the current support. The pair formed by the two labels gives
+a new value, since the previous pair values lie below the
+current entry. Repeat until the fourth pair, without evaluating
+the five-element input. A pair value has support size at most
+$r-3$.
+
+For the second bound, restrict above one more label and reduce
+again. If $s\ge4$ labels remain at rank four, the same pair
+argument gives at least $3s/(s-2)$ different pair values.
+Together with the $s$ singleton values this gives at least ten,
+as is seen separately at $s=4,5$ and for $s\ge6$. These are
+pair or triple values of the rank-five table above the chosen
+label. Count all $r$ labels. Every pair or triple value has
+support size at most $r-2$, with a saving of one for each pair
+value. This gives the second inequality.
+
+Rounding up in \eqref{eq:local} gives
+\[
+\begin{array}{crrrrrrrrr}
+\toprule
+ r&5&6&7&8&9&10&11&12&\ge13\\
+\midrule
+ q\text{ at least}&10&8&7&7&6&6&6&6&4\\
+ n\text{ at least}&20&17&16&15&14&14&13&13&10\\
+\bottomrule
+\end{array}
+\]
+In particular $r+q\ge14$ and $r+n\ge23$.
+The $r$ singleton values are disjoint from the other two
+families by their supports in the reduced table. In the original
+table the singletons are pair values, the pairs are triple
+values and the triples are quadruple values. All of them
+dominate $a_i$. This proves both assertions.
+\end{proof}
+
+\begin{example}\label{ex:overlap}
+Take $V=\{0,\ldots,7\}$, $B=\{0,1\}$ and order sets by
+inclusion. Put $v(U)=U$ for $|U|\le1$ and $v(U)=U\cup B$ for
+$2\le|U|<6$. Take its image together with all sets missing one
+label as $X$. The map is monotone, all supports are proper and
+the table is reduced. The inputs $\{2,3\}$, $\{0,2,3\}$ and
+$\{0,1,2,3\}$ all return the same value. For $j=2,3,4$ the
+outputs obtained at sizes $2$ through $j$ are the unions of $B$
+with at most $j$ of the six other labels. Thus $Q=22$, $P=42$
+and $N=57$. This example is a table, with no assertion of
+realization by a missing map.
+\end{example}
+
+\section{Accounting for overlaps}
+
+\begin{proposition}\label{prop:layers}
+Every reduced rank-six table on $m\ge8$ labels satisfies
+\begin{align}
+ 5m &\le Q(m-4), \label{eq:pairs}\\
+ 14m+Q &\le P(m-3), \label{eq:short}\\
+ 23m+Q+P &\le N(m-2). \label{eq:long}
+\end{align}
+In particular $|X|\ge54$, and if $|X|<63$ then $m\le16$.
+\end{proposition}
+\begin{proof}
+The pair argument in \cref{lem:local} now gives five pair values
+through each label. Each has support size at most $m-4$,
+proving \eqref{eq:pairs}. Summing the first count in
+\cref{lem:local} over the labels gives at least $14m$ incidences
+with $\mathcal P$. By \eqref{eq:cap} there are at most
+$(m-4)Q+(m-3)(P-Q)$, which proves \eqref{eq:short}.
+Likewise the $23m$ incidences with $\mathcal N$ satisfy
+\[
+ 23m \le (m-4)Q+(m-3)(P-Q)+(m-2)(N-P)
+       = (m-2)N-P-Q .
+\]
+This proves \eqref{eq:long}. The subtractions refer to disjoint
+differences of nested sets. In \cref{ex:overlap} the common value
+contributes once, with the smallest of the three support bounds.
+
+Round up in order in \eqref{eq:pairs}--\eqref{eq:long}, then use
+\eqref{eq:outer}. These are lower bounds.
+\[
+\begin{array}{lrrrrrrrrrrr}
+\toprule
+ m&8&9&10&11&12&13&14&15&16&17&18\\
+\midrule
+ Q&10&9&9&8&8&8&7&7&7&7&7\\
+ P&25&23&22&21&20&19&19&19&18&18&18\\
+ N&37&35&33&32&31&30&29&29&29&28&28\\
+ |X|&54&54&54&55&56&57&58&60&62&63&65\\
+\bottomrule
+\end{array}
+\]
+For $m\ge19$ we have $N>23$ from \eqref{eq:long}, so
+$2m+1+N\ge63$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{th:main}]
+If $R_{53}$ failed, \cref{lem:input} would give a table with
+$m\ge8$ and $|X|\le53$. This contradicts \cref{prop:layers}.
+\end{proof}
+
+The inequalities alone allow $(m,Q,P,N)=(8,10,25,37)$ and
+$|X|=54$. A tuple of counts need not come from a monotone table.
+Even a table would still need a realization argument to produce a
+model. A further restriction comes from equality in \eqref{eq:cap}.
+If a pair has support $B$ of size $m-4$, adjoining at most three
+labels outside $B$ forces its new support to be exactly the
+union of $B$ and those labels. Monotonicity gives one inclusion
+and the size bound gives the other.
+
+\section{Formal verification}
+
+The proof at \href{\repository/tree/\proofrev/standalone}{revision
+\texttt{eb043d9}} uses Lean 4.36.0 and its standard library. With
+that release and Python 3.11 or later, run
+\begin{verbatim}
+python3 standalone/check.py
+\end{verbatim}
+The checker builds the modules in a fresh directory, audits the
+axiom set of each specified declaration and replays the export
+in Lean and Nanoda. The main theorem uses propositional
+extensionality, classical choice and quotient soundness.
+
+The formal version allows a finite list covering the range, with
+repetitions or unused entries. It counts distinct values in a
+separate list. A short input list may repeat labels, but it must
+contain two distinct labels to count in the
+\lean{LayerLocal}{46}{interior families}. Monotonicity in both
+directions identifies lists with the same underlying set.
+
+The \lean{TournamentTable}{83}{earlier reduction} gives
+\cref{lem:input}. Lean verifies the
+\lean{LayerLocal}{52}{restriction and reduction},
+\lean{LayerLocal}{11}{local arithmetic} and
+\lean{LayerLocal}{100}{local counts}. The
+\lean{LayerCounts}{10}{disjointness argument} and
+\lean{LayerCounts}{36}{overlap bounds} lead to the
+\lean{LayerBound}{11}{numerical estimate} and the
+\lean{LayerBound}{45}{table theorem}. See also the
+\lean{LayerBound}{66}{bound on labels},
+\lean{LayerBound}{75}{representation theorem} and
+\lean{LayerBound}{83}{exclusion of first failures}.
+The \href{\repository/blob/main/results/layer_control.py}{finite
+checks} for \cref{ex:overlap} and the feasible numerical tuples
+are independent of the proof.
+
+\begin{thebibliography}{9}
+\bibitem{bps} A.~Bauer, G.~Plotkin and D.~Scott.
+\href{https://doi.org/10.1016/j.tcs.2014.02.042}{Cartesian closed
+categories of separable Scott domains}. \emph{Theoretical Computer
+Science} 546 (2014), 17--29.
+\bibitem{six} TLCA 22 verification project.
+\claim{C010.pdf}{Three outputs suffice through six}.
+\bibitem{uniform} TLCA 22 verification project.
+\claim{C013.pdf}{Sharp finite tests for continuous representation}.
+\bibitem{gaps} TLCA 22 verification project.
+\claim{C014.pdf}{Gaps in the finite representation spectrum}.
+\bibitem{pairs} TLCA 22 verification project.
+\claim{C016.pdf}{Counting the outputs of a monotone map by
+complementary pairs}.
+\end{thebibliography}
+\end{document}
