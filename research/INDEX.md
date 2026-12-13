@@ -114,8 +114,8 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Use the two local restrictions of C021 at a first failing rank within the label bound.
 
-- [A028: Sharing values between labels](../research/approaches/A028.md) (active)
-  - Owner: Codex TLCA-22
+- [A028: Sharing values between labels](../research/approaches/A028.md) (completed)
+  - Owner: unassigned
   - Next: Bound the intersection losses when a member of a block is not an endpoint.
 
 ## Claims
@@ -200,8 +200,8 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Prove the uniform assignment bound at all ranks. At rank six test 61–62, starting with 10–12 labels for 61 after minimization.
 
-- [C021: Counting shared outputs of monotone set assignments](../research/claims/C021.md) (supported)
-  - Owner: Codex TLCA-22
+- [C021: Counting shared outputs of monotone set assignments](../research/claims/C021.md) (established)
+  - Owner: unassigned
   - Next: Use the complement and varying-class lemmas at general rank. Test 61 with 10–12 labels and 62 with 9–14 after minimization.
 
 ## Experiments

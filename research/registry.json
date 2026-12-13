@@ -1278,9 +1278,9 @@
     {
       "id": "A028",
       "title": "Sharing values between labels",
-      "status": "active",
+      "status": "completed",
       "path": "research/approaches/A028.md",
-      "owner": "Codex TLCA-22",
+      "owner": "",
       "next_step": "Bound the intersection losses when a member of a block is not an endpoint.",
       "depends_on": [
         "A019",
@@ -1306,9 +1306,9 @@
     {
       "id": "C021",
       "title": "Counting shared outputs of monotone set assignments",
-      "status": "supported",
+      "status": "established",
       "path": "research/claims/C021.md",
-      "owner": "Codex TLCA-22",
+      "owner": "",
       "next_step": "Use the complement and varying-class lemmas at general rank. Test 61 with 10–12 labels and 62 with 9–14 after minimization.",
       "depends_on": [
         "A028",
