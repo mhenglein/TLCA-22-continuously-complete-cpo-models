@@ -117,7 +117,7 @@ theorem BetaConv.to_BetaEta : ∀ {s u : Tm}, BetaConv s u → BetaEta s u
 -/
 
 theorem not_betaEta_of_no_head
-    {t : Tm} (hhead : NoHeadLambda t)
+    {t : Tm} (_hhead : NoHeadLambda t)
     (presK : PreservesK t) (presI : PreservesI t)
     (cr : BetaEtaChurchRosser) :
     ¬ BetaEta (.app t K) (.app t I) := by
@@ -125,10 +125,9 @@ theorem not_betaEta_of_no_head
   rcases cr (.refl _) conv with ⟨w, hk, hi⟩
   rcases presK hk with ⟨tk, htk, hwk⟩
   rcases presI hi with ⟨ti, hti, hwi⟩
-  have heq : .app tk K = .app ti I := hwk.symm.trans hwi
+  have heq : Tm.app tk K = Tm.app ti I := hwk.symm.trans hwi
   have eqargs : K = I := by
-    injection heq with _ harg
-    exact harg
+    exact (Tm.app.inj heq).2
   exact K_ne_I eqargs
 
 theorem not_beta_of_no_head
