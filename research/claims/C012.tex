@@ -1,0 +1,326 @@
+% Build from the repository root with research/render_paper.py. See README.md.
+\documentclass{article}
+\usepackage{tlca22}
+\paper{A rigid model with first failure at seven}
+      {a750c30cbe350fba7051405ad83129f5569c3802}
+      {6}{13 DEC 2026}
+
+\begin{document}
+
+\sheet[11.55]{Six outputs always work. Seven can fail.}
+
+\textbf{Theorem.} There is an extensional λ-model D with the following properties.
+D is an algebraic dcpo with a least point and joins of all bounded families.
+Application is continuous. A point p represents f when p · x = f(x) for every x.
+If p · x ≤ q · x for every x, then p ≤ q. Continuity means preserving order and
+all nonempty directed suprema.
+
+\begin{formula}
+Every continuous map D → D with at most six values has a representative.
+Every continuous map D → D with a bounded range has one too.
+Some continuous map F with seven values has none.
+\end{formula}
+
+Here a bounded range has one upper bound in D. A represented map G ≤ id has the same range as F and agrees with F at every closed term
+value. Every surjective map preserving application is the identity. The domain is
+3-coherent. It cannot be 2-coherent, since then the \lean{Quantitative}{53}{theorem of C011}
+at n = 2 would imply full representation from three values. Thus the seven-value bound
+in \claim{C011.pdf}{C011} is sharp.
+
+\textbf{Scope.} This particular D fails continuous completeness. We prove βη soundness only. The separate \claim{TLCA22.pdf}{main paper} treats both exact closed theories in \href{https://tlca.di.unito.it/opltlca/problem22.pdf}{Honsell’s question}.
+
+\textbf{Why seven?} The construction uses three relations on triples. Each contains all
+triples with a common upper bound. Every related triple has a bound for each pair.
+Represented functions are exactly the continuous maps preserving all three tests.
+
+Suppose a monotone f breaks a test on x, y, z. The three outputs have no common bound.
+Write xy, xz, yz for any bounds of the corresponding input pairs. Evaluate f on
+
+\begin{formula}
+0              x    y    z              xy    xz    yz
+\end{formula}
+
+All seven results differ. Compare columns as subsets of the three labels x, y, z. For example f(x) cannot lie below f(yz), which already bounds
+f(y) and f(z). In general a label present in one column and absent from another separates
+the outputs. The first dominates the value on that label. The second lies below the value
+on its complementary pair. Treat 0 as the empty column. This also explains why any
+bounded-range map preserves every test.
+
+\textbf{Example.} The first stage consists of the eleven subsets of \{a,b,c,d\} of size at most
+two. Delete d and send a,b,c to b,c,d respectively. The seven outputs are the proper
+subsets of b,c,d. Deleting a instead gives the comparison map. We will embed this
+calculation in D. On the first four singleton inputs the distinction is already visible.
+
+\begin{formula}
+Input               a       b       c       d
+Missing map         b       c       d       0
+Comparison map      0       b       c       d
+\end{formula}
+
+\begin{references}
+\lean{Seven}{34}{Lean · model} · \lean{SevenResult}{48}{Exact statement} ·
+\lean{SevenLower}{26}{Seven values} · \lean{SevenLower}{70}{Through six} ·
+\lean{SevenResult}{29}{Failure of 2-coherence}
+\end{references}
+
+\sheet[11.25]{Three tests on the finite stages}
+
+Order the first stage by inclusion. Use 0 for the empty set and a letter for its singleton.
+A bounded family has a union in the stage. Use the following tests in addition to the
+bounded triples. Each entry stands for all six permutations.
+
+\begin{formula}
+R₀       abc
+R₁       abc   abd
+R₂       abc   abd   acd        (bcd never passes)
+\end{formula}
+
+Each relation is downward closed. Shrinking any exceptional triple makes it bounded
+unless nothing changes. Each pair has a bound. We need one stronger fact at every stage.
+
+\textbf{Claim.} Fix a test and a family of triples. Suppose that for every A,B,C in the
+family, allowing repetition, there is a single related triple U with Aᵢ, Bᵢ and Cᵢ all
+below Uᵢ for each i = 1,2,3. Then one related triple bounds the whole family in the same
+sense. For the empty family use the zero triple. Apply this to diagonal triples.
+Any three points with a common bound give three diagonal triples with a related upper
+triple. The first coordinate of the final upper triple bounds all the points. This gives
+3-coherence of the carrier. Equivalently, every unbounded family contains an unbounded subfamily of size at most three.
+
+At ground level, if the union of all entries has at most two labels, repeat that union.
+Otherwise select three members witnessing three distinct labels. Their related upper
+triple must be exceptional. Call its entries u,v,w in their actual order. Since each is
+a singleton, we can choose witnesses A,B,C among the three with A₁ = u, B₂ = v,
+C₃ = w. Witnesses need not be distinct.
+
+Take any member T. An upper triple for T,A,B has a bound for its first two coordinates.
+This point contains T₁, u and v, so T₁ lies in the union of u and v. Using T,A,C puts
+T₁ in the union of u and w. Hence T₁ ≤ u. The same argument gives T₂ ≤ v, T₃ ≤ w.
+The upper triples used for these bounds may differ. The original (u,v,w) bounds every
+member, even in an infinite family.
+
+\textbf{Successor.} From E form all monotone self-maps preserving the tests, ordered
+pointwise. A triple of maps passes test j when each pair has a common upper \emph{map in
+this stage} and applying them coordinatewise to any j-related input triple gives a
+j-related output. This relation is lower. A common upper map suffices by preservation
+and downward closure. The constant zero map is least.
+
+If every three maps in a family have a bound, form their pointwise join by 3-coherence
+and bounded completeness in E. It is monotone. For related inputs use the claim in E on
+the family of output triples. Any three have a related upper triple by evaluating an
+upper map. The pointwise join lies below the resulting bound, hence preserves the test.
+This gives 3-coherence and bounded joins at the new stage.
+
+\begin{references}
+\lean{SevenGround}{145}{Tests} · \lean{SevenConsistency}{49}{Unions} ·
+\lean{SevenConsistency}{134}{Ground claim} · \lean{SevenArrow}{75}{Joins} ·
+\lean{SevenArrow}{100}{Induction}
+\end{references}
+
+\sheet[11.3]{Passing to compatible sequences}
+
+To finish the claim at the successor, take the three coordinate joins of a family of
+triples of maps. Three entries in one column have a bound by the hypothesis on their
+members, using one fixed coordinate of their upper triple. Hence each column has a join by the preceding paragraph. Any two columns together are
+bounded by the same argument. Three maps from the two columns occur in at most three
+members, whose related upper triple supplies a pair bound. For related inputs the claim
+in E applies to the output triples because the related upper triples of maps pass the
+evaluation test. Downward closure gives the evaluation clause for the coordinate joins.
+This proves the claim. Since E is finite, its set of allowed maps is finite.
+
+\textbf{Links.} Write e for embedding and p for projection between successive stages.
+Start with constant functions and evaluation at 0. At the next stage use
+
+\begin{formula}
+e′(f) = e ∘ f ∘ p               p′(g) = p ∘ g ∘ e .
+\end{formula}
+
+These maps are monotone and preserve related triples. At the base, constants carry
+pair bounds to constant bounds, and the triple of zeros passes each test. Inductively,
+conjugation sends bounds to bounds, and pre- and post-composition preserve the
+evaluation clause. We have pe = id and ep ≤ id. For the successor cancel pe twice,
+and use (ep) ∘ g ∘ (ep) ≤ g by monotonicity.
+
+\textbf{Limit.} A point x is a sequence with p(xₖ₊₁) = xₖ. Use coordinatewise order
+and tests. Let πₖ read coordinate k. Let ιₖ extend a point at k by projections below and
+embeddings above. We use the same letters for links at different levels. Each preserves tests since all links do. The two link laws give
+
+\begin{formula}
+πₖ ιₖ = id        ιₖ(t) ≤ x  iff  t ≤ xₖ        Pₖ = ιₖ πₖ ↑ id .
+\end{formula}
+
+Indeed the inequality at k propagates down by p and up by e and ep ≤ id. This gives
+Pₖ ≤ Pₖ₊₁ ≤ id and equality at each fixed coordinate eventually. The embedded ground zero is least.
+
+Each directed family attains a greatest value at each finite coordinate. Projecting that
+maximum gives a member of the preceding image and bounds that image, so gives its
+maximum. Thus the maxima form the supremum. Each πₖ preserves it. A map from a finite
+stage preserves directed joins if monotone, so ιₖ does too. A supremum above ιₖ(t)
+has a member above it by attainment at k. This proves compactness.
+The compact elements below x are directed since each is below some Pₖx. They have
+supremum x, which proves algebraicity.
+
+If a family is bounded at each coordinate, join its k-th entries to bₖ. We have
+bₖ ≤ p(bₖ₊₁) since the right side is an upper bound. Hence the ιₖ(bₖ) increase.
+Their supremum is the join by the displayed equivalence. This proves bounded completeness,
+3-coherence and the pair bounds required by the coordinatewise tests.
+This proof needs no assumption that p preserves bounded joins.
+
+\begin{references}
+\lean{SevenTower}{52}{Links} · \lean{SevenSection}{86}{Embedding} ·
+\lean{SevenLimit}{24}{Directed joins} · \lean{SevenLimit}{68}{Bounded joins} ·
+\lean{SevenLimit}{100}{Coherence}
+\end{references}
+
+\sheet[11.65]{Exactly which functions have codes?}
+
+\textbf{Application.} A point a has a map at coordinate k+1. Evaluate on xₖ and
+embed back into D. We take a supremum in D because raw finite evaluations may not form
+a compatible sequence.
+
+\begin{formula}
+vₖ(a,x) = ιₖ(aₖ₊₁(xₖ))           a · x = supₖ vₖ(a,x)
+aₖ₊₁(t) = p(aₖ₊₂(e t))           e(xₖ) ≤ xₖ₊₁
+\end{formula}
+
+The second line follows from compatibility. It bounds the value at k by the projection of
+the next value. The embedding inequality on page 3 gives vₖ ≤ vₖ₊₁. Two exact identities
+follow.
+
+\begin{formula}
+πₖ(a · ιₖ(t)) = aₖ₊₁(t)          ιₖ₊₁(f) · x = ιₖ(f(xₖ))
+\end{formula}
+
+On the embedded input, x at the next coordinate is exactly e(t). Every later evaluation
+therefore projects to the one at k by iteration. For the embedded function, the next
+map is e ∘ f ∘ p. Evaluating it gives e(f(xₖ)), so its embedding is unchanged.
+All later approximations agree in this case.
+
+\textbf{Continuity and the tests.} Every vₖ is monotone. In a directed family of pairs
+the required two finite maxima occur together at a common upper member. Thus vₖ
+preserves the supremum. Taking a supremum over the family and over k in either order
+gives the least bound of the same doubly indexed values. This proves joint continuity.
+Equivalently, separate continuity suffices because each mixed pair of arguments lies
+below a pair in the family.
+
+Related triples of functions and of arguments give a related triple of approximations
+by the successor test and embedding. At any fixed coordinate all three answers stabilize
+by a common index, since each image is finite. Thus the limits pass every test.
+
+\textbf{Representation.} By the first identity, pointwise comparison of rows compares
+all positive coordinates, hence also coordinate zero by projection. This gives order
+reflection and extensionality. Every row preserves the tests by taking a constant triple of
+functions.
+
+Conversely, given a continuous preserving h, put aₖ₊₁ = πₖ h ιₖ and a₀ = p(a₁).
+These are allowed maps. Compatibility follows from p′ and the definitions of π and ι.
+Now vₖ = Pₖ h(Pₖ x) ≤ h(x). For fixed j the supremum over i of Pᵢ h(Pⱼ x)
+is h(Pⱼ x). Each mixed term lies below the diagonal term at max(i,j). Thus
+h(Pⱼ x) ≤ a · x for every j. Continuity gives the reverse inequality h(x) ≤ a · x.
+
+\begin{references}
+\lean{SevenApply}{61}{Input} · \lean{SevenApply}{83}{Function} ·
+\lean{Seven}{50}{Joint continuity} · \lean{SevenRel}{40}{Tests} ·
+\lean{SevenCode}{51}{Criterion}
+\end{references}
+
+\sheet[11.5]{Abstraction and the two maps}
+
+\textbf{Interpretation.} Use lookup, application and the unique code of the body map.
+Inductively, a term is monotone in assignments. When each variable varies continuously
+with a parameter in D, the value varies continuously. Related triples of environments
+(variable by variable) yield related triples of values. Lookup has these properties.
+Application preserves them by page 4.
+
+At a binder fix the environment ρ. Varying the new argument x gives a continuous
+body map by induction. It preserves each test because the other variables give constant
+triples. Thus it has a code c(ρ). With x fixed instead, the body varies monotonically
+and continuously with the environment parameter. Order reflection gives monotonicity
+of c. If y bounds the codes along a directed parameter family, y · x bounds the
+corresponding body values for all x. Hence it bounds the body value at the limit for
+each x. Order reflection again gives c at the limit below y, proving continuity.
+
+Given related environments, bound each pair variable by variable. Monotonicity gives
+an upper code for each pair. To test their three codes at k+1, embed any related
+input triple at k. The three extended environments are related. Apply induction and
+project to k. The embedded-input identity gives exactly the evaluation clause.
+Project from level one for the test at zero. This finishes the induction.
+
+The code equation evaluates a body in the extended assignment. Substitution agrees
+with extending the assignment by induction on syntax, giving β. Equal body maps
+have equal codes by extensionality, giving ξ. The code of the row of a point is that
+point by the same uniqueness, giving η when the new variable is fresh.
+
+\textbf{Closed values.} Mark only 0 at ground, then mark the maps sending marked
+inputs to marked outputs. Constants and evaluation at 0 preserve marking, hence all
+links do by composition. Require all coordinates marked at the limit. Application
+preserves marking by stabilization. A code is marked if its row preserves marking.
+Test at embedded marked inputs and project the answers at k to verify level k+1,
+then project to zero. Thus marked free variables give a marked value by term
+induction. Closed values are marked in every assignment.
+
+\textbf{Example.} Extend the table on page 1 by unions on pairs and send 0 to 0.
+Both maps are monotone and continuous on the finite stage. Each hits every singleton
+and pair from b,c,d, and nothing else besides 0. Lift by composing with π₀ on the
+right and ι₀ on the left. The seven outputs remain distinct and exhaust both ranges.
+F sends embedded abc to bcd, failing all three tests. G ≤ P₀ ≤ id, so G preserves
+the tests by downward closure. Both maps return 0 at every marked input.
+
+\begin{references}
+\lean{SevenBind}{116}{Binder} · \lean{SevenRel}{61}{Related rows} ·
+\lean{SevenBind}{339}{βη soundness} · \lean{SevenBind}{256}{Closed terms} ·
+\lean{SevenLift}{55}{Range} · \lean{SevenResult}{24}{Agreement}
+\end{references}
+
+\sheet[11.4]{Why every point is fixed}
+
+\textbf{Recover the order.} The carrier is nontrivial since ι₀ embeds the ground stage.
+Use the binary cut of
+\href{https://www.irif.fr/~gmanzone/papers/ms08.pdf\#page=25}{Manzonetto and Salibra}.
+For any y,z the map returning 0 below y and z elsewhere is monotone and preserves
+directed suprema, since the principal lower set is closed under those suprema. This map
+has a code by the two-value case of page 1. If two distinct points have the same
+image under an application homomorphism, order them as x,y with x not below y.
+Applying the cut forces the images of z and 0 to coincide for every z. Thus every
+surjective application endomorphism α is injective, hence an automorphism.
+
+Left zeros are the points p with p · x = p for every x. They are exactly the
+embedded ground points. Constants give one direction. In the other, the embedded-input
+identity makes each successive coordinate the constant map with the preceding value.
+
+Two distinct left zeros can be exchanged by a row precisely when incomparable.
+Monotonicity forbids a swap on comparable points. For incomparable u,v on the ground,
+send points above u to v, points above v to u, the overlap to their union and the rest
+to 0. The union exists whenever the overlap does. Moving up only adds requirements,
+so the map is monotone. It is continuous by finiteness. Its lift by π₀ and ι₀ has at most four values, so is a row by
+page 1. Every nonempty ground point has an incomparable singleton. Thus 0 alone
+has no exchange and α fixes 0. Now x ≤ y exactly when every row taking y to 0 takes
+x to 0, by the cuts above. Hence α preserves and reflects order.
+
+\textbf{Fix the atoms.} The ground order has four atoms. The following moves between
+sets of three distinct atoms can each be made by a row.
+
+\begin{formula}
+bcd → acd             acd → abd             abd → abc
+drop a, b → a         drop b, c → b         drop c, d → c
+\end{formula}
+
+Delete first, then relabel. Fix other labels and extend by unions. These maps are monotone. Each preserves
+bounded triples. Other exceptional sets lose a label, and the target passes every test
+passed by the source. Thus the lifts are rows. The reverse moves fail a test. Conjugating
+by α preserves the moves, so the four image sets have nested sets of passed tests.
+These have distinct sizes 0,1,2,3. Their order fixes each set, hence each complementary
+label. The atoms below each ground point determine it, so α fixes every ground point.
+
+\textbf{Fix D.} P₀x is the largest ground point below x, so αP₀ = P₀α = P₀. Inductively use
+Pₖ₊₁(a) · x = Pₖ(a · Pₖx) by page 4. Replacing a by αa leaves the right side unchanged
+since α fixes Pₖx and Pₖα = Pₖ. Extensionality gives Pₖ₊₁α = Pₖ₊₁. Applying α to
+the equality and using Pₖα = αPₖ gives αPₖ₊₁ = Pₖ₊₁α by surjectivity. Since Pₖ ↑ id,
+we get α = id.
+
+\begin{references}
+\lean{SevenZero}{74}{Bottom} · \lean{SevenProfile}{71}{Test order} ·
+\lean{SevenRigid}{53}{Projections} · \lean{SevenResult}{15}{Surjectivity} ·
+\href{\repository/blob/main/sources/seven.md}{Sources and attribution}
+\end{references}
+
+\end{document}

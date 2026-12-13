@@ -9,7 +9,7 @@ import tempfile
 
 CLAIMS = Path(__file__).resolve().parent / "claims"
 FONTS = ("DejaVuSans", "DejaVuSans-Bold", "DejaVuSerif", "DejaVuSerif-Bold", "DejaVuSansMono")
-PAPERS = {"TLCA22": 7, "C007": 3, "C008": 4, "C009": 4, "C010": 3, "C011": 4}
+PAPERS = {"TLCA22": 7, "C007": 3, "C008": 4, "C009": 4, "C010": 3, "C011": 4, "C012": 6}
 
 
 def build(args, directory):

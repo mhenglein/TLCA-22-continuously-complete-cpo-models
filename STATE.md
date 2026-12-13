@@ -14,17 +14,21 @@ No open mathematical obligation for this scope. The weaker result below has expl
 
 ## Seven outputs, step 3 of 5
 
-[A016](research/approaches/A016.md) is active in [issue 43](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/issues/43). The branch has the conditional seven-output bound, function stages, limit construction, exact row test and generic binder. Check the finite example, transport of rigidity and the combined theorem before promoting this result.
+[C012](research/claims/C012.pdf) attains the bound from C011 at n = 3. A rigid extensional λ-model represents every bounded continuous map and every continuous map through six values. One continuous map with seven values is missing. A represented map below the identity has the same range and agrees on all closed inputs. Every surjective application endomorphism is the identity.
+
+[Claim and declarations](research/claims/C012.md) · [LaTeX](research/claims/C012.tex) · [Fresh replay](results/seven.md) · [Reviews](reviews/seven.md) · [Sources](sources/seven.md) · [A016](research/approaches/A016.md). The clean standalone check covers 294 exact axiom sets. Both kernels accepted the export. See [issue 43](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/issues/43) for the public readback.
+
+The next question is uniform sharpness at n ≥ 2. A witness of some cube size does not determine the minimum. Proper injective application endomorphisms remain a separate issue.
 
 ## Reading and verification
 
-[Six papers](README.md#papers) have editable LaTeX and matching PDFs. The Markdown claim pages index the results and evidence. [Publication audit](results/tidy.md) · [Previous conversion audit](results/publication.md).
+[Seven papers](README.md#papers) have editable LaTeX and matching PDFs. Markdown claim pages index the results and evidence. [First six papers](results/tidy.md) · [Conversion audit](results/publication.md) · [Seventh and C011 update](results/seven.md).
 
 ## Finite representation, step 2 of 5
 
 [C011](research/claims/C011.md) proves the 2^n − 1 sufficiency bound for n-coherent Scott domains, a finite witness using two copies of a truncated cube, and the criterion by domination. C009 is sharp for n = 2. The [proof revision](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/tree/2049ab056a9b87a7cc271fe22b39f08f2d026f3b/standalone) passed 186 exact axiom checks and both kernels.
 
-[LaTeX](research/claims/C011.tex) · [PDF](research/claims/C011.pdf) · [Verification](results/cubes.md) · [Review](reviews/cubes.md) · [Sources](sources/cubes.md). A014 ownership released. Next test whether a rigid extensional 3-coherent example can represent all maps through six while missing one at seven. The general spectrum is open.
+[LaTeX](research/claims/C011.tex) · [PDF](research/claims/C011.pdf) · [Verification](results/cubes.md) · [Review](reviews/cubes.md) · [Sources](sources/cubes.md). A014 ownership released. C012 supplies the matching example at seven. The general spectrum is open.
 
 ## Finite ranges, step 1 of 5
 

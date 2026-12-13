@@ -8,7 +8,9 @@
 
 **What this proof adds.** One prefix sends every term in a fixed finite context to the same value and still distinguishes all βη classes syntactically. In particular T K and T I always agree, though they differ even modulo βη. The [standalone proof](standalone) uses Lean’s standard library. It derives bottom, allows nonunique representatives and assumes no extensionality. See the [exact conventions](research/problem.md), [independent AI reviews](reviews/context.md) and [earlier proof paths](formal/README.md).
 
-**Open follow-up.** How small can the range of a missing continuous function be? Under the assumptions in C010 the first failure after three must have at least seven outputs. [The seven-output construction](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/issues/43) is under test. C011 proves existence of a finite witness under its hypotheses. The classification of smallest sizes remains open.
+**Sharp example.** [Seven is attainable](research/claims/C012.pdf). In one rigid extensional model, all continuous maps with up to six values and all bounded continuous maps have representatives. A missing seven-valued map agrees on every closed input with a represented map of the same range. [Lean theorem](standalone/Seven.lean#L34)
+
+**Open follow-up.** Is the bound 2^n − 1 sharp for every n ≥ 2? It is sharp for 2 and 3. Does every smallest missing size have this form? The existence of some missing map of that size does not answer the minimum question.
 
 ## Papers
 
@@ -20,16 +22,17 @@
 | A rigid extensional model missing a three-valued map | [PDF](research/claims/C009.pdf) | [LaTeX](research/claims/C009.tex) | [C009](research/claims/C009.md) |
 | Representation through three implies representation through six | [PDF](research/claims/C010.pdf) | [LaTeX](research/claims/C010.tex) | [C010](research/claims/C010.md) |
 | Testing full representation with finite cubes | [PDF](research/claims/C011.pdf) | [LaTeX](research/claims/C011.tex) | [C011](research/claims/C011.md) |
+| A rigid model with first failure at seven | [PDF](research/claims/C012.pdf) | [LaTeX](research/claims/C012.tex) | [C012](research/claims/C012.md) |
 
 ## Reproduce
 
-Use Python 3.11+ and Lean 4.36.0. The checker builds in a fresh directory, audits 186 exact axiom sets and replays the export in Lean and Nanoda. [Transcript](results/cubes.txt) · [Verification](results/cubes.md)
+Use Python 3.11+ and Lean 4.36.0. The checker builds in a fresh directory, audits 294 exact axiom sets and replays the export in Lean and Nanoda. [Transcript](results/seven.txt) · [Verification](results/seven.md)
 
 ```sh
 python3 standalone/check.py
 ```
 
-For the papers use Tectonic 0.17.0, Poppler and DejaVu 2.37. Supply the directory with the font files. The command below uses Debian’s path. The [shared style](research/claims/tlca22.sty) and references are local. [Build details](results/publication.md) · [All six checks](results/tidy.md)
+For the papers use Tectonic 0.17.0, Poppler and DejaVu 2.37. Supply the directory with the font files. The command below uses Debian’s path. The [shared style](research/claims/tlca22.sty) and references are local. [Build details](results/publication.md) · [First six](results/tidy.md) · [Latest checks](results/seven.md)
 
 ```sh
 python3 research/render_paper.py /usr/share/fonts/truetype/dejavu

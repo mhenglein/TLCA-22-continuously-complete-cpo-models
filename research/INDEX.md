@@ -56,19 +56,19 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A013: Glue finite ranges and separate application homomorphisms](../research/approaches/A013.md) (completed)
   - Owner: unassigned
-  - Next: Prove the n-coherent bound and the two-copy witness, then test sharpness at seven.
+  - Next: C011 proves the bound and witness. Determine the least obstruction size under those hypotheses.
 
 - [A014: A quantitative representation test by truncated cubes](../research/approaches/A014.md) (completed)
   - Owner: unassigned
-  - Next: Seek a 3-coherent rigid extensional example with first missing size seven. The spectrum is a later problem.
+  - Next: C012 attains the bound at seven. Generalize to every n ≥ 2 and distinguish the minimum from the existence of some missing cube.
 
 - [A015: Editable LaTeX and matching papers](../research/approaches/A015.md) (completed)
   - Owner: unassigned
   - Next: Retain editable LaTeX, PDF, bounded build and verified links for each later paper.
 
-- [A016: A rigid extensional model with first failure at seven](../research/approaches/A016.md) (active)
-  - Owner: Codex TLCA-22
-  - Next: Combine the checked tower, binder and ground data. Audit exact size, rigidity and closed inputs together.
+- [A016: A rigid extensional model with first failure at seven](../research/approaches/A016.md) (completed)
+  - Owner: unassigned
+  - Next: C012 attains the bound at seven. Generalize to every n ≥ 2 and distinguish the minimum from the existence of some missing cube.
 
 - [A017: Publish from LaTeX and retain stable claim records](../research/approaches/A017.md) (completed)
   - Owner: unassigned
@@ -114,11 +114,15 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C010: Three outputs suffice through six](../research/claims/C010.md) (established)
   - Owner: unassigned
-  - Next: C011 gives the quantitative bound. Sharpness at seven and the full spectrum are separate questions.
+  - Next: C012 attains the bound at seven. Generalize to every n ≥ 2 and distinguish the minimum from the existence of some missing cube.
 
 - [C011: Testing full representation with finite cubes](../research/claims/C011.md) (established)
   - Owner: unassigned
-  - Next: Seek a 3-coherent rigid extensional example with first missing size seven. The spectrum is a later problem.
+  - Next: C012 attains the bound at seven. Generalize to every n ≥ 2 and distinguish the minimum from the existence of some missing cube.
+
+- [C012: A rigid model with first failure at seven](../research/claims/C012.md) (established)
+  - Owner: unassigned
+  - Next: Test the indexed version at arbitrary arity. Separate surjectivity from endomorphism rigidity.
 
 ## Experiments
 
