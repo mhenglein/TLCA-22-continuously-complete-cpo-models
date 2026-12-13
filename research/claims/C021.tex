@@ -1,0 +1,421 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{tlca22}
+\newcommand{\proofrev}{ec9516d8fba9e208b12bc338fa721b7d71d66043}
+\title{Counting shared outputs of monotone set assignments}
+\author{TLCA 22 verification project}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let a monotone map send each set of fewer than six labels to
+a proper subset of the label set containing the input.
+We prove that at least 61 distinct outputs occur.
+The key is to vary the representatives used to count outputs
+through a label. An output that stays constant must omit
+several possible representatives at once. A second count uses
+the complement of a largest pair output. Both arguments apply
+at arbitrary rank. At rank six the only cases left by the
+weight estimates would force incompatible intersection sizes.
+For ordered combinatory algebras on Scott domains with row
+order reflection this extends representation of continuous
+self-maps from 31 values through 60.
+\end{abstract}
+
+\section{The count and its application}
+For integers $m\ge k\ge2$ let $V$ have $m$ labels.
+An \emph{assignment of rank $k$} is a map on all subsets of $V$
+of size less than $k$, including the empty set, satisfying
+\[
+  S\subseteq C(S)\subsetneq V,\qquad
+  S\subseteq T\ \Longrightarrow\ C(S)\subseteq C(T).
+\]
+We call these inputs short. An output need not be short.
+We make no idempotence assumption.
+
+\begin{theorem}\label{th:count}
+Every assignment of rank six has at least 61 distinct outputs.
+\end{theorem}
+
+The conjectured answer at rank $k$ is $2^k-1$. Equality is
+possible by adjoining a fixed set of $m-k$ labels to each input.
+The previous lower bound at rank six was 60~\cite{free}.
+We count an output $D$ through several labels $i\in D$,
+assigning weight $1/|D|$ at each such position. To fit the
+budget of 60, almost every position of every pair output must
+be needed at its label. This forces strong restrictions on how
+the pair outputs intersect.
+
+\begin{corollary}\label{cor:representation}
+Let $D$ be a pointed algebraic directed-complete partial order
+with joins of bounded sets. Suppose application on $D$ is separately
+Scott-continuous, that $Kxy=x$, $Sxyz=xz(yz)$ and $Lxy=y$
+for combinators $K,S,L$, and that
+$(\forall x,\ px\le qx)\Rightarrow p\le q$.
+Write $R_j$ if every Scott-continuous self-map with at most $j$
+values has the form $x\mapsto px$. Then $R_{31}\Rightarrow R_{60}$.
+\end{corollary}
+\begin{proof}
+We use the extraction in~\cite[\S2]{counts}. Directed sets are
+nonempty and each pair in such a set has an upper bound in it.
+Continuity means monotonicity and preservation of their suprema.
+Algebraicity means that the compact points below each point form
+a directed set with that supremum. A compact point below a directed
+supremum lies below a member.
+
+Under $R_{31}$ a missing map with at most 60 values gives a
+monotone table $v$ on short inputs at rank six with entries in
+its range. No entry dominates all singleton entries.
+Thus $C(S)=\{i:v(\{i\})\le v(S)\}$ is an assignment with at most
+60 outputs, contrary to \cref{th:count}.
+\end{proof}
+
+Under $R_2$, the possible first failures through 60 are now
+$3,7,15,31$ by~\cite{examples,gaps,counts} and
+\cref{cor:representation}. First failure at $j$ means $R_{j-1}$
+and failure of $R_j$. The conjecture at all ranks is equivalent
+to the full proposed list of first failures~\cite[Theorem~4.2]{family}.
+This question differs from Honsell's question about closed equations
+under representation of all continuous self-maps~\cite{honsell}.
+
+\section{Two ways to use the absence of a free set}\label{sec:local}
+
+Write $T+i$ for adjoining a label and $T-i$ for deleting it.
+A set $W$ is \emph{free} if $x\notin C(W-x)$ for every $x\in W$.
+Put $d=m-k$. Every short input satisfies
+\begin{equation}\label{eq:cap}
+  |C(S)|\le d+|S|.
+\end{equation}
+Otherwise adjoining all labels outside $C(S)$ would give a short
+input with output $V$. Fix $k\ge6$ and suppose there is no free
+$(k-1)$-set. A \emph{pair value} at $i$ is $C(\{i,j\})$ for
+some $j\ne i$. Call it largest if it has size $d+2$.
+
+\begin{lemma}\label{lem:outside}
+Suppose $B=C(\{i,j\})$ is largest and put $W=V\setminus B$.
+Besides the distinct outputs
+\begin{align*}
+  C(T+i)&\quad(T\subseteq W,\ 1\le |T|\le k-3),\\
+  C(T+i+j)=B\cup T&\quad(T\subseteq W,\ |T|\le k-4),
+\end{align*}
+there are at least $2^{k-4}$ further distinct outputs on inputs
+containing $i$ of sizes two through $k-2$.
+At rank six at least three of the further outputs occur through size three.
+\end{lemma}
+\begin{proof}
+The displayed equality follows from \eqref{eq:cap}, even for
+$|T|=k-3$. Thus both rows intersect $W$ in exactly $T$.
+Take $h\notin C(W+i)$, so $h\in B$. The first family omits $h$,
+and the second contains it.
+
+The set $W+h$ has size $k-1$ and is not free. Since $h\notin C(W)$,
+some $z\in W$ belongs to $C((W-z)+h)$. Put $U=W-z$.
+Then $C(U+i+h)$ contains $W$ and misses some $y\in B$.
+In particular $h\ne j$. For $T\subseteq U$ of size at most $k-4$
+the values
+\[
+                 D_T=C(T+i+h)
+\]
+contain $h$ and omit $y$, separating them from both families.
+Adjoining $j$ gives a short input, so $B\cup D_T$ has size
+at most $d+3+|T|$. Hence $T\subseteq D_T\cap U$ and
+$|D_T\cap U|\le1+|T|$.
+
+On sets of size below $k-4$ this projection is a rank-$(k-4)$
+assignment on $k-3$ labels. It has at least $2^{k-4}-1$ outputs
+by the one-extra-label bound~\cite[Corollary~2.1]{pairs}.
+If some remaining projection is $U$, this supplies one more.
+Otherwise the projection is a rank-$(k-3)$ assignment on $k-3$
+labels, hence the identity by \eqref{eq:cap}. In this case there
+are $2^{k-3}-1$ outputs. For $k=6$ the first projection already
+gives three outputs on the empty input and singletons of $U$.
+\end{proof}
+
+\begin{lemma}\label{lem:vary}
+Suppose there are exactly $k-1$ pair values $B_a$ at $i$.
+Group partners $j$ by the index $a$ of $C(\{i,j\})$.
+For each proper set $J$ of indices consider all outputs on
+$i$ and one representative of each class in $J$.
+Different $J$ give disjoint families. There are two distinct
+indices $a,b$ such that whenever the family for $J$ has just
+one member, its size is at most
+\[
+                   d+1+|J|-|\{a,b\}\setminus J|.
+\]
+\end{lemma}
+\begin{proof}
+The pair values cover $V$ by extensivity. Each output for $J$
+contains the selected $B_c$ and no other $B_c$. Indeed, if
+it contained another, one could add representatives of all
+remaining classes except that one, giving a short input with
+full output. This proves disjointness.
+
+For a class $c$ let $L_c$ consist of all labels that can be
+missing from the output when we choose one representative of
+every other class and adjoin $i$. Each $L_c$ is nonempty and
+each member belongs only to $B_c$ among the pair values. It is
+therefore itself a partner in class $c$. The $L_c$ are disjoint.
+
+If all but possibly one $L_c$ are singletons, choose those
+unique labels as representatives. Choose the last representative
+to be a label missed by the resulting output with $i$ adjoined.
+Now deleting any one representative and adjoining $i$ gives
+an output missing the deleted label. By monotonicity the
+representatives alone form a free $(k-1)$-set. Thus at least two
+classes $a,b$ admit multiple omissions.
+
+If the output for $J$ is independent of the representatives,
+it misses every member of every $L_c$ with $c\notin J$.
+For each such member, restrict a choice witnessing its omission
+to $J$ and use monotonicity. There are at least
+$k-1-|J|+|\{a,b\}\setminus J|$ distinct omissions, as required.
+\end{proof}
+
+\section{The four local estimates}\label{sec:weights}
+
+From now on take $k=6$. Suppose an assignment has at most
+$n\le62$ outputs and minimize $m$ at this budget. We use
+three facts from~\cite[\S\S2--3]{free}. We have $8\le m\le15$,
+the empty set and singletons are fixed and all sets missing one
+label occur. There is no free five-set. For the last assertion
+a free five-set would provide 32 traces omitting a common label
+and the preceding rank would give 31 more outputs containing it.
+The size and normalization restrictions concern only this
+minimized assignment.
+
+Let $\mathcal N$ consist of the distinct outputs on inputs of
+sizes two through four, and set $N=|\mathcal N|$. By \eqref{eq:cap}
+these outputs exclude the $2m+1$ values of sizes $0,1,m-1$.
+At each $i$ select distinct $D\in\mathcal N$ containing $i$
+and let $w_i$ be the sum of $1/|D|$ over this selection. Then
+\begin{equation}\label{eq:sum}
+                \sum_i w_i\le N\le n-2m-1.
+\end{equation}
+A position $(i,D)$ with $i\in D$ that we do not select contributes
+$1/|D|$ to the difference $N-\sum_i w_i$.
+
+Let $e$ count the pair values at $i$ and $r$ be the minimum number
+of them covering $V$. We have $5\le r\le e$ since four partners
+and $i$ form a short input. Also $r\le1+m-|D|$ for each pair
+value $D$ at $i$, by adding a partner for each label outside $D$.
+The following estimates use $d=m-6$.
+
+\paragraph{A largest pair at $i$.}
+The two families in \cref{lem:outside} give five pair, ten triple
+and ten quadruple outputs. Among the four pairs with partners
+outside the largest value at least three are smaller
+by~\cite[Lemma~2.3, proof]{free}. Indeed two largest outside
+values would remove the same label from the original value,
+by the cap on their joint triple. The complement of their common
+part would then be free. From the further outputs take one
+pair, two more through triples and one more through quadruples.
+The pair $D_\varnothing$ can always be included among the
+first three. Thus
+\[
+ w_i\ge A=\frac{3}{d+2}+\frac{3}{d+1}+\frac{12}{d+3}+\frac{11}{d+4}.
+\]
+
+\paragraph{Exactly five pair values.}
+Apply \cref{lem:vary} for $|J|=1,2,3$. If a family has multiple
+outputs, two contributions of at least $1/(d+1+|J|)$ already
+cover the estimate with two extra omissions, since $d\ge2$.
+Counting by the number of distinguished classes in $J$ gives
+\[
+ w_i\ge F=
+ \left(\frac2{d+1}+\frac3d\right)
+ +\left(\frac1{d+3}+\frac6{d+2}+\frac3{d+1}\right)
+ +\left(\frac3{d+4}+\frac6{d+3}+\frac1{d+2}\right).
+\]
+
+\paragraph{The other labels.}
+Here $e\ge6$ and no pair at $i$ is largest.
+Choose a minimum cover by inclusion-maximal pair values at $i$,
+enlarging each within the incident family.
+Keep one partner per chosen value. On sets of fewer than five
+retained partners take the value after adjoining $i$.
+This is a reduced rank-five table in the sense of~\cite{counts}.
+Its singleton values are the chosen sets and have union $V$.
+Each has a private label, so the output missing just that label
+contains all other chosen sets and misses this one.
+Every nonempty local input gives an output containing a chosen
+value. By maximality it cannot equal an unchosen pair value at
+$i$. We may count all $e-r$ unchosen values in addition.
+
+We use the following lower bounds from~\cite[\S\S3--5]{counts}
+for distinct outputs on nonempty local inputs up to the indicated size.
+\[
+\begin{array}{c@{\qquad}rrr}
+\toprule r&1&2&3\\\midrule
+5&5&15&25\\
+6&6&16&26\\
+\ge7&r&15&24\\\bottomrule
+\end{array}
+\]
+For $r=5$ the supports are exact. At $r=6$ the grouping argument
+there gives $3+13$ and $3+23$, or the alternative estimates
+give $6+12$ and $6+21$. For the first alternative the three
+labels in the largest support give three singleton outputs.
+The three singleton traces outside it each give three outputs
+through size two, the three doubleton traces each give one,
+and the original pair supplies one more.
+
+If $r\le6$, select all $e$ pair values, then ten more through
+triples and ten further through quadruples. Take additional
+triple values in place of quadruples if necessary.
+With $\mathcal B_i$ the family of all pair values at $i$,
+\begin{align}
+ B_0&=\frac6{d+1}+\frac{10}{d+3}+\frac{10}{d+4},\notag\\
+ w_i&\ge B_0+\frac{e-6}{d+1}
+  +\sum_{D\in\mathcal B_i}\left(\frac1{|D|}-\frac1{d+1}\right).
+ \label{eq:base}
+\end{align}
+Any selected output outside $\mathcal B_i$ contains two distinct
+chosen pair values, both strictly smaller. In fact it comes
+from at least two retained partners and the cover is an antichain.
+
+If $r\ge7$, every incident pair value has size at most $d$.
+Select seven of these, extend to fifteen through triples, then
+to twenty-four through quadruples. This yields
+\[
+                      w_i\ge H=\frac7d+\frac8{d+3}+\frac9{d+4}.
+\]
+
+\section{How the pair values intersect}\label{sec:global}
+
+\begin{proof}[Proof of \cref{th:count}]
+Set $L=\min(A,F,B_0,H)$. The following bounds follow by substitution
+in \eqref{eq:sum}. The first row gives $m$ and the last gives
+$2m+1+\lceil mL\rceil$.
+\[
+\begin{array}{c@{\quad}rrrrrrrr}
+\toprule
+ m &8&9&10&11&12&13&14&15\\
+ L &B_0&B_0&B_0&B_0&H&H&H&H\\
+ n\text{ at least}&63&61&60&60&61&62&62&64\\
+\bottomrule
+\end{array}
+\]
+For $n=60$ only $m=10,11$ remain. Subtract the weight $B_0$
+per label and multiply by $m-2$. The total available for all
+increases and unused positions is at most
+$\Delta=(m-2)(59-2m-mB_0)$.
+\[
+\begin{array}{crrrr}
+\toprule
+m &\Delta &(m-2)(A-B_0)&(m-2)(F-B_0)&(m-2)(H-B_0)\\\midrule
+10&12/7&87/35&347/105&39/35\\
+11&1/4&73/28&101/40&7/20\\\bottomrule
+\end{array}
+\]
+Thus neither of the first two cases can occur. The last case
+could occur only once, at $m=10$. Its seven distinct pair values
+of size at most four would each occur also at another endpoint
+in \eqref{eq:base}, costing at least $8(1/4-1/5)=2/5$ each.
+This exceeds the allowance. Every label therefore satisfies
+\eqref{eq:base}.
+
+Call the distinct global pair values blocks, and set $s=m-5$.
+Each block has size at most $s$. An endpoint of a block is a
+member of some pair giving that block. All endpoint positions
+are selected. A selected position of a block at a nonendpoint
+requires two distinct strictly smaller blocks by \eqref{eq:base}
+and the construction following it.
+
+If a block has size $u<s$, choose one of minimum size. At
+each member we either pay the increase $1/u-1/s$ at an endpoint
+or lose $1/u$ at an unused position, before scaling.
+Thus the scaled cost is at least $(m-2)(1-u/s)$.
+At $m=11$ even one such block is impossible. At $m=10$ the
+only possibility is a single block of size four. Indeed each
+minimum block costs at least $8/5$ and a block of size at most
+three costs more than $\Delta$. Hence no block has two distinct
+smaller blocks. Every selected position of a block is an endpoint.
+
+Let $q$ be the number of blocks, $l$ the sum of their deficits
+$s-|D|$, $a=\sum_i(e_i-6)$ and $u_0$ the number of unused block
+positions. Counting the positions gives
+\[
+              sq=6m+l+a+u_0,\qquad l+a+u_0\le1 .
+\]
+For the inequality, summing the endpoint increases and unused
+positions on a block gives exactly $(s-|D|)/s$ plus $1/s$ per
+unused position before scaling. Each extra endpoint also
+costs $1/s$ in \eqref{eq:base}. Two units would therefore exceed
+$\Delta$. Since $s$ divides $6m$, all three terms vanish.
+
+At $m=10$ we now have twelve five-element blocks. Each meets
+at least ten others, since only its complement can be disjoint.
+At $m=11$ we have eleven six-element blocks and each meets
+all ten others. At a common label both blocks are incident,
+so their union lies in a triple output and has size at most
+$m-3$. Their intersection thus has size at least $m-7$.
+Summing intersections of a fixed block with all other blocks gives
+\[
+                        10(m-7)\le 5(m-5),
+\]
+since each member belongs to exactly five other blocks.
+This fails in both cases.
+\end{proof}
+
+\begin{example}
+At $m=10$, the weight $B_0=543/140$ would on its own permit
+$N=39$. One missing position in a five-element block would cost
+$8/5$ of the scaled allowance $12/7$. The position count would
+then require $5q=61$. With no missing positions or other
+deficits the impossible intersection count is $30\le25$.
+At a budget of 61 the allowance grows to $68/7$ and the same
+argument no longer forces regularity.
+\end{example}
+
+\section{Formal scope and remaining cases}
+The \href{\repository/tree/\proofrev/standalone}{formal sources}
+use Lean 4.36.0 and its standard library.
+The \lean{SharedOutputs}{11}{omission relation} takes a family
+of nonempty representative classes and the possible omissions
+at each class. The outcome there depends only on the choices in
+the other classes. The \lean{SharedOutputs}{29}{last choice}
+and \lean{SharedOutputs}{51}{two varying classes} formalize
+that part of \cref{lem:vary}. The
+\lean{SharedOutputs}{76}{binary control} tests both existence
+and failure of a simultaneous choice. The
+\lean{SharedOutputs}{91}{divisibility step} takes the position
+identity and one-unit bound as hypotheses.
+The \lean{SharedOutputs}{101}{intersection comparison} takes
+the two bounds on the intersection sum. These are conditional
+steps. The table arguments establishing their premises, the
+weights and \cref{th:count,cor:representation} are ordinary proofs.
+The full Lean implication currently reaches
+\lean{EndpointBound}{68}{$R_{31}\Rightarrow R_{56}$}.
+
+Run \texttt{python3 standalone/check.py} with Python 3.11 or later
+and the pinned Lean tools. The checker audits each stated
+axiom set and replays the proof export in Lean and Nanoda.
+The permitted axioms are propositional extensionality,
+classical choice and quotient soundness.
+
+The remaining sizes before 63 are 61 and 62. The table in
+\cref{sec:global} leaves nine to twelve labels for 61 and
+nine to fourteen for 62, after minimization at the given budget.
+One needs to control intersections even when some members of
+a block are not endpoints. At general rank the two lemmas in
+\cref{sec:local} leave open how to count labels with many
+incident values, all smaller than the largest allowed size.
+
+\begin{thebibliography}{9}
+\bibitem{honsell} F.~Honsell.
+\href{https://tlca.di.unito.it/opltlca/problem22.pdf}{TLCA problem 22},
+submitted 2007, list updated 2014.
+\bibitem{examples} TLCA 22 verification project.
+\claim{C013.pdf}{Sharp finite tests for continuous representation}.
+\bibitem{gaps} TLCA 22 verification project.
+\claim{C014.pdf}{Gaps in the finite representation spectrum}.
+\bibitem{pairs} TLCA 22 verification project.
+\claim{C016.pdf}{Counting the outputs of a monotone map by complementary pairs}.
+\bibitem{counts} TLCA 22 verification project.
+\claim{C017.pdf}{Finite ranges of continuous maps in ordered combinatory algebras}.
+\bibitem{family} TLCA 22 verification project.
+\claim{C018.pdf}{A finite characterization of first failures of continuous representation}.
+\bibitem{free} TLCA 22 verification project.
+\claim{C020.pdf}{Free sets and local covers in monotone set assignments}.
+\end{thebibliography}
+\end{document}
