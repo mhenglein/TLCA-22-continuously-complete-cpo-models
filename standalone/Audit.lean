@@ -1,4 +1,5 @@
 import Result
+import Example
 
 #print axioms Independent.noBeta
 #print axioms Independent.noBetaEta
@@ -40,3 +41,24 @@ import Result
 #print axioms Independent.Core.rowLimit
 #print axioms Independent.Interpretation.ofMeet
 #print axioms Independent.Interpretation.greatestOfBridge
+
+#print axioms Independent.Web.criterion
+#print axioms Independent.Web.interp
+#print axioms Independent.Web.ordered
+#print axioms Independent.Web.orderedAbs
+#print axioms Independent.Web.selectorMeet
+#print axioms Independent.Web.graphApp
+#print axioms Independent.Web.graphCont
+#print axioms Independent.Web.bounded
+#print axioms Independent.Web.rowPreserves
+#print axioms Independent.Web.collect
+#print axioms Independent.Web.binary
+#print axioms Independent.Web.collapse
+#print axioms Independent.Web.both
+#print axioms Independent.Web.forbidden
+#print axioms Independent.Web.missing
+#print axioms Independent.Web.automorphism
+#print axioms Independent.Web.twoValues
+#print axioms Independent.Web.minimum
+#print axioms Independent.Web.duplicate
+#print axioms Independent.Web.separation
