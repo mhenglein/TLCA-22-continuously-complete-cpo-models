@@ -98,6 +98,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Test whether a compatible family of supports can give 57–62. See the finite realization question in issue 87.
 
+- [A024: A finite characterization of least missing sizes](../research/approaches/A024.md) (active)
+  - Owner: Codex TLCA-22
+  - Next: Audit extraction and realization. Relate the all-rank numerical question to the bound on the uniform families.
+
 ## Claims
 
 - [C001: Peng’s uniform closed equation excludes both theories](../research/claims/C001.md) (established)

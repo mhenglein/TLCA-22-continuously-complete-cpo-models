@@ -28,10 +28,49 @@ Tagged TaggedOrder Tournament TournamentTable
 LayerLocal LayerCounts LayerBound
 EndpointTrace EndpointGroup EndpointCount EndpointWeights
 EndpointFive EndpointLocal EndpointCharge EndpointBound
+FamilyComplex FamilyExtract FamilyStage FamilyArrow FamilyFinite FamilyTower
+FamilySection FamilyLimit FamilyApply FamilyRel FamilyCode FamilyBind
+FamilyLift FamilyGround FamilyResult
 Machine Cone Tests Separation Joins Maximum Model Result""".split()
 BASE = {"propext", "Quot.sound"}
 CLASSICAL = BASE | {"Classical.choice"}
 GROUPS = [
+    (set(), """Family.Subset"""),
+    (BASE, """Family.blank Family.atom Family.Complex Family.Complex.Input
+        Family.Complex.empty Family.Complex.point Family.Complex.Assignment
+        Family.Complex.Fits Family.Complex.Minimum Family.Complex.Admissible
+        Family.Tests Family.Keeps Family.Stage Family.Criterion Family.Rules
+        Family.Arrow Family.Arrow.ext Family.Arrow.const Family.Arrow.tests Family.Map
+        Family.Complex.Admissible.map Family.Link Family.Meaning Family.Rules.body
+        Family.Rules.body_cont Family.Rules.body_keep Family.Cell Family.Cell.bc
+        Family.Cell.test Family.Cell.put Family.Cell.transfer Family.Cell.mono
+        Family.Cell.breaks"""),
+    (CLASSICAL, """Family.Complex.hasMinimum Family.Complex.noTwo Family.Complex.read
+        Family.Complex.fromFailure Family.Data.label Family.Data.input
+        Family.Data.faces Family.Data.unbounded Family.Data.upper Family.Data.active
+        Family.Data.stabilize Family.Data.pack Family.Data.lower Family.extract
+        Family.Arrow.bc Family.Arrow.finite Family.Stage.next Family.maximum
+        Family.conjugate Family.Link.base Family.Link.next Family.stage Family.El
+        Family.link Family.up Family.dn Family.act Family.cancel Family.cut
+        Family.down_app Family.up_app Family.Point Family.Point.ext Family.Point.step
+        Family.embed Family.split Family.tail Family.adj Family.embMono Family.sameEmb
+        Family.approx Family.sub Family.increases Family.recovers Family.coordinate
+        Family.direct Family.attained Family.compact Family.approxDir Family.algebraic
+        Family.coordinateJoin Family.bottom Family.least Family.scott Family.eval
+        Family.evalMono Family.evalStep Family.evalDir Family.applyAt Family.evalLim
+        Family.applyMono Family.prefixEq Family.onInput Family.onFunction
+        Family.reflects Family.extensional Family.approxApp Family.tests
+        Family.embedRel Family.appRel Family.rowRel Family.restrict Family.commute
+        Family.code Family.finiteEval Family.beta Family.criterion Family.rules
+        Family.Rules.code Family.Rules.code_app Family.Rules.code_mono
+        Family.Rules.code_eq Family.Rules.abstraction Family.Rules.abstraction_app
+        Family.Rules.absMono Family.Rules.properCode Family.Rules.absMeaning
+        Family.Rules.meaning Family.Rules.interp Family.root Family.atRoot
+        Family.groundMap Family.groundCont Family.groundAt Family.groundCode
+        Family.Cell.finite Family.Cell.base Family.allBounded Family.small
+        Family.Domain Family.model Family.sound Family.missing Family.threshold
+        Family.realize Family.two Family.nontrivial Family.classification
+        Family.modelClassification"""),
     (set(), """Spectrum.binSum Spectrum.allowance Spectrum.Reduced.Rich Spectrum.Reduced.Short"""),
     (BASE, """Spectrum.Reduced.supportAt"""),
     ({"propext"}, """Spectrum.sumTimes"""),
@@ -321,7 +360,7 @@ def verify(root):
     with proof.open("wb") as stream:
         run(binaries / "leanexport", "Result", "Example", "EtaSwap", "RigidOrder", "RigidClosed",
             "RigidHom", "FiniteControls", "CubeControls", "Seven", "Uniform", "SpectrumThirty",
-            "TaggedOrder", "TournamentTable", "LayerBound", "EndpointBound", "--", *ROOTS, stdout=stream)
+            "TaggedOrder", "TournamentTable", "LayerBound", "EndpointBound", "FamilyResult", "--", *ROOTS, stdout=stream)
     with proof.open("rb") as stream:
         print("Export SHA256", hashlib.file_digest(stream, "sha256").hexdigest(), flush=True)
     lean = read(binaries / "leanchecker", "--from-export", proof)

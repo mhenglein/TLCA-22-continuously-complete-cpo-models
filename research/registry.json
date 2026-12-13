@@ -1049,6 +1049,26 @@
       "reviews": [
         "reviews/endpoints.md"
       ]
+    },
+    {
+      "id": "A024",
+      "title": "A finite characterization of least missing sizes",
+      "status": "active",
+      "path": "research/approaches/A024.md",
+      "owner": "Codex TLCA-22",
+      "next_step": "Audit extraction and realization. Relate the all-rank numerical question to the bound on the uniform families.",
+      "depends_on": [
+        "A019",
+        "C013",
+        "C014"
+      ],
+      "evidence": [
+        "standalone/FamilyComplex.lean",
+        "standalone/FamilyExtract.lean",
+        "standalone/FamilyGround.lean",
+        "standalone/FamilyResult.lean"
+      ],
+      "reviews": []
     }
   ]
 }
