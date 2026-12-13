@@ -20,6 +20,7 @@ import TraceBoundCover
 import PrivateFree
 import PrivateBound
 import LocalRank
+import SharedOutputs
 
 #print axioms Independent.noBeta
 #print axioms Independent.noBetaEta
@@ -844,3 +845,11 @@ import LocalRank
 #print axioms LocalRank.admissible
 #print axioms LocalRank.interior
 #print axioms LocalRank.repetition
+#print axioms SharedOutputs.Omissions.Simultaneous
+#print axioms SharedOutputs.Omissions.Varies
+#print axioms SharedOutputs.Omissions.last
+#print axioms SharedOutputs.Omissions.two
+#print axioms SharedOutputs.Omissions.binary
+#print axioms SharedOutputs.Omissions.controls
+#print axioms SharedOutputs.regular
+#print axioms SharedOutputs.clash
