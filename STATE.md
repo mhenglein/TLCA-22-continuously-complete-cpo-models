@@ -14,7 +14,11 @@ No open mathematical obligation for this scope. The weaker result below has expl
 
 ## Seven outputs, step 3 of 5
 
-[A016](research/approaches/A016.md) is active in [issue 43](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/issues/43). Its first target is the seven-value lower bound for a failed ternary relation. A complete rigid model still needs the representation, comparison and rigidity arguments.
+[A016](research/approaches/A016.md) is active in [issue 43](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/issues/43). The branch has the conditional seven-output bound, function stages, limit construction, exact row test and generic binder. Check the finite example, transport of rigidity and the combined theorem before promoting this result.
+
+## Reading and verification
+
+[Six papers](README.md#papers) have editable LaTeX and matching PDFs. The Markdown claim pages index the results and evidence. [Publication audit](results/tidy.md) · [Previous conversion audit](results/publication.md).
 
 ## Finite representation, step 2 of 5
 

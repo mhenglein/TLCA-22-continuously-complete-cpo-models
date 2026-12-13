@@ -68,7 +68,11 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A016: A rigid extensional model with first failure at seven](../research/approaches/A016.md) (active)
   - Owner: Codex TLCA-22
-  - Next: Verify the failed-triple lower bound and ground flag before the tower.
+  - Next: Combine the checked tower, binder and ground data. Audit exact size, rigidity and closed inputs together.
+
+- [A017: Publish from LaTeX and retain stable claim records](../research/approaches/A017.md) (completed)
+  - Owner: unassigned
+  - Next: Keep the PDF as the reading copy and check future LaTeX and PDF pairs on public main.
 
 ## Claims
 
