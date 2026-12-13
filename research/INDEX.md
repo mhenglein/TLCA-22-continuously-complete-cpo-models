@@ -80,7 +80,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A019: Which smallest missing ranges are possible?](../research/approaches/A019.md) (active)
   - Owner: Codex TLCA-22
-  - Next: Decide whether a first failure in 57–62 is possible. Test the support patterns at rank six on 8 to 15 labels.
+  - Next: Prove the uniform count for every rank or find its first failure and realize the corresponding minimum by C018.
 
 - [A020: Academic edition of the TLCA 22 papers](../research/approaches/A020.md) (completed)
   - Owner: unassigned
@@ -98,9 +98,9 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Test whether a compatible family of supports can give 57–62. See the finite realization question in issue 87.
 
-- [A024: A finite characterization of least missing sizes](../research/approaches/A024.md) (active)
-  - Owner: Codex TLCA-22
-  - Next: Audit extraction and realization. Relate the all-rank numerical question to the bound on the uniform families.
+- [A024: A finite characterization of least missing sizes](../research/approaches/A024.md) (completed)
+  - Owner: unassigned
+  - Next: Use the least failing rank to test the all-rank conjecture. The minimum of a family is essential.
 
 ## Claims
 
@@ -170,7 +170,11 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C017: Finite ranges of continuous maps in ordered combinatory algebras](../research/claims/C017.md) (established)
   - Owner: unassigned
-  - Next: Test first failures at 57–62 on 8 to 15 labels. Determine which finite families can occur as models in issue 87.
+  - Next: Use the finite characterization of C018 to test the remaining first sizes, starting with 57–62.
+
+- [C018: A finite characterization of first failures of continuous representation](../research/claims/C018.md) (established)
+  - Owner: unassigned
+  - Next: Decide the all-rank inequality of Theorem 4.2. A minimizing assignment at the first failing rank would give a countermodel.
 
 ## Experiments
 

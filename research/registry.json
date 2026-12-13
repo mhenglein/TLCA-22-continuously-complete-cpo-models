@@ -807,7 +807,7 @@
       "status": "active",
       "path": "research/approaches/A019.md",
       "owner": "Codex TLCA-22",
-      "next_step": "Decide whether a first failure in 57–62 is possible. Test the support patterns at rank six on 8 to 15 labels.",
+      "next_step": "Prove the uniform count for every rank or find its first failure and realize the corresponding minimum by C018.",
       "depends_on": [
         "C010",
         "C011",
@@ -985,7 +985,7 @@
       "status": "established",
       "path": "research/claims/C017.md",
       "owner": "",
-      "next_step": "Test first failures at 57–62 on 8 to 15 labels. Determine which finite families can occur as models in issue 87.",
+      "next_step": "Use the finite characterization of C018 to test the remaining first sizes, starting with 57–62.",
       "depends_on": [
         "A022",
         "C014",
@@ -1053,10 +1053,10 @@
     {
       "id": "A024",
       "title": "A finite characterization of least missing sizes",
-      "status": "active",
+      "status": "completed",
       "path": "research/approaches/A024.md",
-      "owner": "Codex TLCA-22",
-      "next_step": "Audit extraction and realization. Relate the all-rank numerical question to the bound on the uniform families.",
+      "owner": "",
+      "next_step": "Use the least failing rank to test the all-rank conjecture. The minimum of a family is essential.",
       "depends_on": [
         "A019",
         "C013",
@@ -1066,9 +1066,54 @@
         "standalone/FamilyComplex.lean",
         "standalone/FamilyExtract.lean",
         "standalone/FamilyGround.lean",
-        "standalone/FamilyResult.lean"
+        "standalone/FamilyResult.lean",
+        "research/claims/C018.md",
+        "results/families.md"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/families.md"
+      ]
+    },
+    {
+      "id": "C018",
+      "title": "A finite characterization of first failures of continuous representation",
+      "status": "established",
+      "path": "research/claims/C018.md",
+      "owner": "",
+      "next_step": "Decide the all-rank inequality of Theorem 4.2. A minimizing assignment at the first failing rank would give a countermodel.",
+      "depends_on": [
+        "A024",
+        "C013",
+        "C014",
+        "C017"
+      ],
+      "evidence": [
+        "standalone/FamilyComplex.lean",
+        "standalone/FamilyExtract.lean",
+        "standalone/FamilyStage.lean",
+        "standalone/FamilyArrow.lean",
+        "standalone/FamilyFinite.lean",
+        "standalone/FamilyTower.lean",
+        "standalone/FamilySection.lean",
+        "standalone/FamilyLimit.lean",
+        "standalone/FamilyApply.lean",
+        "standalone/FamilyRel.lean",
+        "standalone/FamilyCode.lean",
+        "standalone/FamilyBind.lean",
+        "standalone/FamilyLift.lean",
+        "standalone/FamilyGround.lean",
+        "standalone/FamilyResult.lean",
+        "research/claims/C018.tex",
+        "research/claims/C018.pdf",
+        "sources/families.md",
+        "results/families.md",
+        "results/families.txt",
+        "results/family_control.py",
+        "results/family_control.txt"
+      ],
+      "reviews": [
+        "reviews/families.md"
+      ]
     }
   ]
 }
