@@ -88,15 +88,15 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A021: Counting by complementary pairs](../research/approaches/A021.md) (completed)
   - Owner: unassigned
-  - Next: C017 uses this count to exclude 32–53. Check the remaining tables on 8 to 15 labels.
+  - Next: C017 uses this count to exclude 32–56. Check the remaining tables on 8 to 15 labels.
 
 - [A022: Counting overlapping sets of outputs](../research/approaches/A022.md) (completed)
   - Owner: unassigned
   - Next: Use the necessary conditions on pair supports to test 57–62. A numerical tuple alone cannot establish realization.
 
-- [A023: Formal bounds from the endpoints of pairs](../research/approaches/A023.md) (active)
-  - Owner: Codex TLCA-22
-  - Next: Check the direct choice of five labels, the integer charges, both kernel replays and the limit of the argument.
+- [A023: Formal bounds from the endpoints of pairs](../research/approaches/A023.md) (completed)
+  - Owner: unassigned
+  - Next: Test whether a compatible family of supports can give 57–62. See the finite realization question in issue 87.
 
 ## Claims
 
@@ -138,19 +138,19 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C010: Three outputs suffice through six](../research/claims/C010.md) (established)
   - Owner: unassigned
-  - Next: C017 classifies first failures through 53 in Lean and 56 on paper. Test 57–62 under the C011 assumptions. See C015 for proper embeddings.
+  - Next: C017 classifies first failures through 56 in Lean. Test 57–62 under the C011 assumptions. See C015 for proper embeddings.
 
 - [C011: Testing full representation with finite cubes](../research/claims/C011.md) (established)
   - Owner: unassigned
-  - Next: C017 classifies first failures through 53 in Lean and 56 on paper. Test 57–62 under the C011 assumptions. See C015 for proper embeddings.
+  - Next: C017 classifies first failures through 56 in Lean. Test 57–62 under the C011 assumptions. See C015 for proper embeddings.
 
 - [C012: A rigid model with first failure at seven](../research/claims/C012.md) (established)
   - Owner: unassigned
-  - Next: C017 classifies first failures through 53 in Lean and 56 on paper. Test 57–62 under the C011 assumptions. See C015 for proper embeddings.
+  - Next: C017 classifies first failures through 56 in Lean. Test 57–62 under the C011 assumptions. See C015 for proper embeddings.
 
 - [C013: Sharp finite tests for continuous representation](../research/claims/C013.md) (established)
   - Owner: unassigned
-  - Next: C017 classifies first failures through 53 in Lean and 56 on paper. Test 57–62 under the C011 assumptions. See C015 for proper embeddings.
+  - Next: C017 classifies first failures through 56 in Lean. Test 57–62 under the C011 assumptions. See C015 for proper embeddings.
 
 - [C014: Gaps in the finite representation spectrum](../research/claims/C014.md) (established)
   - Owner: unassigned
@@ -166,7 +166,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C017: Finite ranges of continuous maps in ordered combinatory algebras](../research/claims/C017.md) (established)
   - Owner: unassigned
-  - Next: Formalize the paper extension from 53 to 56 and test first failures at 57–62. Some table on 8 to 15 labels would be necessary.
+  - Next: Test first failures at 57–62 on 8 to 15 labels. Determine which finite families can occur as models in issue 87.
 
 ## Experiments
 

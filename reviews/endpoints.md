@@ -1,0 +1,17 @@
+# Direct proof through 56
+
+Two separate read-only internal AI reviews on 13 December 2026. These readings check the meaning of the argument. Neither is an external peer review or a substitute for [kernel replay](../results/endpoints.md).
+
+## Algebra and Lean statements
+
+[Issue 86](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/issues/86) read the [proof revision](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/tree/1f0ab49841791358a52c3635a82ebe1fddc80434/standalone) against the original question and C014. The assumptions are on the ordered applicative structure. They are stronger than those of the historical question. Under them [the implication](../standalone/EndpointBound.lean#L68) requires only representation through 31. The [bound on labels](../standalone/EndpointBound.lean#L59) is conditional on a missing map with a cover of length below 63. The [table bound](../standalone/EndpointBound.lean#L35) applies to distinct entries. The passage from an arbitrary cover handles repetitions and unused entries.
+
+The reader checked actual pair endpoints, both orders of a pair and the restriction to the partner and four outside labels. A common upper bound on that list would bound all original labels, even if different entries have the same support. The short inputs may repeat labels. The argument counts a value lying in both nested families with both required contributions. It charges two units for a marked endpoint and three for an unmarked one, with the separate calculation at eight. No extra coherence or finiteness assumption on the domain appeared. No mathematical defect reported.
+
+On this proof revision the paper and claim record still described the Lean limit as 53. The current [formal section](../research/claims/C017.pdf#page=7) and [claim record](../research/claims/C017.md) distinguish the previous proof, the paper projection and the new direct proof.
+
+## Paper reconstruction
+
+[Issue 89](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/issues/89) read the question and [manuscript](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/blob/2d60d6f9c94cbad6bced90634568c4c4a5ba004f/research/claims/C017.tex) without Lean. The reader checked the local 5 + 10 + 10 count, the endpoint tables and the rounding. For 9, 10 and 11 labels the integer estimate gives Z + s at least 23, 19 and 17. The resulting lower bounds on N are 38, 36 and 34, so the total is at least 57 throughout. In the eight-label example the pair supports have size two or three, so there are no marked labels. The three actual endpoints give nine units against an allowance of eight. Thus the restriction on the charge estimate matters. Comparison with [the first edition](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/commit/9db9c37a9c06041abf2b911240d86a77b5d52af3) found no earlier result lost.
+
+The reader requested an explicit reason why reduction retains all five chosen labels. The [revision](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/commit/6f75c69f003b593902521609978f95e1a0472b61) adds the argument in §5.3. Every four of them form a set U with the local upper bound v({i} ∪ U), while all five have no common bound. The edit matches [the direct restriction](../standalone/EndpointLocal.lean#L14). It changes no assumption or conclusion. No unresolved objection. Existence of a first failure at 57–62 remains open.

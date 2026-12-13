@@ -10,7 +10,9 @@ No open mathematical obligation for this scope. The weaker result below has expl
 
 ## Current papers and checks
 
-[Twelve papers](README.md#papers) share the [publication standard](AGENTS.md) and a [downloadable source package](research/claims/TLCA22-sources.zip). [A022](research/approaches/A022.md) adds the [jump from 31 through 53 in Lean and 56 on paper](research/claims/C017.pdf). [Checks](results/layers.md) · [600 exact axiom checks and kernel replay](results/layers.txt) · [Readings](reviews/layers.md) · [Integration](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/issues/76).
+[Twelve papers](README.md#papers) share the [publication standard](AGENTS.md) and a [downloadable source package](research/claims/TLCA22-sources.zip). [A023](research/approaches/A023.md) proves the [jump from 31 through 56](research/claims/C017.pdf) in Lean. [Current checks](results/endpoints.md) · [646 exact axiom checks and kernel replay](results/endpoints.txt) · [Readings](reviews/endpoints.md) · [Integration](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/issues/83).
+
+[A022](research/approaches/A022.md) gives the [earlier proof through 53](standalone/LayerBound.lean#L75). [Checks](results/layers.md) · [600 exact axiom checks and kernel replay](results/layers.txt) · [Readings](reviews/layers.md) · [Integration](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/issues/76).
 
 [A021](research/approaches/A021.md) adds the [complementary pairs paper](research/claims/C016.pdf). [Checks](results/tournament.md) · [585 exact axiom checks and kernel replay](results/tournament.txt) · [Independent reviews](reviews/tournament.md) · [Integration](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/issues/71).
 
@@ -18,7 +20,7 @@ No open mathematical obligation for this scope. The weaker result below has expl
 
 ## Minimum sizes, step 5 of 5
 
-[C014](research/claims/C014.pdf) excludes first failures at 8–14 and 16–30 in the C011 Scott setting. [C017](research/claims/C017.md) excludes 32–53 in Lean and adds an ordinary proof excluding 54–56. With two-output representation the first possible sizes through 56 are exactly 3, 7, 15 and 31. [A019](research/approaches/A019.md) remains open. The first unresolved interval is **57–62**. Try [counting supports on sets of size below six](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/issues/58), on 8 to 15 labels. The [Lean estimate](standalone/LayerBound.lean#L66) gives 8 to 16. Formalize the argument in §5 and test how simultaneous restrictions on pairs constrain the remaining cases. A counterexample to this finite bound still needs a model construction. [Classification](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/issues/57).
+[C014](research/claims/C014.pdf) excludes first failures at 8–14 and 16–30 in the C011 Scott setting. [C017](research/claims/C017.md) excludes 32–56 in Lean. With two-output representation the first possible sizes through 56 are exactly 3, 7, 15 and 31. [A019](research/approaches/A019.md) remains open. The first unresolved interval is **57–62**. Try [counting supports on sets of size below six](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/issues/58), on 8 to 15 labels. The [Lean estimate](standalone/EndpointBound.lean#L59) now gives this interval directly. Test simultaneous constraints on pairs and the proposed [realization by a model](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/issues/87). [Classification](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/issues/57).
 
 [C016](research/claims/C016.md) settles the finite count on k+1 labels for every k ≥ 2. It gives the earlier bound of [8 to 30 labels](standalone/TournamentTable.lean#L97) used in C017. Three [examples](results/tournament_control.txt) rule out shortcuts involving triples. They leave the bound open.
 

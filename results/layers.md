@@ -1,5 +1,7 @@
 # Representation through 53 in Lean and 56 on paper
 
+This receipt describes [the earlier edition at 9db9c37](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/commit/9db9c37a9c06041abf2b911240d86a77b5d52af3). [GitHub readback](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/issues/76#issuecomment-7679105822) confirmed the public release. The [next check](endpoints.md) covers the proof through 56 and its revised paper.
+
 13 December 2026 · [Claim](../research/claims/C017.md) · [Proof](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/tree/eb043d9b0ec18b60e46e90c9df704720463ff8ea/standalone) · [Readings](../reviews/layers.md) · [Integration record](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/issues/76)
 
 ## Formal verification

@@ -479,7 +479,7 @@
       "status": "established",
       "path": "research/claims/C010.md",
       "owner": "",
-      "next_step": "C017 classifies first failures through 53 in Lean and 56 on paper. Test 57–62 under the C011 assumptions. See C015 for proper embeddings.",
+      "next_step": "C017 classifies first failures through 56 in Lean. Test 57–62 under the C011 assumptions. See C015 for proper embeddings.",
       "depends_on": [
         "A013",
         "C009"
@@ -567,7 +567,7 @@
       "status": "established",
       "path": "research/claims/C011.md",
       "owner": "",
-      "next_step": "C017 classifies first failures through 53 in Lean and 56 on paper. Test 57–62 under the C011 assumptions. See C015 for proper embeddings.",
+      "next_step": "C017 classifies first failures through 56 in Lean. Test 57–62 under the C011 assumptions. See C015 for proper embeddings.",
       "depends_on": [
         "A014",
         "C009",
@@ -664,7 +664,7 @@
       "status": "established",
       "path": "research/claims/C012.md",
       "owner": "",
-      "next_step": "C017 classifies first failures through 53 in Lean and 56 on paper. Test 57–62 under the C011 assumptions. See C015 for proper embeddings.",
+      "next_step": "C017 classifies first failures through 56 in Lean. Test 57–62 under the C011 assumptions. See C015 for proper embeddings.",
       "depends_on": [
         "A016",
         "C010",
@@ -758,7 +758,7 @@
       "status": "established",
       "path": "research/claims/C013.md",
       "owner": "",
-      "next_step": "C017 classifies first failures through 53 in Lean and 56 on paper. Test 57–62 under the C011 assumptions. See C015 for proper embeddings.",
+      "next_step": "C017 classifies first failures through 56 in Lean. Test 57–62 under the C011 assumptions. See C015 for proper embeddings.",
       "depends_on": [
         "A018",
         "C011",
@@ -913,7 +913,7 @@
       "status": "completed",
       "path": "research/approaches/A021.md",
       "owner": "",
-      "next_step": "C017 uses this count to exclude 32–53. Check the remaining tables on 8 to 15 labels.",
+      "next_step": "C017 uses this count to exclude 32–56. Check the remaining tables on 8 to 15 labels.",
       "depends_on": [
         "A019",
         "C014"
@@ -985,7 +985,7 @@
       "status": "established",
       "path": "research/claims/C017.md",
       "owner": "",
-      "next_step": "Formalize the paper extension from 53 to 56 and test first failures at 57–62. Some table on 8 to 15 labels would be necessary.",
+      "next_step": "Test first failures at 57–62 on 8 to 15 labels. Determine which finite families can occur as models in issue 87.",
       "depends_on": [
         "A022",
         "C014",
@@ -1003,19 +1003,32 @@
         "results/layer_control.py",
         "results/layer_control.txt",
         "results/endpoint_control.py",
-        "results/endpoint_control.txt"
+        "results/endpoint_control.txt",
+        "standalone/EndpointTrace.lean",
+        "standalone/EndpointGroup.lean",
+        "standalone/EndpointCount.lean",
+        "standalone/EndpointWeights.lean",
+        "standalone/EndpointFive.lean",
+        "standalone/EndpointLocal.lean",
+        "standalone/EndpointCharge.lean",
+        "standalone/EndpointBound.lean",
+        "results/endpoints.md",
+        "results/endpoints.txt",
+        "results/charge_control.py",
+        "results/charge_control.txt"
       ],
       "reviews": [
-        "reviews/layers.md"
+        "reviews/layers.md",
+        "reviews/endpoints.md"
       ]
     },
     {
       "id": "A023",
       "title": "Formal bounds from the endpoints of pairs",
-      "status": "active",
+      "status": "completed",
       "path": "research/approaches/A023.md",
-      "owner": "Codex TLCA-22",
-      "next_step": "Check the direct choice of five labels, the integer charges, both kernel replays and the limit of the argument.",
+      "owner": "",
+      "next_step": "Test whether a compatible family of supports can give 57–62. See the finite realization question in issue 87.",
       "depends_on": [
         "A022",
         "C017"
@@ -1028,9 +1041,14 @@
         "standalone/EndpointFive.lean",
         "standalone/EndpointLocal.lean",
         "standalone/EndpointCharge.lean",
-        "standalone/EndpointBound.lean"
+        "standalone/EndpointBound.lean",
+        "research/claims/C017.md",
+        "results/endpoints.md",
+        "results/charge_control.txt"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/endpoints.md"
+      ]
     }
   ]
 }

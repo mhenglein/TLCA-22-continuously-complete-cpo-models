@@ -8,15 +8,15 @@
 
 **What the independent proof adds.** One prefix sends every term in a fixed finite context to the same value and still distinguishes all βη classes syntactically. In particular T K and T I always agree, though they differ even modulo βη. The [standalone proof](standalone) uses Lean’s standard library. It derives bottom, allows nonunique representatives and assumes no extensionality. See the [exact conventions](research/problem.md), [independent AI reviews](reviews/context.md) and [earlier proof paths](formal/README.md).
 
-**Finite ranges.** A model first fails at size m if it represents every continuous self-map with fewer than m values and misses one with m values. For the [Scott domains and combinators specified here](research/claims/C017.md), assuming representation through two, the only first failures through 56 are **3, 7, 15 and 31**. Lean rules out [8–14](standalone/SpectrumGap.lean#L34), [16–30](standalone/SpectrumThirty.lean#L113) and [32–53](standalone/LayerBound.lean#L83). The new [paper, §5](research/claims/C017.pdf) also rules out 54–56 by an ordinary mathematical argument. The [examples](standalone/Uniform.lean#L46) attain every size 2^n − 1 for n ≥ 2, with all bounded maps represented and agreement on closed inputs.
+**Finite ranges.** A model first fails at size m if it represents every continuous self-map with fewer than m values and misses one with m values. For the [Scott domains and combinators specified here](research/claims/C017.md), assuming representation through two, the only first failures through 56 are **3, 7, 15 and 31**. Lean rules out [8–14](standalone/SpectrumGap.lean#L34), [16–30](standalone/SpectrumThirty.lean#L113) and [32–56](standalone/EndpointBound.lean#L76). The [paper, §5](research/claims/C017.pdf) counts which labels occur in pairs giving a particular value. The [examples](standalone/Uniform.lean#L46) attain every size 2^n − 1 for n ≥ 2, with all bounded maps represented and agreement on closed inputs.
 
-**Open question.** Can any other first size occur? [57–62 is the first unresolved interval](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/issues/57). It would require a table with 8–15 labels in the paper’s proof. [Lean gives 8–16 labels](standalone/LayerBound.lean#L66).
+**Open question.** Can any other first size occur? [57–62 is the first unresolved interval](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/issues/57). A first failure there requires a [table with 8–15 labels](standalone/EndpointBound.lean#L59).
 
 **Rigidity.** Every surjective application endomorphism of these examples is the identity. Yet [every nontrivial combinatory algebra contains disjoint proper copies](research/claims/C015.pdf) if only application must be preserved.
 
 ## Papers
 
-[Download all LaTeX sources](research/claims/TLCA22-sources.zip) · [Build instructions](research/claims/BUILD.md) · [Current checks](results/layers.md) · [Complementary pairs](results/tournament.md) · [Ten-paper edition](results/journal.md)
+[Download all LaTeX sources](research/claims/TLCA22-sources.zip) · [Build instructions](research/claims/BUILD.md) · [Current checks](results/endpoints.md) · [Earlier count](results/layers.md) · [Complementary pairs](results/tournament.md) · [Ten-paper edition](results/journal.md)
 
 | Result | Reading copy | Source | Proof guide |
 | --- | --- | --- | --- |
@@ -31,19 +31,19 @@
 | Gaps in the finite representation spectrum | [PDF](research/claims/C014.pdf) | [LaTeX](research/claims/C014.tex) | [C014](research/claims/C014.md) |
 | Disjoint copies in combinatory algebras | [PDF](research/claims/C015.pdf) | [LaTeX](research/claims/C015.tex) | [C015](research/claims/C015.md) |
 | Counting outputs by complementary pairs | [PDF](research/claims/C016.pdf) | [LaTeX](research/claims/C016.tex) | [C016](research/claims/C016.md) |
-| From 31 through 53 in Lean and 56 on paper | [PDF](research/claims/C017.pdf) | [LaTeX](research/claims/C017.tex) | [C017](research/claims/C017.md) |
+| From 31 through 56 by counting endpoints | [PDF](research/claims/C017.pdf) | [LaTeX](research/claims/C017.tex) | [C017](research/claims/C017.md) |
 
 ## Reproduce
 
-Use Python 3.11 or later. With Lean 4.36.0, the first command builds in a fresh directory, checks 600 exact axiom sets and replays the proofs in Lean and Nanoda. The second command rebuilds the papers and ZIP with Tectonic 0.17.0.
+Use Python 3.11 or later. With Lean 4.36.0, the first command builds in a fresh directory, checks 646 exact axiom sets and replays the proofs in Lean and Nanoda. The second command rebuilds the papers and ZIP with Tectonic 0.17.0.
 
 ```sh
 python3 standalone/check.py
 python3 research/render_paper.py
 ```
 
-[Proof transcript](results/layers.txt) · [Checks and limits](results/layers.md) · [Previous spectrum checks](results/spectrum.md) · [Style](research/claims/tlca22.sty) · [Earlier edition](results/tidy.md) · [Uniform construction](results/uniform.md)
+[Proof transcript](results/endpoints.txt) · [Checks and limits](results/endpoints.md) · [Previous spectrum checks](results/spectrum.md) · [Style](research/claims/tlca22.sty) · [Earlier edition](results/tidy.md) · [Uniform construction](results/uniform.md)
 
-The project used AI for research, writing and independent internal readings. See the [new proof review](reviews/layers.md), [complementary pairs review](reviews/tournament.md), [spectrum reviews](reviews/spectrum.md) and [manuscript comparisons](reviews/journal.md). They are internal checks.
+The project used AI for research, writing and independent internal readings. See the [endpoint review](reviews/endpoints.md), [earlier proof review](reviews/layers.md), [complementary pairs review](reviews/tournament.md), [spectrum reviews](reviews/spectrum.md) and [manuscript comparisons](reviews/journal.md). They are internal checks.
 
 [Current state](STATE.md) · [Plan](research/PLAN.md) · [Claims and evidence](research/INDEX.md) · [Earlier order proof](research/claims/C002.md) · [Contributing](CONTRIBUTING.md)
