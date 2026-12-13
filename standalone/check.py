@@ -18,10 +18,75 @@ CubeCount CubeObstruction StepCodes CubeSplit WitnessCube Quantitative CubeContr
 SevenLower SevenStage SevenArrow SevenFinite SevenTower SevenSection SevenLimit
 SevenApply SevenRel SevenCode SevenLift SevenZero SevenRigid SevenBind SevenResult
 SevenGround SevenMoves SevenProfile SevenExample SevenConsistency Seven
+UniformStage UniformGround UniformLower UniformArrow UniformFinite UniformTower
+UniformSection UniformLimit UniformApply UniformRel UniformCode UniformBind
+UniformSound UniformLift UniformZero UniformRigid UniformResult UniformFace
+UniformSupport UniformExchange UniformMoves UniformLabels UniformBase Uniform
 Machine Cone Tests Separation Joins Maximum Model Result""".split()
 BASE = {"propext", "Quot.sound"}
 CLASSICAL = BASE | {"Classical.choice"}
 GROUPS = [
+    (set(), """Uniform.Proper Uniform.Strong Uniform.powTwo Uniform.boundedJoin
+        Uniform.localBound Uniform.Proper.map Uniform.above Uniform.chain
+        Uniform.Rules.body_cont Uniform.Rules.body_keep Uniform.renameVal
+        Uniform.Sharp"""),
+    (BASE, """Uniform.Ground.ext Uniform.Ground.least Uniform.Ground.atom_le
+        Uniform.Ground.atom_inj Uniform.Ground.frame Uniform.across
+        Uniform.shiftVal Uniform.substVal Uniform.betaVal Uniform.sound
+        Uniform.Ground.splitFace Uniform.Ground.changeFace
+        Uniform.Ground.changeMono Uniform.Ground.changeBelow
+        Uniform.Ground.changeZero Uniform.Ground.changeAtom
+        Uniform.Ground.changeRange Uniform.Ground.noLast
+        Uniform.Ground.changeFails Uniform.Ground.move_mono
+        Uniform.Ground.atom_face Uniform.Ground.move_atom_a
+        Uniform.Ground.move_atom_of_ne_a Uniform.Ground.move_pres
+        Uniform.Ground.Reaches Uniform.Ground.proper_ground
+        Uniform.Ground.bc_ground"""),
+    (CLASSICAL, """Uniform.readOutput Uniform.realized Uniform.lowerBound
+        Uniform.keepsSmall Uniform.through Uniform.Arrow.finite
+        Uniform.Stage.next Uniform.maximum Uniform.Link.base
+        Uniform.Link.next Uniform.stage Uniform.cancel Uniform.cut
+        Uniform.down_app Uniform.up_app Uniform.Z Uniform.moveZ
+        Uniform.Point.ext Uniform.Point.step Uniform.split Uniform.tail
+        Uniform.adj Uniform.embMono Uniform.sameEmb Uniform.sub
+        Uniform.increases Uniform.recovers Uniform.coordinate Uniform.direct
+        Uniform.attained Uniform.compact Uniform.approxDir Uniform.algebraic
+        Uniform.coordinateJoin Uniform.least Uniform.coherent
+        Uniform.evalMono Uniform.evalStep Uniform.evalDir Uniform.evalLim
+        Uniform.applyMono Uniform.prefixEq Uniform.onInput
+        Uniform.onFunction Uniform.reflects Uniform.extensional
+        Uniform.approxApp Uniform.tests Uniform.embedRel Uniform.appRel
+        Uniform.rowRel Uniform.embedZ Uniform.safeApp Uniform.safeLam
+        Uniform.restrict Uniform.commute Uniform.code Uniform.finiteEval
+        Uniform.beta Uniform.criterion Uniform.rules Uniform.atRoot
+        Uniform.groundCont Uniform.groundAt Uniform.groundCode Uniform.small
+        Uniform.twoValues Uniform.missing Uniform.represented
+        Uniform.exactValues Uniform.sameRange Uniform.safeAgree
+        Uniform.goodBelow Uniform.nontrivial Uniform.rootZero Uniform.ofZero
+        Uniform.rootInj Uniform.rootOrd Uniform.detects Uniform.Auto.zero
+        Uniform.Auto.fixesBottom Uniform.Auto.order Uniform.Auto.fixesRoot
+        Uniform.Auto.groundProjection Uniform.Auto.fixesApprox
+        Uniform.Auto.rigid Uniform.binary Uniform.surjRigid
+        Uniform.closedAgree Uniform.exactCoherence Uniform.missingUnbounded
+        Uniform.comparisonSize Uniform.sharp Uniform.Ground.changeSize
+        Uniform.Ground.supportStrong Uniform.Ground.exchangeMono
+        Uniform.Ground.exchangePres Uniform.Ground.exchange
+        Uniform.Ground.reachesOrder Uniform.Ground.reachIff
+        Uniform.Ground.rigid Uniform.Ground.lower_ground
+        Uniform.Ground.finite_ground Uniform.Ground.tests
+        Uniform.Ground.base Uniform.Ground.data Uniform.model
+        Uniform.separation Uniform.inhabited Uniform.threshold Uniform.three
+        Uniform.seven Uniform.fifteen"""),
+    ({"Quot.sound"}, """Uniform.Arrow.ext Uniform.Arrow.tests"""),
+    ({"Classical.choice", "Quot.sound"}, """Uniform.Arrow.join Uniform.Arrow.bc Uniform.Arrow.strong
+        Uniform.Rules.absMeaning Uniform.Rules.interp Uniform.Rules.closed"""),
+    ({"propext"}, """Uniform.chainDir Uniform.Ground.swap_eq_a_iff
+        Uniform.Ground.swap_eq_b_iff Uniform.Ground.swap_involutive
+        Uniform.Ground.swap_injective Uniform.Ground.swap_eq_other_iff
+        Uniform.Ground.move_miss Uniform.Ground.frame_swap"""),
+    ({"Classical.choice"}, """Uniform.Rules.code_app Uniform.Rules.code_mono Uniform.Rules.code_eq
+        Uniform.Rules.abstraction_app Uniform.Rules.absMono
+        Uniform.Rules.properCode"""),
     ({"propext"}, """Seven.distinct Seven.localBound Seven.groundTests
         Seven.Ground.thirdMono Seven.Ground.badMono Seven.Ground.badSmall"""),
     (CLASSICAL, """Seven.seven Seven.keepsSix Seven.throughSix
@@ -186,7 +251,7 @@ def verify(root):
     proof = root / "proof.ndjson"
     with proof.open("wb") as stream:
         run(binaries / "leanexport", "Result", "Example", "EtaSwap", "RigidOrder", "RigidClosed",
-            "RigidHom", "FiniteControls", "CubeControls", "Seven", "--", *ROOTS, stdout=stream)
+            "RigidHom", "FiniteControls", "CubeControls", "Seven", "Uniform", "--", *ROOTS, stdout=stream)
     with proof.open("rb") as stream:
         print("Export SHA256", hashlib.file_digest(stream, "sha256").hexdigest(), flush=True)
     lean = read(binaries / "leanchecker", "--from-export", proof)
