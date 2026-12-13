@@ -19,6 +19,7 @@ import TraceBoundAdaptive
 import TraceBoundCover
 import PrivateFree
 import PrivateBound
+import LocalRank
 
 #print axioms Independent.noBeta
 #print axioms Independent.noBetaEta
@@ -834,3 +835,12 @@ import PrivateBound
 #print axioms PrivateBound.Profile
 #print axioms PrivateBound.sixty
 #print axioms PrivateBound.boundary
+#print axioms LocalRank.Bound
+#print axioms LocalRank.Last
+#print axioms LocalRank.shorten
+#print axioms LocalRank.coatom
+#print axioms LocalRank.raiseRow
+#print axioms LocalRank.complete
+#print axioms LocalRank.admissible
+#print axioms LocalRank.interior
+#print axioms LocalRank.repetition

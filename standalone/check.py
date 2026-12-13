@@ -31,7 +31,7 @@ EndpointFive EndpointLocal EndpointCharge EndpointBound
 FamilyComplex FamilyExtract FamilyStage FamilyArrow FamilyFinite FamilyTower
 FamilySection FamilyLimit FamilyApply FamilyRel FamilyCode FamilyBind
 FamilyLift FamilyGround FamilyResult TraceBound TraceBoundAdaptive TraceBoundCover
-PrivateFree PrivateBound
+PrivateFree PrivateBound LocalRank
 Machine Cone Tests Separation Joins Maximum Model Result""".split()
 BASE = {"propext", "Quot.sound"}
 CLASSICAL = BASE | {"Classical.choice"}
@@ -312,6 +312,15 @@ ROOTS.update({
     "PrivateBound.Profile": set(),
     "PrivateBound.sixty": BASE,
     "PrivateBound.boundary": set(),
+    "LocalRank.Bound": set(),
+    "LocalRank.Last": set(),
+    "LocalRank.shorten": CLASSICAL,
+    "LocalRank.coatom": set(),
+    "LocalRank.raiseRow": CLASSICAL,
+    "LocalRank.complete": CLASSICAL,
+    "LocalRank.admissible": CLASSICAL,
+    "LocalRank.interior": CLASSICAL,
+    "LocalRank.repetition": CLASSICAL,
 })
 
 
@@ -382,7 +391,7 @@ def verify(root):
             "RigidHom", "FiniteControls", "CubeControls", "Seven", "Uniform", "SpectrumThirty",
             "TaggedOrder", "TournamentTable", "LayerBound", "EndpointBound", "FamilyResult",
             "TraceBound", "TraceBoundAdaptive", "TraceBoundCover", "PrivateFree",
-            "PrivateBound", "--", *ROOTS, stdout=stream)
+            "PrivateBound", "LocalRank", "--", *ROOTS, stdout=stream)
     with proof.open("rb") as stream:
         print("Export SHA256", hashlib.file_digest(stream, "sha256").hexdigest(), flush=True)
     lean = read(binaries / "leanchecker", "--from-export", proof)
