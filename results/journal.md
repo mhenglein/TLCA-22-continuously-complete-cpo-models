@@ -51,6 +51,29 @@ bcea0328d74833fb74e398f4c363a97bc557ff27d3212d8432c6e4d93c65d393  C015.pdf
 73ad916338f51b065ad4da58cc52581be7378c4fd5b23e09dd9ac598dbccfb35  TLCA22-sources.zip
 ```
 
+## Clean checkout and public verification
+
+The reviewed articles and both new proofs reached public main by fast-forward at [ac2269aeeed9598bded31c296d1ef0fd5da63bfb](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/commit/ac2269aeeed9598bded31c296d1ef0fd5da63bfb). In a clean single-branch clone of that revision we ran the following commands with fresh output paths.
+
+```sh
+python3 scripts/reproduce.py --output "$OUT/reproduction"
+python3 research/render_paper.py --cached --output "$OUT/clean"
+python3 -m zipfile -e research/claims/TLCA22-sources.zip "$OUT/unpacked"
+python3 "$OUT/unpacked/render_paper.py" --cached --output "$OUT/package"
+for path in research/claims/*.pdf research/claims/TLCA22-sources.zip
+do
+  cmp "$path" "$OUT/clean/$(basename "$path")"
+  cmp "$path" "$OUT/package/$(basename "$path")"
+done
+python3 results/publication_check.py
+```
+
+Both builds reproduced all ten PDFs and the ZIP byte for byte. The audit above gave the same counts. The checkout stayed clean. The infrastructure check passed 31 tests. The template experiment suite and optional formal smoke test were NOT RUN. The separate [standalone GitHub run](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/actions/runs/49147758346) passed 574 exact axiom checks and both kernels, including 4,879 declarations in Nanoda. The [GitHub infrastructure run](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/actions/runs/49147758342) passed too.
+
+The GitHub API confirmed a public repository with default branch `main` at this revision. All 273 Git blobs matched the untruncated recursive tree. A separate contents read matched the README, ten TeX files, ten PDFs, style, builder, build instructions and ZIP byte for byte. All 60 local README link occurrences resolved in that tree. The revision was checked again after the reads. No external publication took place.
+
+The previous main and all six scoped branch tips were ancestors of this revision. Their seven working trees were clean. No pull request was outstanding. All branches and working trees were retained. The editorial work and the completed proof tasks release their paths. Open research questions remain under the two issues below. For the final record-only revision and issue readback see [issue 65](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/issues/65).
+
 ## Scope
 
 The [proof transcript and exact axiom audit](spectrum.md) concern the unchanged standalone proof tree `6ca4b58ad456eee52d7ad68a2128d510fc0dfe69`. The papers separate those results from examples, ordinary deductions and open questions. The finite classification beyond 31 remains open. See [issue 57](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/issues/57) and [issue 58](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/issues/58). The [integration log](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/issues/65) records the exact public commits and GitHub workflow status.

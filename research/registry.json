@@ -825,10 +825,10 @@
     {
       "id": "A020",
       "title": "Academic edition of the TLCA 22 papers",
-      "status": "active",
+      "status": "completed",
       "path": "research/approaches/A020.md",
-      "owner": "Codex TLCA-22",
-      "next_step": "Verify GitHub main against the source and build checks for the ten papers.",
+      "owner": "",
+      "next_step": "Apply the same standard and tests when a proof or paper changes.",
       "depends_on": [
         "A017",
         "A018"

@@ -82,9 +82,9 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-22
   - Next: Decide whether a first failure in 32–62 is possible. Start with six inputs and seven labels in the support count.
 
-- [A020: Academic edition of the TLCA 22 papers](../research/approaches/A020.md) (active)
-  - Owner: Codex TLCA-22
-  - Next: Verify GitHub main against the source and build checks for the ten papers.
+- [A020: Academic edition of the TLCA 22 papers](../research/approaches/A020.md) (completed)
+  - Owner: unassigned
+  - Next: Apply the same standard and tests when a proof or paper changes.
 
 ## Claims
 
