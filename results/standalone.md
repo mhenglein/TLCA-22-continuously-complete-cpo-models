@@ -10,6 +10,12 @@ Install Python 3.11 or later and the official Lean 4.36.0 release with its comma
 python3 standalone/check.py
 ```
 
+For the Mac layout used in this review, the default shell selects older versions. This one command selects the installed tools for this run only.
+
+```sh
+PATH="$HOME/.local/share/lean/4.36.0/bin:$PATH" python3.12 standalone/check.py
+```
+
 The [checker](../standalone/check.py) copies the listed Lean sources and two configuration files to a new temporary directory. It sets LEAN_PATH to that directory and builds in dependency order with warnings fatal. All project imports start at Std and local sources. No Lake package, Mathlib download, cached project object or file in the earlier formalization is required. The command also works with only [this directory](../standalone). The verifier checks the source list, allowed imports and exact axiom set of each listed root. It exports the transitive proof dependencies with leanexport, replays them with leanchecker in a fresh process, then checks the same export with Nanoda. Its policy rejects undeclared axioms.
 
 ## Checked result
@@ -23,6 +29,21 @@ A clean clone at `85d51c3e67d01abb54cb7796d01cb7b4464e27f8` started and ended cl
 The verifier also rejected three altered reports in a local negative test. One omitted a required root, one added an undeclared axiom, and one removed an expected axiom.
 
 The [model](../standalone/Model.lean#L16) separates interpretation from the [order](../standalone/Order.lean) and [application](../standalone/Machine.lean). The carrier has an arbitrary universe. Families of the carrier's universe suffice because subsets have that size. The proof also reindexes other families by their ranges. Membership in the exact theory quantifies over all closed pairs and all environments. No restriction to term-generated environments is used. The review covers the mathematical reading separately from kernel acceptance.
+
+## Dependencies and shared ideas
+
+The mathematical result belongs to [Peng](https://hexagonmath.org/pdf/2612.01328v1). Independent here means that every needed lemma has a proof in this development. Reading Peng influenced the choice of obstacles, the finite tests and the loop. No claim of independent discovery follows from the import audit.
+
+| Step in Peng | Corresponding standalone argument |
+| --- | --- |
+| §2 and Proposition 5.3 | Derive the normalized code from β and ξ. The paired test for monotonicity and the directed-limit argument share Peng's strategy. |
+| Lemmas 2.1 and 2.2 | Two bounds K and S plus idempotence suffice. The proof constructs stable first choices, uses first failures to obtain infima of small points, and projects ambient bounds by application. |
+| Lemma 3.1 and §3 | Direct finite tests in D give compact separation. Two-valued tests prove hereditary compactness and stabilization without a principal complete lattice or finite lower-set theorem. |
+| Lemma 4.1 and Proposition 4.2 | The two codes and the disconnectedness contradiction have precedents here. [The diagonal](../standalone/Cone.lean#L18) uses the cut t t ≤ c and returns t t on the overlap. This removes the maximal disjoint family, Zorn step and need to find a least element of each cone. Classical choice is still used elsewhere. |
+| Lemma 5.1 and §5.2 | A separate comparator on Scott numerals and a two-argument guard replace the depth numerals and guard. The [stage predicates](../standalone/Clock.lean#L30) test earlier states inside one fixed closed invariant. They require neither a closure of each tail nor a tail lemma. |
+| §5.3 and the syntax library | The pair here is T K versus T I. [Indexed parallel reduction](../standalone/Parallel.lean) proves the diamond and reflects weak-head termination for the de Bruijn syntax in this directory. |
+
+All comparisons refer to the [pinned preprint and source notes](../sources/README.md). The proof does not address the omega-rule complexity theorem.
 
 ## Paper
 

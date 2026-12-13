@@ -1,6 +1,6 @@
 # Independent proof reviews
 
-13 December 2026. Two separate AI readers. Neither was a proof writer. These are reviews, not human peer review. [Formal transcript](../results/standalone.txt) and [paper](../research/claims/TLCA22.pdf).
+13 December 2026. Separate AI readers who did not write the proof. No human peer review is claimed. [Formal transcript](../results/standalone.txt) and [paper](../research/claims/TLCA22.pdf).
 
 ## Source and Lean definitions
 
@@ -15,4 +15,13 @@ Two scope questions needed explicit answers.
 
 ## Paper reconstruction
 
-[Issue 11](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/issues/11). Review in progress.
+[Issue 11](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/issues/11).
+The first reader reconstructed the order, counter and syntax arguments from Honsell's sheet and the two paper sections, without opening Lean or Peng. They found no fatal gap under the stated interpretation laws. They identified head reflection as the hardest part to check on paper.
+
+Their suggestions led to the following revisions.
+
+* Name the stage sets V(n) and codes w(n). Give the backward induction including the case where a stage already stops the loop early. Derive T = a explicitly before applying either suffix.
+* Exhibit K as its own link witness. Explain that each failed pair would yield a smaller one, so choosing successors past both stabilization indices is impossible.
+* State why the argument needs ξ in addition to surjectivity. Give both parallel contraction rules and the exact cost of substituting a duplicated or discarded argument.
+
+The integrated proof files are unchanged. I checked the new text against [Clock.limit](../standalone/Clock.lean#L51), [Kit.joins](../standalone/Joins.lean#L64), the [parallel reduction](../standalone/Parallel.lean#L8) and [head step simulation](../standalone/Head.lean#L111).

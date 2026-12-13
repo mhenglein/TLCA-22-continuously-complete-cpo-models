@@ -92,24 +92,26 @@
     {
       "id": "A005",
       "title": "An independent proof from the model laws",
-      "status": "active",
+      "status": "completed",
       "path": "research/approaches/A005.md",
-      "owner": "TLCA-22 standalone",
-      "next_step": "Complete independent reviews and integrate the clean replay.",
+      "owner": "",
+      "next_step": "Preserve standalone replay and the separation of dependencies from attribution.",
       "depends_on": [],
       "evidence": [
         "standalone/Result.lean",
         "results/standalone.md"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/standalone.md"
+      ]
     },
     {
       "id": "C003",
       "title": "Head divergence separates the two suffixes",
-      "status": "supported",
+      "status": "established",
       "path": "research/claims/C003.md",
-      "owner": "TLCA-22 standalone",
-      "next_step": "Complete paper review.",
+      "owner": "",
+      "next_step": "Recheck both η overlaps and head reflection if the syntax changes.",
       "depends_on": [
         "A005"
       ],
@@ -128,10 +130,10 @@
     {
       "id": "C004",
       "title": "A counter that forces a closed equation",
-      "status": "supported",
+      "status": "established",
       "path": "research/claims/C004.md",
-      "owner": "TLCA-22 standalone",
-      "next_step": "Complete paper review.",
+      "owner": "",
+      "next_step": "Replay the export and audit if a proof file or toolchain changes.",
       "depends_on": [
         "A005",
         "C003"

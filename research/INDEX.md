@@ -22,9 +22,9 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Recheck only if the core or proof path changes.
 
-- [A005: An independent proof from the model laws](../research/approaches/A005.md) (active)
-  - Owner: TLCA-22 standalone
-  - Next: Complete independent reviews and integrate the clean replay.
+- [A005: An independent proof from the model laws](../research/approaches/A005.md) (completed)
+  - Owner: unassigned
+  - Next: Preserve standalone replay and the separation of dependencies from attribution.
 
 ## Claims
 
@@ -36,13 +36,13 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Keep the import exclusion test when upgrading the source pin.
 
-- [C003: Head divergence separates the two suffixes](../research/claims/C003.md) (supported)
-  - Owner: TLCA-22 standalone
-  - Next: Complete paper review.
+- [C003: Head divergence separates the two suffixes](../research/claims/C003.md) (established)
+  - Owner: unassigned
+  - Next: Recheck both η overlaps and head reflection if the syntax changes.
 
-- [C004: A counter that forces a closed equation](../research/claims/C004.md) (supported)
-  - Owner: TLCA-22 standalone
-  - Next: Complete paper review.
+- [C004: A counter that forces a closed equation](../research/claims/C004.md) (established)
+  - Owner: unassigned
+  - Next: Replay the export and audit if a proof file or toolchain changes.
 
 ## Experiments
 

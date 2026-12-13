@@ -18,4 +18,8 @@ No open mathematical obligation for this scope. No assertion about chain-only va
 
 ## Independent route
 
-[A005](research/approaches/A005.md) is active. The proof at [85d51c3](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/tree/85d51c3/standalone) passed the [clean replay](results/standalone.md). Issues #7-9 released their paths to #6 for integration. The paper is in review.
+[Standalone proof](research/claims/C004.md) · [Syntax](research/claims/C003.md) · [PDF](research/claims/TLCA22.pdf) · [Verification](results/standalone.md) · [Reviews](reviews/standalone.md)
+
+[C003 and C004](research/INDEX.md) give a self-contained proof of both exclusions. For the counter T the common equation is T K = T I. The proof uses Lean 4.36.0 and Std only. It was informed by Peng's strategy and assumes none of his lemmas. [A005](research/approaches/A005.md) records the failed conditional proof and its repair.
+
+The [checked source](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/tree/85d51c3e67d01abb54cb7796d01cb7b4464e27f8/standalone) passed 24 exact axiom checks and both kernel replays. There is no remaining mathematical gap for these model laws. [Issue 6](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/issues/6) records integration and CI. No continuing file claims.
