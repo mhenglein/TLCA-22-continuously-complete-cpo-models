@@ -906,6 +906,20 @@
       "reviews": [
         "reviews/spectrum.md"
       ]
+    },
+    {
+      "id": "A021",
+      "title": "Counting by complementary pairs",
+      "status": "active",
+      "path": "research/approaches/A021.md",
+      "owner": "Codex TLCA-22",
+      "next_step": "Prove the dual winner bound with one extra label. Test whether it extends to larger sets.",
+      "depends_on": [
+        "A019",
+        "C014"
+      ],
+      "evidence": [],
+      "reviews": []
     }
   ]
 }

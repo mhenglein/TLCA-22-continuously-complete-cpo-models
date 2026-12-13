@@ -86,6 +86,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Apply the same standard and tests when a proof or paper changes.
 
+- [A021: Counting by complementary pairs](../research/approaches/A021.md) (active)
+  - Owner: Codex TLCA-22
+  - Next: Prove the dual winner bound with one extra label. Test whether it extends to larger sets.
+
 ## Claims
 
 - [C001: Peng’s uniform closed equation excludes both theories](../research/claims/C001.md) (established)
