@@ -128,6 +128,14 @@ def cycles(s):
 def largest_test():
     rows, v, free = check("cycles", 8, cycles)
     assert not free
+    # Example 2.3. Check the stated choices and all seven extra outputs.
+    b = rows[frozenset({0, 3})]
+    w = v - b
+    assert b == {0, 1, 3, 4} and 4 not in rows[w | {0}]
+    assert 5 in rows[(w - {5}) | {4}]
+    extra = [rows[t | {0, 4}] for t in subsets(w - {5}, 0, 2)]
+    assert extra == [t | {0, 1, 4, 5} for t in subsets(w - {5}, 0, 2)]
+    assert len(set(extra)) == 7
     checks = 0
     for i, j in product(v, v):
         b = rows[frozenset((i, j))]

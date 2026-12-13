@@ -171,6 +171,26 @@ to $J$ and use monotonicity. There are at least
 $k-1-|J|+|\{a,b\}\setminus J|$ distinct omissions, as required.
 \end{proof}
 
+\begin{example}\label{ex:cycles}
+Take $k=6$ and $V=\{0,\ldots,7\}$. Fix the empty set and the
+singletons. On larger inputs adjoin the successors of the input
+labels in the two directed cycles $(0,1,2)$ and $(3,4,5)$.
+Labels 6 and 7 have no successors. This operation is monotone.
+Each cycle adds at most one label, so every short input has
+proper output. Any five labels include two in a common cycle.
+One is the successor of the other, so no five-set is free.
+
+Take $i=0$ and $j=3$. Then $B=\{0,1,3,4\}$ and
+$W=\{2,5,6,7\}$. The output on $W+0$ misses $h=4$.
+Adjoining 4 to $W-5$ supplies $z=5$, giving $U=\{2,6,7\}$.
+For $T\subseteq U$ with $|T|\le2$ we obtain
+\[
+                 D_T=C(T+0+4)=\{0,1,4,5\}\cup T .
+\]
+These seven outputs all contain 4 and miss 3. The first
+family of \cref{lem:outside} misses 4 and the second contains 3.
+\end{example}
+
 \section{The four local estimates}\label{sec:weights}
 
 From now on take $k=6$. Suppose an assignment has at most
@@ -201,8 +221,8 @@ value $D$ at $i$, by adding a partner for each label outside $D$.
 The following estimates use $d=m-6$.
 
 \paragraph{A largest pair at $i$.}
-The two families in \cref{lem:outside} give five pair, ten triple
-and ten quadruple outputs. Among the four pairs with partners
+The first family in \cref{lem:outside} gives $4,6,4$ values on
+pairs, triples and quadruples. The second gives $1,4,6$. Among the four pairs with partners
 outside the largest value at least three are smaller
 by~\cite[Lemma~2.3, proof]{free}. Indeed two largest outside
 values would remove the same label from the original value,
@@ -210,7 +230,9 @@ by the cap on their joint triple. The complement of their common
 part would then be free. From the further outputs take one
 pair, two more through triples and one further value through size four.
 Include $D_\varnothing$ in the first three. A fourth value
-attained earlier also meets the size-four bound. Thus
+attained earlier also meets the size-four bound. We thus have
+six pair values, three with the improved cap $d+1$, followed
+by $6+4+2$ and $4+6+1$ further values with caps $d+3$ and $d+4$.
 \[
  w_i\ge A=\frac{3}{d+2}+\frac{3}{d+1}+\frac{12}{d+3}+\frac{11}{d+4}.
 \]
@@ -219,7 +241,10 @@ attained earlier also meets the size-four bound. Thus
 Apply \cref{lem:vary} for $|J|=1,2,3$. If a family has multiple
 outputs, two contributions of at least $1/(d+1+|J|)$ already
 cover the estimate with two extra omissions, since $d\ge2$.
-Counting by the number of distinguished classes in $J$ gives
+If $J$ omits $b$ of the two distinguished classes, the
+denominator is $d+1+|J|-b$. The multiplicity is
+$\binom{2}{b}\binom{3}{|J|-2+b}$, taking out-of-range
+coefficients as zero. Grouping by $|J|$ gives
 \[
  w_i\ge F=
  \left(\frac2{d+1}+\frac3d\right)
@@ -338,8 +363,9 @@ values $D$ there, choose $j_D$ with $C(\{i,j_D\})=D$.
 Each $j_D\ne i$ is in the case of \eqref{eq:base}. The
 positions $(j_D,D)$ are distinct, and none belongs to the
 count at $i$. Since $|D|\le4$, each adds at least
-$8(1/4-1/5)=2/5$ in the sum in \eqref{eq:base}. This exceeds
-the allowance. Every label therefore satisfies
+$8(1/4-1/5)=2/5$ to the scaled sum in \eqref{eq:base}.
+Together they cost at least $14/5>12/7$.
+Every label therefore satisfies
 \eqref{eq:base}.
 
 Call the distinct global pair values blocks, and set $s=m-5$.
@@ -441,24 +467,29 @@ common members by the triple bound. We show that each full
 block $B$ has at most one disjoint full block.
 
 Suppose there were two. In the five labels outside $B$ they
-omit different labels $x,y$. A full block meeting $B$ and
-containing $x$ would have at least two members in $B$ and two
-in the outside block containing $x$. Its second outside member
-would then give a singleton intersection with the block missing
-$x$, which is impossible. The same holds for $y$. Hence the
+omit different labels $x,y$. Suppose a full block $E$ meets
+$B$ and contains $x$. It meets $B$ in at least two members,
+so has at most two outside. If $x$ is its only outside member,
+$E$ meets the block omitting $y$ just in $x$. If there are two,
+$E$ meets the block omitting $x$ just in the other member.
+Both singleton intersections are impossible. Interchanging
+$x$ and $y$ gives the same conclusion. Hence the
 eight pairs from $B$ to $\{x,y\}$ must all give nonfull blocks.
-There are at most two such blocks, each with at most three
-endpoints, so they can account for at most four of these pairs.
+Each nonfull block has at most three endpoints. Splitting
+these between $B$ and $\{x,y\}$ gives at most $1\cdot2$ such
+pairs per block. At most two such blocks are available, so they cover at most four.
 
 Each full block now meets at least $g-2$ other full blocks.
 Counting endpoints at its four members yields
 \[
            20+2a\le2(g-2)\le\sum_{i\in B}(e_i-1)\le20+a .
 \]
-Thus $a=0$, $g=12$ and all positions counted by the sum are
-already required by full blocks. Every label is in a full block,
-since it is an endpoint of at least six blocks and at most two
-are nonfull. This leaves no endpoint for either nonfull block,
+Thus $a=0$ and $g=12$. For each full $B$, ten other full
+blocks already contribute twenty positions to the sum.
+Equality leaves no position at a member of $B$ for an endpoint
+of a nonfull block. But every label is in a full block, since
+it is an endpoint of at least six blocks and only two are
+nonfull. This leaves those two blocks without endpoints,
 a contradiction.
 \end{proof}
 
