@@ -19,7 +19,7 @@ Here is the conditional step on r < n labels, by induction on r. Under precisely
 - If any b different from j survives its singleton, query b. Fix that input bit to the answer, then project away b. This realizes both answers by monotonicity and contractivity. The projected problem in each child retains the good singleton j. A singleton failing the new condition already failed before adding b, so its own label survives. Recurse.
 - Otherwise every singleton is good, and some singleton has empty projected output since r ≥ 2. Use the unconditional induction hypothesis on r labels. All nonempty input witnesses are good, and that erased singleton can replace any empty input witness.
 
-This proves the conditional step without assuming an answer to the main induction at the current size. Both children of i have depth n−2. The [Lean proof](../standalone/TraceBoundAdaptive.lean) checks this argument for arbitrary finite lists of distinct labels. Its trees use input witnesses, so repeating an output never creates a split.
+This proves the conditional step without assuming an answer to the main induction at the current size. Both children of i have depth n−2. The [Lean proof](../standalone/TraceBoundAdaptive.lean) checks this argument for arbitrary finite lists of distinct labels. Its trees use input witnesses. The [cover lemma](../standalone/TraceBoundCover.lean#L13) puts each witness in the correct half of a covering list using agreement on active labels only. Taking one representative per distinct output gives the image bound.
 
 ## Rank four with fixed singletons
 
@@ -27,7 +27,7 @@ First reduce to all singleton and one-label-complement outputs in H. If C lacks 
 
 Write D(a,b) = H(V ∖ {a,b}) for distinct labels. Each such set has size at least two. Pick a label p and a largest possible class J of labels a ≠ p with a common value D(p,a) = W, maximizing over p too. Choose j in W. Then j lies outside J and differs from p. For some a in J we must have D(j,p) ≠ D(j,a). Otherwise at j the class containing p would contain all of J as well.
 
-Choose x in H(V ∖ {j,p,a}), nonempty by the loss bound. Then x belongs to D(j,p), D(j,a) and W. Query x. The absent branch contains the restriction to inputs avoiding x. This map on m−1 labels still loses at most m−4 elements. It supports depth three by the [rank-three shattering proof](22-vc.md). Indeed complement the restricted map on those labels and set large inputs to top if necessary. Empty already occurs in the restricted H image.
+Choose x in H(V ∖ {j,p,a}), nonempty by the loss bound. Then x belongs to D(j,p), D(j,a) and W. Query x. The absent branch contains the restriction to inputs avoiding x. This map on m−1 labels still loses at most m−4 elements. It supports depth three by the [rank-three shattering proof](22-vc.md). With V′=V ∖ {x}, use V′ ∖ H(V′ ∖ T) for |T|<3 and V′ otherwise. The loss bound makes the short outputs proper. Top is witnessed by H(∅)=∅ after complementation. Every pattern therefore lifts with all queried bits preserved.
 
 On the present branch query j.
 
@@ -44,7 +44,7 @@ For m ≥ 7 let k = m−2, V = {0,…,m−1}, z = m−1. Define H as follows.
 - On {0,1,2} return {0}. On {3,4,z} return {z}.
 - Otherwise keep the input except that 0 requires both 1,2 and z requires both 3,4.
 
-The ordinary rule is monotone. The two exceptional triples only discard labels and all smaller inputs give empty. The forced boundary layers preserve inclusion. Loss is at most two. Complementation gives an admissible C with all singletons fixed and all one-label complements. In H every ordinary label b other than 0,z occurs alone from {0,b,z}.
+The ordinary rule is monotone. The two exceptional triples only discard labels and all smaller inputs give empty. The forced boundary layers preserve inclusion. Loss is at most two. Complementation gives an admissible C fixing singleton inputs. Every one-label complement occurs as an output. Indeed H realizes the singletons 0,z on the exceptional triples, and every ordinary label b alone on {0,b,z}. Thus for each i a triple U satisfies H(U)={i}, so C(V ∖ U)=V ∖ {i}. These witnesses have size m−3. The m−1 element inputs are outside the short domain.
 
 Exactly 5 + 2^(m−4) + 2^(m−6) outputs contain 0. Apart from {0} and the two complements missing 1 or 2, they contain 012. Without z any subset of the m−4 remaining ordinary labels can be used (for 012 alone use input 012z). With z require 34 too, except for the two complements missing 3 or 4. Every listed value is attained by itself unless another input was specified.
 

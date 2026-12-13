@@ -1,6 +1,6 @@
 \documentclass[11pt,a4paper]{article}
 \usepackage{tlca22}
-\newcommand{\proofrev}{805c1b1f8c7943a4b8f8d53e6008b7b2a6bff310}
+\newcommand{\proofrev}{bf8077863afbd99827973de6e4f56ec46dfa5be5}
 \newcommand{\im}{\operatorname{im}}
 \newcommand{\set}[1]{\{#1\}}
 \title{Counting monotone set assignments\\by incidences and adaptive queries}
@@ -302,10 +302,10 @@ largest shattered size $3r+s$.
 \end{proposition}
 \begin{proof}
 First remove missing coatoms as in \cref{sec:pairs}.
-Any shattered set in the restriction lifts. Choose a minimal
-cover of $V$ by singleton outputs. At least $k$ are necessary,
+Any shattered set in the restriction lifts. Choose an inclusion-minimal
+cover of $V$ by the outputs of singleton inputs. At least $k$ are necessary,
 since fewer would have their union contained in a proper output.
-Take one private label from each of $k$ members. The singleton
+Take one private label from each of $k$ members. The chosen
 outputs give singleton traces. The empty input misses all these
 labels by monotonicity, and the coatoms supply the traces of
 size $k-1$. Top completes the list at ranks two and three.
@@ -411,8 +411,10 @@ Pick $x\in H(V\setminus\{j,p,a\})$, possible by the erasure
 bound. It lies in $D(j,p),D(j,a)$ and $W$. Query $x$.
 The negative branch includes the restriction to inputs
 omitting $x$, with at most $m-4$ erasures on $m-1$ labels.
-Complementing there gives rank three, so \cref{prop:fixed}
-supplies depth three. In the positive branch query $j$.
+On $V'=V\setminus\{x\}$ take $V'\setminus H(V'\setminus T)$
+for $|T|<3$ and $V'$ otherwise. The erasure bound makes the
+short outputs proper. The added top corresponds to $H(\varnothing)$.
+Thus every trace from \cref{prop:fixed} lifts, giving depth three. In the positive branch query $j$.
 If absent use
 \[
                 \{x\},\quad D(j,p),\quad D(j,a),\quad V\setminus\{j\}.
@@ -446,14 +448,17 @@ $0,1,2,3,4,z$ and any subset of the rest.
 This count is below $2^{m-3}$, already 15 against 16 at
 $m=7$. Yet the $m-2$ ordinary labels are shattered.
 Use the trace itself at size at least three, add $0$ to
-a pair and add both $0,z$ to a singleton. This refutes the
+a pair and add both $0,z$ to a singleton. Every singleton
+$\{i\}$ occurs on a triple $U$, so $C(V\setminus U)=V\setminus\{i\}$.
+These coatom outputs have witnesses of size $m-3$.
+This refutes the
 arbitrary first choice, while full depth still holds.
 \end{example}
 
 \section{Verification and scope}\label{sec:verification}
 
 The \href{\repository/tree/\proofrev/standalone}{formal sources}
-at \texttt{805c1b1} use Lean 4.36.0 and its standard library.
+at \texttt{bf80778} use Lean 4.36.0 and its standard library.
 With that release on the path and Python 3.11 or later, run
 \begin{verbatim}
 python3 standalone/check.py
@@ -490,12 +495,18 @@ The \lean{TraceBound}{13}{five-bit assignment},
 all masks, in cyclic order $0,1,4,3,2$. Separate lemmas count
 \lean{TraceBound}{29}{distinct witnesses} and
 \lean{TraceBound}{69}{leaves against list length}.
-The latter uses a list of distinct outputs for the cardinality
-application. The \lean{TraceBoundAdaptive}{8}{tree on inputs},
+The \lean{TraceBoundAdaptive}{8}{tree on inputs},
 \lean{TraceBoundAdaptive}{14}{transport of witnesses},
 \lean{TraceBoundAdaptive}{62}{conditional induction} and
 \lean{TraceBoundAdaptive}{176}{one-erasure theorem} use
 membership on a finite list of distinct active labels.
+Represent a set input by any list of its elements. Monotonicity
+for list inclusion in both directions makes order and repetitions
+irrelevant. The \lean{TraceBoundCover}{13}{cover lemma} transfers
+the tree to a list of possible outputs by agreement on the active
+labels alone. The \lean{TraceBoundCover}{30}{resulting bound}
+applies to any such list, even with repetitions. On paper, take
+one entry per distinct output and use membership as the answer.
 The conversion by complements, product proof, rank-four
 argument and \cref{ex:badroot} are ordinary mathematics.
 
