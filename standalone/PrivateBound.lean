@@ -31,7 +31,7 @@ theorem sixty {m t h M L E P N : Nat} (a : Profile m t h M L E P N) :
       m = 12 ∨ m = 13 ∨ m = 14 ∨ m = 15 := by omega
   rcases cases with rfl|rfl|rfl|rfl|rfl|rfl|rfl <;> omega
 
-/-- The inequalities alone admit 60. This is no existence claim for a table. -/
+/-- The inequalities alone allow 60. This is no existence claim for a table. -/
 theorem boundary : Profile 10 0 0 8 6 0 26 39 ∧ 2*10 + 1 + 39 = 60 := by
   constructor
   · constructor <;> decide
