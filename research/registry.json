@@ -594,6 +594,24 @@
       "reviews": [
         "reviews/cubes.md"
       ]
+    },
+    {
+      "id": "A017",
+      "title": "Publish from LaTeX and retain stable claim records",
+      "status": "completed",
+      "path": "research/approaches/A017.md",
+      "owner": "",
+      "next_step": "Keep the PDF as the reading copy and check future LaTeX and PDF pairs on public main.",
+      "depends_on": [
+        "A015",
+        "C011"
+      ],
+      "evidence": [
+        "results/tidy.md"
+      ],
+      "reviews": [
+        "reviews/tidy.md"
+      ]
     }
   ]
 }

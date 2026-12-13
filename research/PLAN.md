@@ -42,7 +42,7 @@ The [initial independent replay](../results/standalone.md) checked 24 declaratio
 
 For every current and future paper, publish real editable LaTeX, all local build dependencies and its matching compiled PDF in this public repository. Link the source and PDF directly in the README. Keep the established layout, credit prior authors, distinguish hypotheses from proved results and state the exact Lean coverage. Label unfinished work and its remaining gap. Verify a clean bounded build, inspect every page, review changes and check links and file contents on public main. The task stays open until the GitHub readback succeeds. No submissions outside the project.
 
-[A015](approaches/A015.md) covers the five papers current at step 1. Step 2 and later papers inherit this requirement.
+[A015](approaches/A015.md) covers the five papers current at step 1. Step 2 and later papers inherit this requirement. [A017](approaches/A017.md) makes LaTeX the single paper source. Publish the PDF as the reading copy. Retain short claim records at existing Markdown paths with the evidence, review and Lean links. Never regenerate a paper from those summaries.
 
 ## Finite ranges after C009
 

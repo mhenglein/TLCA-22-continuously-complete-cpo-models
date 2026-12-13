@@ -66,6 +66,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Retain editable LaTeX, PDF, bounded build and verified links for each later paper.
 
+- [A017: Publish from LaTeX and retain stable claim records](../research/approaches/A017.md) (completed)
+  - Owner: unassigned
+  - Next: Keep the PDF as the reading copy and check future LaTeX and PDF pairs on public main.
+
 ## Claims
 
 - [C001: Peng’s uniform closed equation excludes both theories](../research/claims/C001.md) (established)
