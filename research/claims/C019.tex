@@ -2,7 +2,6 @@
 \usepackage{tlca22}
 \newcommand{\proofrev}{bf8077863afbd99827973de6e4f56ec46dfa5be5}
 \newcommand{\im}{\operatorname{im}}
-\newcommand{\set}[1]{\{#1\}}
 \title{Counting monotone set assignments\\by incidences and adaptive queries}
 \author{TLCA 22 verification project}
 \date{13 December 2026}
@@ -78,8 +77,9 @@ A first failure at $j$ means $R_{j-1}$ and failure of $R_j$.
 The question whether \emph{all} finite first failures are of
 the form $2^k-1$ is equivalent to
 $|\im C|\ge2^k-1$ for every assignment~\cite[Theorem~4.2]{family}.
-For a matching upper bound, fix a $k$-set $A$ and use
-$C(S)=S\cup(V\setminus A)$. This finite question differs from
+For a matching upper bound fix a $k$-set $A$ and take
+$C(S)=S\cup(V\setminus A)=(S\cap A)\cup(V\setminus A)$.
+Here $S\cap A$ ranges over all proper subsets of $A$. This finite question differs from
 Honsell's problem~\cite{honsell} about closed equations when all
 continuous maps are represented. In \cref{sec:traces,sec:adaptive}
 we test two sufficient conditions for the general lower bound.
@@ -158,8 +158,9 @@ with $x\notin B$. At most four of these five are maximal.
 The triple $\{i,j,x\}$ forces $B_x\subseteq B\cup\{x\}$
 by \eqref{eq:cap}. These five values are distinct and cover $V$.
 Suppose all are maximal. Write $B_x=(B\setminus\{h_x\})\cup\{x\}$.
-For $x\ne y$ outside $B$, the output on $\{i,x,y\}$ cannot
-contain $B\cup\{x,y\}$. Thus all $h_x$ are a single $h\ne i$.
+If $h_x\ne h_y$, then $B_x\cup B_y=B\cup\{x,y\}$, of size
+$b+2=m-2$. But $C(\{i,x,y\})$ contains this union and has size
+at most $m-3$. Thus all $h_x$ are a single $h\ne i$.
 
 Put $H=B\setminus\{h\}$ and $W=V\setminus H$, of size five.
 For each proper $T\subset W$ containing an outside partner,
@@ -373,8 +374,8 @@ It is upward closed, holds on some singleton, and any singleton
 failing it retains its own label under $f$.
 
 We prove that these three conditions suffice for depth $r-1$
-on $1\le r<n$ labels, by a second induction on $r$. Take
-$j$ with $P(\{j\})$. At $r=1$ this is a witness.
+on $1\le r<n$ labels, by a second induction on $r$. Call an input good if it satisfies $P$. Take $j$ with
+$P(\{j\})$. At $r=1$ this is a witness.
 If some $b\ne j$ survives its singleton, query $b$.
 Fix its input bit to the answer and project away $b$.
 Monotonicity and contraction realize the prescribed answer.
