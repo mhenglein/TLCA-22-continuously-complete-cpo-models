@@ -1,6 +1,6 @@
 import Result
 import Example
-import EtaGraph
+import EtaExample
 
 #print axioms Independent.noBeta
 #print axioms Independent.noBetaEta
@@ -75,4 +75,24 @@ import EtaGraph
 #print axioms Independent.Eta.reflect
 #print axioms Independent.Eta.extensional
 #print axioms Independent.Eta.criterion
+#print axioms Independent.Eta.graphCont
+#print axioms Independent.Eta.interp
+#print axioms Independent.Eta.eta
+#print axioms Independent.Eta.ordered
+#print axioms Independent.Eta.selectorMeet
+#print axioms Independent.Eta.bounded
+#print axioms Independent.Eta.sound
+#print axioms Independent.Eta.constant
+#print axioms Independent.Eta.ab
+#print axioms Independent.Eta.ac
+#print axioms Independent.Eta.values
+#print axioms Independent.Eta.missing
+#print axioms Independent.Eta.twoValues
+#print axioms Independent.Eta.selectors
+#print axioms Independent.Eta.binary
+#print axioms Independent.Eta.collapse
+#print axioms Independent.Eta.both
+#print axioms Independent.Eta.strict
+#print axioms Independent.Eta.minimum
+#print axioms Independent.Eta.separation
 #print axioms Independent.Eta.peel

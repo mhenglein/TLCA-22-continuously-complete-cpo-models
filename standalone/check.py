@@ -12,7 +12,7 @@ HERE = Path(__file__).resolve().parent
 # Compile the restricted result before any full representation or compactness proofs.
 ORDER = """Order Core Clock Syntax Substitution Parallel Diamond Head Witness
 Weak Evaluate Context Web Cliques Graph Example
-EtaWeb EtaGraph Machine Cone Tests Separation Joins Maximum Model Result""".split()
+EtaWeb EtaGraph EtaModel EtaExample Machine Cone Tests Separation Joins Maximum Model Result""".split()
 BASE = {"propext", "Quot.sound"}
 CLASSICAL = BASE | {"Classical.choice"}
 GROUPS = [
@@ -20,7 +20,8 @@ GROUPS = [
         Model.code_mono Model.binary Model.bridge Kit.greatest Kit.floor Kit.leastBound
         Kit.sequenceInf Kit.stops Kit.separate Core.Clock.limit Interpretation.counter
         Tm.contextCollapse Tm.greatestSmallBelow Tm.collapseOfMeet Tm.collapseOfTests
-        Web.binary Web.collapse Web.both Web.minimum Web.separation"""),
+        Web.binary Web.collapse Web.both Web.minimum Web.separation
+        Eta.binary Eta.collapse Eta.both Eta.strict Eta.minimum Eta.separation"""),
     (BASE, """distinct distinctBeta Tm.infinite Tm.separation Tm.diamond
         Tm.reflects Tm.normalPair Tm.cancelHead Tm.keepsSyntax exclude
         Web.criterion Web.interp Web.ordered Web.orderedAbs Web.selectorMeet
@@ -28,7 +29,10 @@ GROUPS = [
         Web.forbidden Web.missing Web.automorphism Web.twoValues Web.duplicate
         Web.values Web.selectors Web.joint
         Eta.weakR Eta.weakCo Eta.joint Eta.graphApp Eta.appGraph
-        Eta.reflect Eta.extensional Eta.criterion"""),
+        Eta.reflect Eta.extensional Eta.criterion Eta.graphCont Eta.interp
+        Eta.eta Eta.ordered Eta.selectorMeet Eta.bounded Eta.sound
+        Eta.constant Eta.ab Eta.ac Eta.values Eta.missing
+        Eta.twoValues Eta.selectors"""),
     ({"propext"}, """Tm.T_closed Tm.baseScoped Core.rowLimit Interpretation.lower
         Interpretation.ofMeet Interpretation.greatestOfBridge"""),
     (set(), "singleton free underBinder etaFree Eta.peel"),
@@ -99,7 +103,7 @@ def verify(root):
 
     proof = root / "proof.ndjson"
     with proof.open("wb") as stream:
-        run(binaries / "leanexport", "Result", "Example", "EtaGraph", "--", *ROOTS, stdout=stream)
+        run(binaries / "leanexport", "Result", "Example", "EtaExample", "--", *ROOTS, stdout=stream)
     with proof.open("rb") as stream:
         print("Export SHA256", hashlib.file_digest(stream, "sha256").hexdigest(), flush=True)
     lean = read(binaries / "leanchecker", "--from-export", proof)
