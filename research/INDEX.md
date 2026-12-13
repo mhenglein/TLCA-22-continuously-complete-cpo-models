@@ -26,6 +26,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Preserve standalone replay and the separation of dependencies from attribution.
 
+- [A006: Collapse in finite contexts](../research/approaches/A006.md) (active)
+  - Owner: Codex TLCA-22
+  - Next: Check cancellation, arbitrary environments and both specializations.
+
 ## Claims
 
 - [C001: Peng’s uniform closed equation excludes both theories](../research/claims/C001.md) (established)

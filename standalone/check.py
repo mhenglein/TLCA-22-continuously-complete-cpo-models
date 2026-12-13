@@ -10,16 +10,16 @@ import tempfile
 
 HERE = Path(__file__).resolve().parent
 ORDER = """Order Machine Priority Infimum Cone Tests Joins Maximum Clock
-Syntax Substitution Parallel Diamond Head Witness Model Evaluate Result""".split()
+Syntax Substitution Parallel Diamond Head Witness Model Evaluate Context Result""".split()
 BASE = {"propext", "Quot.sound"}
 CLASSICAL = BASE | {"Classical.choice"}
 GROUPS = [
     (CLASSICAL, """noBeta noBetaEta noExtensional pointed Model.equation
         Model.code_mono Model.lower Kit.greatest Kit.floor Kit.stops
-        Kit.separate Kit.Clock.limit"""),
+        Kit.separate Kit.Clock.limit Model.counter Tm.contextCollapse Tm.greatestSmallBelow"""),
     (BASE, """distinct distinctBeta Tm.infinite Tm.separation Tm.diamond
-        Tm.reflects normalPair"""),
-    ({"propext"}, "Tm.T_closed"),
+        Tm.reflects Tm.normalPair Tm.cancelHead Tm.keepsSyntax"""),
+    ({"propext"}, "Tm.T_closed Tm.baseScoped"),
     (set(), "singleton free underBinder etaFree"),
 ]
 ROOTS = {"Independent." + name: axioms for axioms, names in GROUPS for name in names.split()}

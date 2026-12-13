@@ -23,4 +23,10 @@ import Result
 #print axioms Independent.free
 #print axioms Independent.underBinder
 #print axioms Independent.etaFree
-#print axioms Independent.normalPair
+#print axioms Independent.Tm.normalPair
+#print axioms Independent.Tm.cancelHead
+#print axioms Independent.Tm.baseScoped
+#print axioms Independent.Tm.keepsSyntax
+#print axioms Independent.Tm.contextCollapse
+#print axioms Independent.Tm.greatestSmallBelow
+#print axioms Independent.Model.counter

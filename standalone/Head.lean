@@ -1,7 +1,7 @@
 import Diamond
 
 /-! From the diamond to a common reduct, and from an infinite head path
-to two distinct conversion classes. -/
+to cancellation of any final argument. -/
 
 namespace Independent.Tm
 
@@ -195,17 +195,45 @@ theorem InfiniteWH.diverges (h : InfiniteWH t) : NoHeadLambda t := by
 
 def Normal (a) := ∀ ⦃t⦄, Red a t → t = a
 
-theorem suffix {a} (na : Normal a) (h : NoHeadLambda t) (k : Many (.app t a) v) :
-    ∃ u, v = .app u a := by
-  generalize e : app t a = w at k
-  induction k generalizing t with
-  | refl => exact ⟨_,e.symm⟩
+variable {a b : Tm}
+
+theorem stepConv {n} (p : Par n a b) : BetaEta a b := by
+  induction p with
+  | var => exact .refl _
+  | lam _ h => exact .lam h
+  | app _ _ h j => exact .app h j
+  | beta _ _ h j => exact .trans (.app (.lam h) j) (.beta (.red _ _))
+  | eta _ h => exact .trans (.eta (.red _)) h
+
+theorem manyConv (p : Many a b) : BetaEta a b := by
+  induction p with
+  | refl => exact .refl _
+  | step q _ ih =>
+    obtain ⟨_,r⟩ := q
+    exact .trans (stepConv r) ih
+
+/-- The last argument of a divergent prefix can reduce, but cannot disappear. -/
+theorem track (h : NoHeadLambda a) (e : Many (.app a b) v) :
+    ∃ r s, v = .app r s ∧ Many b s := by
+  generalize eq : app a b = w at e
+  induction e generalizing a b with
+  | refl => exact ⟨_,_,eq.symm,.refl _⟩
   | step r _ ih =>
     subst_vars
-    rcases r.atApp with ⟨x,y,rfl,i,j⟩ | ⟨b,_,_,rfl,_,_⟩
-    · cases na j
-      exact ih (i.noHead h) rfl
-    · exact (h ⟨b,.refl _⟩).elim
+    rcases r.atApp with ⟨x,y,rfl,i,j⟩ | ⟨c,_,_,rfl,_,_⟩
+    · obtain ⟨l,s,u,t⟩ := ih (i.noHead h) (b := y) rfl
+      exact ⟨l,s,u,.step j t⟩
+    · exact (h ⟨c,.refl _⟩).elim
+
+/-- A prefix that cannot expose a lambda can be cancelled from βη conversion. -/
+theorem cancelHead (h : NoHeadLambda a) :
+    BetaEta (.app a u) (.app a v) ↔ BetaEta u v := by
+  refine ⟨fun e => ?_,fun p => .app (.refl _) p⟩
+  obtain ⟨w,i,j⟩ := common e
+  obtain ⟨_,_,rfl,r⟩ := track h i
+  obtain ⟨_,_,k,s⟩ := track h j
+  cases k
+  exact .trans (manyConv r) (.symm (manyConv s))
 
 theorem normK : Normal K := by
   intro t k
@@ -223,13 +251,18 @@ theorem normI : Normal I := by
     rfl
   · contradiction
 
-theorem separation (h : InfiniteWH t) : ¬ BetaEta (.app t K) (.app t I) := by
-  intro k
-  obtain ⟨_,i,j⟩ := common k
-  obtain ⟨_,a⟩ := suffix normK h.diverges i
-  obtain ⟨_,b⟩ := suffix normI h.diverges j
-  have e := (app.inj (a.symm.trans b)).2
-  cases e
+theorem normalPair : ¬ BetaEta K I := by
+  have fixed {a b} (n : Normal a) (k : Many a b) : b = a := by
+    induction k with
+    | refl => rfl
+    | step p _ ih => cases n p; exact ih n
+  intro e
+  obtain ⟨_,h,k⟩ := common e
+  have eq := (fixed normK h).symm.trans (fixed normI k)
+  cases eq
+
+theorem separation (h : InfiniteWH t) : ¬ BetaEta (.app t K) (.app t I) :=
+  fun e => normalPair ((cancelHead h.diverges).mp e)
 
 theorem BetaConv.weaken (h : BetaConv s t) : BetaEta s t := by
   induction h with

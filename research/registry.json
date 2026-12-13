@@ -150,6 +150,19 @@
       "reviews": [
         "reviews/standalone.md"
       ]
+    },
+    {
+      "id": "A006",
+      "title": "Collapse in finite contexts",
+      "status": "active",
+      "path": "research/approaches/A006.md",
+      "owner": "Codex TLCA-22",
+      "next_step": "Check cancellation, arbitrary environments and both specializations.",
+      "depends_on": [
+        "A005"
+      ],
+      "evidence": [],
+      "reviews": []
     }
   ]
 }

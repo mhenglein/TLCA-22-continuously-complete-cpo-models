@@ -1,5 +1,4 @@
-import Evaluate
-import Head
+import Context
 
 /-! Honsell's two questions, specialization to extensional models,
 and checks of the interpretation and conversion conventions. -/
@@ -15,7 +14,13 @@ def Exact (R : Tm → Tm → Prop) :=
 def Extensional (D : Type u) [Pos D] [Action D] :=
   ∀ x y : D, (∀ z, x ⬝ z = y ⬝ z) → x = y
 
-theorem distinct : ¬ BetaEta (.app T K) (.app T I) := separation infinite
+theorem Model.equation [Complete D] (ρ : Nat → D) :
+    m.val (.app T K) ρ = m.val (.app T I) ρ := by
+  have h := (contextCollapse m ρ 0).2.1
+  exact (h _ K_closed).2.trans (h _ I_closed).2.symm
+
+theorem distinct : ¬ BetaEta (.app T K) (.app T I) :=
+  fun h => normalPair ((keepsSyntax 0).mp h)
 
 theorem distinctBeta : ¬ BetaConv (.app T K) (.app T I) :=
   fun h => distinct h.weaken
@@ -67,16 +72,6 @@ theorem underBinder : BetaConv (.lam (.app I (.var 0))) I :=
 
 theorem etaFree : BetaEta (.lam (.app (.var 1) (.var 0))) (.var 0) :=
   .eta (.red (.var 0))
-
-theorem normalPair : ¬ BetaEta K I := by
-  have fixed {a b} (n : Normal a) (k : Many a b) : b = a := by
-    induction k with
-    | refl => rfl
-    | step p _ ih => cases n p; exact ih n
-  intro e
-  obtain ⟨_,h,k⟩ := common e
-  have eq := (fixed normK h).symm.trans (fixed normI k)
-  cases eq
 
 end Controls
 end Independent

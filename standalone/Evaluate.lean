@@ -102,14 +102,12 @@ noncomputable def clock : (m.kit ρ).Clock where
   loop := m.val J ρ ⬝ m.val J ρ
   step := m.step ρ
 
-theorem equation [Complete D] :
-    m.val (.app T K) ρ = m.val (.app T I) ρ := by
+theorem counter [Complete D] : (m.kit ρ).Small (m.val T ρ) := by
   obtain ⟨a,ha,top⟩ := (m.kit ρ).greatest
-  have low {t} (h : Closed t) := m.lower ρ t 0 h ha ρ (fun i k => (Nat.not_lt_zero _ k).elim)
   have e : m.val T ρ = a := by
-    refine Pos.anti ?_ (low T_closed)
+    refine Pos.anti ?_ (m.lower ρ T 0 T_closed ha ρ (fun _ k => (Nat.not_lt_zero _ k).elim))
     simp only [T,m.app]
     exact (m.clock ρ).limit ha top
-  rw [m.app,m.app,e,ha.fix (low K_closed),ha.fix (low I_closed)]
+  exact e.symm ▸ ha
 
 end Independent.Model
