@@ -42,13 +42,13 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Keep the non-extensional scope explicit.
 
-- [A010: Extensional points by saturating finite rules](../research/approaches/A010.md) (active)
-  - Owner: Codex TLCA-22
-  - Next: Try both inverse laws on every point and every continuous relation-preserving map.
+- [A010: Extensional points by saturating finite rules](../research/approaches/A010.md) (completed)
+  - Owner: unassigned
+  - Next: Use the paired version in C008 for the symmetry test.
 
-- [A011: An automorphism exchanging two relations](../research/approaches/A011.md) (active)
-  - Owner: Codex TLCA-22
-  - Next: Recheck both inverses and show the recursive swap acts on points but breaks one relation.
+- [A011: An automorphism exchanging two relations](../research/approaches/A011.md) (completed)
+  - Owner: unassigned
+  - Next: Keep the same-range and closed-input comparison in the audit.
 
 ## Claims
 
@@ -78,7 +78,11 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C007: A λ-model with every binary test and a missing three-valued map](../research/claims/C007.md) (established)
   - Owner: unassigned
-  - Next: Determine separately whether an extensional model can exhibit this separation.
+  - Next: C008 supplies the extensional example. Retain the simpler counterexample here.
+
+- [C008: An extensional λ-model with a missing continuous symmetry](../research/claims/C008.md) (established)
+  - Owner: unassigned
+  - Next: Test separately whether such a three-valued failure can occur without any nonidentity order and application automorphism.
 
 ## Experiments
 

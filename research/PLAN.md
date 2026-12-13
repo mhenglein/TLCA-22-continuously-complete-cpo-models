@@ -17,7 +17,7 @@ The [original question](problem.md) specifies the quantifiers. Check prior work 
 
 [A005](approaches/A005.md) gives the route, failure criteria and independence boundary.
 
-The [initial independent replay](../results/standalone.md) checked 24 declarations. The [context check](../results/context.md) covers 40 and the [example check](../results/cliques.md) covers 63.
+The [initial independent replay](../results/standalone.md) checked 24 declarations. The [context check](../results/context.md) covers 40, the [first example](../results/cliques.md) covers 63 and the [extensional example](../results/eta.md) covers 105.
 
 ## Strengthen, simplify and separate the assumptions
 
@@ -29,3 +29,7 @@ The [initial independent replay](../results/standalone.md) checked 24 declaratio
 ## Test the weaker hypotheses on a nontrivial model
 
 [A009](approaches/A009.md) separates coherence of a point from a relation preserved by application. Check the exact criterion on all self-maps, then verify arbitrary environments and apply C006. Test an order automorphism and determine the smallest possible range of a missing map in this model. [C007](claims/C007.md) answers both tests. The [review](../reviews/cliques.md) checks the interpretation and the proof separately.
+
+## Require extensionality on the entire carrier
+
+[A010](approaches/A010.md) gives an inverse on all saturated points. [A011](approaches/A011.md) makes the construction symmetric under an exchange of two relations. Recheck C006, uniqueness, βη soundness and the minimum range. Test representability against an order and application automorphism, including every closed denotation. [C008](claims/C008.md) proves the separation and the comparison with a represented map having the same range. See the [independent readings](../reviews/eta.md) and [fresh replay](../results/eta.md).

@@ -1,4 +1,4 @@
-"""Render the main paper or C007. Requires ReportLab and the DejaVu TTF family."""
+"""Render the main paper, C007 or C008. Requires ReportLab and the DejaVu TTF family."""
 import argparse
 import re
 from pathlib import Path
@@ -29,6 +29,8 @@ PAPERS = {
                     "1038fd6b8954b49bea2ee06ab0ed46c66622b3ec", ("C005", "C006", "C003", "C004"), 7),
     "C007": Paper("A λ-model with every binary test",
                   "30318f987ac4f10c5623c4f817dc61a7d9bd6ac6", ("C007",), 3),
+    "C008": Paper("An extensional λ-model with a missing continuous symmetry",
+                  "0c6d5c12847dc8023d4f69dfdfed39eb26890ef1", ("C008",), 4),
 }
 W, H = A4
 X = 44

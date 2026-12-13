@@ -307,7 +307,7 @@
       "status": "established",
       "path": "research/claims/C007.md",
       "owner": "",
-      "next_step": "Determine separately whether an extensional model can exhibit this separation.",
+      "next_step": "C008 supplies the extensional example. Retain the simpler counterexample here.",
       "depends_on": [
         "A009",
         "C006"
@@ -330,29 +330,71 @@
     {
       "id": "A010",
       "title": "Extensional points by saturating finite rules",
-      "status": "active",
+      "status": "completed",
       "path": "research/approaches/A010.md",
-      "owner": "Codex TLCA-22",
-      "next_step": "Try both inverse laws on every point and every continuous relation-preserving map.",
+      "owner": "",
+      "next_step": "Use the paired version in C008 for the symmetry test.",
       "depends_on": [
         "C006",
         "C007"
       ],
-      "evidence": [],
-      "reviews": []
+      "evidence": [
+        "standalone/EtaWeb.lean",
+        "standalone/EtaGraph.lean",
+        "standalone/EtaModel.lean",
+        "standalone/EtaExample.lean",
+        "sources/eta.md",
+        "results/eta.md"
+      ],
+      "reviews": [
+        "reviews/eta.md"
+      ]
     },
     {
       "id": "A011",
       "title": "An automorphism exchanging two relations",
-      "status": "active",
+      "status": "completed",
       "path": "research/approaches/A011.md",
-      "owner": "Codex TLCA-22",
-      "next_step": "Recheck both inverses and show the recursive swap acts on points but breaks one relation.",
+      "owner": "",
+      "next_step": "Keep the same-range and closed-input comparison in the audit.",
       "depends_on": [
         "A010"
       ],
-      "evidence": [],
-      "reviews": []
+      "evidence": [
+        "standalone/EtaSwap.lean",
+        "results/eta.md"
+      ],
+      "reviews": [
+        "reviews/eta.md"
+      ]
+    },
+    {
+      "id": "C008",
+      "title": "An extensional λ-model with a missing continuous symmetry",
+      "status": "established",
+      "path": "research/claims/C008.md",
+      "owner": "",
+      "next_step": "Test separately whether such a three-valued failure can occur without any nonidentity order and application automorphism.",
+      "depends_on": [
+        "A010",
+        "A011",
+        "C006"
+      ],
+      "evidence": [
+        "standalone/EtaWeb.lean",
+        "standalone/EtaGraph.lean",
+        "standalone/EtaModel.lean",
+        "standalone/EtaExample.lean",
+        "standalone/EtaSwap.lean",
+        "standalone/Audit.lean",
+        "standalone/check.py",
+        "research/claims/C008.pdf",
+        "results/eta.md",
+        "results/eta.txt"
+      ],
+      "reviews": [
+        "reviews/eta.md"
+      ]
     }
   ]
 }

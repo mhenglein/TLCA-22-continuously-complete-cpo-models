@@ -8,9 +8,15 @@
 
 No open mathematical obligation for this scope. The weaker result below has explicit extra hypotheses. We draw no conclusion about general chain-only variants, arbitrary applicative structures without λ-model laws or the separate omega-rule theorem.
 
+## Extensional separation
+
+13 December 2026. [C008](research/claims/C008.md) gives a nontrivial extensional instance of C006 without full representation. Both inverse laws hold on the continuous maps preserving two named relations. Every bounded-range continuous map is represented and the smallest missing range has three values. An involution preserves order and application, fixes every closed value and still has no representative. Two continuous maps with the same range and the same action on all closed inputs can therefore differ in representability. The [βη soundness proof](standalone/EtaModel.lean#L152) and the C006 equation give strict inclusion of λβη in this model's closed theory.
+
+[Paper](research/claims/C008.pdf) · [Review](reviews/eta.md) · [Verification](results/eta.md) · [Issue 21](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/issues/21) · [Issue 23](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/issues/23). The [final proof revision](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/tree/0c6d5c12847dc8023d4f69dfdfed39eb26890ef1/standalone) passed 105 exact axiom checks and both kernel replays. No continuing file ownership.
+
 ## A nontrivial model without full representation
 
-13 December 2026. [C007](research/claims/C007.md) satisfies the meet, ordered normalization, increasing sequence and binary hypotheses of C006 in every environment. Its points form a pointed dcpo. A self-map has a representative exactly when it is Scott-continuous and preserves the extra relation. Every continuous map with at most two outputs passes. A map with exactly three fails. The carrier has distinct points with identical rows. Whether an extensional example exists is a separate question.
+13 December 2026. [C007](research/claims/C007.md) satisfies the meet, ordered normalization, increasing sequence and binary hypotheses of C006 in every environment. Its points form a pointed dcpo. A self-map has a representative exactly when it is Scott-continuous and preserves the extra relation. Every continuous map with at most two outputs passes. A map with exactly three fails. The carrier has distinct points with identical rows. The extensional model above uses different points and an additional relation.
 
 [Paper](research/claims/C007.pdf) · [Review](reviews/cliques.md) · [Clean replay](results/cliques.md) · [Issue 17](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/issues/17). The [proof revision](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/tree/30318f987ac4f10c5623c4f817dc61a7d9bd6ac6/standalone) passed 63 exact axiom checks and both kernel replays. No continuing file ownership.
 

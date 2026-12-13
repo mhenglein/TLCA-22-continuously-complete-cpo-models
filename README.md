@@ -16,6 +16,14 @@ For any finite context, apply T to its variables in order to make B. **Every B M
 
 ## How much representation is enough?
 
+**The weaker assumptions work even in an extensional model.** Each point is determined by its action on all inputs. Every continuous map with a common upper bound for its outputs is represented. This covers every two-valued continuous map. Three outputs are enough for failure.
+
+In this model two continuous maps have the same three outputs and agree on every closed term value. Only one has a representative. They disagree on b, a point that no closed term names. A reversible swap J fixes every closed term value and preserves application, yet J has no representative either. The closed theory strictly contains λβη.
+
+[Four-page proof](research/claims/C008.pdf) · [Text](research/claims/C008.md) · [Inverse laws](standalone/EtaGraph.lean#L128) · [Extensional model](standalone/EtaExample.lean#L144) · [Comparison](standalone/EtaSwap.lean#L246) · [Review](reviews/eta.md) · [Sources](sources/eta.md)
+
+### A simpler non-extensional example
+
 There is a nontrivial model with **every continuous two-valued map** and a **missing three-valued map**. Points are sets of tokens. If A occurs, return {A}. If B occurs, return {C}. Otherwise return the empty point. A and B cannot occur together. Every represented map preserves a relation linking {A} to {B}. These two outputs break that link.
 
 The model has a least point, all nonempty directed suprema, meets and ordered abstraction. It represents every Scott-continuous self-map with an upper bound on its range. Even a reversible swap can fail to be represented. The model is non-extensional. This proves the assumptions used on page 3 can hold without full representation.
@@ -30,7 +38,7 @@ With Python 3.11+ and Lean 4.36.0, the [standalone directory](standalone) is suf
 python3 standalone/check.py
 ```
 
-The checker builds from Lean’s standard library, checks 63 exact axiom sets and replays one export in Lean and Nanoda. [Clean transcript](results/cliques.txt) · [Model verification](results/cliques.md) · [Context proof](results/context.md) · [Earlier check](results/standalone.md)
+The checker builds from Lean’s standard library, checks 105 exact axiom sets and replays one export in Lean and Nanoda. [Clean transcript](results/eta.txt) · [Extensional model verification](results/eta.md) · [Earlier example](results/cliques.md) · [Context proof](results/context.md) · [Earlier check](results/standalone.md)
 
 ## Scope and attribution
 
