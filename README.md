@@ -8,17 +8,17 @@
 
 **What the independent proof adds.** One prefix sends every term in a fixed finite context to the same value and still distinguishes all βη classes syntactically. In particular T K and T I always agree, though they differ even modulo βη. The [standalone proof](standalone) uses Lean’s standard library. It derives bottom, allows nonunique representatives and assumes no extensionality. See the [exact conventions](research/problem.md), [independent AI reviews](reviews/context.md) and [earlier proof paths](formal/README.md).
 
-**Finite ranges.** A model first fails at size m if it represents every continuous self-map with fewer than m values and misses one with m values. For the [Scott domains and combinators specified here](research/claims/C017.md), assuming representation through two, the only first failures through 59 are **3, 7, 15 and 31**. Lean rules out [8–14](standalone/SpectrumGap.lean#L34), [16–30](standalone/SpectrumThirty.lean#L113) and [32–56](standalone/EndpointBound.lean#L76). The [new paper](research/claims/C020.pdf) excludes 57–59 by choosing local covers. Lean checks the [general free-set step](standalone/PrivateFree.lean#L83) and [last calculation](standalone/PrivateBound.lean#L21). The [examples](standalone/Uniform.lean#L46) attain every size 2^n − 1 for n ≥ 2, with all bounded maps represented and agreement on closed inputs.
+**Finite ranges.** Suppose every continuous self-map with at most two values is represented. Under the [Scott domain and combinator assumptions of C017](research/claims/C017.md), the only possible first missing sizes through 60 are **3, 7, 15 and 31**. Lean excludes [8–14](standalone/SpectrumGap.lean#L34), [16–30](standalone/SpectrumThirty.lean#L113) and [32–56](standalone/EndpointBound.lean#L76). [C020](research/claims/C020.pdf) excludes 57–59 on paper. The [new paper](research/claims/C021.pdf) excludes 60 by counting how pair outputs intersect. Lean checks [two varying classes](standalone/SharedOutputs.lean#L51) and [two final implications](standalone/SharedOutputs.lean#L91). The [examples](standalone/Uniform.lean#L46) attain every size 2^n − 1 for n ≥ 2, with all bounded maps represented and agreement on closed inputs.
 
 **Finite characterization.** [A first failure is exactly a finite minimum](research/claims/C018.pdf). Lean checks [extraction and realization](standalone/FamilyResult.lean#L66). For each proposed size this gives a finite test. The paper proves that the whole list is exhaustive exactly when every monotone assignment of proper supersets or equal sets on inputs of size below k takes at least 2^k − 1 values.
 
-**Open question.** Can any other first size occur? [60–62 is the first unresolved interval](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/issues/57). A first failure there requires a [table with 8–15 labels](standalone/EndpointBound.lean#L59). For 60, [9–12 labels remain after projection and minimization](research/claims/C020.pdf#page=5). At any first failing rank k, [Theorem 5.1](research/claims/C020.pdf#page=5) bounds the fewest labels m by **2(2m + 7)² < (2^(k−1) + m + 7)²**. Lean checks the [local count](standalone/LocalRank.lean#L91) used in this paper proof.
+**Open question.** Can any other first size occur? [61 and 62 are the first open sizes](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/issues/57). The [weight table](research/claims/C021.pdf#page=5) and [nine-label proof](research/claims/C021.pdf#page=6) leave 10–12 labels for 61 and 9–14 for 62 after projection and minimization. At any first failing rank k, [Theorem 5.1](research/claims/C020.pdf#page=5) bounds the fewest labels m by **2(2m + 7)² < (2^(k−1) + m + 7)²**. Lean checks the [local count](standalone/LocalRank.lean#L91) used in this paper proof.
 
 **Rigidity.** Every surjective application endomorphism of these examples is the identity. Yet [every nontrivial combinatory algebra contains disjoint proper copies](research/claims/C015.pdf) if only application must be preserved.
 
 ## Papers
 
-[Download all LaTeX sources](research/claims/TLCA22-sources.zip) · [Build instructions](research/claims/BUILD.md) · [Current checks](results/local-rank.md) · [Endpoint checks](results/endpoints.md) · [Earlier count](results/layers.md) · [Complementary pairs](results/tournament.md) · [Ten-paper edition](results/journal.md)
+[Download all LaTeX sources](research/claims/TLCA22-sources.zip) · [Build instructions](research/claims/BUILD.md) · [Current checks](results/complement.md) · [Label bound](results/local-rank.md) · [Endpoint checks](results/endpoints.md) · [Earlier count](results/layers.md) · [Complementary pairs](results/tournament.md) · [Ten-paper edition](results/journal.md)
 
 | Result | Reading copy | Source | Proof guide |
 | --- | --- | --- | --- |
@@ -37,10 +37,11 @@
 | A finite characterization of first failures | [PDF](research/claims/C018.pdf) | [LaTeX](research/claims/C018.tex) | [C018](research/claims/C018.md) |
 | Pair counts through 58 and adaptive queries | [PDF](research/claims/C019.pdf) | [LaTeX](research/claims/C019.tex) | [C019](research/claims/C019.md) |
 | Free sets and local covers through 59 | [PDF](research/claims/C020.pdf) | [LaTeX](research/claims/C020.tex) | [C020](research/claims/C020.md) |
+| Counting shared outputs through 60 | [PDF](research/claims/C021.pdf) | [LaTeX](research/claims/C021.tex) | [C021](research/claims/C021.md) |
 
 ## Reproduce
 
-Use Python 3.11 or later. With Lean 4.36.0, the first command builds in a fresh directory, checks 815 exact axiom sets and replays the proofs in Lean and Nanoda. The second command rebuilds the papers and ZIP with Tectonic 0.17.0.
+Use Python 3.11 or later. With Lean 4.36.0, the first command builds in a fresh directory, checks 823 exact axiom sets and replays the proofs in Lean and Nanoda. The second command rebuilds the papers and ZIP with Tectonic 0.17.0.
 
 ```sh
 python3 standalone/check.py
@@ -49,8 +50,8 @@ python3 research/render_paper.py
 
 The [trace controls](results/22-private/README.md) and [earlier integer counts](results/tables.md) run separately with the Python standard library.
 
-[Proof transcript](results/local-rank.txt) · [Checks and limits](results/local-rank.md) · [Earlier replay](results/22-private/README.md) · [Finite characterization](results/families.md) · [Previous spectrum checks](results/spectrum.md) · [Style](research/claims/tlca22.sty) · [Earlier edition](results/tidy.md) · [Uniform construction](results/uniform.md)
+[Proof transcript](results/complement.txt) · [Checks and limits](results/complement.md) · [Earlier label count](results/local-rank.md) · [Earlier replay](results/22-private/README.md) · [Finite characterization](results/families.md) · [Previous spectrum checks](results/spectrum.md) · [Style](research/claims/tlca22.sty) · [Earlier edition](results/tidy.md) · [Uniform construction](results/uniform.md)
 
-The project used AI for research, writing and independent internal readings. See the [label bound review](reviews/local-rank.md), [free-set reviews](reviews/private.md), [counting and trace reviews](reviews/tables.md), [finite characterization review](reviews/families.md), [endpoint review](reviews/endpoints.md), [earlier proof review](reviews/layers.md), [complementary pairs review](reviews/tournament.md), [spectrum reviews](reviews/spectrum.md) and [manuscript comparisons](reviews/journal.md). They are internal checks.
+The project used AI for research, writing and independent internal readings. See the [shared output review](reviews/complement.md), [label bound review](reviews/local-rank.md), [free-set reviews](reviews/private.md), [counting and trace reviews](reviews/tables.md), [finite characterization review](reviews/families.md), [endpoint review](reviews/endpoints.md), [earlier proof review](reviews/layers.md), [complementary pairs review](reviews/tournament.md), [spectrum reviews](reviews/spectrum.md) and [manuscript comparisons](reviews/journal.md). They are internal checks.
 
 [Current state](STATE.md) · [Plan](research/PLAN.md) · [Claims and evidence](research/INDEX.md) · [Earlier order proof](research/claims/C002.md) · [Contributing](CONTRIBUTING.md)

@@ -52,6 +52,48 @@ def numbers():
             assert 5 * unit <= gap + m - 2
 
 
+def nine_case():
+    # Recheck the numerical reductions and the disjoint-block argument of §5.
+    a, f, b, h = weights(9)
+    gap = 7 * (42 - 9 * b)
+    assert gap == F(9, 2)
+    assert 14 * (a - b) > gap and 7 * (f - b) > gap
+    assert 14 * (h - b) > gap
+    assert 7 * (h - b) + 7 * 7 * (F(1, 3) - F(1, 4)) > gap
+    assert F(7, 4) * 3 > gap
+    possibilities = []
+    for loss, extra, unused, other in product(range(3), repeat=4):
+        cost = loss + extra + unused
+        if cost > 2 or other and loss != 2:
+            continue
+        q, rem = divmod(54 + cost + other, 4)
+        if rem:
+            continue
+        assert q == 14 and cost + other == 2
+        for full in range(q - loss - unused - other, q + 1):
+            if 2 * (full - 2) <= 20 + extra:
+                possibilities.append((full, extra))
+    assert set(possibilities) == {(12, 0)}
+
+    # Fix B and the two omitted labels. Enumerate all possible fourth
+    # blocks with the intersection requirement, including B itself.
+    v = frozenset(range(9))
+    fixed = v & frozenset(range(4))
+    omitted = {4, 5}
+    outside = [v - fixed - {x} for x in omitted]
+    cross = [(i, x) for i in fixed for x in omitted]
+    max_pairs = 0
+    for s in subsets(v, 2, 4):
+        pairs = sum({i, x} <= s for i, x in cross)
+        if len(s) < 4:
+            max_pairs = max(max_pairs, pairs)
+        elif all(len(s & t) != 1 for t in [fixed, *outside]):
+            assert pairs == 0
+    assert 2 * max_pairs < len(cross)
+    print("nine labels: full and extra", sorted(set(possibilities)),
+          "cross pairs", len(cross), "at most per nonfull block", max_pairs)
+
+
 def subsets(v, lo=0, hi=5):
     for n in range(lo, hi + 1):
         for xs in combinations(sorted(v), n):
@@ -104,7 +146,11 @@ def largest_test():
                 assert all(t <= d & u and len(d & u) <= len(t) + 1 for t, d in ext.items())
                 assert set(ext.values()).isdisjoint(base)
                 assert len(set(ext.values())) >= 4
-                assert len({d for t, d in ext.items() if len(t) <= 1}) >= 3
+                first = {d for t, d in ext.items() if len(t) <= 1}
+                assert len(first) >= 3
+                root = ext[frozenset()]
+                for p, q in combinations(first - {root}, 2):
+                    assert any(len(t) == 2 and d not in {root, p, q} for t, d in ext.items())
                 checks += 1
     assert checks
     print("largest ordered pair and omitted-label choices", checks)
@@ -160,6 +206,7 @@ def classes_test():
 
 if __name__ == "__main__":
     numbers()
+    nine_case()
     largest_test()
     classes_test()
     _, _, free = check("identity", 8, lambda s: s)

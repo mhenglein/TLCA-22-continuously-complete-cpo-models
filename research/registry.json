@@ -479,7 +479,7 @@
       "status": "established",
       "path": "research/claims/C010.md",
       "owner": "",
-      "next_step": "C017 classifies first failures through 56 in Lean. C020 excludes 57 through 59 on paper. Test 60–62 under the C011 assumptions. See C015 for proper embeddings.",
+      "next_step": "C017 classifies first failures through 56 in Lean. C020 and C021 exclude 57 through 60 on paper. Test 61–62 under the C011 assumptions. See C015 for proper embeddings.",
       "depends_on": [
         "A013",
         "C009"
@@ -567,7 +567,7 @@
       "status": "established",
       "path": "research/claims/C011.md",
       "owner": "",
-      "next_step": "C017 classifies first failures through 56 in Lean. C020 excludes 57 through 59 on paper. Test 60–62 under the C011 assumptions. See C015 for proper embeddings.",
+      "next_step": "C017 classifies first failures through 56 in Lean. C020 and C021 exclude 57 through 60 on paper. Test 61–62 under the C011 assumptions. See C015 for proper embeddings.",
       "depends_on": [
         "A014",
         "C009",
@@ -664,7 +664,7 @@
       "status": "established",
       "path": "research/claims/C012.md",
       "owner": "",
-      "next_step": "C017 classifies first failures through 56 in Lean. C020 excludes 57 through 59 on paper. Test 60–62 under the C011 assumptions. See C015 for proper embeddings.",
+      "next_step": "C017 classifies first failures through 56 in Lean. C020 and C021 exclude 57 through 60 on paper. Test 61–62 under the C011 assumptions. See C015 for proper embeddings.",
       "depends_on": [
         "A016",
         "C010",
@@ -758,7 +758,7 @@
       "status": "established",
       "path": "research/claims/C013.md",
       "owner": "",
-      "next_step": "C017 classifies first failures through 56 in Lean. C020 excludes 57 through 59 on paper. Test 60–62 under the C011 assumptions. See C015 for proper embeddings.",
+      "next_step": "C017 classifies first failures through 56 in Lean. C020 and C021 exclude 57 through 60 on paper. Test 61–62 under the C011 assumptions. See C015 for proper embeddings.",
       "depends_on": [
         "A018",
         "C011",
@@ -934,7 +934,7 @@
       "status": "established",
       "path": "research/claims/C016.md",
       "owner": "",
-      "next_step": "Try the general count with more than one extra label. C020 leaves 60–62 as the first unclassified interval.",
+      "next_step": "Try the general count with more than one extra label. C021 leaves 61–62 as the first unclassified interval.",
       "depends_on": [
         "A021",
         "C014"
@@ -960,7 +960,7 @@
       "status": "completed",
       "path": "research/approaches/A022.md",
       "owner": "",
-      "next_step": "Use the necessary conditions on pair supports to test 60–62. A numerical tuple alone cannot establish realization.",
+      "next_step": "Use the necessary conditions on pair supports to test 61–62. A numerical tuple alone cannot establish realization.",
       "depends_on": [
         "A019",
         "C014",
@@ -985,7 +985,7 @@
       "status": "established",
       "path": "research/claims/C017.md",
       "owner": "",
-      "next_step": "Use the finite characterization of C018 to test the remaining first sizes, starting with 60–62.",
+      "next_step": "Use the finite characterization of C018 to test the remaining first sizes, starting with 61–62.",
       "depends_on": [
         "A022",
         "C014",
@@ -1028,7 +1028,7 @@
       "status": "completed",
       "path": "research/approaches/A023.md",
       "owner": "",
-      "next_step": "Test whether a compatible family of supports can give 60–62. Use C018 for minima and C020 for the local cover count.",
+      "next_step": "Test whether a compatible family of supports can give 61–62. Use C018 for minima and C020 for the local cover count.",
       "depends_on": [
         "A022",
         "C017"
@@ -1146,7 +1146,7 @@
       "status": "established",
       "path": "research/claims/C019.md",
       "owner": "",
-      "next_step": "Resolve the general uniform inequality. The first numerical gap is 60–62 on paper. Lean proves the representation bound through 56.",
+      "next_step": "Resolve the general uniform inequality. The first numerical gap is 61–62 on paper. Lean proves the representation bound through 56.",
       "depends_on": [
         "A025",
         "C013",
@@ -1215,7 +1215,7 @@
       "status": "completed",
       "path": "research/approaches/A027.md",
       "owner": "",
-      "next_step": "Couple the choices of incident covers at both endpoints within the new label window.",
+      "next_step": "Use the two local restrictions of C021 at a first failing rank within the label bound.",
       "depends_on": [
         "A019",
         "A026",
@@ -1242,7 +1242,7 @@
       "status": "established",
       "path": "research/claims/C020.md",
       "owner": "",
-      "next_step": "Prove the uniform assignment bound at all ranks. At rank six test 60–62, starting with 9–12 labels for 60 after minimization.",
+      "next_step": "Prove the uniform assignment bound at all ranks. At rank six test 61–62, starting with 10–12 labels for 61 after minimization.",
       "depends_on": [
         "A026",
         "C013",
@@ -1273,6 +1273,64 @@
       "reviews": [
         "reviews/private.md",
         "reviews/local-rank.md"
+      ]
+    },
+    {
+      "id": "A028",
+      "title": "Sharing values between labels",
+      "status": "active",
+      "path": "research/approaches/A028.md",
+      "owner": "Codex TLCA-22",
+      "next_step": "Bound the intersection losses when a member of a block is not an endpoint.",
+      "depends_on": [
+        "A019",
+        "A027",
+        "C016",
+        "C017",
+        "C020"
+      ],
+      "evidence": [
+        "research/claims/C021.tex",
+        "research/claims/C021.pdf",
+        "standalone/SharedOutputs.lean",
+        "results/complement_control.py",
+        "results/complement_control.txt",
+        "results/complement.md",
+        "results/complement.txt",
+        "sources/tables.md"
+      ],
+      "reviews": [
+        "reviews/complement.md"
+      ]
+    },
+    {
+      "id": "C021",
+      "title": "Counting shared outputs of monotone set assignments",
+      "status": "supported",
+      "path": "research/claims/C021.md",
+      "owner": "Codex TLCA-22",
+      "next_step": "Use the complement and varying-class lemmas at general rank. Test 61 with 10–12 labels and 62 with 9–14 after minimization.",
+      "depends_on": [
+        "A028",
+        "C013",
+        "C014",
+        "C016",
+        "C017",
+        "C018",
+        "C020"
+      ],
+      "evidence": [
+        "research/claims/C021.tex",
+        "research/claims/C021.pdf",
+        "standalone/SharedOutputs.lean",
+        "results/complement_control.py",
+        "results/complement_control.txt",
+        "results/complement.md",
+        "results/complement.txt",
+        "sources/tables.md"
+      ],
+      "reviews": [
+        "reviews/complement.md"
       ]
     }
   ]

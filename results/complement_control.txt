@@ -7,6 +7,7 @@ m, minimum type, lower bound, scaled allowance at 60, excess A F H
 13 H 62 -69/4 329/120 4019/2520 -9/20
 14 H 62 -360/11 153/55 427/330 -15/22
 15 H 64 -105/2 464/165 697/660 -77/90
+nine labels: full and extra [(12, 0)] cross pairs 8 at most per nonfull block 2
 cycles labels 8 inputs 219 inclusions 792 outputs 99 free five-sets 0
 largest ordered pair and omitted-label choices 18
 tournament labels 12 inputs 1586 inclusions 6744 outputs 364 free five-sets 0
