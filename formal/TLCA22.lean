@@ -1,4 +1,5 @@
 import Scott
+import Direct
 
 /-! Scope checks for Xuyang Peng's proof. No bottom or choice of a section in Exact. -/
 namespace TLCA22
@@ -10,12 +11,21 @@ variable {D : Type u} [PartialOrder D] (N : Full D)
 def Exact (R : T → T → Prop) : Prop :=
   ∀ s t : T, s.Closed → t.Closed → ((∀ ρ, N.val s ρ = N.val t ρ) ↔ R s t)
 
+
+/-- Transfer the direct proof through Peng's representability theorem. -/
+theorem directFull (d : Full.HasDirectedJoins D) (ρ : ℕ → D) :
+    N.val U ρ = N.val UI ρ := by
+  let _ : CompletePartialOrder D := N.pointed d
+  exact (N.agrees U ρ).trans ((N.model.eval_closed closed_U ρ).trans
+    ((Direct.equation N.model).trans ((N.model.eval_closed closed_UI ρ).symm.trans
+      (N.agrees UI ρ).symm)))
+
 theorem noBeta (d : Full.HasDirectedJoins D) : ¬ Exact N BEqv :=
-  fun h => ne_beta ((h U UI closed_U closed_UI).mp (N.equation d))
+  fun h => ne_beta ((h U UI closed_U closed_UI).mp (directFull N d))
 
 /-- This excludes the extensional subclass as well. -/
 theorem noBetaEta (d : Full.HasDirectedJoins D) : ¬ Exact N BEtaEqv :=
-  fun h => ne_betaEta ((h U UI closed_U closed_UI).mp (N.equation d))
+  fun h => ne_betaEta ((h U UI closed_U closed_UI).mp (directFull N d))
 
 /-- Equal rows give equal eta expansions even if the representatives differ. -/
 theorem independent {x y : D} (h : ∀ z, N.ap x z = N.ap y z) :

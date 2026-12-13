@@ -17,5 +17,13 @@
   "TLCA22.independent": ["propext","Classical.choice","Quot.sound"],
   "TLCA22.inhabited": ["propext","Classical.choice","Quot.sound"],
   "TLCA22.openVariable": [],
-  "TLCA22.reduction": []
+  "TLCA22.reduction": [],
+  "TLCA22.Direct.survivor": ["propext","Classical.choice","Quot.sound"],
+  "TLCA22.Direct.separate": ["propext","Classical.choice","Quot.sound"],
+  "TLCA22.Direct.finite": ["propext","Classical.choice","Quot.sound"],
+  "TLCA22.Direct.maximum": ["propext","Classical.choice","Quot.sound"],
+  "TLCA22.Direct.ofMeet": ["propext","Classical.choice","Quot.sound"],
+  "TLCA22.Direct.fromMaximum": ["propext","Classical.choice","Quot.sound"],
+  "TLCA22.Direct.equation": ["propext","Classical.choice","Quot.sound"],
+  "TLCA22.directFull": ["propext","Classical.choice","Quot.sound"]
 }

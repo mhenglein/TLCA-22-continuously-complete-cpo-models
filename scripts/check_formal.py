@@ -16,7 +16,8 @@ ALLOWED = {"propext", "Quot.sound", "Classical.choice"}
 
 
 def audit(expected, report):
-    if not {"Scott.incomplete", "Scott.Full.equation", "TLCA22.noBeta", "TLCA22.noBetaEta"} <= expected.keys():
+    if not {"Scott.incomplete", "Scott.Full.equation", "TLCA22.noBeta", "TLCA22.noBetaEta",
+            "TLCA22.Direct.equation", "TLCA22.Direct.separate", "TLCA22.directFull"} <= expected.keys():
         raise ValueError("Missing principal theorem")
     for name, axioms in expected.items():
         tag = re.escape("'" + name + "'")
@@ -56,9 +57,11 @@ def check(root):
             raise ValueError(f"Dependency mismatch: {path.name}")
     if read("git", "status", "--porcelain"):
         raise ValueError("Upstream source changed")
-    for source in ("TLCA22.lean", "AxiomAudit.lean"):
+    for source in ("Direct.lean", "Imports.lean", "TLCA22.lean", "AxiomAudit.lean"):
         shutil.copyfile(FORMAL / source, root / source)
     lean = ("lake", "env", "lean", "-DwarningAsError=true")
+    run(*lean, "-o", ".lake/build/lib/lean/Direct.olean", "Direct.lean")
+    run(*lean, "Imports.lean")
     run(*lean, "-o", ".lake/build/lib/lean/TLCA22.olean", "TLCA22.lean")
     report = read(*lean, "AxiomAudit.lean")
     print(report, flush=True)

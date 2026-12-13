@@ -18,3 +18,11 @@ import TLCA22
 #print axioms TLCA22.inhabited
 #print axioms TLCA22.openVariable
 #print axioms TLCA22.reduction
+#print axioms TLCA22.Direct.survivor
+#print axioms TLCA22.Direct.separate
+#print axioms TLCA22.Direct.finite
+#print axioms TLCA22.Direct.maximum
+#print axioms TLCA22.Direct.ofMeet
+#print axioms TLCA22.Direct.fromMaximum
+#print axioms TLCA22.Direct.equation
+#print axioms TLCA22.directFull

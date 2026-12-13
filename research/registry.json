@@ -55,6 +55,38 @@
       "reviews": [
         "reviews/2026-12-13.md"
       ]
+    },
+    {
+      "id": "A004",
+      "title": "Direct compactness tests in the ambient order",
+      "status": "active",
+      "path": "research/approaches/A004.md",
+      "owner": "TLCA-22 short",
+      "next_step": "Check both proof paths from a fresh checkout.",
+      "depends_on": [],
+      "evidence": [
+        "formal/Direct.lean"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "C002",
+      "title": "Prime separation and a direct maximum proof",
+      "status": "supported",
+      "path": "research/claims/C002.md",
+      "owner": "",
+      "next_step": "Replay both exports and check the import boundary.",
+      "depends_on": [
+        "A004"
+      ],
+      "evidence": [
+        "formal/Direct.lean",
+        "formal/Imports.lean",
+        "formal/TLCA22.lean"
+      ],
+      "reviews": [
+        "reviews/direct.md"
+      ]
     }
   ]
 }

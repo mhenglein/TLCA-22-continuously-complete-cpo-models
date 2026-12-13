@@ -23,6 +23,12 @@ class AuditTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             audit(self.roots, self.report)
 
+    def test_requires_both_proof_paths(self):
+        for root in ("Scott.Full.equation", "TLCA22.Direct.equation",
+                     "TLCA22.Direct.separate", "TLCA22.directFull"):
+            with self.subTest(root=root), self.assertRaises(ValueError):
+                audit({k: v for k, v in self.roots.items() if k != root}, self.report)
+
     def test_unexpected_or_missing_axiom(self):
         for replacement in ("", "sorryAx, ", "arbitrary, "):
             with self.assertRaises(ValueError):
