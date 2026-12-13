@@ -1,10 +1,21 @@
 {
-  "version": 1,
-  "declarations": [
-    {
-      "name": "FrontierResearch.infrastructure_smoke",
-      "module": "FrontierResearch",
-      "allowed_axioms": []
-    }
-  ]
+  "Scott.incomplete": ["propext","Classical.choice","Quot.sound"],
+  "Scott.Full.equation": ["propext","Classical.choice","Quot.sound"],
+  "Scott.Full.hasBottom": ["propext","Classical.choice","Quot.sound"],
+  "Scott.Full.agrees": ["propext","Classical.choice","Quot.sound"],
+  "Scott.Full.minimum": ["propext","Classical.choice","Quot.sound"],
+  "Scott.Model.not_exact_beta": ["propext","Classical.choice","Quot.sound"],
+  "Scott.Model.not_exact_betaEta": ["propext","Classical.choice","Quot.sound"],
+  "Scott.Model.sound_beta": ["propext","Classical.choice","Quot.sound"],
+  "Scott.Model.sound_betaEta": ["propext","Classical.choice","Quot.sound"],
+  "Scott.beta_iff_congruent": ["propext","Quot.sound"],
+  "Scott.Witness.absorbs": ["propext","Classical.choice","Quot.sound"],
+  "Scott.Witness.ne_beta": ["propext","Quot.sound"],
+  "Scott.Witness.ne_betaEta": ["propext","Quot.sound"],
+  "TLCA22.noBeta": ["propext","Classical.choice","Quot.sound"],
+  "TLCA22.noBetaEta": ["propext","Classical.choice","Quot.sound"],
+  "TLCA22.independent": ["propext","Classical.choice","Quot.sound"],
+  "TLCA22.inhabited": ["propext","Classical.choice","Quot.sound"],
+  "TLCA22.openVariable": [],
+  "TLCA22.reduction": []
 }

@@ -1,4 +1,20 @@
-import FrontierResearch
-
-/- This output is consumed by scripts/check_formal.py. -/
-#print axioms FrontierResearch.infrastructure_smoke
+import TLCA22
+#print axioms Scott.incomplete
+#print axioms Scott.Full.equation
+#print axioms Scott.Full.hasBottom
+#print axioms Scott.Full.agrees
+#print axioms Scott.Full.minimum
+#print axioms Scott.Model.not_exact_beta
+#print axioms Scott.Model.not_exact_betaEta
+#print axioms Scott.Model.sound_beta
+#print axioms Scott.Model.sound_betaEta
+#print axioms Scott.beta_iff_congruent
+#print axioms Scott.Witness.absorbs
+#print axioms Scott.Witness.ne_beta
+#print axioms Scott.Witness.ne_betaEta
+#print axioms TLCA22.noBeta
+#print axioms TLCA22.noBetaEta
+#print axioms TLCA22.independent
+#print axioms TLCA22.inhabited
+#print axioms TLCA22.openVariable
+#print axioms TLCA22.reduction

@@ -67,15 +67,15 @@ hand.
 To reproduce the exact local `HEAD`, with no uncommitted changes:
 
 ```sh
-python3 scripts/reproduce.py --output /tmp/research-reproduction
+python3 scripts/reproduce.py --output /tmp/TLCA-22-reproduction
 ```
 
 Reproduction always runs the registered manifest. Add `--formal` to also run
-the pinned formal job:
+the [pinned formal job](../formal/README.md). Check the separate `formal` field and inspect `formal.log` for both kernel results. The experiment suite is empty.
 
 ```sh
 python3 scripts/reproduce.py \
-  --output /tmp/research-reproduction \
+  --output /tmp/TLCA-22-reproduction \
   --formal
 ```
 

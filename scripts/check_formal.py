@@ -1,133 +1,92 @@
-#!/usr/bin/env python3
-"""Build the optional Lean project and audit a named theorem's axioms.
-
-This is a proof-tool check, not a scientific completeness check. It fails when
-the pinned Lean toolchain is unavailable, when the project does not build, or
-when the smoke theorem acquires an unexpected axiom.
-"""
-from __future__ import annotations
-
-import argparse
-import json
+"""Check Peng's Scott library and our two closed-theory consequences."""
 from pathlib import Path
+import hashlib
+import json
+import os
 import re
 import shutil
 import subprocess
+import tempfile
+
+FORMAL = Path(__file__).resolve().parents[1] / "formal"
+PIN = "f4a96633fa508340a7f4743853e9401095ad109d"
+URL = "https://github.com/Galuisss/scott-models-and-the-complexity-of-the-omega-rule.git"
+VERSION = "4.36.0"
+ALLOWED = {"propext", "Quot.sound", "Classical.choice"}
 
 
-ROOT = Path(__file__).resolve().parents[1]
-FORMAL = ROOT / "formal"
-TOOLCHAIN = "v4.33.1"
-AUDIT = FORMAL / "audit.json"
+def audit(expected, report):
+    if not {"Scott.incomplete", "Scott.Full.equation", "TLCA22.noBeta", "TLCA22.noBetaEta"} <= expected.keys():
+        raise ValueError("Missing principal theorem")
+    for name, axioms in expected.items():
+        tag = re.escape("'" + name + "'")
+        m = re.search(tag + r" depends on axioms:\s*\[([^]]*)\]", report)
+        actual = {a.strip() for a in m[1].split(",")} if m else (
+            set() if re.search(tag + r" does not depend on any axioms", report) else None)
+        if actual != set(axioms) or not set(axioms) <= ALLOWED:
+            raise ValueError(f"Unexpected or absent axiom report for {name}: {actual}")
 
 
-def run(command: list[str], *, cwd: Path) -> str:
-    try:
-        completed = subprocess.run(
-            command,
-            cwd=cwd,
-            text=True,
-            stdout=subprocess.PIPE,
-            stderr=subprocess.STDOUT,
-            check=False,
-        )
-    except FileNotFoundError as exc:
-        raise SystemExit(f"required command is unavailable: {command[0]}") from exc
-    if completed.returncode:
-        print(completed.stdout, end="")
-        raise SystemExit(f"command failed ({completed.returncode}): {' '.join(command)}")
-    return completed.stdout
+def check(root):
+    def run(*args, **options):
+        return subprocess.run(args, cwd=root, check=True, **options)
 
+    def read(*args):
+        return run(*args, stdout=subprocess.PIPE, text=True).stdout.strip()
 
-def main() -> int:
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.parse_args()
+    run("git", "clone", "--quiet", "--no-checkout", URL, ".")
+    run("git", "checkout", "--quiet", "--detach", PIN)
+    if read("git", "rev-parse", "HEAD") != PIN or read("git", "status", "--porcelain"):
+        raise ValueError("Upstream revision mismatch or dirty tree")
+    print("Peng", PIN, flush=True)
+    for p in (root, FORMAL):
+        if (p / "lean-toolchain").read_text().strip() != "leanprover/lean4:v" + VERSION:
+            raise ValueError("Unexpected toolchain pin")
+    version = read("lake", "env", "lean", "--version")
+    if not re.match(r"Lean \(version " + re.escape(VERSION) + r"[,)]", version):
+        raise ValueError(version)
+    print(version, flush=True)
+    imports = {m for p in (root / "Scott").glob("*.lean")
+               for m in re.findall(r"^public import (Mathlib\.\S+)", p.read_text(), re.M)}
+    run("lake", "exe", "cache", "get", *sorted(imports))
+    run("lake", "build", "--wfail", "Scott")
+    for entry in json.loads((root / "lake-manifest.json").read_text())["packages"]:
+        path = root / ".lake/packages" / entry["name"]
+        if read("git", "-C", path, "rev-parse", "HEAD") != entry["rev"]:
+            raise ValueError(f"Dependency mismatch: {path.name}")
+    if read("git", "status", "--porcelain"):
+        raise ValueError("Upstream source changed")
+    for source in ("TLCA22.lean", "AxiomAudit.lean"):
+        shutil.copyfile(FORMAL / source, root / source)
+    lean = ("lake", "env", "lean", "-DwarningAsError=true")
+    run(*lean, "-o", ".lake/build/lib/lean/TLCA22.olean", "TLCA22.lean")
+    report = read(*lean, "AxiomAudit.lean")
+    print(report, flush=True)
+    expected = json.loads((FORMAL / "audit.json").read_text())
+    audit(expected, report)
 
-    for command in ("lake", "lean"):
-        if shutil.which(command) is None:
-            raise SystemExit(f"{command} is required; install the pinned Lean toolchain {TOOLCHAIN}")
-
-    declared = (FORMAL / "lean-toolchain").read_text(encoding="utf-8").strip()
-    if declared != TOOLCHAIN:
-        raise SystemExit(f"formal/lean-toolchain must pin {TOOLCHAIN}, found {declared!r}")
-
-    runtime = run(["lake", "env", "lean", "--version"], cwd=FORMAL)
-    match = re.search(r"Lean \(version ([0-9]+\.[0-9]+\.[0-9]+)(?:,|\))", runtime)
-    if not match or match.group(1) != TOOLCHAIN.removeprefix("v"):
-        raise SystemExit(
-            f"runtime Lean version mismatch; expected {TOOLCHAIN.removeprefix('v')}, "
-            f"got {runtime.strip()!r}"
-        )
-
-    run(["lake", "build"], cwd=FORMAL)
-
-    try:
-        inventory = json.loads(AUDIT.read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError) as exc:
-        raise SystemExit(f"cannot read formal audit inventory {AUDIT}: {exc}") from exc
-    version = inventory.get("version") if isinstance(inventory, dict) else None
-    declarations = inventory.get("declarations") if isinstance(inventory, dict) else None
-    if version != 1 or not isinstance(declarations, list) or not declarations:
-        raise SystemExit("formal/audit.json must contain version 1 and a non-empty declarations list")
-    names: list[str] = []
-    modules: set[str] = set()
-    for entry in declarations:
-        if not isinstance(entry, dict) or not isinstance(entry.get("name"), str):
-            raise SystemExit("every formal audit declaration needs a name")
-        if not isinstance(entry.get("module"), str) or not isinstance(entry.get("allowed_axioms"), list):
-            raise SystemExit(f"malformed formal audit declaration: {entry!r}")
-        name = entry["name"]
-        module = entry["module"]
-        if not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*(?:\.[A-Za-z_][A-Za-z0-9_]*)*", name):
-            raise SystemExit(f"invalid formal audit declaration name: {name!r}")
-        if not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*(?:\.[A-Za-z_][A-Za-z0-9_]*)*", module):
-            raise SystemExit(f"invalid formal audit module name: {module!r}")
-        if not (name == module or name.startswith(module + ".")):
-            raise SystemExit(f"audit declaration {name!r} is outside module {module!r}")
-        if any(not isinstance(axiom, str) or not re.fullmatch(
-            r"[A-Za-z_][A-Za-z0-9_]*(?:\.[A-Za-z_][A-Za-z0-9_]*)*", axiom
-        ) for axiom in entry["allowed_axioms"]):
-            raise SystemExit(f"malformed allowed_axioms for {name!r}")
-        if "sorryAx" in entry["allowed_axioms"]:
-            raise SystemExit(f"sorryAx cannot be allowlisted for {name}")
-        module_path = FORMAL / (module.replace(".", "/") + ".lean")
-        if not module_path.is_file():
-            raise SystemExit(f"formal audit module does not exist: {module}")
-        if name in names:
-            raise SystemExit(f"duplicate formal audit declaration: {name}")
-        names.append(name)
-        modules.add(module)
-
-    for module in sorted(modules):
-        run(["lake", "build", f"+{module}"], cwd=FORMAL)
-
-    audit = run(["lake", "env", "lean", "AxiomAudit.lean"], cwd=FORMAL)
-    for entry in declarations:
-        name = entry["name"]
-        allowed = set(entry["allowed_axioms"])
-        no_axioms = f"'{name}' does not depend on any axioms" in audit
-        listed = re.search(rf"'{re.escape(name)}' depends on axioms: \[([^]]*)\]", audit)
-        actual = set() if no_axioms else (
-            {item.strip() for item in listed.group(1).split(",") if item.strip()}
-            if listed else None
-        )
-        if actual is not None and "sorryAx" in actual:
-            print(audit, end="")
-            raise SystemExit(f"axiom audit failed for {name}; sorryAx is never permitted")
-        if actual is None or actual != allowed:
-            print(audit, end="")
-            raise SystemExit(
-                f"axiom audit failed for {name}; expected {sorted(allowed)}, "
-                f"found {sorted(actual) if actual is not None else 'unreported'}"
-            )
-
-    # Recheck each compiled module with Lean's kernel checker. This consumes the
-    # .olean emitted by `lake build`; it does not re-elaborate source files.
-    for module in sorted(modules):
-        run(["lake", "env", "leanchecker", module], cwd=FORMAL)
-    print(f"formal checks: PASS ({TOOLCHAIN}; {len(names)} audited declaration(s); kernel replay)")
-    return 0
+    policy = json.loads((root / "nanoda.json").read_text())
+    if (set(policy["permitted_axioms"]) != ALLOWED or
+            policy["unpermitted_axiom_hard_error"] is not True):
+        raise ValueError("Unexpected Nanoda policy")
+    proof = root / "proof.ndjson"
+    with proof.open("wb") as out:
+        run("lake", "env", "leanexport", "TLCA22", "--", *expected, stdout=out)
+    with proof.open("rb") as stream:
+        print("Export SHA256", hashlib.file_digest(stream, "sha256").hexdigest(), flush=True)
+    kernel = read("lake", "env", "leanchecker", "--from-export", proof)
+    print(kernel, flush=True)
+    with proof.open("rb") as stream:
+        nano = run("lake", "env", "nanoda_bin", "nanoda.json", stdin=stream,
+                   stdout=subprocess.PIPE, text=True).stdout
+    print(nano, flush=True)
+    if ("Lean default kernel accepts the solution" not in kernel or
+            not re.search(r"Checked [1-9][0-9]* declarations with no errors", nano)):
+        raise ValueError("Missing acceptance message")
+    print(f"PASS: {len(expected)} exact axiom audits, Lean kernel and Nanoda")
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    os.environ.setdefault("LEAN_NUM_THREADS", "2")
+    with tempfile.TemporaryDirectory(prefix="TLCA-22-proof-") as tmp:
+        check(Path(tmp))

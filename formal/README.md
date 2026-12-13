@@ -1,31 +1,15 @@
-# Optional Lean lane
+# Verify the closed equations
 
-This directory is an optional proof lane for a frontier-research repository.
-The included theorem is an infrastructure smoke test. It says nothing about a
-future project's scientific problem.
-
-The pinned toolchain is Lean `v4.33.1`. From the repository root, run:
+Use Python 3.11+, Git, a network connection and the official Lean 4.36.0 distribution with Lake, leanexport, leanchecker and nanoda_bin. From the repository root run
 
 ```sh
 python3 scripts/check_formal.py
 ```
 
-The check builds the package, checks the runtime version, audits every
-declaration listed in `formal/audit.json`, and runs `lake env leanchecker
-FrontierResearch` against the compiled `.olean`. `leanchecker` replays the
-compiled declaration through Lean's kernel; it does not replace an independent
-mathematical review.
+The script checks out [Xuyang Peng's pinned proof](https://github.com/Galuisss/scott-models-and-the-complexity-of-the-omega-rule/tree/f4a96633fa508340a7f4743853e9401095ad109d) in a fresh temporary directory. It fetches the Mathlib imports for Scott, builds only that library, checks package revisions and compiles [the scope checks](TLCA22.lean). It audits [19 declarations](audit.json) separately, then exports those roots with their dependencies for Lean and Nanoda. The printed digest identifies that run's export. Only standard Lean axioms are permitted. The verifier needs no system-wide installation changes.
 
-When adding a reviewed formal claim:
+- `noBeta` and `noBetaEta` use the **given** interpretation under every environment. Both assume just nonempty directed joins in addition to Peng's Full structure.
+- `independent` compares η expansions of any two representatives with identical application. It does not equate the representatives.
+- `inhabited` checks the singleton extensional model. `openVariable` rejects a free index. `reduction` checks the positive conversion I I = I. Peng supplies the negative conversion tests on U and U I.
 
-1. Put definitions and theorems in a named module under `formal/`.
-2. Add an `#print axioms` line for the declaration to `AxiomAudit.lean`.
-3. Add its fully qualified name, source module, and permitted axioms to
-   `formal/audit.json`.
-4. Record the exact statement, quantifiers, hypotheses, and semantic mapping in
-   the relevant research claim and review files.
-
-The audit inventory is intentionally explicit. A declaration is not covered by
-the formal check until it appears in both the Lean audit module and the JSON
-inventory. A passing build or kernel replay does not promote a conjecture to an
-established research result.
+This covers TLCA 22 only. See the [fresh-clone protocol](../docs/reproduction.md).
