@@ -1,287 +1,464 @@
-% Build from the repository root with research/render_paper.py. See README.md.
-\documentclass{article}
+\documentclass[11pt,a4paper]{article}
 \usepackage{tlca22}
-\paper{Sharp finite tests for continuous representation}
-      {a3e3e12219d6a55e19c80a4d892bb3622eb1ac84}
-      {5}{13 DEC 2026}
+\newcommand{\proofrev}{a3e3e12219d6a55e19c80a4d892bb3622eb1ac84}
+\title{Sharp finite tests for continuous representation}
+\author{TLCA 22 verification project}
+\date{13 December 2026}
 
 \begin{document}
+\maketitle
 
-\sheet[11.4]{The bound is sharp at every arity}
+\begin{abstract}
+For every integer $n\geq2$ we construct an extensional lambda model on an
+$n$-coherent Scott domain whose first missing continuous range has size
+$2^n-1$.  Every continuous self-map with bounded range is represented.  A
+missing map of the stated size agrees on every closed denotation, in every
+environment, with a represented map of the same range below the identity.
+Application reflects row order, and every surjective application endomorphism
+is the identity.  The carrier fails $k$-coherence for every $k<n$.  The
+construction is a uniform inverse-limit model with $n$-ary tests.  It proves
+beta-eta soundness and provides a sharp finite example for the quantitative
+bound.  It does not assert full continuous completeness for Honsell's original
+problem.
+\end{abstract}
 
-\textbf{Theorem.} For every integer n ≥ 2 there is an extensional λ-model D on an
-n-coherent Scott domain such that the smallest range of a missing continuous
-self-map has size
+\section{The uniform sharpness theorem}
 
-\begin{formula}
-                              2ⁿ − 1.
-\end{formula}
+A Scott domain in this paper has a least point, all nonempty directed suprema,
+all bounded joins and a basis of compact points.  A family is bounded when one
+point bounds it above.  An order is $n$-coherent when every unbounded family
+contains an unbounded subfamily of size at most $n$.  A map is continuous when
+it is monotone and preserves nonempty directed suprema.  Application is written
+by juxtaposition.  A point $a$ represents a map $f\colon D\to D$ when
+$ax=f(x)$ for all $x$.
 
-A point a represents f if a · x = f(x) for all x. Application is jointly continuous
-and reflects row order. That is, a · x ≤ b · x for all x implies a ≤ b. Every continuous
-map with a bounded range is represented. A missing map F of the stated size shares
-its range and its values on all closed denotations with a represented map G ≤ id.
-Every surjective application endomorphism is the identity. We prove βη soundness.
-The separate \claim{TLCA22.pdf}{Honsell question} asks for exact theory under full representation.
-We use Scott’s inverse limits and the logical relation method (\href{\repository/blob/main/sources/uniform.md}{sources}).
+\begin{theorem}[Uniform finite obstruction]\label{th:uniform}
+For every integer $n\geq2$ there is an extensional lambda model $D_n$ with
+the following properties.
+\begin{enumerate}
+\item The order of $D_n$ is $n$-coherent and fails $k$-coherence for every
+$k<n$.  It is an algebraic Scott domain with joins of bounded families.
+\item Application is jointly continuous and reflects row order:
+\[
+  \bigl(\forall x\in D_n,\ ax\leq bx\bigr)\Longrightarrow a\leq b.
+\]
+\item Every continuous self-map with bounded range is represented.
+Every continuous self-map with at most $2^n-2$ values is represented.
+\item Some continuous self-map $F$ with exactly $2^n-1$ values has no
+representative.  A represented map $G\leq\mathrm{id}_{D_n}$ has the same range,
+and $F$ and $G$ agree at every closed term value in every environment.
+\item Every surjective application endomorphism of $D_n$ is the identity.
+\end{enumerate}
+The term interpretation is sound for beta, xi and eta.
+\end{theorem}
 
-A Scott domain here has a least point, all nonempty directed suprema and all
-bounded joins. Each point is a directed supremum of compact points. A compact
-point below a directed supremum lies below some member. A family is bounded
-when it has an upper bound. In an n-coherent order every unbounded family
-contains an unbounded subfamily of size at most n. Continuous means monotone
-and preserving nonempty directed suprema.
+Consequently the smallest range of a missing continuous map in this model is
+exactly $2^n-1$.  The theorem attains the finite bound of C011 at every arity
+and generalizes the worked seven-output case in
+\claim{C012.pdf}{C012}.
+For $n=2,3,4$, the first missing sizes are respectively $3,7,15$.  The
+construction does not classify the minima in other models, and it does not
+supply a continuously complete model.
 
-\textbf{The count.} We construct D with tests on n-tuples. A related tuple has
-bounded proper subtuples, and every bounded tuple is related. The represented
-maps are exactly the continuous maps preserving every test.
+\begin{example}[The arity-four count]\label{ex:arity-four}
+For $n=4$, the missing map has as its range the empty set, four singletons,
+six pairs and four triples.  It has fifteen values.  All continuous maps with
+at most fourteen values have representatives.  This is the upper bound from
+C011~\cite{c011}.  The example does not rule out a different model with an
+intermediate minimum.
+\end{example}
 
-Suppose a monotone f fails one test on a related tuple x. Its outputs f(xᵢ) have
-no common bound. For any y we can therefore read a proper subset of the positions.
+The original exact-theory question has separate quantifiers for full
+representation and equality of closed terms.  It is stated in Honsell's problem
+sheet~\cite{honsell}.  The present result is a follow-up construction under
+additional relational tests.  Its source record is
+\href{\repository/blob/main/sources/uniform.md}{sources/uniform.md}.
 
-\begin{formula}
-read(y) = \{i | f(xᵢ) ≤ y\}       z(S) = join of xᵢ over i in S
-\end{formula}
+\section{The ground order and its tests}
 
-For every proper S the join exists, including bottom for the empty set. We have
-read(f(z(S))) = S. Inclusion from left to right is the key. For i outside S,
-z(S) lies below the join of all inputs except xᵢ. If f(xᵢ) ≤ f(z(S)), the image
-of this larger join would bound every f(xⱼ). The other inclusion follows by
-monotonicity. Thus f has at least as many outputs as proper subsets.
+Use labels $0,1,\ldots,n$.  The ground order consists of all subsets that miss
+at least two labels, ordered by inclusion.  Bounded joins are unions.  The
+face missing $a$ is the collection of the $n$ singleton labels other than
+$a$.  For $j=0,\ldots,n-1$, declare an $n$-tuple to pass test $j$ when it is
+bounded or lists, in any order, the singleton points on a face missing some
+$a\leq j$.  Thus every bounded tuple passes every test.  For $n=4$, the
+exceptional faces admitted by the four tests are
+\begin{align}
+ T_0&:\quad 1234,\\
+ T_1&:\quad 1234,\quad 0234,\\
+ T_2&:\quad 1234,\quad 0234,\quad 0134,\\
+ T_3&:\quad 1234,\quad 0234,\quad 0134,\quad 0124.
+\end{align}
+The face $0123$ is not admitted.  Shrinking an exceptional tuple strictly
+removes at least one label.  Therefore each test is downward closed, and
+deleting any entry of a related tuple leaves a bounded family.
 
-\textbf{Example.} At n = 4 we will omit a map whose outputs are the empty set,
-four singletons, six pairs and four triples. All maps with at most 14 outputs have
-codes. The example attains the upper bound of \claim{C011.pdf}{C011}. The theorem
-does not exclude intermediate minima in other models.
+The following property is the main finite combinatorial lemma.
 
-\textbf{Exact arity.} The first exceptional tuple on page 2 embeds into D with
-each deletion bounded. A common bound would project to one at the ground
-stage. So D fails k-coherence for every k < n.
-
-\begin{references}
-\lean{UniformResult}{52}{Exact statement} · \lean{Uniform}{46}{Uniform theorem} ·
-\lean{UniformLower}{19}{Decoding} · \lean{UniformLower}{42}{Counting} ·
-\lean{UniformLower}{64}{Small and bounded ranges}
-\end{references}
-
-\sheet[11.45]{A finite order that remembers its labels}
-
-Use labels 0 through n. The ground order consists of subsets missing at least two
-labels, ordered by inclusion. Bounded joins are unions. Call the n labels other than a
-the face missing a. Write a single label for its singleton. For j = 0 through n−1
-declare an n-tuple to pass test j if it is bounded or lists, in any order, the
-singletons on a face missing some a ≤ j.
-
-\begin{formula}
-For n = 4        Test 0       1234
-                 Test 1       1234   0234
-                 Test 2       1234   0234   0134
-                 Test 3       1234   0234   0134   0124
-\end{formula}
-
-No test admits the face 0123. Shrinking an exceptional tuple strictly removes at
-least one label. Hence each test is downward closed and deleting any entry of a
-related tuple leaves a bounded family.
-
-\textbf{Family property.} Fix a test. Take a family of n-tuples such that every
-selection of n members, allowing repetitions, has a related upper tuple. This means
-there is one tuple U passing the test with every selected member T satisfying
-Tᵢ ≤ Uᵢ for every i. We claim one related tuple bounds the entire family.
-
+\begin{lemma}[Family property]\label{lem:uniform-family}
+Fix a test.  Suppose a family of $n$-tuples has the property that every
+selection of $n$ members, with repetition allowed, has a related upper tuple.
+Then one related tuple bounds the whole family coordinatewise.
+\end{lemma}
+\begin{proof}
 If the union of all entries misses two labels, repeat that union as a constant
-tuple. This covers the empty family. Otherwise choose n distinct labels in the union
-and one member witnessing each. Their upper tuple U must be exceptional since no
-ground point contains n labels. Each chosen occurrence lies in a column
-of U. Distinct labels force distinct columns, so all n columns occur exactly once.
-Write vᵢ for the label of column i and Wᵢ for its witness. A single member can
-serve as more than one Wᵢ.
+tuple.  It is bounded and related.  This also handles the empty family.
+Otherwise choose $n$ distinct labels in the union and choose one member
+witnessing each label.  Their related upper tuple $U$ is exceptional because
+no ground point contains $n$ labels.  Distinct labels force distinct columns,
+so the $n$ columns of $U$ contain one label each.  Let $v_i$ be the label in
+column $i$, and let $W_i$ be a witness for $v_i$.  A single member may serve as
+several $W_i$.
 
-Suppose T contains an extra label b in column i. If b = vⱼ, discard Wⱼ. Otherwise
-discard Wⱼ for any j different from i, possible even at n = 2. Take the other n−1
-witnesses together with T. Their union still contains n labels, so their upper tuple
-must be exceptional. Yet its column i must contain both b and vᵢ. This is impossible.
-Thus U bounds every member.
+Suppose that a member $T$ contains an extra label $b$ in column $i$.  If
+$b=v_j$, discard $W_j$.  Otherwise discard any $W_j$ with $j\ne i$.  This is
+possible also when $n=2$.  Take $T$ together with the remaining $n-1$
+witnesses.  Their union still contains $n$ labels, so their related upper tuple
+must be exceptional.  Its column $i$ would contain both $b$ and $v_i$, which is
+impossible.  Thus $T_i\leq v_i$ for every $i$, and $U$ bounds the family.
+\end{proof}
 
-\textbf{Consequence.} The family property implies n-coherence of the point order.
-Use diagonal tuples (x,…,x). A bound for any n points gives a related upper tuple
-by repeating that bound. Any coordinate of a global upper tuple bounds all points.
+Applying the lemma to diagonal tuples shows that the ground order is
+$n$-coherent.  It also gives the exact arity of the construction.  Delete label
+$0$ and rename label $n$ as $0$.  The resulting map sends the first face to the
+face missing $n$ and violates every test there.  Deleting $n$ alone gives a map
+below the identity.  Both maps hit precisely the proper subsets of the face
+missing $n$, so each has $2^n-1$ values.
 
-\textbf{The missing map on this order.} Delete label 0, then rename n as 0. This
-sends the first face to the face missing n. It violates every test there. Deleting
-n alone gives a map below the identity. Both maps hit precisely the proper subsets
-of the face missing n, since the relabelling is a bijection of the two faces.
+\section{Finite function stages}
 
-\begin{references}
-\lean{UniformGround}{84}{Tests} · \lean{UniformStage}{22}{Family property} ·
-\lean{UniformSupport}{52}{Witness replacement} · \lean{Uniform}{15}{Ground stage} · \lean{UniformFace}{34}{Face retraction} ·
-\lean{UniformFace}{92}{Violation}
-\end{references}
+Let $E$ be a finite stage with its tests.  Form $E^+$ from all monotone
+self-maps of $E$ that preserve every test, ordered pointwise.  The constant
+bottom map is least.  A tuple of maps passes test $j$ when
+\begin{enumerate}
+\item deleting any one entry leaves a family bounded in the function stage
+\item applying the maps coordinatewise to every $j$-related input tuple gives
+a $j$-related output tuple.
+\end{enumerate}
+The relation is downward closed.  A common upper map implies both conditions.
 
-\sheet[11.0]{Function stages and their limit}
+\begin{proposition}[Successor construction]\label{prop:uniform-successor}
+If $E$ has bounded joins and is $n$-coherent, and its tests satisfy the family
+property, then $E^+$ has bounded joins and is $n$-coherent, with the family
+property for its tests.
+\end{proposition}
+\begin{proof}
+Suppose every $n$ maps in a family have an upper map.  At each input, their
+values have a join by coherence and bounded completeness of $E$.  The
+pointwise join is monotone.  Evaluating the maps on a related input tuple gives
+a family of output tuples.  Every $n$ of these has a related upper tuple,
+obtained by evaluating an upper map.  Lemma~\ref{lem:uniform-family} gives a
+related upper tuple for the whole family.  The pointwise join lies below it and
+therefore preserves the test.  This proves coherence and bounded completeness
+at the successor.
 
-\textbf{Successor.} From a finite stage E take all monotone self-maps preserving the
-tests, ordered pointwise. This is finite, with the constant bottom map least.
-For maps fᵢ require two conditions to pass test j.
+Now take a family of tuples of maps satisfying the family-property hypothesis.
+Each column has a join by the preceding paragraph.  After deleting one column,
+any $n$ maps in the remaining columns occur in at most $n$ family members.  The
+related upper tuple for those members provides a common bound after that
+column is removed.  Repetition supplies smaller selections.  Apply
+Lemma~\ref{lem:uniform-family} to the output tuples.  The coordinate joins
+satisfy the evaluation clause, which proves the family property.
+\end{proof}
 
-\begin{formula}
-Omitting any one fᵢ leaves a family bounded in this function stage.
-If x passes j, then the tuple with entries fᵢ(xᵢ) passes j.
-\end{formula}
+At the ground stage take constant maps and evaluation at bottom.  At a
+successor, with embedding $e$ and projection $p$, define
+\begin{equation}\label{eq:uniform-links}
+  e'(f)=e\mathbin{\circ}f\mathbin{\circ}p,\qquad
+  p'(g)=p\mathbin{\circ}g\mathbin{\circ}e.
+\end{equation}
+The links preserve order, tests and bounds of proper subtuples.  They satisfy
+\begin{equation}\label{eq:uniform-link-laws}
+  pe=\mathrm{id},\qquad ep\leq\mathrm{id}.
+\end{equation}
+At the base, this follows from constants and evaluation at bottom.  At a
+successor, cancel $pe$ twice and use monotonicity.
 
-This is downward closed. A common upper map suffices, by preservation and
-downward closure. Suppose every n maps in a family have an upper map. At each
-input the values have a join by n-coherence and bounded completeness of E. The
-pointwise join is monotone. To prove preservation, apply the family property in E
-to the output tuples obtained by evaluating each map on a related tuple. Any n
-have a related upper by evaluation of their upper map. The tuple of joins lies
-below the global related upper. This proves n-coherence and bounded completeness
-at the successor. For a bounded family, every n maps have the given bound.
-For an empty family the join is the constant bottom map.
+\section{The inverse limit}
 
-Now take a family of tuples of maps as in the family property. Each column has
-a join by the preceding paragraph, since any n entries admit the corresponding
-coordinate of a related upper as bound. After deleting a column, all maps in the
-remaining columns together have a bound. Indeed any n of them occur in at most
-n members. The related upper tuple for those members provides that bound after
-the deletion. Repeat members as needed. Apply n-coherence. Thus the column joins satisfy the first condition.
-For the second, evaluate each member on related inputs and use the family
-property in E again. This proves the induction.
+At the limit use compatible sequences with
+$p(x_{k+1})=x_k$, ordered and tested coordinatewise.  Let $\pi_k$ read
+coordinate $k$, and let $\iota_k$ extend a point at $k$ by projections below
+and embeddings above.  The link laws imply
+\begin{align}\label{eq:uniform-projections}
+ \pi_k\iota_k&=\mathrm{id},\\
+ \iota_k(t)\leq x&\ \Longleftrightarrow\ t\leq x_k,\\
+ P_k&=\iota_k\pi_k\leq P_{k+1}\leq\mathrm{id},
+ \qquad P_k\mathrel{\uparrow}\mathrm{id}.
+\end{align}
+The last relation means that each fixed coordinate is eventually unchanged.
 
-\textbf{Links.} Start with constant maps e and evaluation p at bottom. At subsequent
-stages send f to e ∘ f ∘ p and g to p ∘ g ∘ e respectively. Both links preserve
-order, tests and bounds of proper subtuples by the two conditions. At the base,
-use a constant upper map and the tuple of bottom inputs. The laws pe = id and
-ep ≤ id hold initially and pass to the successor by cancellation and monotonicity.
+\begin{proposition}[Limit domain]\label{prop:uniform-limit}
+The inverse limit is an algebraic Scott domain with bounded joins and is
+$n$-coherent.  Projections preserve directed suprema and each $\iota_k$ is
+continuous.
+\end{proposition}
+\begin{proof}
+Every directed family attains a greatest value at each finite coordinate.
+Projection carries the maximum to the preceding image, so the coordinate
+maxima form the supremum.  Each $\iota_k(t)$ is compact by attainment at
+coordinate $k$.  The compact points below $x$ are directed because every one
+lies below some $P_kx$, and they have supremum $x$.
 
-\textbf{Limit.} Use sequences with p(xₖ₊₁) = xₖ, ordered and tested coordinatewise.
-Write πₖ for reading a coordinate and ιₖ for extending it by projections below and
-embeddings above. Both preserve tests. The link laws imply ιₖ(t) ≤ x exactly when
-t ≤ xₖ. Thus Pₖ = ιₖπₖ increases to id, with eventual equality at each coordinate.
+For a coordinatewise bounded family, let $b_k$ be its coordinate join.
+Then $b_k\leq p(b_{k+1})$, so the points $\iota_k(b_k)$ increase.  Their
+supremum is the join.  It dominates each member at every coordinate, and every
+upper bound dominates all the embedded coordinate joins.  The empty family
+gives bottom.  If every $n$ members are bounded, each coordinate family is
+bounded at its finite stage.  The same applies after deleting one coordinate
+of a related tuple.  This proves bounded joins, coherence and the tests.
+No preservation of arbitrary joins by $p$ is used.
+\end{proof}
 
-Every directed family attains coordinate maxima by finiteness. Projection carries
-each maximum to the preceding one, so the maxima give its supremum. Each ιₖ(t)
-is compact by attainment. For any coordinatewise bounded family let bₖ be its
-coordinate joins. Then bₖ ≤ p(bₖ₊₁), so the ιₖ(bₖ) increase. Their supremum is
-the join. Indeed it dominates each member at each k. Any upper bound y has
-bₖ ≤ yₖ, hence bounds every ιₖ(bₖ). The empty case gives bottom. If every n
-members are bounded, each coordinate family is bounded by stage coherence.
-Likewise each deletion of a related tuple has coordinate bounds. This proves
-both required properties. No preservation of arbitrary joins by p is assumed.
+The embedding $\iota_0$ and projection $\pi_0$ give the first exceptional
+tuple, so the carrier fails $k$-coherence for every $k<n$.  A bound for $k$
+points would project to a bound for the corresponding ground tuple.  This
+also proves the exact arity assertion in Theorem~\ref{th:uniform}.
 
-\begin{references}
-\lean{UniformArrow}{61}{Joins} · \lean{UniformArrow}{84}{Induction} ·
-\lean{UniformTower}{49}{Links} · \lean{UniformSection}{87}{Embedding} ·
-\lean{UniformLimit}{69}{Limit joins} · \lean{UniformLimit}{101}{Coherence}
-\end{references}
+\section{Application and representation}
 
-\sheet[11.0]{Application and abstraction}
+Define application on the limit by finite evaluations:
+\begin{align}\label{eq:uniform-application}
+  v_k(a,x)&=\iota_k\bigl(a_{k+1}(x_k)\bigr),
+  &a\,x&=\sup_k v_k(a,x),\\
+  a_{k+1}(t)&=p\bigl(a_{k+2}(e(t))\bigr).
+\end{align}
+Compatibility and $e(x_k)\leq x_{k+1}$ make the approximants increase.  The
+identities
+\begin{align}\label{eq:uniform-evaluation}
+  \pi_k\bigl(a\,\iota_k(t)\bigr)&=a_{k+1}(t),\\
+  \iota_{k+1}(f)\,x&=\iota_k\bigl(f(x_k)\bigr)
+\end{align}
+follow from the link laws.  On an embedded input, later evaluations project to
+the one at $k$.  On an embedded function, later approximants equal the one at
+$k$.
 
-The following argument generalizes \claim{C012.pdf}{the worked case of seven}.
-Each projection πₖ is continuous by coordinate maxima. Each ιₖ is continuous
-because its source is finite. Define application on the limit by finite evaluations.
+Each approximant is monotone.  In a directed family of pairs, the two finite
+coordinates needed by one approximant occur at a common upper member.  Thus
+each $v_k$ preserves directed suprema.  Exchanging the two suprema gives the
+least bound of the same doubly indexed values, so application is jointly
+continuous.
 
-\begin{formula}
-a · x = supₖ ιₖ(aₖ₊₁(xₖ))          aₖ₊₁(t) = p(aₖ₊₂(e t))
-πₖ(a · ιₖ(t)) = aₖ₊₁(t)             ιₖ₊₁(f) · x = ιₖ(f(xₖ))
-\end{formula}
+Related tuples of functions and arguments give related output approximants by
+the successor test.  At a fixed coordinate the $n$ answers stabilize at a
+common stage because the stage is finite.  Therefore application preserves
+every test.  A constant tuple of functions shows that every row preserves every
+test.  The first identity in~\eqref{eq:uniform-evaluation} reflects row order
+at positive coordinates and at zero by projection.  The model is extensional.
 
-The terms increase by compatibility and e(xₖ) ≤ xₖ₊₁. For an embedded input,
-all later evaluations project to the value at k by the first line. For an embedded
-map, later terms equal the term at k by the definition of the next embedding.
-This proves the second line. A directed family of pairs attains the two required
-finite maxima simultaneously. Each approximation is therefore jointly continuous.
-Exchanging the two suprema, both least bounds of the same values, proves continuity.
+\begin{theorem}[Exact representation class]\label{th:uniform-representation}
+The rows of the limit are exactly the continuous self-maps that preserve all
+tests.
+\end{theorem}
+\begin{proof}
+Let $f$ be continuous and preserve all tests.  Put
+\[
+  a_{k+1}=\pi_k f\iota_k,\qquad a_0=p(a_1).
+\]
+These are allowed maps and are compatible.  The $k$th approximant of the row
+$a$ is $P_kf(P_kx)$, which is below $f(x)$.  For fixed $j$, the supremum over
+$i$ of $P_if(P_jx)$ is $f(P_jx)$.  Every mixed term lies below the diagonal
+term at $\max(i,j)$.  Hence $f(P_jx)\leq ax$ for every $j$.  Continuity gives
+$f(x)\leq ax$, so $a$ represents $f$.
+\end{proof}
 
-Related function and argument tuples give related output approximations by the
-successor test. For each fixed coordinate the n answers stabilize by one common
-index. Hence application preserves every test. In particular every row does, by
-using a constant function tuple. The embedded-input identity reflects row order
-at all positive coordinates and by projection at zero. This gives extensionality.
+Every bounded-range map is represented because its range has an upper bound
+and hence passes all tests.  The ground missing map lifts through $\pi_0$ and
+$\iota_0$ to a map $F$ with exactly $2^n-1$ values.  The map obtained from
+deleting $n$ is below $P_0\leq\mathrm{id}$ and preserves every test by
+downward closure.  It has a representative by the preceding theorem.
 
-Conversely let f be continuous and preserve every test. Set aₖ₊₁ = πₖ f ιₖ and
-a₀ = p(a₁). These are allowed maps, compatible by the formula for the next
-projection. Then a · x is the supremum of Pₖ f(Pₖ x), each term below f(x).
-For fixed j the supremum over i of Pᵢ f(Pⱼ x) is f(Pⱼ x). Every mixed term lies
-below the diagonal term at max(i,j), so f(Pⱼ x) ≤ a · x. Take the supremum over j.
+\section{Lambda interpretation and closed terms}
 
-\textbf{Terms.} Use lookup, application and the unique code of a body map.
-By induction, evaluation is monotone in assignments, varies continuously with a
-parameter on which each variable depends continuously, and preserves related tuples
-of assignments. Only the binder needs proof. Fix the environment and vary the
-new argument. The body map is continuous and preserving by induction, since
-constant tuples pass. With the argument fixed, order reflection gives monotonicity
-of the code. For a directed parameter family with supremum s let u bound all
-its codes. For each t, u · t bounds the body values at t, hence also the value at
-s by induction. Thus u bounds the code at s by order reflection. This code is
-itself an upper bound by monotonicity, proving continuity.
+Interpret variables by lookup, applications by the operation above and
+abstractions by the unique code of the body map.  By induction on terms,
+evaluation is monotone in assignments, continuous when each variable depends
+continuously on a parameter and preserves related tuples of assignments.
 
-For related environments, bound each proper subfamily variable by variable.
-The code at the bounding assignment bounds those codes by monotonicity.
-At k+1 their projections thus pass the deletion test. For related arguments at k,
-embed them and extend the assignments. Induction gives related body values.
-Project to k. The second line above gives exactly the evaluations needed at k+1.
-Project from stage 1 for the test at zero. This proves preservation. Substitution commutes with evaluation by term
-induction, giving β by the code equation. Equal body maps have equal codes,
-giving ξ. The unique code of a row is its point, giving η.
+For a binder, fix the environment and vary the argument.  The body map is
+continuous and preserves every test by induction, since the other variables
+give constant tuples.  Its unique code supplies the abstraction.  With the
+argument fixed, body evaluation varies continuously with the environment.
+For a directed parameter family, an upper bound on the body codes bounds every
+body value at every argument.  It therefore bounds the code at the limit by
+row reflection.  This proves continuity of abstraction.
 
-\begin{references}
-\lean{UniformApply}{62}{Input} · \lean{UniformRel}{48}{Application} ·
-\lean{UniformCode}{52}{Criterion} · \lean{UniformBind}{102}{Binder} ·
-\lean{UniformSound}{68}{Soundness}
-\end{references}
+For related environments, bound each pair of variable values by monotonicity.
+At coordinate $k+1$, embed a related input tuple at $k$ and apply the induction
+hypothesis to the extended assignments.  Projecting gives the test at
+$k+1$, and projection from level one gives the test at zero.  Substitution
+commutes with evaluation by induction on syntax.  The code equation gives
+beta, extensionality gives xi and the unique code of a row gives eta when the
+bound variable is fresh.
 
-\sheet[11.0]{The two maps and rigidity}
+Mark the ground bottom, then mark maps that send marked inputs to marked
+outputs.  Both links preserve marking by induction from constants and
+evaluation at bottom.  At the limit require every coordinate to be marked.
+Application preserves marking by stabilization.  If a row preserves marking,
+test it on embedded marked inputs and project to show that its code is marked
+at the next level, and hence at level zero.  Term induction sends marked free
+variables to marked values.  Therefore both lifted ground maps return bottom
+on every closed denotation.
 
-Lift the two ground maps on page 2 by composing on the right with π₀ and the
-left with ι₀. These lifts are continuous, with the same 2ⁿ − 1 outputs since
-π₀ι₀ = id. The first fails a test on the embedded singletons. The second lies
-below P₀ ≤ id, so preserves every test. This proves sharpness by page 1.
-The embedding ι₀ and projection π₀ give the exact arity on page 1.
+\section{Rigidity and the two maps}
 
-\textbf{Closed terms.} Mark ground bottom, then mark maps taking marked inputs
-to marked outputs. Both links preserve marking by induction, first by constants
-and evaluation at bottom, then by composition. Require every coordinate marked
-at the limit. Application preserves marking by stabilization. If a row preserves
-marking, testing it on embedded marked inputs proves its code marked at k+1,
-hence at zero by projection. By term induction marked free variables give a marked
-value. Thus both lifts return bottom on all closed denotations.
+Lift the ground deletion maps by composing on the right with $\pi_0$ and on
+the left with $\iota_0$.  The two lifts have the same $2^n-1$ outputs because
+$\pi_0\iota_0=\mathrm{id}$.  The first fails a test on the embedded singleton
+tuple.  The second lies below $P_0\leq\mathrm{id}$ and is represented.  This
+proves sharpness, and the marked-value argument proves agreement on all
+closed terms.
 
-\textbf{Recover ground points.} For any y,z take the map equal to bottom if x ≤ y
-and equal to z otherwise. This cut is continuous since the principal lower set is
-closed under directed joins. It has a code by the range bound. If a homomorphism
-identifies distinct points x,y with x not below y, applying the cut identifies z
-with bottom for every z. Hence a surjective endomorphism α is an automorphism.
+We next prove rigidity.  For $y,z\in D$, consider the binary cut
+\begin{equation}\label{eq:uniform-cut}
+ c_{y,z}(t)=
+ \begin{cases}
+  \bot,&t\leq y,\\
+  z,&t\nleq y.
+ \end{cases}
+\end{equation}
+The principal lower set of $y$ is closed under directed suprema, so this cut
+is continuous.  Its range is bounded and therefore has a representative.  If
+a nonconstant application endomorphism identifies $x$ and $y$ with
+$x\nleq y$, applying the cut code gives the same image to every point and to
+bottom.  Thus every surjective application endomorphism is injective and an
+automorphism.
 
-Left zeros a, defined by a · x = a for all x, are exactly embedded ground points.
-Indeed the embedded-input identity forces every successive coordinate to be the
-constant map with the preceding value. The converse follows from the same formula
-for application. Two comparable points cannot be exchanged by a row.
+The left zeros, points $p$ with $px=p$ for every $x$, are exactly the embedded
+ground points.  Monotonicity forbids exchanging comparable left zeros.  For
+incomparable ground points $u,v$, send points above $u$ to $v$, points above
+$v$ to $u$, their overlap to the union and all remaining points to bottom.
+On an exceptional tuple, either one condition never holds and the outputs are
+bounded, or the two conditions occur at two unique positions.  Exchanging
+those positions gives a related upper tuple.  The map is a row.  Every
+nonbottom ground point has an incomparable singleton, so bottom is the only
+left zero with no exchange.  An application automorphism fixes bottom.  The
+binary cuts recover the order, since
+\begin{equation}\label{eq:uniform-order}
+ x\leq y\quad\Longleftrightarrow\quad
+ \text{every row taking $y$ to $\bot$ also takes $x$ to $\bot$}.
+\end{equation}
 
-For incomparable ground points u,v, send t to the union of v if u ≤ t and u if
-v ≤ t, with the empty union allowed. This is monotone. If both apply, t bounds
-their union. On an exceptional tuple either one condition never holds and the
-outputs are bounded, or the two conditions occur at two unique positions.
-Exchanging those positions gives a related upper tuple. This covers n = 2 as well.
-Hence the lift is a row. Each nonempty ground point has an incomparable singleton.
-Bottom is the unique left zero without an exchange. Thus α fixes bottom. The cuts
-recover x ≤ y by asking whether every row taking y to bottom takes x there too.
+The automorphism therefore permutes the ground atoms.  A row can carry the
+face missing $a$ onto the face missing $b$ exactly when $b\leq a$ in the label
+order.  Necessity follows from the tests on singleton tuples.  For sufficiency,
+delete $a$ and transpose $a$ and $b$.  Every other face loses a label, so it
+passes every test passed by the source.  Conjugation forces the permutation to
+preserve a finite chain.  All labels and all ground points are fixed.
 
-\textbf{Fix all points.} Thus α permutes the ground atoms. A row can
-carry the face missing a onto the face missing b exactly when b ≤ a. Necessity
-follows from the tests on the singleton tuples. For sufficiency delete a then
-transpose a and b. Every other face loses a label. Conjugation therefore forces
-the permutation to preserve a finite chain. All labels, hence all ground points,
-are fixed. P₀x is the largest left zero below x. Thus αP₀ = P₀α = P₀.
-Assume αPₖ = Pₖα = Pₖ. Page 4 gives Pₖ₊₁(a) · x = Pₖ(a · Pₖx).
-Replacing a by αa gives Pₖ(α(a · Pₖx)), unchanged. Hence Pₖ₊₁α = Pₖ₊₁.
-Applying α to the same equation and using Pₖ(αx) = Pₖx gives
-α(Pₖ₊₁a) · αx = Pₖ₊₁a · αx. Surjectivity and extensionality give αPₖ₊₁ = Pₖ₊₁.
-Thus αa and a agree at each coordinate.
+Finally, $P_0x$ is the largest ground point below $x$.  It is fixed by every
+application automorphism.  Inductively,
+\begin{equation}\label{eq:uniform-projection-application}
+ P_{k+1}(a)\,x=P_k\bigl(a\,P_kx\bigr).
+\end{equation}
+Replacing $a$ by its image and using the induction hypothesis gives
+$P_{k+1}\alpha=P_{k+1}$.  Applying $\alpha$ to the same equation and using
+surjectivity gives $\alpha P_{k+1}=P_{k+1}\alpha$.  Since $P_k$ increases to
+the identity, all points are fixed.
 
-\begin{references}
-\lean{UniformBind}{181}{Closed terms} · \lean{UniformExchange}{60}{Exchange} ·
-\lean{UniformLabels}{37}{Reachability} · \lean{UniformRigid}{54}{Projections} ·
-\lean{UniformResult}{17}{Rigidity} · \href{\repository/blob/main/sources/uniform.md}{Attribution}
-\end{references}
+\section{Formal verification and related work}
+
+The truncated-cube terminology follows Bauer, Plotkin and Scott~\cite{bps}.
+The preservation viewpoint has a related finite-test tradition in degrees of
+parallelism~\cite{bl}.  The logical-relations and inverse-limit steps are
+standard domain-theoretic techniques~\cite{streicher}.  The Lean development
+is independent of the recent formalization of Scott's continuous lattices
+~\cite{ericson}.  The binary cuts used for rigidity follow the method of
+Manzonetto and Salibra~\cite{ms}.
+
+The clean standalone proof revision is
+\href{\repository/tree/a3e3e12219d6a55e19c80a4d892bb3622eb1ac84/standalone}{a3e3e12219d6a55e19c80a4d892bb3622eb1ac84}.
+With Lean 4.36.0 and Python 3.11 or later, run
+\begin{verbatim}
+python3 standalone/check.py
+python3 results/uniform_control.py
+\end{verbatim}
+The checker copies all sources into an empty directory, enforces import order,
+rejects proof escapes and checks exact axiom sets before exporting and replaying
+the proof in Lean and Nanoda.  The independent finite checks test the ground
+order, all exceptional tuples, the two range witnesses, exchanges and every
+ground label permutation at arities $2,3,4$.  The recorded proof receipt is
+\href{\repository/blob/main/results/uniform.md}{results/uniform.md}, with
+source notes at \href{\repository/blob/main/sources/uniform.md}{sources/uniform.md}
+and the independent review at
+\href{\repository/blob/main/reviews/uniform.md}{reviews/uniform.md}.
+
+The main formal result is
+\lean{UniformLower}{19}{decoding},
+\lean{UniformResult}{52}{the exact statement} and
+\lean{Uniform}{46}{the uniform theorem}.  Nontriviality, the sharp threshold
+and the concrete arities are
+\lean{Uniform}{49}{nontriviality},
+\lean{Uniform}{52}{the sharp threshold} and
+\lean{Uniform}{63}{fourteen and fifteen}.  The ground tests and family property
+are \lean{UniformGround}{84}{ground tests},
+\lean{UniformStage}{22}{the family property} and
+\lean{UniformSupport}{52}{witness replacement}.  The ground map is
+\lean{Uniform}{15}{the ground stage}, and its face behavior is
+\lean{UniformFace}{34}{the face retraction} and
+\lean{UniformFace}{92}{test violation}.
+
+The finite stages and limit are
+\lean{UniformArrow}{61}{successor joins},
+\lean{UniformArrow}{84}{successor induction},
+\lean{UniformTower}{49}{the links},
+\lean{UniformSection}{87}{the embedding},
+\lean{UniformLimit}{69}{limit joins} and
+\lean{UniformLimit}{101}{coherence}.  Application and coding are
+\lean{UniformApply}{62}{application input},
+\lean{UniformRel}{48}{relatedness},
+\lean{UniformCode}{52}{coding} and
+\lean{UniformBind}{102}{the binder}.  The beta-eta theorem is
+\lean{UniformSound}{68}{formalized soundness}.
+
+The sharpness, closed-value and rigidity details are
+\lean{UniformLower}{42}{the count},
+\lean{UniformLower}{64}{bounded ranges},
+\lean{UniformBind}{181}{closed terms},
+\lean{UniformExchange}{60}{exchange},
+\lean{UniformLabels}{37}{movement order},
+\lean{UniformRigid}{54}{projections} and
+\lean{UniformResult}{17}{surjective rigidity}.  The source record also
+preserves the project attribution at
+\href{\repository/blob/main/sources/uniform.md}{the uniform source notes}.
+
+\begin{thebibliography}{9}
+\bibitem{honsell}
+Furio Honsell, \emph{TLCA 22, Problem 22}, submitted 20 April 2007,
+revised 4 February 2014.
+\href{https://tlca.di.unito.it/opltlca/problem22.pdf}{problem sheet}.
+
+\bibitem{bps}
+Andrej Bauer, Gordon Plotkin and Dana Scott,
+\emph{Cartesian Closed Categories of Separable Scott Domains}, author version
+dated 1 June 2013, \emph{Theoretical Computer Science} 546 (2014), 17--29.
+\href{https://homepages.inf.ed.ac.uk/gdp/publications/Classification.pdf#page=3}{author version},
+see \href{https://homepages.inf.ed.ac.uk/gdp/publications/Classification.pdf#page=5}{Proposition~3.1}.
+
+\bibitem{bl}
+S. Bucciarelli and A. Leperchey, \emph{Hypergraphs and Degrees of Parallelism},
+FOSSACS 2004, LNCS 2987 (2004), 58--71.
+\href{https://www.irif.fr/~buccia/HDR/Annexes/C.pdf#page=8}{author version}.
+
+\bibitem{streicher}
+Thomas Streicher, \emph{Domain-Theoretic Foundations of Functional
+Programming}, 2006, author copy dated 25 August.
+\href{https://www2.mathematik.tu-darmstadt.de/~streicher/DFFP/MGFP.pdf#page=62}{logical relations},
+see also \href{https://www2.mathematik.tu-darmstadt.de/~streicher/DFFP/MGFP.pdf#page=79}{inverse limits}.
+
+\bibitem{ericson}
+Lars Warren Ericson, \emph{Scott's Continuous Lattices in Lean}, 2026.
+\href{https://arxiv.org/abs/2606.30782v2}{preprint}.  We use neither its
+formalization nor its full-function-space isomorphism.
+
+\bibitem{ms}
+Giulio Manzonetto and Antonino Salibra,
+\emph{Applying Universal Algebra to Lambda Calculus}, Proposition~5(i),
+author version.
+\href{https://www.irif.fr/~gmanzone/papers/ms08.pdf#page=25}{PDF page 25}.
+
+\bibitem{c011}
+TLCA 22 verification project, \claim{C011.pdf}{finite-test bound}.
+\end{thebibliography}
 
 \end{document}

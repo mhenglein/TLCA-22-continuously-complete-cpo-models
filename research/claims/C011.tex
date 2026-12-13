@@ -1,204 +1,331 @@
-% Compile with Tectonic or XeLaTeX. See the project README for the font setup.
-\documentclass{article}
+\documentclass[11pt,a4paper]{article}
 \usepackage{tlca22}
-\paper{Testing full representation with finite cubes}
-      {2049ab056a9b87a7cc271fe22b39f08f2d026f3b}
-      {4}{13 DEC 2026}
+\newcommand{\proofrev}{2049ab056a9b87a7cc271fe22b39f08f2d026f3b}
+\title{Finite tests for continuous representation}
+\author{TLCA 22 verification project}
+\date{13 December 2026}
 
 \begin{document}
+\maketitle
 
-\sheet{A finite test for full representation}
+\begin{abstract}
+We study a finite test for representing continuous self-maps by application
+rows.  In an $n$-coherent algebraic Scott domain with pointwise reflection of
+row order, representation of all maps with at most $2^n-1$ outputs implies
+representation of every continuous self-map.  The proof is constructive at
+the level of finite obstructions.  A missing row yields two continuous copies
+of the proper-subset cube, and their composite has exactly $2^r-1$ outputs for
+some $2\leq r\leq n$ while still having no row.  Without a fixed coherence
+bound, the same argument reduces full representation to all finite-range maps.
+The result does not classify the smallest missing range in an arbitrary model.
+\end{abstract}
 
-\textbf{Theorem.} Fix n ≥ 2. In an n-coherent model as below, if every continuous self-map with
-at most \(2^n\) − 1 outputs is represented, every continuous self-map is represented. Thus three
-outputs suffice for 2-coherence, seven for 3-coherence and fifteen for 4-coherence.
+\section{Setting and main result}
 
-\textbf{Setting.} D is a pointed bounded-complete algebraic dcpo. A directed family is nonempty
-and each pair has an upper bound in the family. Every directed family has a supremum. Every
-subset with a common upper bound has a least upper bound, written as its join. Write 0 for
-bottom. A compact point below a directed supremum lies below a member. The compact points below
-each x form a directed family with supremum x. No countability assumption is needed.
+Let $D$ be a pointed bounded-complete algebraic directed-complete partial order.
+Directed families are nonempty, and every two members of a directed family have
+an upper bound in that family.  Every directed family has a supremum.  Every
+bounded subset has a least upper bound, written as its join.  A point $k$ is
+compact when $k\leq\sup_i x_i$ for a directed family implies
+$k\leq x_i$ for some $i$.  The compact points below each $x$ form a directed
+family with supremum $x$.
 
-Continuity means monotonicity and preservation of directed suprema. We assume continuous
-application in each argument and a λ-interpretation with parameters. The calculations use K x y
-= x, S p q x = (p · x) · (q · x) and I x = x. A code p for f has row x ↦ p · x equal to f.
-Assume pointwise comparison of rows implies comparison of their codes. This extra hypothesis
-implies unique codes. We do not assume it follows from the CPO-model laws in
-\href{https://tlca.di.unito.it/opltlca/problem22.pdf}{Honsell’s question}. A family is bounded
-if it has one upper bound in D. In an n-coherent domain every unbounded family contains an
-unbounded subfamily of size at most n.
+Application is written by juxtaposition and is continuous in each argument.
+We assume a lambda interpretation with parameters and the usual combinators
+\begin{equation}
+  Kxy=x,\qquad Spqx=(px)(qx),\qquad Ix=x.
+\end{equation}
+For $p\in D$, its \emph{row} is the map $x\mapsto px$.  A point $p$
+\emph{represents} a map $f\colon D\to D$ when $px=f(x)$ for every $x$.
+We impose the additional order-reflection condition
+\begin{equation}\label{eq:row-reflection}
+  \bigl(\forall x\in D,\,px\leq qx\bigr)\ \Longrightarrow\ p\leq q.
+\end{equation}
+This condition gives uniqueness of a representative.  It is not assumed to
+follow from the CPO-model laws in Honsell's problem~\cite{honsell}.
 
-\textbf{Finite witness.} Drop n-coherence and assume all continuous maps with at most two
-outputs have codes. If a continuous map lacks a code, then so does a continuous map with exactly
-\(2^r\) − 1 outputs for some r ≥ 2. More precisely, take T(r) to be the proper subsets of r
-indices ordered by inclusion. There are two copies of T(r) inside D, each with a continuous
-projection and a continuous embedding.
+For a map $f$, its range is \emph{bounded} when one point of $D$ is an upper
+bound for all values of $f$.  A family in a poset is \emph{$n$-coherent} when
+every unbounded family contains an unbounded subfamily of size at most $n$.
+Repeated indices do not change this definition.  Equivalently, every family
+whose subfamilies of size at most $n$ are bounded is bounded.
 
-\begin{formula}
-D  →  T(r)  →  D           project by the first, embed by the second
-\end{formula}
+\begin{theorem}[Finite test]\label{th:finite-test}
+Fix $n\geq2$.  In the setting above, assume that the order of $D$ is
+$n$-coherent.  If every continuous self-map with at most $2^n-1$ values is
+represented, then every continuous self-map is represented.
+\end{theorem}
 
-The displayed composite lacks a code. Within either copy, projection after embedding is the
-identity. The copies need not coincide. Under n-coherence we can take r ≤ n. Since \(2^n\) − 1 ≥
-3, the theorem’s premise supplies the two-output hypothesis. This proves the theorem. Even
-without a fixed n, representing all continuous maps of finite range therefore suffices. We make
-no assertion that the smallest missing size must be a cube size.
+The proof separates into a domination lemma and a finite obstruction.  The
+domination lemma uses the two-output case.  The obstruction then supplies a
+map with at most $2^n-1$ outputs whenever a map is missing.
 
-\begin{references}
-\lean{StepCodes}{14}{Lean ·
-assumptions} ·
-\lean{Quantitative}{12}{Coherence} ·
-\lean{Quantitative}{53}{Bound} ·
-\lean{WitnessCube}{86}{Witness} ·
-\lean{Quantitative}{59}{All finite ranges}
-\end{references}
+\begin{proposition}[Finite obstruction]\label{prop:finite-obstruction}
+Drop $n$-coherence and assume that every continuous self-map with at most two
+values is represented.  If a continuous self-map has no representative, then
+there are an integer $r\geq2$ and a continuous self-map with exactly
+$2^r-1$ values that has no representative.  More precisely, the map factors
+through two continuous copies of the poset of proper subsets of an $r$-element
+set.  Each copy has a projection and an embedding, and projection after
+embedding is the identity.
+\end{proposition}
 
-\sheet{When a row dominates a map}
+Under $n$-coherence the construction gives $r\leq n$, so the proposition
+implies the theorem.  The same proposition without a fixed $n$ shows that
+representation of every finite-range continuous map is sufficient for full
+representation.  It does not say that the smallest missing range in a given
+model is a cube size.
 
-\textbf{Lemma.} Under the two-output hypothesis a continuous f is represented exactly when some
-row dominates it pointwise. In particular every bounded continuous map is represented, since K
-gives constant rows.
+\section{Step maps and domination}
 
-For each compact k and each compact b ≤ f(k), take the step with trigger k and output b.
-Compactness makes the step continuous. Use all triples (k,b,c) where c codes the step. This
-avoids choosing a function that assigns codes. By monotonicity and reflection of the row order,
+We first reduce representation to an order question about application rows.
+For compact $k$ and compact $b\leq f(k)$, define the step map
+\begin{equation}
+  s_{k,b}(x)=
+  \begin{cases}
+    b,&k\leq x,\\
+    \bot,&k\nleq x.
+  \end{cases}
+\end{equation}
+It is continuous by compactness. By the two-output hypothesis it has a code,
+which we denote by $c_{k,b}$.  Monotonicity and~\eqref{eq:row-reflection} give
+\begin{equation}\label{eq:step-order}
+  c_{k,b}x=s_{k,b}(x),\qquad
+  c_{k,b}\leq p\ \Longleftrightarrow\ b\leq pk.
+\end{equation}
+The forward implication evaluates the row at $k$.  For the reverse implication,
+if $k\leq x$, then $pk\leq px$, so the inequality at $k$ gives the required
+inequality at every $x$.
 
-\begin{formula}
-c · x = b if k ≤ x, and 0 otherwise
-c ≤ p   exactly when   b ≤ p · k.
-\end{formula}
+\begin{lemma}[Compact step codes]\label{lem:step-compact}
+Every code $c_{k,b}$ is compact in $D$.
+\end{lemma}
+\begin{proof}
+Suppose $c_{k,b}\leq\sup_i p_i$ for a directed family.  Continuity in the
+first argument gives
+\[
+  b=c_{k,b}k\leq(\sup_i p_i)k=\sup_i(p_i k).
+\]
+Compactness of $b$ gives an index $i$ with $b\leq p_i k$.  Equation
+\eqref{eq:step-order} gives $c_{k,b}\leq p_i$.
+\end{proof}
 
-The forward implication evaluates at k. For the reverse, whenever the step fires, p · x
-dominates p · k. The code c is compact. Indeed if c lies below a directed supremum, evaluate at
-k. Continuity in the first argument and compactness of b give a stage with b below its value at
-k. The equivalence puts c below that stage.
+\begin{lemma}[Domination criterion]\label{lem:domination}
+Under the hypotheses above, a continuous map $f$ is represented if and only if
+some row dominates it pointwise.  In particular, every bounded continuous map
+is represented.
+\end{lemma}
+\begin{proof}
+If $p$ represents $f$, its row dominates $f$ trivially.  Conversely, suppose
+that $p$ dominates $f$.  For every compact $k$ and compact $b\leq f(k)$,
+equation~\eqref{eq:step-order} gives $c_{k,b}\leq p$.  Hence
+\[
+  f(k)=\sup_{b\leq f(k)}b\leq pk
+\]
+for every compact $k$.  Taking the supremum over compact $k\leq x$ and using
+continuity of $f$ gives $f(x)\leq px$.  Thus $p$ dominates $f$ exactly when
+it bounds all step codes.
 
-A point p bounds all these codes exactly when its row dominates f. For the nontrivial direction
-fix k. All compact b ≤ f(k) are below p · k, so f(k) ≤ p · k. Now take the supremum over the
-compact k below x and use continuity of f. Conversely any dominating row bounds every step.
+It remains to turn a bound on all step codes into a representative.  Assume
+that the set of step codes has an upper bound and let $p$ be its join.  Fix
+$t\in D$.  Let $v$ be the meet of $p$ and $Kf(t)$, formed as the join of their
+common lower bounds.  Represent the selector
+\begin{equation}\label{eq:selector}
+  qx=\begin{cases}v,&x\leq t,\\p,&x\nleq t.\end{cases}
+\end{equation}
+It is continuous.  If a directed supremum is outside the lower set of $t$,
+one member is already outside that lower set.  Let $a=SqI$.  Then
+$ax=(qx)x$.
 
-\textbf{Recover equality.} Suppose the codes have an upper bound. Let p be their join. For fixed
-t take v to be the meet of p and K · f(t), formed as the join of their common lower bounds.
-Represent the following selector by q. The diagonal has code a = S q I.
+For a step with $k\leq t$, its code lies below $p$ and below $Kf(t)$ because
+$b\leq f(k)\leq f(t)$.  Thus it lies below $v$.  For a step with
+$k\nleq t$, it lies below $p$.  In either case, equation~\eqref{eq:step-order}
+gives $b\leq ak$.  Therefore $a$ also bounds every step code, and the join $p$
+of those codes satisfies $p\leq a$ by~\eqref{eq:row-reflection}.  At $t$,
+\[
+  f(t)\leq pt\leq at=vt\leq f(t).
+\]
+Consequently $at=f(t)$.  Since $t$ was arbitrary, $a$ represents $f$.
 
-\begin{formula}
-q · x = v if x ≤ t, and p otherwise
-a · x = (q · x) · x
-\end{formula}
+If the range of $f$ is bounded by $d$, then $Kd$ is a row dominating $f$.
+\end{proof}
 
-The selector is continuous because v ≤ p and a directed supremum outside the lower set of t has
-a stage outside it. For a step with k ≤ t, its code c lies below p and below K · f(t) since b ≤
-f(k) ≤ f(t). Thus c ≤ v. If k is outside, c ≤ p already. In either case b ≤ a · k, so a bounds
-every step code. Therefore p ≤ a. At t we obtain
+The only meet used in this argument is a meet of two codes.  Its continuity is
+not needed.  The proof also makes no continuous choice of representatives.
 
-\begin{formula}
-f(t) ≤ p · t ≤ a · t = v · t ≤ f(t).
-\end{formula}
+\section{Minimal finite obstructions}
 
-This proves the lemma. The only meet taken was a meet of codes. Its continuity plays no role.
+Let $f$ have no representative.  By the domination criterion, its family of
+step codes is unbounded.  Some finite subfamily is unbounded.  Otherwise the
+joins of finite subfamilies form a directed family whose supremum bounds all
+step codes.  Choose an inclusion-minimal finite unbounded family, indexed by a
+finite set $F$.  Its triggers have no common upper bound, since a constant row
+with value $f(x)$ would bound all associated codes whenever they had a common
+upper bound $x$.
 
-\begin{references}
-\lean{StepCodes}{50}{Lean ·
-step order} ·
-\lean{StepCodes}{65}{Compactness} ·
-\lean{StepCodes}{87}{Join} ·
-\lean{StepCodes}{126}{Domination} ·
-\lean{StepCodes}{134}{Bounded maps}
-\end{references}
+Choose an inclusion-minimal subset $T\subseteq F$ whose triggers are unbounded,
+and set $r=|T|$.  The empty family and every singleton are bounded, so
+$2\leq r\leq|F|$.  We now build two copies of the proper-subset cube on $T$.
 
-\sheet{Two minimal obstructions}
+Let $Y$ index a finite minimal unbounded family of compact points $v(i)$, and
+let $T\subseteq Y$ be nonempty.  Put $U=Y\setminus T$.  For a proper subset
+$S\subsetneq T$, define
+\begin{equation}\label{eq:embedding}
+  e(S)=\bigvee_{i\in U\cup S}v(i).
+\end{equation}
+The join exists because $S$ omits at least one member of the minimal unbounded
+family.  Call $i$ active at $x$ when $v(i)\leq x$.  Define
+\begin{equation}\label{eq:projection}
+  q(x)=
+  \begin{cases}
+    \{i\in T\mid v(i)\leq x\},&v(i)\leq x\text{ for every }i\in U,\\
+    \varnothing,&\text{otherwise.}
+  \end{cases}
+\end{equation}
+The value of $q$ is always a proper subset of $T$.  If it contained all of $T$,
+every member of $Y$ would be active, contradicting unboundedness.  Both maps
+are monotone.  They are continuous because compactness lets finitely many
+activity tests appear at one stage of a directed family, while every directed
+family in the finite cube has a greatest member.
 
-Let f lack a code. Its family of step codes is unbounded by page 2. Some finite subfamily is
-unbounded. Otherwise the joins of finite subfamilies form a directed family, since the join for
-a union dominates both joins. Its supremum bounds all codes. Under n-coherence we can start
-directly with at most n indices.
+\begin{lemma}[Two retractions]\label{lem:two-retractions}
+The maps in~\eqref{eq:embedding} and~\eqref{eq:projection} are continuous and
+satisfy $q(e(S))=S$ for every proper $S\subsetneq T$.
+\end{lemma}
+\begin{proof}
+Every index in $U\cup S$ is active at $e(S)$.  For $i\in T\setminus S$,
+minimality gives an upper bound of all members except $v(i)$.  It dominates
+$e(S)$ and cannot dominate $v(i)$, since the whole family is unbounded.
+Thus $v(i)\nleq e(S)$.  All indices of $U$ are active, so~\eqref{eq:projection}
+returns exactly $S$.
+\end{proof}
 
-Choose an inclusion-minimal finite unbounded family of codes indexed by F. Its triggers have no
-common upper bound x, since the constant row with value f(x) would bound the codes. Choose a
-subset T of F minimal with unbounded triggers. Put r = |T|. Singletons and the empty family are
-bounded, so 2 ≤ r ≤ |F|.
+\begin{example}
+For $Y=\{1,2,3\}$ and $T=\{1,2\}$, the cube has the three proper subsets of
+$T$.  The first embedding sends the empty set to the join of $v(3)$, while
+the projection tests activity of $v(3)$ before it can return the forbidden top.
+Ignoring that outside test would send the input containing both $v(1)$ and
+$v(2)$ to the full set.
+\end{example}
 
-\textbf{Building both copies.} The following construction works for any finite minimal unbounded
-family of compact points v(i) indexed by Y and any nonempty T inside Y. Put U = Y minus T. Call
-i active at x if v(i) ≤ x. For proper subsets S of T set
+\section{The cube witness}
 
-\begin{formula}
-e(S) = join of all v(i) with i in U or S
-q(x) = the active indices in T if all of U are active,
-\leavevmode{}       and the empty set otherwise.
-\end{formula}
+Apply the construction once to the trigger family.  In this first copy, $U$ is
+empty, so the projection is
+\[
+  q_1(x)=\{i\in T\mid k_i\leq x\}.
+\]
+Apply it a second time to the compact code family, retaining the same index set
+$T$.  Write the second embedding as $e_2$.  Define
+\begin{equation}\label{eq:missing-map}
+  g=e_2\mathbin{\circ}q_1.
+\end{equation}
+The map is continuous and has range of exactly $2^r-1$ elements because $q_1$
+is onto and $e_2$ is injective.
 
-The join exists since S omits some i in T. The projection always gives a proper subset. If it
-returned all of T, every member of Y would be active. Both maps are monotone. For a directed
-family with supremum x, any index in q(x) has one stage where its own test and all the finitely
-many tests in U hold, by compactness and directedness. This gives preservation of the supremum.
-Every directed family in T(r) has a greatest member by finiteness, so e is also continuous.
+\begin{proposition}[The cube map has no code]\label{prop:cube-no-code}
+The map $g$ in~\eqref{eq:missing-map} has no representative.
+\end{proposition}
+\begin{proof}
+Suppose that $p$ represents $g$ and let $a=SpI$, so that
+$ax=g(x)x$.  For each index $i\in F$, evaluate at its trigger $k_i$.  The
+second embedding contains the code $c_i$ in its output, either because $i$ is
+outside $T$ or because $i\in T$ and $k_i\leq k_i$.  Therefore
+\[
+  b_i=c_i k_i\leq g(k_i)k_i=ak_i.
+\]
+Equation~\eqref{eq:step-order} gives $c_i\leq a$ for every $i$.  This is a
+common upper bound for the minimal unbounded code family, a contradiction.
+\end{proof}
 
-Every index in S and U is active at e(S). For i in T outside S take an upper bound of the family
-with i deleted. It dominates e(S) and cannot dominate v(i) since the whole family has no bound.
-Thus q(e(S)) = S.
+The construction proves Proposition~\ref{prop:finite-obstruction}.  If the
+order is $n$-coherent, the minimal unbounded trigger family can be chosen with
+$r\leq n$.  Since $n\geq2$, the assumption for $2^n-1$ outputs includes the
+two-output hypothesis.  Theorem~\ref{th:finite-test} follows.
 
-\textbf{Example.} In the proper subsets of \{1,2,3\}, take the three singleton generators and T
-= \{1,2\}. Here |Y| = 3 and r = 2. Then e sends the empty set to \{3\}. If we ignored the test
-for 3, the input \{1,2\} would project to the forbidden top. The extra test sends it to the
-empty set.
+\begin{corollary}[Transfer criterion]\label{cor:transfer}
+Under the two-output hypothesis, it is enough to represent every continuous
+map that transfers between continuous copies of proper-subset cubes.  Full
+representation implies this condition by closure under composition.  The
+reverse implication is Proposition~\ref{prop:cube-no-code} applied
+contrapositively.
+\end{corollary}
 
-\begin{references}
-\lean{CubeObstruction}{33}{Lean ·
-finite obstruction} ·
-\lean{CubeObstruction}{93}{Minimality} ·
-\lean{CubeSplit}{75}{Projection} ·
-\lean{CubeSplit}{112}{Splitting} ·
-\lean{CubeSplit}{135}{Embedding}
-\end{references}
+The truncated cubes and the relation between minimal inconsistency and
+retractions are classical.  See Bauer, Plotkin and Scott~\cite[Figure~1 and
+Proposition~3.1]{bps}.  The present argument uses two retractions and
+application.  The C009 model gives the two-coherent sharp case, with all
+two-valued maps represented and a three-valued map missing~\cite{c009}.  The
+seven-valued C012 model attains the bound for $n=3$~\cite{c012}.
 
-\sheet{A missing map with exactly the cube size}
+\section{Formal verification and scope}
 
-Use the construction twice. The compact trigger family on T is minimal unbounded, as is the
-compact code family on F. Both use the same retained index set T. In the first copy U is empty.
-In the second it can be nonempty.
+The checked proof uses Lean 4.36.0 and the standard library only.  From the
+repository root, run
+\begin{verbatim}
+python3 standalone/check.py
+python3 results/cubes_control.py
+\end{verbatim}
+The first command builds copied sources in a temporary directory, rejects proof
+escapes, checks exact axiom sets, exports once and replays the export in Lean
+and Nanoda.  The second command is an independent finite diagnostic.  The
+clean proof revision is
+\href{\repository/tree/2049ab056a9b87a7cc271fe22b39f08f2d026f3b/standalone}{2049ab056a9b87a7cc271fe22b39f08f2d026f3b}.
+The recorded verification is in
+\href{\repository/blob/main/results/cubes.md}{results/cubes.md}, with the
+independent review in
+\href{\repository/blob/main/reviews/cubes.md}{reviews/cubes.md} and source
+notes in \href{\repository/blob/main/sources/cubes.md}{sources/cubes.md}.
 
-\begin{formula}
-first copy       q₁(x) = \{i in T with kᵢ ≤ x\}
-second copy      e₂(S) = join of the cᵢ outside T or in S
-transfer         g(x)  = e₂(q₁(x))
-\end{formula}
+The formal declarations cover the structural assumptions
+\lean{StepCodes}{14}{of the model}, the coherence condition
+\lean{Quantitative}{12}{of the order}, the bound
+\lean{Quantitative}{53}{for coherent models}, the finite witness
+\lean{WitnessCube}{86}{construction} and the statement for
+\lean{Quantitative}{59}{all finite ranges}.  The domination argument is
+\lean{StepCodes}{50}{the step order},
+\lean{StepCodes}{65}{compactness},
+\lean{StepCodes}{87}{the join},
+\lean{StepCodes}{126}{domination} and
+\lean{StepCodes}{134}{bounded maps}.  The obstruction and its minimality are
+\lean{CubeObstruction}{33}{the finite obstruction} and
+\lean{CubeObstruction}{93}{minimality}.  The two copies are checked by
+\lean{CubeSplit}{75}{projection},
+\lean{CubeSplit}{112}{splitting} and
+\lean{CubeSplit}{135}{embedding}.  The exact count is
+\lean{CubeCount}{337}{enumerated here}, while the range and diagonal are
+\lean{WitnessCube}{28}{the range} and
+\lean{WitnessCube}{59}{the diagonal}.  The transfer criterion is
+\lean{Quantitative}{69}{formalized here}, and the $n=2$ control is
+\lean{CubeControls}{66}{checked separately}.
 
-Suppose p represented g. Let a = S p I, so a · x = g(x) · x. Fix any index i of F. At x = kᵢ,
-the join g(x) includes cᵢ. This is automatic outside T, and inside T it follows from kᵢ ≤ kᵢ.
-Hence
+The paper records a follow-up bound under additional hypotheses.  It does not
+claim that those hypotheses are consequences of Honsell's original question.
+The exact original statement is available at
+\href{https://tlca.di.unito.it/opltlca/problem22.pdf}{Honsell's TLCA 22
+problem sheet}.  The source record distinguishes that scope from the present
+finite-test theorem.  The editable claim record is
+\href{\repository/blob/main/research/claims/C011.md}{C011}, and the later
+worked examples are \claim{C012.pdf}{C012} and \claim{C013.pdf}{C013}.
 
-\begin{formula}
-bᵢ = cᵢ · kᵢ ≤ g(kᵢ) · kᵢ = a · kᵢ.
-\end{formula}
+\begin{thebibliography}{9}
+\bibitem{honsell}
+Furio Honsell, \emph{TLCA 22, Problem 22}, submitted 20 April 2007,
+updated 4 February 2014.\,
+\href{https://tlca.di.unito.it/opltlca/problem22.pdf}{problem sheet}.
 
-By page 2, cᵢ ≤ a. This gives a common upper bound for all codes in F, a contradiction.
+\bibitem{bps}
+Andrej Bauer, Gordon Plotkin and Dana Scott,
+\emph{Cartesian Closed Categories of Separable Scott Domains}, author version
+dated 1 June 2013, \emph{Theoretical Computer Science} 546 (2014), 17--29.
+\href{https://homepages.inf.ed.ac.uk/gdp/publications/Classification.pdf}{Author
+version}, see \href{https://homepages.inf.ed.ac.uk/gdp/publications/Classification.pdf\#page=5}{Figure~1 and Proposition~3.1}.
 
-The projection q₁ is onto and the embedding e₂ is injective, by their respective splitting
-equations. Thus the range of g has exactly as many members as there are proper subsets of T.
-Each of the r indices can be either absent or present, and only the full set is excluded. This
-gives \(2^r\) − 1. Together with r ≤ n in the coherent case, this proves both assertions on page
-1.
+\bibitem{c009}
+TLCA 22 verification project, \claim{C009.pdf}{rigid extensional model}.
 
-\textbf{A criterion.} Under the two-output assumption it suffices to represent all transfers
-between all such continuous copies. The forward implication follows from full representation and
-continuity of composition. The reverse is the contrapositive just proved.
-
-\textbf{Scope.} The truncated cubes and the link between minimal inconsistency and retractions
-are classical. See
-\href{https://homepages.inf.ed.ac.uk/gdp/publications/Classification.pdf\#page=5}{Bauer, Plotkin
-and Scott, Figure 1 and Proposition 3.1}. The argument here uses two retractions and
-application. In \claim{C009.md}{C009} pairwise consistency suffices. All continuous maps with
-two outputs have codes and some with three do not. This checks sharpness for n = 2. For n = 3 the
-\claim{C012.pdf}{rigid example in C012} attains the seven-output bound.
-
-\begin{references}
-\lean{CubeCount}{337}{Lean ·
-exact count} ·
-\lean{WitnessCube}{28}{Range} ·
-\lean{WitnessCube}{59}{Diagonal} ·
-\lean{Quantitative}{69}{Criterion} ·
-\lean{CubeControls}{66}{Sharp at two}
-\end{references}
+\bibitem{c012}
+TLCA 22 verification project, \claim{C012.pdf}{rigid model with first failure at seven}.
+\end{thebibliography}
 
 \end{document}
