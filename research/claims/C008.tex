@@ -1,14 +1,12 @@
 \documentclass[11pt,a4paper]{article}
 \usepackage{tlca22}
-\usepackage{amsmath,amssymb,mathtools,booktabs,microtype,cleveref}
 
 \newcommand{\proofrev}{0c6d5c12847dc8023d4f69dfdfed39eb26890ef1}
 \newcommand{\app}{\mathbin{\cdot}}
 \newcommand{\supp}{\operatorname{supp}}
-\newcommand{\Rel}{\mathrel{\widetilde{\ }} }
 \newcommand{\gen}[1]{\mathcal{D}(#1)}
 
-\title{An extensional \(\lambda\)-model with a missing continuous symmetry}
+\title{An extensional \texorpdfstring{\(\lambda\)}{lambda}-model with a missing continuous symmetry}
 \author{TLCA 22 verification project}
 \date{13 December 2026}
 
@@ -17,14 +15,13 @@
 \maketitle
 
 \begin{abstract}
-We construct a nontrivial extensional \(\lambda\)-model on a pointed directed-complete
-partial order. Application is jointly Scott-continuous, and the model satisfies the meet,
-order, binary-test and increasing-limit assumptions of \claim{C006.md}{C006}. Every
-continuous self-map with a bounded range has a unique representative. A continuous map with
-three outputs has no representative. It agrees on every closed input with a represented map
-of the same range. An application-preserving order involution fixes every closed denotation
-and has no representative. The construction gives a precise separation between the restricted
-hypotheses and Honsell's full representation condition.
+We give an extensional \(\lambda\)-model with continuous application
+in which every bounded-range continuous self-map has a unique code.
+Two continuous maps have the same three-element range and agree on
+all closed inputs. Exactly one has a code. The construction also gives
+an application-preserving order involution that fixes all closed
+denotations but has no code. Two relations on finite tokens account
+for both failures.
 \end{abstract}
 
 \section{Statement and the two relation tests}
@@ -34,7 +31,7 @@ hypotheses and Honsell's full representation condition.
 \label{thm:c008-main}
 There is a nontrivial extensional \(\lambda\)-model on a pointed directed-complete partial
 order with jointly Scott-continuous application. It satisfies the binary-test, order, meet
-and limit assumptions of \claim{C006.md}{C006}. Every Scott-continuous map \(f\) with a
+and limit assumptions of \claim{C006.md}{the restricted theorem}~\cite{main}. Every Scott-continuous map \(f\) with a
 point \(u\) satisfying \(f(x)\leq u\) for all \(x\) has a unique representative. There are
 continuous maps with the same three-point range and the same values on all closed terms,
 with exactly one of the two maps represented. An order automorphism preserving application
@@ -47,7 +44,7 @@ of members has an upper bound in the family. Continuity means monotonicity and p
 of all nonempty directed suprema. Honsell's full condition requires a representative for every
 Scott-continuous self-map \cite{Honsell2007}.
 
-Use three labels \(A,B,C\) and two partitions:
+Equip the labels \(A,B,C\) with the partitions
 \begin{equation}
 \label{eq:c008-partitions}
 R_0:\{A,B\}\mid\{C\},
@@ -55,7 +52,7 @@ R_0:\{A,B\}\mid\{C\},
 R_1:\{A,C\}\mid\{B\}.
 \end{equation}
 The relation \(H\) on labels is equality. Lower-case \(a,b,c\) denote the points generated
-by the respective labels. The map previewed by the construction is
+by the respective labels. Our example will satisfy
 \begin{equation}
 \label{eq:c008-preview}
 F(a)=a,\qquad F(b)=c,\qquad F(\bot)=\bot.
@@ -67,17 +64,18 @@ The first two inputs are \(R_0\)-related and their outputs are not. The full def
 \label{def:c008-token}
 A token is a label or a finite rule \(u\to a\), with a finite input list \(u\), possibly
 empty and with repetitions, and an output token \(a\). Write \(d(t)\) and \(o(t)\) for the
-demand and output of \(t\). For a relation \(P\), write \(P[u,v]\) when every member of
+demand and output of \(t\). A label has empty demand and itself as
+output. A rule \(u\to a\) has demand \(u\) and output \(a\). For a relation \(P\), write \(P[u,v]\) when every member of
 \(u\) is \(P\)-related to every member of \(v\).
 
 On labels, each \(R_i\) means membership in the same block of its partition, and \(H\)
-means equality. For token pairs define the \(R_i\) first and then \(H\):
+means equality. For token pairs define the \(R_i\) first and then \(H\) by the laws
 \begin{align}
 R_i(s,t)&\quad\Longleftrightarrow\quad
- R_i[d(s),d(t)]\Longrightarrow R_i[o(s),o(t)],\label{eq:c008-ri}\\
+ \bigl(R_i[d(s),d(t)]\Longrightarrow R_i(o(s),o(t))\bigr),\label{eq:c008-ri}\\
 H(s,t)&\quad\Longleftrightarrow\quad
  \bigwedge_{i<2}R_i(s,t)\ \land\
- \bigl(H[d(s),d(t)]\Longrightarrow H[o(s),o(t)]\bigr).
+ \bigl(H[d(s),d(t)]\Longrightarrow H(o(s),o(t))\bigr).
 \label{eq:c008-h}
 \end{align}
 The label cases and the mixed label--rule cases satisfy these laws. Recursion on total token
@@ -85,12 +83,8 @@ size terminates, and induction gives symmetry and reflexivity. Coherence \(H\) i
 relations \(R_0\) and \(R_1\).
 \end{definition}
 
-The relation definitions, rule laws, separation theorem and automorphism declaration are
-checked at \lean{EtaWeb}{25}{Relations}, \lean{EtaWeb}{97}{Rule laws},
-\lean{EtaExample}{144}{Separation} and \lean{EtaSwap}{188}{Automorphism}.
-
-The earlier non-extensional construction in \claim{C007.md}{C007} has equal rows at
-\(\bot\) and \(\{A\}\). The point containing the rule \([A]\to([]\to A)\) maps these
+The \claim{C007.md}{earlier nonextensional model} has equal rows at
+\(\bot\) and \(\{A\}\). The singleton point containing the rule \([A]\to([]\to A)\) maps these
 inputs to \(\bot\) and \(\{[]\to A\}\). The outputs differ on input \(\bot\), so row equality
 is not a congruence there. The present points are saturated under entailment, which removes
 that defect.
@@ -108,7 +102,7 @@ Let \(s\vdash t\) be the least preorder closed under the rule
      {s\vdash t}.
 \end{equation}
 More demanding inputs and weaker outputs are therefore allowed. Induction on derivations
-gives the converse: \(s\vdash t\) implies both premises. Reflexivity uses the same input
+shows that \(s\vdash t\) implies both premises. Reflexivity uses the same input
 token. Transitivity composes input witnesses in reverse order and output entailments in
 forward order. A label and its empty-demand rule entail one another.
 \end{definition}
@@ -117,9 +111,7 @@ Entailment preserves each \(R_i\) and \(H\) under weakening. For example, suppos
 \(s\vdash t\) and \(R_i(s,z)\). In the rule case, use the input witnesses from
 \eqref{eq:c008-entailment} to transfer the cross-demand test from \(t\) to \(s\).
 Apply the rule law for \(R_i\), then weaken the output by induction. The \(H\) argument uses
-the two \(R_i\) arguments. Symmetry supplies the other input direction. This is the
-weakening proof at \lean{EtaWeb}{108}{Entailment}, \lean{EtaGraph}{74}{Converse} and
-\lean{EtaWeb}{121}{Weakening}.
+the two \(R_i\) arguments. Symmetry supplies the other input direction.
 
 \begin{definition}[Saturated points]
 \label{def:c008-point}
@@ -137,9 +129,7 @@ singletons to cover the point.
 \end{definition}
 
 All nonempty directed subsets are allowed. An arbitrarily indexed family can be reindexed by
-its range, which is a subset of the carrier with the same upper bounds. The point and
-generation constructions are at \lean{EtaWeb}{166}{Points}, \lean{Order}{31}{Reindexing}
-and \lean{EtaWeb}{239}{Generation}.
+its range, which is a subset of the carrier with the same upper bounds.
 
 \begin{definition}[Application]
 \label{def:c008-application}
@@ -150,8 +140,7 @@ a common stage in a directed union of pairs, which proves joint continuity, incl
 demands.
 \end{definition}
 
-The application and continuity proofs are at \lean{EtaGraph}{10}{Application} and
-\lean{EtaGraph}{56}{Continuity}. The generated point \(a\) contains \([]\to A\). Hence
+The generated point \(a\) contains \([]\to A\). Hence
 \(a\app x\) contains \(A\), and closure gives \(a\subseteq a\app x\). If a rule fires from
 \(a\), entailment from \(A\) puts its output in \(a\). Thus
 \begin{equation}
@@ -162,7 +151,7 @@ for every \(x\), with the same equation for \(b\) and \(c\). This use of an empt
 a preorder has precedents in Berline's Proposition 127 and Example 132
 \cite{Berline2000}.
 
-\section{Graph representation and the \(\lambda\)-model}
+\section{Graph representation and the \texorpdfstring{\(\lambda\)}{lambda}-model}
 \label{sec:c008-graph}
 
 Lift each relation \(R_i\) to points by requiring it on every cross pair of tokens. Points
@@ -200,34 +189,29 @@ continuity and the directed union of finite approximations put each token of \(f
 \(f(\gen{u})\) for some finite list \(u\) in \(x\). The corresponding rule fires at \(x\),
 which proves the first equation.
 
-For the second equation, take \(t\in p\). Its rule \(d(t)\to o(t)\), with a label output
-expanded to its empty-demand rule, belongs to \(p\) by entailment and fires at
+For the second equation, take \(t\in p\). Its rule \(d(t)\to o(t)\), which expands a bare label
+to its empty-demand rule, belongs to \(p\) by entailment and fires at
 \(\gen{d(t)}\). Conversely, if \(t\) belongs to the graph of the row of \(p\), some rule
 \(u\to o(t)\) in \(p\) fires at \(\gen{d(t)}\). Each member of \(u\) is entailed by a member
 of \(d(t)\), so that rule entails \(t\), and closure puts \(t\) in \(p\).
 \end{proof}
 
-The graph, both inverse laws and extensionality are formalized at
-\lean{EtaGraph}{102}{Graph}, \lean{EtaGraph}{128}{First inverse},
-\lean{EtaGraph}{140}{Second inverse} and \lean{EtaGraph}{154}{Extensionality}.
-
 Interpret variables by lookup, application by \(\app\), and abstraction by the graph of the
 body function in the extended environment. Term induction has two invariants. Related
 assignments give related values for each index. Values vary continuously when variables vary
 continuously with one parameter. The graph tests in \cref{prop:c008-inverses} handle the
-binder. Equal body functions have equal graph values, giving \(\xi\). Substitution gives
+binder. Related demands generate related points, so testing the
+two bodies there relates their outputs. To test continuity at a graph
+token, hold its generated demand point fixed and apply continuity of
+the body in the old parameter. Equal body functions have equal graph values, giving \(\xi\). Substitution gives
 \(\beta\). For a fresh variable, the body of \(\lambda x.p\app x\) has the row of \(p\), so
 the second inverse law gives \(\eta\). Thus the interpretation is sound for
 \(\lambda\beta\eta\).
 
-The term interpretation and the \(\eta\) and \(\beta\eta\)-soundness declarations are at
-\lean{EtaModel}{47}{Terms}, \lean{EtaModel}{68}{Eta} and
-\lean{EtaModel}{152}{Beta-eta soundness}. The \(K\), \(S\), \(I\) and strictness
-calculations are at \lean{EtaModel}{85}{Binary} and \lean{EtaModel}{167}{Strictness}.
 The normalization \(N(p)=S\app(K\app I)\app p\) has the same row as \(p\), hence
-extensionality gives \(N(p)=p\). Pointwise order of rows therefore orders the normalized
-codes. Selector meets and increasing-sequence limits complete the required assumptions of
-\claim{C006.md}{C006}.
+extensionality gives \(N(p)=p\). Graph formation is monotone by \eqref{eq:c008-graph}, so pointwise
+order of rows orders the normalized codes. Selector meets and increasing-sequence limits complete the required assumptions of
+the restricted theorem.
 
 \section{The representation boundary}
 \label{sec:c008-obstruction}
@@ -245,8 +229,8 @@ the value at bottom is least in its range, so the range has a common upper bound
 
 For \(p\leq q\), a map returning \(p\) on a Scott-closed lower set and \(q\) elsewhere is
 continuous. A directed supremum outside the lower set has a stage outside it. These maps
-provide the binary tests of \claim{C006.md}{C006}. The selectors have a meet, and increasing
-sequences have suprema. Thus the closed terms \(T K\) and \(T I\) agree. They are distinct
+provide the binary tests of the restricted theorem. The selectors have a meet, and increasing
+sequences have suprema. Thus the \claim{C005.md}{closed terms \(T K\) and \(T I\)} agree. They are distinct
 modulo \(\beta\eta\). The closed theory of this model strictly contains
 \(\lambda\beta\eta\).
 \end{proof}
@@ -276,9 +260,6 @@ Three values are minimal for a missing map in this model by
 \cref{prop:c008-binary}.
 \end{proof}
 
-The direct values and minimum calculation are at \lean{EtaExample}{91}{Values} and
-\lean{EtaExample}{129}{Minimum}.
-
 \begin{proposition}[An application automorphism with no representative]
 \label{prop:c008-automorphism}
 There is an involution \(J\) preserving order and application, fixing every closed term
@@ -294,16 +275,12 @@ the permutation to a point gives a continuous order automorphism \(J\). Firing r
 J(p\app x)=J(p)\app J(x),
 \qquad J(J(x))=x.
 \end{equation}
-Term induction gives \(J(\llbracket t\rrbracket_\rho)
-=\llbracket t\rrbracket_{J\circ\rho}\). The binder case uses \(\eta\), surjectivity of \(J\),
+Term induction gives \(J(\lbrack\!\lbrack  t\rbrack\!\rbrack_\rho)
+=\lbrack\!\lbrack  t\rbrack\!\rbrack_{J\circ\rho}\). The binder case uses \(\eta\), surjectivity of \(J\),
 and extensionality. Closed term values are assignment-independent, so \(J\) fixes every one.
 The points \(a\) and \(b\) are \(R_0\)-related, and \(J(a)=a\), \(J(b)=c\). Their images
 are not \(R_0\)-related. Thus \(J\) has no representative.
 \end{proof}
-
-The involution, application equation and closed-term argument are at
-\lean{EtaSwap}{48}{Swap}, \lean{EtaSwap}{160}{Application},
-\lean{EtaSwap}{212}{Closed terms} and \lean{EtaSwap}{246}{Comparison}.
 
 \begin{proposition}[Same closed inputs do not determine representability]
 \label{prop:c008-comparison}
@@ -323,32 +300,66 @@ Extensionality compares all inputs, including \(b\), so the maps are distinct.
 \section{Formal verification and provenance}
 \label{sec:c008-verification}
 
-The authoritative proof revision is
-\href{https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/tree/0c6d5c12847dc8023d4f69dfdfed39eb26890ef1/standalone}{\texttt{0c6d5c1}}.
-From the repository root, use Python 3.11 or later and Lean 4.36.0:
-\begin{verbatim}
-python3 standalone/check.py
-\end{verbatim}
-The check uses Lean's standard library and replays the graph, extensionality and explicit
-obstruction in a fresh directory. The independent readings are recorded in
-\href{https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/blob/main/reviews/eta.md}{\texttt{reviews/eta.md}},
-and the source comparison is recorded in
-\href{https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/blob/main/sources/eta.md}{\texttt{sources/eta.md}}.
-The construction is a checked example and makes no priority claim.
+\paragraph{Construction.}
+See \lean{EtaWeb}{25}{relations},
+\lean{EtaWeb}{97}{rule laws},
+\lean{EtaWeb}{108}{entailment},
+\lean{EtaGraph}{74}{converse},
+\lean{EtaWeb}{121}{weakening},
+\lean{EtaWeb}{166}{points},
+\lean{Order}{31}{reindexing},
+\lean{EtaWeb}{239}{generation}.
+
+\paragraph{Representation.}
+See \lean{EtaGraph}{10}{application},
+\lean{EtaGraph}{56}{continuity},
+\lean{EtaGraph}{102}{graph},
+\lean{EtaGraph}{128}{first inverse},
+\lean{EtaGraph}{140}{second inverse},
+\lean{EtaGraph}{154}{extensionality},
+\lean{EtaModel}{47}{terms},
+\lean{EtaModel}{68}{\(\eta\)},
+\lean{EtaModel}{152}{\(\beta\eta\)-soundness}.
+
+\paragraph{Consequences.}
+See \lean{EtaModel}{85}{binary},
+\lean{EtaModel}{167}{strictness},
+\lean{EtaExample}{91}{values},
+\lean{EtaExample}{129}{minimum},
+\lean{EtaSwap}{48}{swap},
+\lean{EtaSwap}{160}{application},
+\lean{EtaSwap}{212}{closed terms},
+\lean{EtaSwap}{246}{comparison},
+\lean{EtaSwap}{188}{automorphism},
+\lean{EtaExample}{144}{separation}.
+
+The proof links refer to revision \href{\repository/tree/\proofrev/standalone}{\texttt{0c6d5c1}}.
+Run \texttt{python3 standalone/check.py} from the repository root
+with Lean 4.36.0 and Python 3.11 or later. The check uses the standard
+library and fresh kernel replay. See the
+\href{\repository/blob/main/reviews/eta.md}{independent readings}
+and \href{\repository/blob/main/sources/eta.md}{source comparison}.
+We make no priority claim.
 
 \begin{thebibliography}{9}
 
 \bibitem{Honsell2007}
 F.~Honsell,
-\emph{TLCA 22, Problem 22}, submitted 20 April 2007, revised 4 February 2014.
+\emph{TLCA Problem 22}, submitted 20 April 2007, revised 4 February 2014.
 \newblock \href{https://tlca.di.unito.it/opltlca/problem22.pdf}{Problem sheet}.
 
 \bibitem{Berline2000}
 C.~Berline,
-From computation to foundations via functions and application,
+From computation to foundations via functions and application. The
+\(\lambda\)-calculus and its webbed models,
 \emph{Theoretical Computer Science}, vol.~249, pp.~81--161, 2000.
 \newblock \href{https://doi.org/10.1016/S0304-3975%2800%2900057-8}{doi:10.1016/S0304-3975(00)00057-8}.
 \newblock \href{https://chorasimilarity.wordpress.com/wp-content/uploads/2026/10/berline-2000-untyped-lambda.pdf\#page=51}{Inspected text, page 51}.
+
+\bibitem{main}
+TLCA 22 verification project.
+\claim{TLCA22.pdf}{All conversion classes inside one semantic class},
+Proposition~4.1.
 
 \end{thebibliography}
 

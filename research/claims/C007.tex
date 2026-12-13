@@ -1,13 +1,12 @@
 \documentclass[11pt,a4paper]{article}
 \usepackage{tlca22}
-\usepackage{amsmath,amssymb,mathtools,booktabs,microtype,cleveref}
 
 \newcommand{\proofrev}{30318f987ac4f10c5623c4f817dc61a7d9bd6ac6}
 \newcommand{\supp}{\operatorname{supp}}
-\newcommand{\Rel}{\mathrel{\widetilde{\ }} }
+\newcommand{\Rel}{\mathrel{\sim_R}}
 \newcommand{\app}{\mathbin{\cdot}}
 
-\title{A \(\lambda\)-model with every binary test and a missing three-valued map}
+\title{A \texorpdfstring{\(\lambda\)}{lambda}-model with every binary test and a missing map}
 \author{TLCA 22 verification project}
 \date{13 December 2026}
 
@@ -16,26 +15,23 @@
 \maketitle
 
 \begin{abstract}
-We construct a nontrivial pointed directed-complete partial order equipped with a
-\(\lambda\)-interpretation. Every Scott-continuous self-map with at most two values is
-represented by application. A Scott-continuous map with exactly three values is not
-represented.
-The construction satisfies the meet, order, binary-test and increasing-limit assumptions of
-the restricted model statement in \claim{C006.md}{C006}. Its missing map is witnessed by a
-second relation on finite tokens. An order automorphism also has no representative, and the
-model is non-extensional. The argument is formalized in Lean 4.36.0 at the proof revision
-identified below. This example separates the restricted hypotheses from Honsell's full
-condition, which quantifies over every Scott-continuous self-map.
+A second relation on finite tokens distinguishes maps with a code
+from those without one. In the resulting nonextensional
+\(\lambda\)-model, every continuous map with bounded range has a code,
+including every map with at most two values. A continuous three-valued
+map and an involutive order automorphism have no code. The model
+satisfies the binary tests and order and limit laws sufficient for
+the extra closed equation of the restricted model theorem.
 \end{abstract}
 
 \section{Statement and the token domain}
 \label{sec:c007-statement}
 
-\begin{theorem}[Two tests are not full representation]
+\begin{theorem}[Two outputs and three outputs]
 \label{thm:c007-main}
-There is an infinite pointed directed-complete partial order \(D\) with a jointly
+There is a nontrivial pointed directed-complete partial order \(D\) with a jointly
 Scott-continuous application operation and a \(\lambda\)-interpretation satisfying the meet
-and binary-test hypotheses of \claim{C006.md}{C006}. Every Scott-continuous self-map with at
+and binary-test hypotheses of \claim{C006.md}{the restricted theorem}~\cite{main}. Every Scott-continuous self-map with at
 most two values is represented by a point of \(D\). A Scott-continuous self-map with exactly
 three values has no representative. An order automorphism of \(D\) also has no
 representative.
@@ -66,7 +62,7 @@ directed union, which will make \(F\) continuous after the domain construction.
 \end{example}
 
 The construction uses coherence together with a weaker relation. This finite-token pattern
-is related to the continuous pcs constructions discussed by Berline \cite{Berline2000}. The
+is related to continuous models based on preordered coherent spaces discussed by Berline \cite{Berline2000}. The
 coherence relation
 controls which tokens can coexist in a point. The weaker relation \(R\) records a test that
 every application row must preserve. Labels \(A\) and \(B\) are \(R\)-related. They are not
@@ -82,7 +78,7 @@ tokens, possibly empty and with repetitions, and \(a\) is an output token. For a
 define \(R\) first and then \(H\) by
 \begin{align}
 R(u\to a,v\to b)&\quad\Longleftrightarrow\quad
-  R[u,v]\Longrightarrow R(a,b),\label{eq:c007-R}\\
+  \bigl(R[u,v]\Longrightarrow R(a,b)\bigr),\label{eq:c007-R}\\
 H(u\to a,v\to b)&\quad\Longleftrightarrow\quad
   R(u\to a,v\to b)\ \land\bigl(H[u,v]\Longrightarrow H(a,b)\bigr).
 \label{eq:c007-H}
@@ -95,18 +91,11 @@ of both relations, and \(H\) implies \(R\).
 \label{def:c007-point}
 A point is a set of tokens whose members are pairwise \(H\)-related, including the diagonal.
 Order points by inclusion. The empty point \(\bot\) is least, and intersection gives binary
-meets. The union of a nonempty directed family of points is a point: two tokens in the union
+meets. The union of a nonempty directed family of points is a point because two tokens in the union
 occur together at a common stage, so they are \(H\)-related there. Thus directed unions are
 the suprema. The carrier is infinite, since for each natural number \(n\) the rule with \(n\)
-copies of \(A\) as input and \(A\) as output is a distinct token.
+copies of \(A\) as input and \(A\) as output gives a distinct singleton point.
 \end{definition}
-
-The theorem and its token, relation, point and supremum definitions are checked at
-\lean{Example}{158}{Theorem}, \lean{Web}{10}{Tokens}, \lean{Web}{17}{Relations},
-\lean{Web}{80}{Points} and
-\lean{Web}{119}{Suprema}. The range calculation and the direct three-valued witnesses are
-at \lean{Example}{136}{Minimum} and \lean{Example}{169}{Three values}. The relation-preserving
-binary tests are also recorded at \lean{Graph}{107}{Tests}.
 
 \section{Application and the representation criterion}
 \label{sec:c007-graphs}
@@ -118,7 +107,8 @@ bound. The singleton points \(\{A\}\) and \(\{B\}\) give an example.
 
 \begin{definition}[Application]
 \label{def:c007-application}
-Fire every rule whose finite demand is contained in the input point:
+Write \(\supp(u)\) for the set of entries of \(u\). A rule fires
+when its finite demand is contained in the input point. Set
 \begin{equation}
 \label{eq:c007-application}
 p\app x=\{a: (u\to a)\in p\text{ for some }u\text{ with }\supp(u)\subseteq x\}.
@@ -130,24 +120,19 @@ common stage. Directedness also supplies a stage for an empty demand because the
 nonempty. A later common stage proves joint Scott continuity.
 \end{definition}
 
-The implementation of application is \lean{Cliques}{8}{Application}. The paired directed-limit
-argument is \lean{Example}{200}{Joint continuity}, and the finite-demand extraction is
-\lean{Web}{126}{Finite demands}.
-
 \begin{proposition}[Exact graph criterion]
 \label{prop:c007-criterion}
-A self-map \(f:D\to D\) has a representative if and only if it is Scott-continuous and
-preserves \(\Rel\):
-\begin{equation}
-\label{eq:c007-criterion}
-\exists p\ \forall x\ (p\app x=f(x))
-\quad\Longleftrightarrow\quad
-f\text{ is Scott-continuous and }x\Rel y\Longrightarrow f(x)\Rel f(y).
+A self-map \(f\colon D\to D\) has a representative if and only if
+it is Scott-continuous and satisfies
+\begin{equation}\label{eq:c007-criterion}
+ \forall x,y,\qquad x\Rel y\Longrightarrow f(x)\Rel f(y).
 \end{equation}
 \end{proposition}
 
 \begin{proof}
-If \(f(x)=p\app x\), application preserves the lifted relation jointly. Applying this fact
+If \(p\Rel q\) and \(x\Rel y\), a fired rule from \(p\) and a fired
+rule from \(q\) have \(R\)-related demands. Their outputs are therefore
+\(R\)-related by \eqref{eq:c007-R}. Applying this fact
 to \(p\Rel p\) shows that every represented map preserves \(\Rel\).
 
 For the converse, let \(f\) be continuous and relation-preserving. Form its graph point
@@ -164,9 +149,6 @@ family under union, starting at \(\bot\) and covering \(x\). Continuity puts eac
 fires at \(x\), so \(G(f)\app x=f(x)\).
 \end{proof}
 
-The graph and preservation arguments are formalized at \lean{Cliques}{35}{Preservation},
-\lean{Cliques}{86}{Graph} and \lean{Cliques}{124}{Criterion}.
-
 \begin{example}[The extra relation rejects a pair of rules]
 \label{ex:c007-pair}
 The rules \([A]\to A\) and \([B]\to A\) form a point. They return \(\{A\}\) on the
@@ -177,7 +159,7 @@ possible representative, including one using other finite demands. This is the s
 finite-demand distinction from the pc-web conditions in \cite{Bucciarelli2013}.
 \end{example}
 
-\section{The \(\lambda\)-interpretation}
+\section{The \texorpdfstring{\(\lambda\)}{lambda}-interpretation}
 \label{sec:c007-model}
 
 Interpret variables by an environment and application by \(\app\). For a body \(b\) in an
@@ -201,8 +183,8 @@ graph token tests the body at one fixed finite point. This test is monotone and 
 directed limit only when it succeeds at a stage.
 \end{proof}
 
-The interpretation and order calculations are at \lean{Graph}{60}{Interpretation} and
-\lean{Graph}{90}{Order}. Equal body functions, even when they arise from different
+The graph equation gives the application law for an abstraction.
+Equal body functions, even when they arise from different
 environments, have equal graph values. This is the \(\xi\) law.
 
 Let
@@ -220,8 +202,7 @@ Two \(\beta\)-steps reduce \(S\app(K\app I)\app p\) to
 \(\lambda x.(K\app I)\app x\app(p\app x)\), whose body evaluates to \(p\app x\). Hence
 \(N(p)=G(x\mapsto p\app x)\), and pointwise order of rows orders these normalized codes.
 All increasing sequences have suprema. This supplies the order and limit conditions used by
-\claim{C006.md}{C006}. The selector separation is formalized at
-\lean{Example}{190}{Selectors}.
+the restricted theorem.
 
 \section{Binary representation and the missing map}
 \label{sec:c007-boundary}
@@ -235,10 +216,10 @@ has a representative. Every continuous map with at most two values has a represe
 \begin{proof}
 If all outputs lie below \(u\), each pair of outputs has the common upper bound \(u\), so
 they are related. For a map with at most two values, its value at bottom is least in its
-range by monotonicity. It is therefore an upper bound for the smaller part of the range, and
-the other value is an upper bound for the whole range.
+range by monotonicity. In the singleton case this is also a greatest value. Otherwise the
+second value bounds the range.
 
-For comparison with the tests in \claim{C006.md}{C006}, fix \(p\leq q\) and a Scott-closed
+For comparison with the tests in the restricted theorem, fix \(p\leq q\) and a Scott-closed
 lower set \(U\). The map that returns \(p\) on \(U\) and \(q\) elsewhere is monotone. If a
 directed supremum lies outside \(U\), some stage lies outside \(U\), so the map preserves the
 supremum. It is a continuous bounded-range map.
@@ -251,14 +232,13 @@ three distinct values \(\bot\), \(\{A\}\) and \(\{C\}\).
 \end{proposition}
 
 \begin{proof}
-The occurrence of either label in a directed union occurs at one stage, so \(F\) preserves
+Each label persists under inclusion and occurs in a directed union
+only if present at a stage, so \(F\) preserves
 directed suprema. The singleton points \(\{A\}\) and \(\{B\}\) are \(R\)-related. Their
 images \(\{A\}\) and \(\{C\}\) are not. The criterion in
 \cref{prop:c007-criterion} therefore rules out a representative. The three values are
 distinct by the definition of points.
 \end{proof}
-
-The exact values at the three test inputs are checked at \lean{Example}{169}{Three values}.
 
 \begin{proposition}[An order automorphism can also be missing]
 \label{prop:c007-symmetry}
@@ -270,43 +250,66 @@ Swap only the bare tokens \(B\) and \(C\), and fix every rule tree, including al
 leaves. This preserves coherence because coherence on labels is equality and every mixed pair
 is related. It therefore induces a continuous order involution \(J\) on points. The map sends
 the related pair \(\{A\},\{B\}\) to the unrelated pair \(\{A\},\{C\}\), so it does not
-preserve \(\Rel\). By \cref{prop:c007-criterion}, \(J\) has no representative. The formal
-construction is at \lean{Example}{79}{Swap} and the obstruction is at
-\lean{Example}{94}{Failure}.
+preserve \(\Rel\). By \cref{prop:c007-criterion}, \(J\) has no representative.
 \end{proof}
 
 The empty point \(\bot\) and \(\{A\}\) are distinct and have identical application rows,
-so this model is non-extensional. The term induction in \cref{lem:c007-terms} also gives the
-finite-context collapse of \claim{C005.md}{the closed terms \(T K\) and \(T I\)}. These terms
+so this model is non-extensional. The binary tests, ordered normalization, selector meet and sequence
+limits allow us to apply \claim{C006.md}{the restricted theorem}.
+In particular the \claim{C005.md}{closed terms \(T K\) and \(T I\)}
+have the same value. These terms
 are distinct even modulo \(\beta\eta\), so this model's closed theory equals neither
-\(\lambda\beta\) nor \(\lambda\beta\eta\). The equal-row calculation is at
-\lean{Example}{143}{Equal rows}, and the closed-term corollary is at
-\lean{Graph}{120}{Corollary}.
+\(\lambda\beta\) nor \(\lambda\beta\eta\).
 
 \section{Formal verification and provenance}
 \label{sec:c007-verification}
 
-The authoritative proof revision is \href{https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/tree/30318f987ac4f10c5623c4f817dc61a7d9bd6ac6/standalone}{\texttt{30318f9}}.
-From the repository root, use Python 3.11 or later and Lean 4.36.0:
-\begin{verbatim}
-python3 standalone/check.py
-\end{verbatim}
-The check uses Lean's standard library and replays the standalone proof in a fresh directory.
-The model, graph criterion and explicit examples are the only formal claims used here. The
-independent reading is recorded in \href{https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/blob/main/reviews/cliques.md}{\texttt{reviews/cliques.md}},
-and the source comparison is recorded in \href{https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/blob/main/sources/cliques.md}{\texttt{sources/cliques.md}}.
-The construction is presented as a checked example and makes no priority claim.
+\paragraph{Construction.}
+See \lean{Web}{10}{tokens},
+\lean{Web}{17}{relations},
+\lean{Web}{80}{points},
+\lean{Web}{119}{suprema},
+\lean{Web}{126}{finite demands},
+\lean{Cliques}{8}{application},
+\lean{Example}{200}{joint continuity}.
+
+\paragraph{Representation.}
+See \lean{Cliques}{35}{preservation},
+\lean{Cliques}{86}{graph},
+\lean{Cliques}{124}{criterion},
+\lean{Graph}{60}{interpretation},
+\lean{Graph}{90}{order},
+\lean{Example}{190}{selectors},
+\lean{Graph}{107}{tests}.
+
+\paragraph{Consequences.}
+See \lean{Example}{158}{theorem},
+\lean{Example}{136}{minimum},
+\lean{Example}{169}{three values},
+\lean{Example}{79}{swap},
+\lean{Example}{94}{failure},
+\lean{Example}{143}{equal rows},
+\lean{Graph}{120}{corollary}.
+
+The proof links refer to revision \href{\repository/tree/\proofrev/standalone}{\texttt{30318f9}}.
+Run \texttt{python3 standalone/check.py} from the repository root
+with Lean 4.36.0 and Python 3.11 or later. The check uses the standard
+library and fresh kernel replay. The infinitude observation follows from the syntax of rules. See the
+\href{\repository/blob/main/reviews/cliques.md}{independent readings}
+and \href{\repository/blob/main/sources/cliques.md}{source comparison}.
+We make no priority claim.
 
 \begin{thebibliography}{9}
 
 \bibitem{Honsell2007}
 F.~Honsell,
-\emph{TLCA 22, Problem 22}, submitted 20 April 2007, revised 4 February 2014.
+\emph{TLCA Problem 22}, submitted 20 April 2007, revised 4 February 2014.
 \newblock \href{https://tlca.di.unito.it/opltlca/problem22.pdf}{Problem sheet}.
 
 \bibitem{Berline2000}
 C.~Berline,
-``From computation to foundations via functions and application,''
+``From computation to foundations via functions and application. The
+\(\lambda\)-calculus and its webbed models,''
 \emph{Theoretical Computer Science}, vol.~249, pp.~81--161, 2000.
 \newblock \href{https://doi.org/10.1016/S0304-3975%2800%2900057-8}{doi:10.1016/S0304-3975(00)00057-8}.
 
@@ -315,6 +318,11 @@ A.~Bucciarelli, A.~Carraro, and A.~Salibra,
 ``Minimal lambda-theories by ultraproducts,''
 \emph{Electronic Proceedings in Theoretical Computer Science}, vol.~113, pp.~61--76, 2013.
 \newblock \href{https://arxiv.org/pdf/1303.7329}{arXiv:1303.7329}.
+
+\bibitem{main}
+TLCA 22 verification project.
+\claim{TLCA22.pdf}{All conversion classes inside one semantic class},
+Proposition~4.1.
 
 \end{thebibliography}
 

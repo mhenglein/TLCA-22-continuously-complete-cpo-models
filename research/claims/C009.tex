@@ -1,14 +1,12 @@
 \documentclass[11pt,a4paper]{article}
 \usepackage{tlca22}
-\usepackage{amsmath,amssymb,mathtools,booktabs,microtype,cleveref}
 
 \newcommand{\proofrev}{d978561004ad5c0cc7d5b5e02d28211c6f0c62a4}
 \newcommand{\app}{\mathbin{\cdot}}
 \newcommand{\supp}{\operatorname{supp}}
-\newcommand{\Rel}{\mathrel{\widetilde{\ }} }
 \newcommand{\gen}[1]{\mathcal{D}(#1)}
 
-\title{A rigid extensional \(\lambda\)-model with a missing continuous map}
+\title{A rigid extensional \texorpdfstring{\(\lambda\)}{lambda}-model with a missing continuous map}
 \author{TLCA 22 verification project}
 \date{13 December 2026}
 
@@ -17,13 +15,12 @@
 \maketitle
 
 \begin{abstract}
-We construct a nontrivial extensional \(\lambda\)-model on a pointed directed-complete
-partial order. Every bijection preserving application is the identity. Every continuous
-self-map with a bounded range has a unique representative, and a continuous map with three
-outputs has none. The missing map agrees on every closed term value with a represented map
-of the same range. The underlying order has a nonidentity symmetry, which separates rigidity
-of application from rigidity of the bare order. The construction satisfies the restricted
-model assumptions of \claim{C006.md}{C006} and is checked in Lean 4.36.0.
+We construct an extensional \(\lambda\)-model in which every bijection
+preserving application is the identity. Every continuous self-map with
+bounded range has a unique representative. A missing three-valued map
+agrees on every closed input with a represented map of the same range.
+The order alone admits a nonidentity automorphism. Two relations on
+tokens distinguish the application structure from its underlying order.
 \end{abstract}
 
 \section{Statement and construction}
@@ -33,7 +30,7 @@ model assumptions of \claim{C006.md}{C006} and is checked in Lean 4.36.0.
 \label{thm:c009-main}
 There is a nontrivial extensional \(\lambda\)-model on a pointed directed-complete partial
 order in which every bijection preserving application is the identity. It satisfies the
-weaker hypotheses of \claim{C006.md}{C006}. Every Scott-continuous self-map whose range has
+weaker hypotheses of \claim{C006.md}{the restricted theorem}~\cite{main}. Every Scott-continuous self-map whose range has
 an upper bound has a unique representative. The smallest missing range has size three.
 \end{theorem}
 
@@ -44,8 +41,7 @@ representative for every Scott-continuous self-map \cite{Honsell2007}.
 
 \begin{example}[Two maps with the same closed observations]
 \label{ex:c009-maps}
-The carrier has three distinguished points \(a,b,c\) and bottom \(0\). The following table
-gives the values on these points and on all other inputs:
+The carrier has three distinguished points \(a,b,c\) and bottom \(0\). Define two maps by
 \begin{center}
 \begin{tabular}{@{}lrrrr@{}}
 \toprule
@@ -65,11 +61,11 @@ using the order. A row can send \((b,c)\) to \((a,b)\). No row sends \((a,b)\) t
 \begin{definition}[Tokens and label relations]
 \label{def:c009-token}
 A label \(A,B,C\) has empty demand and itself as output. A rule \(u\to t\) has a finite input
-list \(u\) and output token \(t\). For a relation \(Q\), write \(Q[u,v]\) when every member
+list \(u\) and output token \(t\). Write \(d\) for demand and \(o\) for output. For a relation \(Q\), write \(Q[u,v]\) when every member
 of \(u\) is \(Q\)-related to every member of \(v\), vacuously when either list is empty.
 
 On labels let \(H\) be equality. Let the reflexive symmetric relations \(R\) and \(S\) have
-the following off-diagonal pairs in both directions:
+off-diagonal pairs given in both directions by
 \begin{equation}
 \label{eq:c009-label-tests}
 R:\ AB,
@@ -80,22 +76,21 @@ For \(Q\in\{R,S\}\), define the token relation by
 \begin{equation}
 \label{eq:c009-q-law}
 Q(s,t)\quad\Longleftrightarrow\quad
-Q[d(s),d(t)]\Longrightarrow Q[o(s),o(t)].
+\bigl(Q[d(s),d(t)]\Longrightarrow Q(o(s),o(t))\bigr).
 \end{equation}
 Define coherence by
 \begin{equation}
 \label{eq:c009-h-law}
 H(s,t)\quad\Longleftrightarrow\quad
 R(s,t)\land S(s,t)\land
-\bigl(H[d(s),d(t)]\Longrightarrow H[o(s),o(t)]\bigr).
+\bigl(H[d(s),d(t)]\Longrightarrow H(o(s),o(t))\bigr).
 \end{equation}
 The label cases satisfy these laws. Recursion decreases the sum of token sizes, so induction
 gives symmetry and reflexivity.
 \end{definition}
 
-The label tests, coherence, rigidity and closed-term separation are checked at
-\lean{EtaWeb}{24}{Label tests}, \lean{EtaWeb}{119}{Coherence},
-\lean{Rigid}{86}{Rigidity} and \lean{RigidClosed}{162}{Separation}.
+Only the second label relation changes from \claim{C008.md}{the
+symmetric model}. In particular \(S\) need not be transitive.
 
 \section{Points and represented maps}
 \label{sec:c009-representation}
@@ -109,9 +104,15 @@ Let \(s\vdash t\) be the least preorder closed under
       \forall i\in d(s)\ \exists j\in d(t)\;j\vdash i}
      {s\vdash t}.
 \end{equation}
-Induction on derivations gives both premises from \(s\vdash t\). In particular, a label and
+Induction on derivations recovers both premises from \(s\vdash t\).
+At transitivity, compose the two input witnesses in reverse order
+and the outputs in forward order. In particular, a label and
 its empty-demand rule entail one another. Weakening either argument along \(\vdash\) preserves
-\(R\), \(S\) and \(H\).
+\(R\), \(S\) and \(H\). Indeed, induct on entailment. In the rule case transfer
+the new demand test to the old demand by the input witnesses and the
+induction hypothesis. Apply \eqref{eq:c009-q-law} and weaken the
+output by induction. For \(H\), use the two relation results as well.
+Symmetry handles weakening on the other side.
 
 Labels are valid. A rule is valid when its output is valid and its demand is pairwise
 coherent and valid. A point is a pairwise coherent set of valid tokens closed under valid
@@ -129,7 +130,8 @@ the point.
 Put \(t\) in \(p\app x\) when a rule \(u\to t\) belongs to \(p\) and \(u\subseteq x\).
 Output weakening gives closure, and \(H\) gives coherence of the outputs. A rule and its
 finite demand occur at a common stage in a directed union of pairs, so application is jointly
-continuous.
+continuous. For each test, related rules firing on related arguments
+give related outputs by \eqref{eq:c009-q-law}.
 \end{definition}
 
 \begin{proposition}[Graph criterion]
@@ -163,19 +165,22 @@ rule firing at \(x\) for each token of \(f(x)\). For the second equation, expand
 \(t\in p\) to the rule \(d(t)\to o(t)\). Conversely, a rule firing at
 \(\gen{d(t)}\) has a demand whose members are entailed by members of \(d(t)\), so it entails
 \(t\), and closure puts \(t\) in \(p\).
+The graph is monotone under pointwise inclusion. The second inverse
+law therefore makes row order reflect point order. All points below
+a common upper bound pass both tests against each other. This supplies
+codes for every continuous map with bounded range.
 \end{proof}
-
-The point, continuity, graph and representation declarations are at
-\lean{EtaWeb}{185}{Points}, \lean{EtaGraph}{58}{Joint continuity},
-\lean{EtaGraph}{104}{Graphs}, \lean{EtaGraph}{162}{Criterion},
-\lean{EtaModel}{59}{Interpretation} and \lean{EtaModel}{154}{Soundness}.
 
 Interpret variables by lookup, application by \(\app\), and abstraction by the graph of the
 body function in the extended environment. Term induction preserves the two lifted relations
-and continuity in a parameter. The graph criterion gives \(\beta\), \(\xi\) and \(\eta\).
-The normalization \(N(p)=S\app(K\app I)\app p\) has the same row as \(p\), so extensionality
+and continuity in a parameter. At a binder, use the two graph tests
+on related demands in related environments. Membership of a graph token
+tests the body at a single fixed demand point, so continuity follows
+from the body induction. The graph criterion gives \(\beta\), \(\xi\) and \(\eta\).
+Write \(K,S,I\) for the usual combinators, with \(S\) here denoting
+the substitution combinator. The normalization \(N(p)=S\app(K\app I)\app p\) has the same row as \(p\), so extensionality
 gives \(N(p)=p\). Selector meets and increasing-sequence limits provide the remaining
-assumptions of \claim{C006.md}{C006}.
+assumptions of the restricted theorem.
 
 \section{Rigidity of application}
 \label{sec:c009-rigidity}
@@ -194,8 +199,9 @@ The points \(0,a,b,c\) are exactly the points \(z\) satisfying
 \end{lemma}
 
 \begin{proof}
-The point containing \(A\) equals \(a\). Every token coherent with \(A\) follows from \(A\),
-since the cross test with an empty demand is true. The same argument applies to \(B\) and
+Let \(a,b,c\) be the points generated by \(A,B,C\) respectively.
+Any point containing \(A\) equals \(a\). Every token coherent with \(A\) follows from \(A\),
+by induction on the output, since the cross test with an empty demand is true. The same argument applies to \(B\) and
 \(C\). Each generated label point has an empty-demand rule and therefore is a left zero.
 The empty point is also a left zero.
 
@@ -205,15 +211,17 @@ reaches a label. Hence \(z\) contains one of \(A,B,C\), and it is the correspond
 point. This proves the claim.
 \end{proof}
 
-Surjectivity maps the four left zeros to themselves. Distinct label points can be separated
+Surjectivity and the application equation imply that \(f\) permutes the four left zeros. Distinct label points can be separated
 by a row. More precisely, for distinct labels \(i,j\) and arbitrary label points \(k,l\),
 a row maps \((i,j)\) to \((k,l)\) exactly when every test passed by \((i,j)\) is also passed
 by \((k,l)\). Necessity follows from the graph criterion. For sufficiency, use the point
 generated by the two rules \([I]\to K\) and \([J]\to L\), with the capital labels
 corresponding to \(i,j\) and \(k,l\). The demand labels are incoherent, so coherence adds no
-test to this construction.
+test to this construction. The two outputs contain the specified
+labels and hence equal the desired points by maximality.
 
-No monotone row exchanges \(0\) with another point. Therefore \(f\) fixes \(0\) and permutes
+In particular a row can interchange any two distinct label points.
+These witnesses are transported by \(f\). No monotone row exchanges \(0\) with another point. Therefore \(f\) fixes \(0\) and permutes
 \(a,b,c\). The possible transitions on distinct unordered label pairs form the strict chain
 \begin{equation}
 \label{eq:c009-pair-chain}
@@ -223,10 +231,6 @@ ac\longrightarrow ab,
 \end{equation}
 with loops. Their test sets are respectively empty, \(\{S\}\) and \(\{R,S\}\). The induced
 permutation preserves this chain, fixes each unordered pair and therefore fixes \(a,b,c\).
-
-The left-zero and pair-test declarations are at
-\lean{RigidPairs}{48}{Left zeros}, \lean{RigidPairs}{85}{Pair test} and
-\lean{RigidPairs}{142}{Labels}.
 
 \begin{lemma}[Application recovers the order]
 \label{lem:c009-order}
@@ -249,11 +253,6 @@ Equation \eqref{eq:c009-order-test} is invariant under \(f\) and \(f^{-1}\), sin
 preserve application and fix \(0\).
 \end{proof}
 
-The order recovery proof is at \lean{Rigid}{36}{Order}.
-
-\section{The missing map and closed inputs}
-\label{sec:c009-obstruction}
-
 \begin{lemma}[Membership is fixed]
 \label{lem:c009-membership}
 For every point \(p\) and token \(t\), \(t\in f(p)\) if and only if \(t\in p\).
@@ -268,13 +267,20 @@ points. An illegal demand is absent everywhere. For a legal rule \(u\to t\),
 \quad\Longleftrightarrow\quad
 t\in p\app\gen{u}.
 \end{equation}
+
+One direction fires the rule. For the converse, a rule firing
+at \(\gen{u}\) with output \(t\) entails \(u\to t\) by input
+variance. By induction on each member of \(u\) and surjectivity,
+\(f\) permutes the points containing \(u\). As an order isomorphism
+it fixes their least member \(\gen{u}\). Thus
+\(f(p)\app\gen{u}=f(p\app\gen{u})\). Apply the induction hypothesis
+to \(t\) to obtain the assertion for \(u\to t\).
 \end{proof}
 
-For the reverse implication in \eqref{eq:c009-membership}, use induction on the members of
-\(u\). The order isomorphism fixes the least point \(\gen{u}\) containing the demand. Equation
-\eqref{eq:c009-hom} and the induction hypothesis then fix membership of the output. Hence
-\(f(p)=p\) for every point \(p\). The full membership induction is at
-\lean{Rigid}{63}{Membership}.
+Consequently \(f(p)=p\) even for infinite points.
+
+\section{The missing map and closed inputs}
+\label{sec:c009-obstruction}
 
 \begin{proposition}[A sharp missing map in this model]
 \label{prop:c009-missing}
@@ -288,18 +294,20 @@ A label enters a directed union at one stage, and each generated label point is 
 Thus both table maps are continuous. The map \(F\) breaks \(R\) on \(a,b\), so the graph
 criterion rejects it. The map \(P\) satisfies \(P(x)\leq x\), and subpoints preserve both
 relations. Hence the criterion represents \(P\). The outputs \(0,a,c\) are distinct.
-Every map with at most two values is bounded because its value at \(0\) is least in its
-range. The smallest missing range has size three.
+Every continuous map with at most two values is bounded because its value at \(0\) is least in its
+range. This proves minimality. It also supplies all binary cuts of
+\claim{C006.md}{the restricted theorem}. A cut takes the lower of
+two comparable values on a lower set closed under directed suprema
+and the higher one elsewhere. Such a cut is continuous since a
+supremum outside the lower set has a stage outside. Thus the extra
+closed equation holds and the theory strictly contains
+\(\lambda\beta\eta\).
 \end{proof}
 
-The values and minimum calculation are at \lean{EtaExample}{99}{Values} and
-\lean{EtaExample}{137}{Minimum}. The strictness calculation for the closed theory is at
-\lean{EtaModel}{169}{Strictness}.
-
-\begin{proposition}[Closed terms cannot separate the two maps]
+\begin{proposition}[Agreement on closed inputs]
 \label{prop:c009-closed}
-Every closed term has the same value as its recoloured copy under each choice of a fixed
-label. Consequently, every closed term value is \(0\) in the comparison of \(F\) and \(P\).
+For the value \(v\) of any closed term in any environment,
+\(F(v)=P(v)=0\).
 \end{proposition}
 
 \begin{proof}
@@ -311,11 +319,12 @@ Then \(\gen{u}\rightsquigarrow\gen{u'}\) for the changed list \(u'\).
 Term induction preserves this relation between environments. At application, change the
 firing rule and all its supplied inputs. At abstraction, use the graph definition and test
 the two bodies at the corresponding generated demand points. Apply the result to the
-constant assignment \(0\). A closed value sends to itself under recolouring and is independent
-of the assignment. If it contained one label, choosing \(L=A,B,C\) would force all three
-labels into one coherent point. Hence every closed value is \(0\). The transport proof is at
-\lean{RigidClosed}{80}{Transport}, and the comparison is at
-\lean{RigidClosed}{143}{Comparison}.
+constant assignment \(0\). Independence from the environment
+for closed terms gives \(v\rightsquigarrow v\) for each choice of \(L\).
+If \(v\) contained a label, the three choices would force all three
+labels into one coherent point. Hence it contains no label, though it
+may contain rules. It is outside \(\{a,b,c\}\), so both maps return
+\(0\) there.
 \end{proof}
 
 \section{The bare order has a symmetry}
@@ -336,35 +345,59 @@ is a nonidentity involutive order automorphism.
 Application gives \(s(p)\app x\app y=p\app y\app x\). Testing two arguments shows that
 \(s\) is monotone and involutive. It exchanges the distinct selectors
 \(\lambda x.\lambda y.x\) and \(\lambda x.\lambda y.y\). In the extensional case of
-\claim{C006.md}{C006}, ordered normalization makes the order pointwise on rows, so this
+the restricted theorem, ordered normalization makes the order pointwise on rows, so this
 automorphism applies to the present model.
 \end{proof}
-
-The order-only construction is at \lean{RigidOrder}{8}{Order alone}.
 
 \section{Formal verification and provenance}
 \label{sec:c009-verification}
 
-The authoritative proof revision is
-\href{https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/tree/d978561004ad5c0cc7d5b5e02d28211c6f0c62a4/standalone}{\texttt{d9785610}}.
-From the repository root, use Python 3.11 or later and Lean 4.36.0:
-\begin{verbatim}
-python3 standalone/check.py
-\end{verbatim}
-The check uses Lean's standard library and replays the representation, rigidity, closed-term
-transport and missing-map declarations in a fresh directory. The independent readings are
-recorded in
-\href{https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/blob/main/reviews/rigid.md}{\texttt{reviews/rigid.md}},
-and the source comparison is recorded in
-\href{https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/blob/main/sources/rigid.md}{\texttt{sources/rigid.md}}.
-The construction is a checked example and makes no priority claim.
+\paragraph{Construction.}
+See \lean{EtaWeb}{24}{label tests},
+\lean{EtaWeb}{119}{coherence},
+\lean{EtaWeb}{185}{points},
+\lean{EtaGraph}{58}{joint continuity},
+\lean{EtaGraph}{104}{graphs},
+\lean{EtaGraph}{162}{criterion},
+\lean{EtaModel}{59}{interpretation},
+\lean{EtaModel}{154}{soundness}.
+
+\paragraph{Rigidity.}
+See \lean{RigidPairs}{48}{left zeros},
+\lean{RigidPairs}{85}{pair test},
+\lean{RigidPairs}{142}{labels},
+\lean{Rigid}{36}{order},
+\lean{Rigid}{63}{membership},
+\lean{Rigid}{86}{rigidity}.
+
+\paragraph{Consequences.}
+See \lean{EtaExample}{99}{values},
+\lean{EtaExample}{137}{minimum},
+\lean{EtaModel}{169}{strictness},
+\lean{RigidClosed}{80}{transport},
+\lean{RigidClosed}{143}{comparison},
+\lean{RigidOrder}{8}{order alone},
+\lean{RigidClosed}{162}{separation}.
+
+The proof links refer to revision \href{\repository/tree/\proofrev/standalone}{\texttt{d9785610}}.
+Run \texttt{python3 standalone/check.py} from the repository root
+with Lean 4.36.0 and Python 3.11 or later. The check uses the standard
+library and fresh kernel replay. See the
+\href{\repository/blob/main/reviews/rigid.md}{independent readings}
+and \href{\repository/blob/main/sources/rigid.md}{source comparison}.
+We make no priority claim.
 
 \begin{thebibliography}{9}
 
 \bibitem{Honsell2007}
 F.~Honsell,
-\emph{TLCA 22, Problem 22}, submitted 20 April 2007, revised 4 February 2014.
+\emph{TLCA Problem 22}, submitted 20 April 2007, revised 4 February 2014.
 \newblock \href{https://tlca.di.unito.it/opltlca/problem22.pdf}{Problem sheet}.
+
+\bibitem{main}
+TLCA 22 verification project.
+\claim{TLCA22.pdf}{All conversion classes inside one semantic class},
+Proposition~4.1.
 
 \end{thebibliography}
 
