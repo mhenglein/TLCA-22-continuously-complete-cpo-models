@@ -12,3 +12,7 @@ The [original question](problem.md) specifies the quantifiers. Check prior work 
 ## Follow-up on proof robustness
 
 [Direct comparison plan](approaches/A004.md) and [proof](claims/C002.md). Compare the original and alternative proofs with the same definitions. Fail if the direct proof imports the old maximum, check both in the same export and preserve the original result's attribution.
+
+## Standalone check
+
+[A005](approaches/A005.md) gives the route, failure criteria and independence boundary.

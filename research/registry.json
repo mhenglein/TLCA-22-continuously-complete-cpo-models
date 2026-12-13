@@ -88,6 +88,17 @@
       "reviews": [
         "reviews/direct.md"
       ]
+    },
+    {
+      "id": "A005",
+      "title": "An independent proof from the model laws",
+      "status": "active",
+      "path": "research/approaches/A005.md",
+      "owner": "TLCA-22 standalone and syntax",
+      "next_step": "Prove and test the diagonal and the syntax independently.",
+      "depends_on": [],
+      "evidence": [],
+      "reviews": []
     }
   ]
 }

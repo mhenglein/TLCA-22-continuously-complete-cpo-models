@@ -22,6 +22,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Recheck only if the core or proof path changes.
 
+- [A005: An independent proof from the model laws](../research/approaches/A005.md) (active)
+  - Owner: TLCA-22 standalone and syntax
+  - Next: Prove and test the diagonal and the syntax independently.
+
 ## Claims
 
 - [C001: Peng’s uniform closed equation excludes both theories](../research/claims/C001.md) (established)

@@ -15,3 +15,7 @@ No open mathematical obligation for this scope. No assertion about chain-only va
 ## Original integration
 
 13 December 2026. The proof check is pinned to [1e0736d](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/commit/1e0736d5166759d37d0fc95aa946a249ed42ed59). [4d76a67](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/commit/4d76a674264db7a7d35187f5dcd4d34bf818af73) changes only the CI installer. The integration adds documents and review evidence. The [issue log](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/issues/1) records the final main revision, CI and release of scope and verification claims. No continuing ownership.
+
+## Independent route
+
+[A005](research/approaches/A005.md) is active. Issue #6 owns integration and the order proof. Issue #7 owns syntax and confluence. Both start at c2681fd.
