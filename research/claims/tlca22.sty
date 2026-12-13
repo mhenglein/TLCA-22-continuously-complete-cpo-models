@@ -1,70 +1,27 @@
-% Layout shared by the five TLCA 22 papers. XeLaTeX or Tectonic.
+% Shared mathematical notation, statement numbering and permanent links.
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{tlca22}[2026/12/13 TLCA 22 papers]
-\RequirePackage[a4paper,left=44bp,right=44bp,top=64bp,bottom=59bp,
-                headheight=26bp,headsep=16bp,footskip=30bp]{geometry}
+\ProvidesPackage{tlca22}[2026/12/13 TLCA 22 articles]
+\RequirePackage[margin=30mm]{geometry}
+\RequirePackage[T1]{fontenc}
 \RequirePackage{lmodern}
-\RequirePackage{fontspec}
-\RequirePackage{xcolor}
-\RequirePackage{hyperref}
-\definecolor{Accent}{HTML}{007064}
-\definecolor{Ink}{HTML}{17283A}
-\definecolor{Muted}{HTML}{485C70}
-\definecolor{Rule}{HTML}{BACECF}
-\definecolor{Panel}{HTML}{EAF4F1}
-\hypersetup{colorlinks=true,urlcolor=Accent,linkcolor=Accent,
-            pdfauthor={TLCA 22 verification project},pdfdisplaydoctitle=true}
-\IfFileExists{DejaVuSerif.ttf}{%
-  \setmainfont{DejaVuSerif.ttf}[BoldFont=DejaVuSerif-Bold.ttf]
-  \setsansfont{DejaVuSans.ttf}[BoldFont=DejaVuSans-Bold.ttf]
-  \setmonofont{DejaVuSansMono.ttf}
-}{%
-  \setmainfont{DejaVu Serif}
-  \setsansfont{DejaVu Sans}
-  \setmonofont{DejaVu Sans Mono}
-}
-\newcommand{\paper}[4]{%
-  \def\papertitle{#1}\def\proofrev{#2}\def\pagecount{#3}\def\paperdate{#4}%
-  \hypersetup{pdftitle={#1}}}
+\RequirePackage{amsmath,amssymb,amsthm,mathtools}
+\RequirePackage{microtype,booktabs}
+\RequirePackage[hidelinks,pdfusetitle]{hyperref}
+\RequirePackage[nameinlink,noabbrev]{cleveref}
+
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
 \newcommand{\repository}{https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models}
 \newcommand{\lean}[3]{\href{\repository/blob/\proofrev/standalone/#1.lean\#L#2}{#3}}
 \newcommand{\claim}[2]{\href{\repository/blob/main/research/claims/#1}{#2}}
-
-\newcommand{\ruleline}{\hbox{\color{Rule}\rule{\textwidth}{0.65bp}}}
-\newcommand{\ps@tlca}{%
-  \def\@oddhead{\vbox{\hbox to \textwidth{%
-    \sffamily\fontsize{9.5bp}{12bp}\selectfont
-    \textcolor{Accent}{\bfseries TLCA 22\quad /\quad \papertitle}\hfil
-    \textcolor{Muted}{\fontsize{9bp}{12bp}\selectfont\paperdate}}%
-    \vskip 8bp\ruleline}}%
-  \def\@oddfoot{\vbox{\ruleline\vskip 9bp\hbox to \textwidth{%
-    \sffamily\fontsize{8.5bp}{10bp}\selectfont
-    \textcolor{Muted}{TLCA 22\quad /\quad Independent proof\quad /\quad Lean 4.36.0}\hfil
-    \textcolor{Accent}{\bfseries\thepage\enspace /\enspace \pagecount}}}}%
-  \let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
-\pagestyle{tlca}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{8bp}
-\raggedbottom
-\raggedright
-\setlength{\rightskip}{0pt plus 3em}
-\setlength{\emergencystretch}{2em}
-\hyphenpenalty=10000
-\exhyphenpenalty=10000
-\AtBeginDocument{\color{Ink}}
-\newcommand{\sheet}[2][11.45]{%
-  \clearpage
-  \pdfbookmark[1]{#2}{page-title-\thepage}%
-  {\sffamily\bfseries\fontsize{19bp}{23bp}\selectfont #2\par}%
-  \vspace{4bp}\fontsize{#1bp}{\dimexpr #1bp*129/100\relax}\selectfont}
-\newenvironment{references}{\par\smallskip\begingroup
-  \sffamily\fontsize{9bp}{12bp}\selectfont\color{Muted}\raggedright}
-  {\par\endgroup}
-% Preserve spacing in aligned calculations. The text remains editable and searchable.
-\newsavebox{\calculation}
-\newenvironment{formula}{\par\noindent
-  \setlength{\fboxsep}{9bp}%
-  \begin{lrbox}{\calculation}\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}
-  \raggedright\ttfamily\fontsize{10.2bp}{15bp}\selectfont
-  \setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\obeylines\obeyspaces}%
-  {\end{minipage}\end{lrbox}\colorbox{Panel}{\usebox{\calculation}}\par}
+\endinput

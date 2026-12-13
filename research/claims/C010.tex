@@ -1,162 +1,231 @@
-% Compile with Tectonic or XeLaTeX. See the project README for the font setup.
-\documentclass{article}
+\documentclass[11pt,a4paper]{article}
 \usepackage{tlca22}
-\paper{Three outputs suffice through six}
-      {3a6a882898d3d6a6b7d628375cb7c534ff51ad36}
-      {3}{13 DEC 2026}
+\newcommand{\proofrev}{3a6a882898d3d6a6b7d628375cb7c534ff51ad36}
+\title{Three outputs suffice through six}
+\author{TLCA 22 verification project}
+\date{13 December 2026}
 
 \begin{document}
+\maketitle
+\begin{abstract}
+Suppose an ordered model of the untyped $\lambda$-calculus represents
+every continuous self-map with bounded range. Under an order condition
+on representatives and the existence of binary meets, representation
+through three outputs implies representation through six. The proof
+removes a maximal output and recovers it with a three-valued selector.
+We also isolate the two-valued tests that force every nonconstant
+application homomorphism to be injective.
+\end{abstract}
 
-\sheet[11.8]{The first possible gap after three}
+\section{Finite tests for representation}
 
-\textbf{Theorem 1.} Let D be a pointed directed-complete partial order with binary meets,
-continuous application and a λ-interpretation with parameters. Suppose pointwise comparison of
-application rows implies comparison of their codes. If every continuous self-map with bounded
-range and every continuous self-map with at most three outputs has a code, then so does every
-continuous self-map with at most six outputs.
+A point $p$ \emph{represents} a map $f\colon D\to D$ if
+$p\cdot x=f(x)$ for all $x$. We call $p$ a code and the function
+$x\mapsto p\cdot x$ its row. Write $R_n$ for the assertion that every
+continuous self-map with at most $n$ values has a code. A range is
+bounded if a single point of $D$ bounds it above. Continuity here means
+monotonicity and preservation of existing suprema of nonempty directed
+families. Every pair in a directed family has an upper bound in that
+family.
 
-A code for f is a point p with p · x = f(x) for every x. Its row is x ↦ p · x. Bounded means
-having a common upper bound in D. Unbounded means no such point exists in D. Continuity means
-monotonicity and preservation of suprema of nonempty directed families. Directed means that any
-two members have a common upper bound in the family.
+\begin{theorem}\label{th:glue}
+Let $D$ be a pointed directed-complete partial order with binary meets,
+continuous application and a $\lambda$-interpretation with parameters.
+Suppose that
+\[
+  (\forall x\in D,\ p\cdot x\le q\cdot x)\ \Longrightarrow\ p\le q
+\]
+and that every continuous self-map of bounded range is represented.
+Then $R_3$ implies $R_6$.
+\end{theorem}
 
-\textbf{Idea.} Remove one maximal output z. Reconstruct the map by choosing between a bounded
-piece, a smaller piece and their common part. Only three codes have to be chosen from. The
-choice must itself be continuous.
+The hypothesis on three outputs has a second use beyond the base of an
+induction. It allows the choice between three codes, even when these
+codes themselves have no common bound. The next lemma identifies a
+region on which the three choices can be made consistently.
 
-\textbf{Counting lemma.} Let P be the range of f. Its least point is f(0), with 0 the bottom of
-D. A nonempty finite poset with one maximal point has a greatest point. For an unbounded P of
-size at most six, we claim that some distinct maximal points z and y obey
+\section{Removal of a maximal value}
 
-\begin{formula}
-A = \{v in P below z\},    B = union of \{v in P below m\}
-\leavevmode{}                         over all maximal m different from z,
-every point of A ∩ B lies below y.
-\end{formula}
+\begin{lemma}\label{lem:cut}
+Let $P$ be a poset with a least element, at most six elements and no
+greatest element. Write $M$ for its maximal elements. There exist
+distinct $z,y\in M$ such that
+\[
+ A=\mathord{\downarrow}z,\qquad
+ B=\bigcup_{m\in M\setminus\{z\}}\mathord{\downarrow}m,\qquad
+ A\cap B\subseteq\mathord{\downarrow}y .
+\]
+All lower sets in this display are taken in $P$.
+\end{lemma}
+\begin{proof}
+Each element lies below some maximal element, so $A\cup B=P$.
+There are at least two maximal elements. Suppose that every ordered
+pair fails. Choose distinct $a,b\in M$. Failure for $(a,b)$ gives a
+point $d$ below $a$ and below another maximal point $c$, with
+$d\nleq b$. In particular $c$ differs from both $a$ and $b$.
+Failure for $(a,c)$ gives a point $e$ shared by $a$ and another
+maximal element with $e\nleq c$. Failure for $(b,a)$ gives a shared point $g$
+below $b$ with $g\nleq a$.
 
-Here “below” allows equality. Every point lies below a maximal point, so A and B cover P.
+Each shared point lies below two distinct maximal points and misses
+one. It is therefore neither maximal nor least. Comparison with $c$
+distinguishes $d$ from $e$, and comparison with $a$ distinguishes both
+from $g$. Together with $a,b,c$ and the least point this gives seven
+distinct elements, a contradiction.
+\end{proof}
 
-Suppose every ordered pair fails. Pick distinct maximal points a and b. Failure for (a,b) gives
-a point d below a and a second maximal point c, with d not below b. Hence c differs from a and
-b. Failure for (a,c) gives a shared point e below a but not below c. Failure for (b,a) gives a
-shared point g below b but not below a.
+\begin{lemma}\label{lem:post}
+If $f$ is continuous with finite image $P$ and $h\colon P\to D$
+is monotone, then $h\circ f$ is continuous.
+\end{lemma}
+\begin{proof}
+For a directed family with supremum $x$, its image under $f$ is
+directed with supremum $f(x)$. A finite nonempty directed set contains
+its greatest element. Thus some stage attains $f(x)$, and the same
+stage attains the greatest value after applying $h$.
+\end{proof}
 
-Each shared point lies below two distinct maximal points, so is nonmaximal. Each misses some
-maximal point, so differs from the least point. Now d differs from e by comparison with c. Both
-differ from g by comparison with a. Counting the least point, a, b, c and d, e, g gives at least
-seven points. This proves the claim.
+\begin{proof}[Proof of \cref{th:glue}]
+Induct on the number of values of $f$. Its image $P$ contains the
+least value $f(\bot)$, so it is nonempty. Bounded images are covered by
+hypothesis. Otherwise $P$ has no greatest point. Take $z,y,A,B$ from
+\cref{lem:cut}. With $v=f(x)$ put
+\[
+ L(x)=v\wedge z,\qquad
+ H(x)=\begin{cases} v&v\in B,\\ y&v\notin B,\end{cases}
+ \qquad C(x)=L(x)\wedge y .
+\]
+All three are monotone functions of $v$. For $H$, the only transition
+to check has $v\le w$, $v\in B$ and $w\notin B$. Now $w\in A$, whence
+$v\in A\cap B$ and $v\le y$. The reverse transition is impossible since
+$B$ is lower. By \cref{lem:post} the three maps are continuous.
+No continuity of meets is needed.
 
-\begin{references}
-\lean{FiniteRange}{12}{Lean ·
-size by a covering list} ·
-\lean{FiniteRange}{64}{Maximal points} ·
-\lean{FiniteRange}{109}{Counting lemma} ·
-\lean{Glue}{167}{Theorem 1}
-\end{references}
+Both $L$ and $C$ are bounded. The image of $H$ omits $z$ and adds
+nothing, since $y\in B$. Obtain codes $\ell,c$ by bounded
+representation and $h$ by induction. We have $C\le L$ and $C\le H$
+pointwise, using $C(x)\le v,y$. Thus $c\le\ell,h$. Define
+\[
+ \sigma(v)=
+ \begin{cases}
+  \ell &v\in A\setminus B,\\
+  h &v\in B\setminus A,\\
+  c &v\in A\cap B .
+ \end{cases}
+\]
+Both exclusive regions are upper sets in $P$. The inequalities on
+codes make $\sigma$ monotone, so $\sigma\circ f$ is continuous by
+\cref{lem:post}. Let $s$ be its code by $R_3$. On the three regions the
+row chosen at $x$ returns $v\wedge z$, $v$ and $v\wedge z\wedge y$,
+respectively. These all equal $v$ on their regions. Abstracting
+$x\mapsto (s\cdot x)\cdot x$ finishes the induction.
+\end{proof}
 
-\sheet[11.8]{How to recover the removed value}
+\begin{remark}\label{rem:weaker}
+Only existing directed suprema are needed. Separate continuity of
+application and combinators $K,S$ and a second projection suffice.
+Write application by juxtaposition, associating to the left. Assume
+$Kxy=x$, $Sxyz=xz(yz)$ and $L'xy=y$. Put $I=SKK$ and $N(p)=S(KI)p$,
+so $N(p)x=px$. It suffices that comparison of rows implies comparison
+of their $N$-images. Use $N(\ell),N(h),N(c)$ in the selector. The
+diagonal has code $SsI$. This also allows multiple codes for a row.
+\end{remark}
 
-\textbf{Proof of Theorem 1.} Induct on the number of outputs. The empty case is impossible.
-Bounded ranges are covered by hypothesis. Otherwise choose z, y, A, B as on page 1. For each
-input x write v = f(x). Define three maps using binary meet.
+\section{Examples and sharpness}
 
-\begin{formula}
-L(x) = v ∧ z       H(x) = v if v lies in B, and y otherwise
-C(x) = L(x) ∧ y
-\end{formula}
+\begin{example}
+Order the proper subsets of $\{1,2,3\}$ by inclusion. This is the
+truncated cube $T_3$ of Bauer, Plotkin and Scott~\cite{bps}. With
+$z=\{1,2\}$ and $y=\{1,3\}$, the singleton $\{2\}$ is shared by $z$
+and $\{2,3\}$ but lies outside $\downarrow y$. Permuting the labels
+defeats every ordered pair. This seven-point order blocks
+\cref{lem:cut}. A model first failing at seven requires a separate
+construction, given in~\cite{seven}.
 
-Each is a monotone function of v on P. For H, the set B is downward closed. If v ≤ w with v in B
-and w outside B, then w is in A. Thus v is in A ∩ B and v ≤ y. This checks the only transition
-across the boundary.
+Delete $\{2\}$, keeping the other six points. For the same $z,y$ the
+overlap now consists of $\varnothing$ and $\{1\}$. The selector takes
+$\ell$ at $z$, $c$ on the overlap and $h$ at the other three points.
+The map $H$ replaces $z$ by $y$ and leaves the other outputs unchanged.
+These examples illustrate image orders only. The meets in the proof
+are taken in $D$.
+\end{example}
 
-A directed family of inputs with supremum x maps under f to a directed family with supremum
-f(x). The image is finite and directed, so contains its greatest point. It therefore attains
-f(x). Any monotone postprocessing on P preserves that supremum. This proves continuity without
-any assumption on continuity of meets.
+A monotone map with at most two outputs on a pointed order has a
+greatest output, since its image has a least one. Thus bounded
+representation implies $R_2$. The rigid extensional model
+in~\cite{rigid} has meets by intersection, reflects row order and
+represents all bounded continuous maps. It omits a three-valued map.
+Consequently $R_2$ cannot replace $R_3$ in \cref{th:glue}.
 
-Both L and C are bounded. H has fewer outputs since z is outside B and y is already in P. Take
-codes l, c by bounded representation and h by induction. We have C ≤ L and C ≤ H pointwise,
-since C(x) ≤ v and C(x) ≤ y. Consequently c ≤ l and c ≤ h. Define the selector by the location
-of the output v.
+\section{Binary cuts and application homomorphisms}
 
-\begin{formula}
-location of v      A only       B only       A ∩ B
-selected code         l            h           c
-row at x            v ∧ z          v        v ∧ z ∧ y
-\end{formula}
+\begin{proposition}\label{prop:inject}
+Suppose $D$ has a least point $\bot$ and represents all continuous
+binary tests with ordered outputs. If $X$ is a set with a binary
+operation $*$ and a nonconstant $u\colon D\to X$ satisfies
+$u(px)=u(p)*u(x)$, then $u$ is injective.
+\end{proposition}
+\begin{proof}
+Apply the simplicity argument of Manzonetto and Salibra
+\cite[Proposition~5(i)]{ms} to equality of images under $u$.
+Their continuous models represent every continuous self-map. Here it
+suffices to have codes $p$ for the cuts
+\[
+ pt=\begin{cases}\bot&t\le y,\\ z&t\nleq y.\end{cases}
+\]
+Such a cut is bounded by $z$ and monotone. A directed supremum lies
+outside $\downarrow y$ only if some member already does, so the cut is
+continuous. Bounded representation would therefore suffice.
 
-Both exclusive regions are upward closed in P. The selector is monotone on P and thus continuous
-after f. It has at most three values, so has a code s. Each entry in the last line equals v,
-including the overlap by the counting lemma. Hence λx. (s · x) · x represents f. This closes the
-induction.
+If distinct $x,y$ have the same image, interchange them if necessary
+so that $x\nleq y$. For arbitrary $z$ the cut gives
+\[
+ u(z)=u(p)*u(x)=u(p)*u(y)=u(\bot).
+\]
+This contradicts nonconstancy. The target requires no order.
+\end{proof}
 
-\textbf{Weaker hypotheses.} The proof needs only existing directed suprema, separate continuity
-of application and combinators K, S and the second projection. For I = S K K write N(p) = S (K
-I) p. Its row agrees with p. It suffices that pointwise comparison of rows implies comparison of
-their N-images. Use N(l), N(h), N(c) in the selector. The diagonal code is S s I. This also
-works with multiple codes for one row.
+In the nontrivial model of~\cite{rigid} every surjective application
+endomorphism is nonconstant, hence bijective by
+\cref{prop:inject} and therefore the identity by rigidity. The constant
+map to bottom preserves application since $\bot\bot=\bot$. It fails
+injectivity. The separate construction in~\cite{tags} explains why
+surjectivity cannot simply be removed.
 
-\begin{references}
-\lean{FiniteRange}{81}{Lean ·
-continuity} ·
-\lean{Glue}{47}{Removal} ·
-\lean{Glue}{73}{Selector} ·
-\lean{Glue}{109}{Combination} ·
-\lean{Glue}{146}{Induction}
-\end{references}
+\section{Formal verification}
 
-\sheet[11.8]{Two controls and a rigidity consequence}
+Run \texttt{python3 standalone/check.py} from the repository root with
+Lean 4.36.0 and Python 3.11 or later. The formal proof uses
+\lean{FiniteRange}{12}{covering lists} and
+\lean{FiniteRange}{64}{maximal points}.
+\Cref{lem:cut,lem:post} correspond to the
+\lean{FiniteRange}{109}{counting} and
+\lean{FiniteRange}{81}{postcomposition} lemmas. The proof proceeds by
+\lean{Glue}{47}{removal}, a \lean{Glue}{73}{selector} and
+\lean{Glue}{109}{combination}. The
+\lean{Glue}{146}{induction} proves the weaker version in
+\cref{rem:weaker}, from which the
+\lean{Glue}{167}{interpretation theorem} follows.
+Separate declarations check the \lean{FiniteControls}{36}{two-output case},
+\lean{RigidHom}{11}{collision}, \lean{RigidHom}{28}{injectivity},
+\lean{RigidHom}{71}{surjective case} and
+\lean{RigidHom}{86}{constant control}. The six-point calculation
+illustrates the general proof.
 
-\textbf{Example.} Consider the proper subsets of \{1,2,3\}, ordered by inclusion. For maximal
-outputs z = \{1,2\} and y = \{1,3\}, the shared output \{2\} lies below z and \{2,3\}, but
-misses y. Renaming the three labels gives the same failure for every ordered pair. This
-seven-point order blocks the counting lemma. Whether a model can first fail representation here
-requires a separate construction.
-
-For comparison, delete \{2\} while keeping the other six points. Both examples illustrate ranges
-only. Meets in the proof are taken in D. With the same z and y the overlap consists of the empty
-set and \{1\}. The selector takes l at \{1,2\}, c on the overlap and h on the other three
-points. H sends \{1,2\} to \{1,3\} and leaves all other outputs alone.
-
-\textbf{Why require three?} A monotone map on a pointed order with at most two outputs has a
-greatest output. Bounded representation already covers it. The rigid extensional model of
-\claim{C009.md}{C009} has binary meets by intersection and satisfies pointwise reflection. It
-represents every bounded continuous map, yet misses a three-valued map. Thus two cannot replace
-three in Theorem 1.
-
-\textbf{Theorem 2.} Let D be pointed. Suppose D represents every continuous binary test with
-ordered outputs. If a nonconstant map u to a set X with a binary operation * satisfies u(p · x)
-= u(p) * u(x), then u is injective. No order on X is needed.
-
-This is the simplicity argument of
-\href{https://www.irif.fr/~gmanzone/papers/ms08.pdf\#page=25}{Manzonetto and Salibra,
-Proposition 5(i)}, applied to equality of images under u. Their continuous models represent all
-continuous maps. The proof uses just these cuts.
-
-\begin{formula}
-For every y,z in D, a code p satisfies
-p · t = 0 if t ≤ y, and z otherwise.
-\end{formula}
-
-These cuts are bounded and continuous. Monotonicity follows from 0 ≤ z. If a supremum is outside
-the lower set of y, some stage is outside it. Hence bounded representation suffices.
-
-Suppose different points x and y have the same image. Interchange them if needed so that x is
-not below y. For arbitrary z take the displayed cut. Then u(z) = u(p) * u(x) = u(p) * u(y) =
-u(0). This proves the assertion.
-
-In C009 a surjective application endomorphism is nonconstant because two points differ. It is
-therefore bijective and is the identity by C009. The constant map to bottom preserves
-application since bottom applied to itself is bottom. This leaves open the possibility of proper
-injective endomorphisms.
-
-\begin{references}
-\lean{FiniteControls}{36}{Lean ·
-two outputs} ·
-\lean{RigidHom}{11}{Collision} ·
-\lean{RigidHom}{28}{Injectivity} ·
-\lean{RigidHom}{71}{Surjectivity} ·
-\lean{RigidHom}{86}{Constant control}
-\end{references}
-
+\begin{thebibliography}{9}
+\bibitem{bps} A. Bauer, G. Plotkin and D. Scott.
+\href{https://doi.org/10.1016/j.tcs.2014.02.042}{Cartesian closed categories
+of separable Scott domains}. \emph{Theoretical Computer Science} 546
+(2014), 17--29.
+\bibitem{ms} G. Manzonetto and A. Salibra.
+\href{https://www.irif.fr/~gmanzone/papers/ms08.pdf\#page=25}{Applying
+Universal Algebra to Lambda Calculus}, Proposition~5(i), author version.
+\bibitem{rigid} TLCA 22 verification project.
+\claim{C009.pdf}{The rigid extensional model}.
+\claim{C009.md}{Statement and proof guide}.
+\bibitem{seven} TLCA 22 verification project.
+\claim{C012.pdf}{A rigid model with first failure at seven}.
+\bibitem{tags} TLCA 22 verification project.
+\claim{C015.pdf}{Disjoint copies in combinatory algebras}.
+\end{thebibliography}
 \end{document}

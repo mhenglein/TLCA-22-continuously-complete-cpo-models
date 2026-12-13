@@ -1,0 +1,200 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{tlca22}
+\newcommand{\proofrev}{00880a95ab13716ae40cc8e3a41383d8273574df}
+\title{Disjoint copies in combinatory algebras}
+\author{TLCA 22 verification project}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Every nontrivial total combinatory algebra contains a disjoint family
+of proper copies of its application structure, indexed by the algebra
+itself. Each element in a copy acts surjectively on the whole algebra.
+The construction uses only the equations for $K$ and $S$. With
+monotone application it embeds the product order, and with separately
+continuous application every copy has a continuous left inverse.
+In particular, rigidity for surjective application homomorphisms can
+never extend to all injective ones.
+\end{abstract}
+
+\section{How far can rigidity extend?}
+
+The ordered models in~\cite{uniform} have only one surjective
+application endomorphism, the identity. This implies that their
+automorphism groups are trivial. It is natural to ask whether all
+their nonconstant endomorphisms must be the identity. We answer this
+question for a larger class by giving an explicit construction.
+
+\begin{definition}
+Let $D$ be a set with a total binary operation, written by juxtaposition
+and associated to the left. Assume elements $K,S\in D$ satisfy
+\begin{equation}\label{eq:ks}
+ Kxy=x,\qquad Sxyz=xz(yz).
+\end{equation}
+A \emph{weak embedding} here is an injection $h\colon D\to D$
+satisfying $h(xy)=h(x)h(y)$. A \emph{strong embedding} also requires
+$h(K)$ and $h(S)$ to satisfy the respective equations
+\eqref{eq:ks} on the entire target.
+\end{definition}
+
+We follow the distinction in~\cite[Definition~2.1]{terwijn} and
+the application convention in~\cite[Definitions~2.2--2.3]{gt}.
+We work with total application, allow a singleton until properness
+is at issue, and do not require abstraction or extensionality.
+The \emph{row} of $p$ is the map $z\mapsto pz$.
+
+\begin{theorem}\label{thm:copies}
+There is an injection $D\times D\to D$, written $(s,x)\mapsto e_s(x)$,
+such that, for all $s,t,x,y\in D$,
+\begin{equation}\label{eq:tag}
+ e_s(x)e_t(y)=e_s(xy).
+\end{equation}
+Every element $e_s(x)$ has a surjective row. If $D$ has at least two
+elements, the maps $e_s$ are weak embeddings with pairwise disjoint
+proper images. None of their images contains a constant row or a
+combinator satisfying the $K$ equation on $D$.
+\end{theorem}
+
+The idea is to store three values in a point. One records how to
+make the next point, the second identifies the copy, and the last
+is the argument being encoded. Application reads the stored values
+of the other point and keeps the identifier of the first one.
+
+\section{Two combinators and two projections}
+
+Let $I=SKK$, so $Ix=x$. To abstract $x$ from an expression, replace
+the atom $x$ by $I$, any other atom $a$ by $Ka$, and an application
+$uv$ by $S([x]u)([x]v)$. Here $[x]$ denotes this recursive translation.
+By induction on the expression, $([x]u)d$ evaluates to the value of
+$u$ with $x$ assigned $d$. The application step uses the $S$ equation
+and the atomic steps use $I$ and $K$. In particular we may prescribe
+the following two equations by successive abstractions, taking $B$
+as an already fixed parameter when forming $A$.
+\begin{align}
+ B a t x u&=u a t x, \label{eq:B}\\
+ A a t y s x&=B a s (xy). \label{eq:A}
+\end{align}
+
+\begin{proof}[Proof of \cref{thm:copies}]
+Define $e_s(x)=B A s x$. Using \eqref{eq:B} twice and then
+\eqref{eq:A} gives an equality of elements,
+\begin{align*}
+ e_s(x)e_t(y)&=e_t(y)A s x\\
+             &=A A t y s x\\
+             &=B A s(xy)=e_s(xy).
+\end{align*}
+The parameter $t$ disappears at the last step. Two fixed arguments
+recover the two coordinates by \eqref{eq:B},
+\begin{equation}\label{eq:probe}
+ e_s(x)(KK)=s,\qquad e_s(x)(K(KI))=x.
+\end{equation}
+These equations prove injectivity on pairs and disjointness for
+distinct indices. Taking $s=t$ in \eqref{eq:tag} proves the
+homomorphism law. For any $d\in D$,
+\[
+ e_s(x)\bigl(K(K(Kd))\bigr)=d.
+\]
+Thus each row is surjective.
+
+Assume $D$ is nontrivial. No such row is constant. If $p=e_s(x)$
+satisfied $pab=a$ for all $a,b$, take $a$ with $pa=p$, using row
+surjectivity. Then $pb=pab=a$ for every $b$, a contradiction.
+Hence every image omits at least $K$ and is proper.
+\end{proof}
+
+\begin{example}\label{ex:two}
+Take distinct $s,t$ and any $x$. Even when their second coordinates
+agree, the two points $e_s(x),e_t(x)$ differ on the probe $KK$.
+Moreover $e_s(K)e_t(x)e_t(y)=e_s(x)$ for every $y$.
+The output belongs to the copy indexed by $s$ and differs from
+$e_t(x)$. This calculation exhibits the failure of the $K$ law on
+the entire target, even though the law holds inside each copy.
+\end{example}
+
+\section{Order, continuity and examples}
+
+\begin{proposition}\label{prop:order}
+Suppose $D$ is partially ordered and application is monotone in both
+arguments. Then
+\[
+ e_s(x)\le e_t(y)\quad\Longleftrightarrow\quad
+ s\le t\ \text{and}\ x\le y .
+\]
+If each row and each column $p\mapsto pz$ preserves all existing
+nonempty directed suprema, each $e_s$ is continuous and has a
+continuous left inverse. If there is a least element and $D$ is
+nontrivial, every image omits that element.
+\end{proposition}
+\begin{proof}
+Apply the two probes in \eqref{eq:probe} to prove the forward
+implication. The converse follows from monotonicity of $B A s x$.
+Each $e_s$ is a row, and $p\mapsto p(K(KI))$ is a column and its
+left inverse. Finally $\bot\le K\bot$ implies
+$\bot z\le K\bot z=\bot$. The least element has constant row,
+so \cref{thm:copies} excludes it.
+\end{proof}
+
+\begin{corollary}
+For every integer $r\ge2$ the rigid extensional example of~\cite{uniform}
+with first missing range size $2^r-1$ has the proper copies of
+\cref{thm:copies,prop:order}, although every surjective application
+endomorphism is the identity.
+\end{corollary}
+\begin{proof}
+These models are nontrivial and have the continuous application
+and combinators required above. Apply the two results and the
+surjectivity theorem of~\cite{uniform}.
+\end{proof}
+
+Thus a surjective row and a surjective embedding are different
+requirements. In a singleton the product injection still exists but
+every image is the entire set. In the nontrivial pointed case these
+embeddings are never strict, meaning that they do not preserve
+bottom. We do not assert that the left inverse is a homomorphism.
+The construction leaves open what happens for strict embeddings or
+for strong embeddings of the rigid examples.
+
+\section{Formal verification}
+
+Run \texttt{python3 standalone/check.py} from the
+\href{\repository/tree/\proofrev}{repository root} with Lean 4.36.0
+and Python 3.11 or later.
+
+The algebraic proof starts
+with the \lean{Tagged}{11}{two laws}, verifies
+\lean{Tagged}{36}{bracket abstraction} and derives the
+\lean{Tagged}{72}{equation for $B$} and \lean{Tagged}{79}{equation for $A$}.
+The \lean{Tagged}{95}{application law} and
+\lean{Tagged}{102}{first} and \lean{Tagged}{108}{second probes}
+give \lean{Tagged}{139}{injectivity} and \lean{Tagged}{149}{disjointness}.
+The argument from \lean{Tagged}{115}{row surjectivity}
+excludes \lean{Tagged}{154}{constant rows} and
+\lean{Tagged}{164}{global $K$ combinators}, proving
+\lean{Tagged}{172}{properness}.
+
+The ordered file packages the two laws using an ordered core, which
+also supplies a second projection. Its proofs of
+\lean{TaggedOrder}{13}{continuity}, \lean{TaggedOrder}{16}{recovery},
+\lean{TaggedOrder}{20}{the order equivalence} and
+\lean{TaggedOrder}{32}{omission of bottom} need no completeness
+hypothesis. The \lean{TaggedOrder}{50}{combined result} and the
+\lean{TaggedOrder}{55}{rigid instances} separate the general argument
+from the example. The generic proofs use at most propositional
+extensionality. The instance also uses classical choice and quotient
+soundness. The worked calculation in \cref{ex:two} is a direct
+specialization.
+
+\begin{thebibliography}{9}
+\bibitem{gt} A.~Golov and S.~A.~Terwijn.
+\href{https://doi.org/10.1215/00294527-2023-0002}{Embeddings between
+partial combinatory algebras}. \emph{Notre Dame Journal of Formal Logic}
+64 (2023), 129--158.
+\bibitem{terwijn} S.~A.~Terwijn.
+\href{https://www.math.ru.nl/~terwijn/publications/LMCSfinal.pdf}{Completions
+of Kleene's second model}. \emph{Logical Methods in Computer Science}
+21(2), 2025, article 17.
+\bibitem{uniform} TLCA 22 verification project.
+\claim{C013.pdf}{Rigid extensional models at every truncated cube size}.
+\end{thebibliography}
+\end{document}

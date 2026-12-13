@@ -1,0 +1,413 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{tlca22}
+\newcommand{\proofrev}{00880a95ab13716ae40cc8e3a41383d8273574df}
+\newcommand{\supp}{\operatorname{supp}}
+\title{Gaps in the finite representation spectrum}
+\author{TLCA 22 verification project}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We study the least range size of a continuous self-map that is
+not a row of an ordered combinatory algebra. On a Scott domain
+where pointwise order of rows reflects the order of their codes,
+representation through seven outputs implies representation through
+fourteen. Representation through fifteen implies representation
+through thirty. Both conclusions are sharp. The proof extracts a
+finite table of outputs and counts how often a pair or triple value
+can occur. We obtain the possible first failures through 31 under
+two-valued representation. The general classification remains open.
+\end{abstract}
+
+\section{The first omitted map}
+
+Write application as $px$, associated to the left. A point $p$ is a
+\emph{code} for $f\colon D\to D$ if $px=f(x)$ for every $x$. Its
+\emph{row} is the function $x\mapsto px$. Write $R_j$ if every
+continuous self-map with at most $j$ outputs has a code. A
+\emph{first failure} at $j\ge1$ means $R_{j-1}$ and failure of $R_j$.
+The question concerns the first such size, even though a model may
+omit maps at many sizes.
+
+\begin{definition}\label{def:scope}
+Here a Scott domain is a partial order $D$ with bottom $\bot$,
+suprema of all nonempty directed subsets, and joins of all bounded
+subsets. Directed means that each pair has an upper bound in the
+subset. A point is \emph{compact} if lying below a directed supremum
+implies lying below some member. For each $x$, the compact points
+below $x$ form a directed set with supremum $x$. We impose no
+countability condition. Continuous maps are monotone and preserve
+nonempty directed suprema of every cardinality.
+
+Application is separately continuous. We require points $K,S,L$
+with $Kxy=x$, $Sxyz=xz(yz)$ and $Lxy=y$, and assume
+\begin{equation}\label{eq:reflect}
+  (\forall t,\ pt\le qt)\quad\Longrightarrow\quad p\le q .
+\end{equation}
+\end{definition}
+
+\begin{theorem}\label{th:jumps}
+Under \cref{def:scope} we have
+\[
+ R_7\Longrightarrow R_{14},\qquad
+ R_{15}\Longrightarrow R_{30}.
+\]
+Both bounds are attained by rigid extensional models.
+\end{theorem}
+
+The truncated cube on $r$ labels consists of all $2^r-1$ proper
+subsets, ordered by inclusion. Its role in the study of coherence
+goes back to the domain constructions discussed
+in~\cite[Proposition~3.1]{bps}. A missing map gives a missing
+transfer between two copies of such a cube~\cite{cube}. This
+alone does not compare their range sizes. We choose a shortest
+obstruction among the inputs of a fixed family of step codes. It
+makes all small subsets of the family available as tests of the
+original map. We count their outputs, allowing different tests to
+return the same value.
+
+\begin{corollary}\label{cor:spectrum}
+Among structures satisfying \cref{def:scope} and $R_2$, the possible
+first failures at most $31$ are exactly $3,7,15,31$.
+\end{corollary}
+\begin{proof}
+Binary meets exist by taking the join of the common lower bounds.
+Under $R_2$ every continuous self-map with bounded range has a code,
+as shown below in \cref{lem:steps}. The selector argument
+of~\cite{six} therefore gives $R_3\Rightarrow R_6$.
+Together with \cref{th:jumps} this excludes all intervening sizes.
+For every integer $r\ge2$, the models of~\cite{uniform} have first
+failure $2^r-1$. Use $r=2,3,4,5$.
+\end{proof}
+
+\section{A shortest obstruction}\label{sec:obstruction}
+
+We include the steps of the finite transfer from~\cite{cube} to
+specify where the two minimality conditions enter. Fix a continuous
+$f$ and suppose $R_2$. Put $I=SKK$. A step consists of a compact
+trigger $u_i$, a compact value $b_i\le f(u_i)$ and a code $p_i$
+with row
+\[
+ p_i x=\begin{cases} b_i&u_i\le x,\\ \bot&u_i\nleq x.\end{cases}
+\]
+Compactness makes this row continuous. The codes exist by $R_2$.
+By \eqref{eq:reflect} and monotonicity,
+\begin{equation}\label{eq:step}
+ p_i\le q \quad\Longleftrightarrow\quad b_i\le q u_i .
+\end{equation}
+Thus $p_i$ is compact by continuity in the function argument and
+compactness of $b_i$.
+
+\begin{lemma}\label{lem:steps}
+If all step codes for $f$ have a common upper bound, $f$ has a code.
+In particular this holds if $f$ has bounded range.
+\end{lemma}
+\begin{proof}
+Take the join $p$ of the step codes. For each compact $u\le x$ every
+compact $b\le f(u)$ satisfies $b\le pu\le px$ by \eqref{eq:step}.
+First take the supremum over $b$, then over $u$, to obtain $f(x)\le px$.
+
+Fix $t$ and put $v=p\wedge K(f(t))$. The map taking $v$ on
+$\downarrow t$ and $p$ elsewhere is continuous since a directed
+supremum outside $\downarrow t$ has a member outside it. Take its
+code $q$ by $R_2$. The diagonal $SqI$ acts at $x$ as $(qx)x$.
+If $u_i\le t$, then $p_i\le v$ by \eqref{eq:step}. Otherwise
+$qu_i=p$. In either case $p_i\le SqI$, again by \eqref{eq:step}.
+Hence $p\le SqI$ and $pt\le vt\le f(t)$. If $w$ bounds the range,
+$Kw$ bounds all step codes.
+\end{proof}
+
+\begin{lemma}\label{lem:transfer}
+Suppose $f$ has no code. There is a finite inclusion-minimal set
+$Y$ of steps whose codes have no common upper bound. Among subsets
+of $Y$ with unbounded triggers choose one, $T$, of smallest size
+$r$. Then $r\ge2$ and some unrepresented continuous map has exactly
+$2^r-1$ outputs.
+\end{lemma}
+\begin{proof}
+If every finite family of codes were bounded, their finite joins
+would form a directed set whose supremum bounds all codes,
+contradicting \cref{lem:steps}. Hence $Y$ exists. A bound $w$ on
+its triggers would make $K(f(w))$ a bound on its codes. Empty
+sets and singletons have bounds, so $T$ exists with $r\ge2$.
+
+For $x\in D$ and $U\subsetneq T$ define
+\[
+ q(x)=\{i\in T:u_i\le x\},\qquad
+ e(U)=\bigvee_{i\in(Y\setminus T)\cup U}p_i .
+\]
+The set $q(x)$ is proper, and each join exists by minimality of
+$Y$. Both maps are monotone. At a directed supremum the finite
+set $q(x)$ is already attained by compactness of the triggers and
+directedness. Thus $e\circ q$ is continuous. Every proper $U$ is
+attained by $q$ at $\bigvee_{i\in U}u_i$. Indeed a further trigger
+below this join would also lie below the join of all triggers
+except that one, contradicting minimality of $T$. The analogous
+argument in $Y$ shows $p_i\le e(U)$ for $i\in T$ precisely when
+$i\in U$. This proves the range count.
+
+If $p$ coded $e\circ q$, then $p_i\le p u_i$ for every $i\in Y$.
+Consequently $b_i\le(p u_i)u_i=(SpI)u_i$, contradicting the
+choice of $Y$ by \eqref{eq:step}.
+\end{proof}
+
+\section{A finite table of outputs}\label{sec:table}
+
+Fix $k\in\{4,5\}$ and assume $R_{2^{k-1}-1}$. For a missing map $f$
+the preceding lemma implies $r\ge k$. Crucially, \emph{every}
+subset of $Y$ of size below $k$ has bounded triggers, since $T$
+was shortest within $Y$. Suppose a finite list $X$ covers all
+values of $f$. It may repeat values or include unused elements.
+For $i\in Y$ and $U\subseteq Y$ of size below $k$, put
+\[
+ a_i=f(u_i),\qquad v(U)=f\Bigl(\bigvee_{i\in U}u_i\Bigr).
+\]
+Then $v$ is monotone with entries in $X$ and $v(\{i\})=a_i$.
+No $w$ in $X$ dominates every $a_i$, since $Kw$ would bound all
+codes in $Y$.
+
+\begin{lemma}\label{lem:reduce}
+Choose a smallest subset $V\subseteq Y$ for which no entry of $X$
+dominates all $a_i$ with $i\in V$. Let $m=|V|$. For $w$ in $X$ put
+$\supp(w)=\{i\in V:a_i\le w\}$. Then $m\ge k$, each support is
+proper, and each of
+\[
+ \varnothing,\quad \{i\},\quad V\setminus\{i\}\qquad (i\in V)
+\]
+occurs as a support. Moreover, if $U\subseteq V$ and $|U|<k$, then
+\begin{equation}\label{eq:cap}
+ U\subseteq\supp(v(U)),\qquad
+ |\supp(v(U))|\le m-k+|U| .
+\end{equation}
+\end{lemma}
+\begin{proof}
+If $m<k$, $v(V)$ contradicts the choice of $V$. For each $i$ there
+is a witness in $X$ dominating all labels except $i$, by minimality.
+This gives the supports $V\setminus\{i\}$ and proves that the $a_i$
+are pairwise incomparable. Thus singleton entries have singleton
+supports. The value $v(\varnothing)$ lies below all singleton
+entries and has empty support.
+
+Monotonicity gives the inclusion in \eqref{eq:cap}. Adjoin to $U$
+every label outside $\supp(v(U))$. If the resulting set had size
+below $k$, its value would dominate every $a_i$ in $V$. This proves
+the inequality.
+\end{proof}
+
+We call the table on $V$ \emph{reduced}. The argument uses only the
+three table properties above, namely monotonicity, the singleton
+equations and the absence of a common bound among entries of $X$.
+There are at least $2m+1$ distinct entries with support size
+$0,1$ or $m-1$. We call these the outside entries. If $m=k$,
+\eqref{eq:cap} makes the support exactly $U$ for every $U$ of
+size below $k$. This gives $2^k-1$ entries already.
+
+\begin{example}
+For $k=m=4$ each of the six pairs has a different two-element
+support. The empty entry, four singleton entries, six pair entries
+and four entries missing one label give $1+4+6+4=15$. At $m=5$
+a pair may have three labels in its support. Counting all ten
+pairs as distinct would then require justification.
+\end{example}
+
+\section{Pair and triple counts}
+
+A pair value is $v(\{i,j\})$ with $i\ne j$. Call it incident to $i$
+when some pair containing $i$ actually produces it. Merely having $i$
+in its support is a weaker property. Let $Q$ count distinct pair values.
+
+\begin{lemma}\label{lem:pair}
+In a reduced table of rank $k\ge4$, where rank specifies the upper
+cutoff $|U|<k$, each label is incident to at least $k-1$ distinct
+pair values. In particular
+\begin{equation}\label{eq:pairs}
+ Q(m-k+2)\ge m(k-1).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Start with $U=\{i\}$. While $|U|<k$, choose $j$ outside
+$\supp(v(U))$, record $v(\{i,j\})$ and adjoin $j$ to $U$.
+The new value dominates $a_j$ while all earlier recorded values
+lie below the old $v(U)$ and cannot dominate $a_j$.
+The last step only records a pair. It never evaluates $v$ at size
+$k$. This gives $k-1$ different values. By \eqref{eq:cap}, each
+pair value is incident to at most $m-k+2$ labels. Count incidences
+in both orders.
+\end{proof}
+
+\begin{proof}[The jump from seven in \cref{th:jumps}]
+Take $k=4$. The case $m=4$ is settled by \cref{lem:reduce}.
+For $m\ge5$ choose any pair value and a label outside its support.
+The three values incident to that label from \cref{lem:pair} are
+different from the chosen value. These four all have support size
+between $2$ and $m-2$, so they add to the outside entries.
+Hence $X$ has at least $2m+1+4\ge15$ entries. This precludes a
+missing map with at most fourteen outputs.
+\end{proof}
+
+From now on $k=5$ and $m\ge6$. Let $N$ count distinct values
+from pairs and triples together, counting a value that occurs in
+both ways only once. Their supports have sizes from $2$ to $m-2$.
+A pair value has support size at most $m-3$.
+
+\begin{lemma}\label{lem:six}
+If $m=6$ then $Q\ge9$.
+\end{lemma}
+\begin{proof}
+\Cref{eq:pairs} gives $3Q\ge24$. Equality would make each of eight
+values incident to three labels. One unordered pair covers just two
+endpoints, so each value needs at least two pairs. The required
+sixteen pairs exceed $\binom62=15$. The use of actual incidence
+is essential here.
+\end{proof}
+
+\begin{lemma}\label{lem:link}
+At least ten of the $N$ values have any prescribed label $i$ in
+their support. Thus
+\begin{equation}\label{eq:interior}
+ 10m+Q\le(m-2)N.
+\end{equation}
+\end{lemma}
+\begin{proof}
+On the labels other than $i$ form the rank-four table
+\[
+ v_i(U)=v(U\cup\{i\}),\qquad a'_j=v(\{i,j\}).
+\]
+An entry of $X$ above all $a'_j$ would dominate every original
+label, including $i$. Hence we may reduce this table afresh by
+\cref{lem:reduce}, always using the same $X$.
+
+Suppose $p\ge4$ labels survive and their pairs give $q$ distinct
+values. By \eqref{eq:pairs}, $q(p-2)\ge3p$. Thus $q\ge6$ for
+$p=4$, $q\ge5$ for $p=5$, and $q\ge4$ for $p\ge6$. In every case
+$p+q\ge10$. The $p$ singleton values in this reduced table are
+distinct and disjoint from its pair values by their local supports.
+In the original table these are pair and triple values, all above
+$a_i$. This proves the local assertion.
+
+Count incidences of labels with supports of the $N$ distinct values.
+There are at least $10m$. Each of the $Q$ pair values contributes
+at most $m-3$, even when it is also attained by a triple. The others
+contribute at most $m-2$. This proves \eqref{eq:interior}.
+\end{proof}
+
+\begin{proof}[The jump from fifteen and sharpness in \cref{th:jumps}]
+For $m=5$, \cref{lem:reduce} gives $31$ entries. Otherwise the
+following lower bounds follow by rounding \eqref{eq:pairs} and
+\eqref{eq:interior} upwards, using \cref{lem:six} at $m=6$.
+The last two columns use only $Q\ge0$ in \eqref{eq:interior}.
+\[
+\begin{array}{lrrrrr}
+\toprule
+ m &6&7&8&9&\ge10\\
+\midrule
+ Q\text{ used} &9&7&7&0&0\\
+ N\text{ at least}&18&16&15&13&10\\
+ 2m+1+N\text{ at least}&31&31&32&32&31\\
+\bottomrule
+\end{array}
+\]
+Therefore at least $31$ entries are required. The models
+in~\cite{uniform} for $r=4$ and $5$ show that the two conclusions
+cannot be increased by one.
+\end{proof}
+
+\section{What remains open}
+
+\begin{question}\label{qu:finite}
+Let $|V|=m\ge k\ge2$. Suppose that $C$ maps all subsets of $V$
+of size below $k$ to proper subsets of $V$, is monotone under
+inclusion and satisfies $U\subseteq C(U)$. Must its image have
+at least $2^k-1$ members?
+\end{question}
+
+An affirmative answer would suffice for the general spectrum.
+Indeed the reduction in \cref{sec:obstruction,sec:table} works for
+every $k\ge4$, and $C(U)=\supp(v(U))$ is such a map. This would
+give $R_{2^{k-1}-1}\Rightarrow R_{2^k-2}$. Along with
+\cref{cor:spectrum} and~\cite{uniform}, this would classify all
+finite first failures under $R_2$. A negative answer alone would
+still require a realization argument to give a model. The first
+unresolved interval is $32$ through $62$, where the reduction has
+$k=6$ and only $m\ge7$ needs attention.
+
+\begin{example}
+Fix $F\subseteq V$ of size $m-k$. Then $C(U)=U\cup F$ has exactly
+$2^k-1$ outputs. A proof by finding a set of $k$ labels on which
+every proper subset induces its own trace would be too restrictive.
+For $k=2$, take three cyclically ordered labels, let $C(\varnothing)$
+be empty and let the value of a singleton omit just its successor.
+Every pair contains one singleton whose output contains both labels.
+This example concerns the unrestricted question, before reduction.
+\end{example}
+
+For $m=k+1$, define $H(W)=V\setminus C(V\setminus W)$ for
+$|W|\ge2$. It is monotone, nonempty and contained in $W$.
+Choose a winner in $H$ of each pair. Only a label losing to all
+others in $W$ can be absent from $H(W)$, since every pair winner
+belongs to it. This gives a restriction on coincidences, but we
+have no general count from it here.
+
+\section{Formal verification and finite checks}
+
+Run \texttt{python3 standalone/check.py} from the
+\href{\repository/tree/\proofrev}{repository root} with Lean 4.36.0
+and Python 3.11 or later. The results use propositional
+extensionality, classical choice and quotient soundness.
+The proofs of the two jumps do not use enumeration.
+
+\paragraph{From a model to a table.}
+See the \lean{StepCodes}{14}{domain laws},
+\lean{StepCodes}{22}{order reflection},
+\lean{StepCodes}{87}{upper bound argument},
+\lean{SpectrumConflict}{22}{shortest choice},
+\lean{SpectrumConflict}{45}{conflict} and
+\lean{SpectrumConflict}{57}{transfer}. The
+\lean{SpectrumTable}{80}{table construction} and
+\lean{SpectrumTable}{28}{reduction} use covering lists. Inclusion
+in both directions gives equality of values for different orderings
+of the same input. The proof checks the
+\lean{SpectrumEdges}{25}{tight case} and
+\lean{SpectrumEdges}{107}{outside entries} separately.
+
+\paragraph{Counts and conclusions.}
+The \lean{SpectrumPairs}{44}{four pairs} give the first jump.
+The \lean{SpectrumIncidence}{31}{support bound} and
+\lean{SpectrumIncidence}{99}{incidence count} feed into the
+\lean{SpectrumSix}{65}{six-label estimate} and
+\lean{SpectrumLink}{91}{local count}. Lean counts ordered pairs
+and proves \lean{SpectrumSix}{23}{evenness} under reversal.
+See the \lean{SpectrumThirty}{45}{global count} and
+\lean{SpectrumThirty}{9}{arithmetic}. The results are
+\lean{SpectrumGap}{17}{representation through fourteen} and
+\lean{SpectrumThirty}{103}{through thirty}, with exclusions
+\lean{SpectrumGap}{34}{from eight} and
+\lean{SpectrumThirty}{113}{from sixteen} and examples at
+\lean{SpectrumGap}{39}{fifteen} and \lean{SpectrumThirty}{118}{thirty-one}.
+\Cref{cor:spectrum} collects these results with~\cite{six,uniform}.
+
+\paragraph{Independent control.}
+The \href{\repository/blob/main/results/spectrum_control.py}{finite check}
+for $k=4,m=5$ fixes the empty set and singletons, uses
+\eqref{eq:cap}, and requires all five four-element supports to
+occur in the table. It counts $443\,512$ such tables, with minimum
+image size $19$. This tests a restricted case. It neither proves
+\cref{qu:finite} nor forces the coatom witnesses from
+\cref{lem:reduce} to occur among table values. The
+\href{\repository/blob/main/sources/spectrum.md}{source notes}
+discuss related questions about finite sets. We claim no priority.
+
+\begin{thebibliography}{9}
+\bibitem{bps} A.~Bauer, G.~Plotkin and D.~Scott.
+\href{https://doi.org/10.1016/j.tcs.2014.02.042}{Cartesian closed
+categories of separable Scott domains}. \emph{Theoretical Computer
+Science} 546 (2014), 17--29.
+\bibitem{six} TLCA 22 verification project.
+\claim{C010.pdf}{Three outputs suffice through six}.
+\bibitem{cube} TLCA 22 verification project.
+\claim{C011.pdf}{The finite transfer and the quantitative bound}.
+\bibitem{uniform} TLCA 22 verification project.
+\claim{C013.pdf}{Rigid extensional models at every truncated cube size}.
+\end{thebibliography}
+\end{document}
