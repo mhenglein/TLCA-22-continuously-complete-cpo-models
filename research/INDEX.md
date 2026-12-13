@@ -58,9 +58,9 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Prove the n-coherent bound and the two-copy witness, then test sharpness at seven.
 
-- [A015: Editable LaTeX and matching papers](../research/approaches/A015.md) (active)
-  - Owner: Codex TLCA-22
-  - Next: Build five editions from clean source and verify public files.
+- [A015: Editable LaTeX and matching papers](../research/approaches/A015.md) (completed)
+  - Owner: unassigned
+  - Next: Retain editable LaTeX, PDF, bounded build and verified links for each later paper.
 
 ## Claims
 

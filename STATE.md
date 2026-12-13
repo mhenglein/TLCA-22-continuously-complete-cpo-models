@@ -8,9 +8,9 @@
 
 No open mathematical obligation for this scope. The weaker result below has explicit extra hypotheses. We draw no conclusion about general chain-only variants, arbitrary applicative structures without λ-model laws or the separate omega-rule theorem.
 
-## Publication and step 2
+## Editable papers and current work
 
-[A015](research/approaches/A015.md) owns the current LaTeX editions, PDFs and shared ledgers for [issue 38](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/issues/38). [Step 2](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/issues/35) has separate Lean-only workers. The [plan](research/PLAN.md) carries the publication requirement forward.
+[Five LaTeX sources and PDFs](README.md) are on public main. [A015](research/approaches/A015.md) is complete. [Verification](results/publication.md) covers clean builds, comparisons and public file readback. The [plan](research/PLAN.md) requires the same publication standard for later papers. [Step 2](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/issues/35) owns the quantitative result. The target is a bound and a finite witness. No sharp model is claimed here.
 
 ## Finite ranges, step 1 of 5
 
