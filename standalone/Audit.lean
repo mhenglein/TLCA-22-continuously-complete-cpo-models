@@ -8,7 +8,7 @@ import FiniteControls
 import CubeControls
 import Seven
 import Uniform
-import SpectrumGap
+import SpectrumThirty
 
 #print axioms Independent.noBeta
 #print axioms Independent.noBetaEta
@@ -488,6 +488,7 @@ import SpectrumGap
 #print axioms Independent.Spectrum.shortest
 #print axioms Independent.Spectrum.conflict
 #print axioms Independent.Spectrum.Conflict.cube
+#print axioms Independent.Spectrum.reduceSub
 #print axioms Independent.Spectrum.reduce
 #print axioms Independent.Spectrum.Conflict.table
 #print axioms Independent.Spectrum.injectiveList
@@ -509,3 +510,45 @@ import SpectrumGap
 #print axioms Independent.Spectrum.First
 #print axioms Independent.Spectrum.gap
 #print axioms Independent.Spectrum.sharp
+#print axioms Independent.Spectrum.tot
+#print axioms Independent.Spectrum.sumLe
+#print axioms Independent.Spectrum.sumEq
+#print axioms Independent.Spectrum.sumFixed
+#print axioms Independent.Spectrum.sumLo
+#print axioms Independent.Spectrum.sumHi
+#print axioms Independent.Spectrum.sumPlus
+#print axioms Independent.Spectrum.swap
+#print axioms Independent.Spectrum.one
+#print axioms Independent.Spectrum.select
+#print axioms Independent.Spectrum.selected
+#print axioms Independent.Spectrum.selectedND
+#print axioms Independent.Spectrum.card
+#print axioms Independent.Spectrum.hits
+#print axioms Independent.Spectrum.uniqueCover
+#print axioms Independent.Spectrum.parity
+#print axioms Independent.Spectrum.complement
+#print axioms Independent.Spectrum.Reduced.PairAt
+#print axioms Independent.Spectrum.Reduced.PairOut
+#print axioms Independent.Spectrum.Reduced.pairs
+#print axioms Independent.Spectrum.Reduced.flip
+#print axioms Independent.Spectrum.Reduced.cap
+#print axioms Independent.Spectrum.Reduced.pairCap
+#print axioms Independent.Spectrum.Reduced.through
+#print axioms Independent.Spectrum.Reduced.pairCount
+#print axioms Independent.Spectrum.Reduced.arc
+#print axioms Independent.Spectrum.Reduced.arcsEven
+#print axioms Independent.Spectrum.Reduced.arcsBound
+#print axioms Independent.Spectrum.Reduced.six
+#print axioms Independent.Spectrum.Reduced.linkPairs
+#print axioms Independent.Spectrum.Reduced.Inside
+#print axioms Independent.Spectrum.Reduced.interior
+#print axioms Independent.Spectrum.Reduced.link
+#print axioms Independent.Spectrum.Reduced.localTen
+#print axioms Independent.Spectrum.estimate
+#print axioms Independent.Spectrum.Reduced.disjoint
+#print axioms Independent.Spectrum.Reduced.incidences
+#print axioms Independent.Spectrum.Reduced.thirtyOne
+#print axioms Independent.Spectrum.Conflict.five
+#print axioms Independent.Spectrum.throughThirty
+#print axioms Independent.Spectrum.gapThirty
+#print axioms Independent.Spectrum.sharpThirty

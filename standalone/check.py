@@ -23,21 +23,37 @@ UniformSection UniformLimit UniformApply UniformRel UniformCode UniformBind
 UniformSound UniformLift UniformZero UniformRigid UniformResult UniformFace
 UniformSupport UniformExchange UniformMoves UniformLabels UniformBase Uniform
 SpectrumConflict SpectrumTable SpectrumEdges SpectrumPairs SpectrumGap
+SpectrumSums SpectrumIncidence SpectrumSix SpectrumLink SpectrumThirty
 Machine Cone Tests Separation Joins Maximum Model Result""".split()
 BASE = {"propext", "Quot.sound"}
 CLASSICAL = BASE | {"Classical.choice"}
 GROUPS = [
     (CLASSICAL, """Spectrum.leastSize Spectrum.shortest Spectrum.conflict
-        Spectrum.Conflict.cube Spectrum.reduce Spectrum.Conflict.table
-        Spectrum.Reduced.miss Spectrum.Reduced.tight Spectrum.Reduced.anti
-        Spectrum.Reduced.away Spectrum.Reduced.fresh Spectrum.Reduced.edges
-        Spectrum.Reduced.pair Spectrum.Reduced.extra Spectrum.Reduced.fourPairs
-        Spectrum.Reduced.fifteen Spectrum.Conflict.lower
-        Spectrum.throughFourteen Spectrum.throughFourteenModel Spectrum.gap
-        Spectrum.sharp"""),
+        Spectrum.Conflict.cube Spectrum.reduceSub Spectrum.reduce
+        Spectrum.Conflict.table Spectrum.Reduced.miss Spectrum.Reduced.tight
+        Spectrum.Reduced.anti Spectrum.Reduced.away Spectrum.Reduced.fresh
+        Spectrum.Reduced.edges Spectrum.Reduced.pair Spectrum.Reduced.extra
+        Spectrum.Reduced.fourPairs Spectrum.Reduced.fifteen
+        Spectrum.Conflict.lower Spectrum.throughFourteen
+        Spectrum.throughFourteenModel Spectrum.gap Spectrum.sharp Spectrum.one
+        Spectrum.select Spectrum.selected Spectrum.selectedND Spectrum.card
+        Spectrum.hits Spectrum.uniqueCover Spectrum.complement
+        Spectrum.Reduced.pairs Spectrum.Reduced.cap Spectrum.Reduced.pairCap
+        Spectrum.Reduced.through Spectrum.Reduced.pairCount Spectrum.Reduced.arc
+        Spectrum.Reduced.arcsEven Spectrum.Reduced.arcsBound
+        Spectrum.Reduced.six Spectrum.Reduced.linkPairs
+        Spectrum.Reduced.interior Spectrum.Reduced.link
+        Spectrum.Reduced.localTen Spectrum.Reduced.disjoint
+        Spectrum.Reduced.incidences Spectrum.Reduced.thirtyOne
+        Spectrum.Conflict.five Spectrum.throughThirty Spectrum.gapThirty
+        Spectrum.sharpThirty"""),
     (set(), """Spectrum.Local Spectrum.Reduced.outside Spectrum.Reduced.Middle
-        Spectrum.First"""),
-    (BASE, """Spectrum.injectiveList"""),
+        Spectrum.First Spectrum.tot Spectrum.Reduced.PairAt
+        Spectrum.Reduced.PairOut Spectrum.Reduced.Inside"""),
+    (BASE, """Spectrum.injectiveList Spectrum.sumPlus Spectrum.swap Spectrum.parity
+        Spectrum.Reduced.flip Spectrum.estimate"""),
+    ({"propext"}, """Spectrum.sumLe Spectrum.sumEq Spectrum.sumFixed Spectrum.sumLo
+        Spectrum.sumHi"""),
     (set(), """Uniform.Proper Uniform.Strong Uniform.powTwo Uniform.boundedJoin
         Uniform.localBound Uniform.Proper.map Uniform.above Uniform.chain
         Uniform.Rules.body_cont Uniform.Rules.body_keep Uniform.renameVal
@@ -263,7 +279,7 @@ def verify(root):
     proof = root / "proof.ndjson"
     with proof.open("wb") as stream:
         run(binaries / "leanexport", "Result", "Example", "EtaSwap", "RigidOrder", "RigidClosed",
-            "RigidHom", "FiniteControls", "CubeControls", "Seven", "Uniform", "SpectrumGap", "--", *ROOTS, stdout=stream)
+            "RigidHom", "FiniteControls", "CubeControls", "Seven", "Uniform", "SpectrumThirty", "--", *ROOTS, stdout=stream)
     with proof.open("rb") as stream:
         print("Export SHA256", hashlib.file_digest(stream, "sha256").hexdigest(), flush=True)
     lean = read(binaries / "leanchecker", "--from-export", proof)
