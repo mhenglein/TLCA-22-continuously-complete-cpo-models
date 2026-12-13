@@ -1210,6 +1210,33 @@
       ]
     },
     {
+      "id": "A027",
+      "title": "A label bound at the first failing rank",
+      "status": "completed",
+      "path": "research/approaches/A027.md",
+      "owner": "",
+      "next_step": "Couple the choices of incident covers at both endpoints within the new label window.",
+      "depends_on": [
+        "A019",
+        "A026",
+        "C014",
+        "C016",
+        "C018"
+      ],
+      "evidence": [
+        "research/claims/C020.tex",
+        "research/claims/C020.pdf",
+        "standalone/LocalRank.lean",
+        "results/local_rank_control.py",
+        "results/local_rank_control.txt",
+        "results/local-rank.md",
+        "results/local-rank.txt"
+      ],
+      "reviews": [
+        "reviews/local-rank.md"
+      ]
+    },
+    {
       "id": "C020",
       "title": "Free sets and local covers in monotone set assignments",
       "status": "established",
@@ -1223,7 +1250,8 @@
         "C016",
         "C017",
         "C018",
-        "C019"
+        "C019",
+        "A027"
       ],
       "evidence": [
         "research/claims/C020.tex",
@@ -1235,10 +1263,16 @@
         "results/22-private/controls.txt",
         "results/22-private/README.md",
         "results/22-private/lean.txt",
-        "sources/tables.md"
+        "sources/tables.md",
+        "standalone/LocalRank.lean",
+        "results/local_rank_control.py",
+        "results/local_rank_control.txt",
+        "results/local-rank.md",
+        "results/local-rank.txt"
       ],
       "reviews": [
-        "reviews/private.md"
+        "reviews/private.md",
+        "reviews/local-rank.md"
       ]
     }
   ]

@@ -21,6 +21,8 @@ The [direct controls](../../experiments/22-private/check.py) use Python with ass
 
 ## Clean publication
 
+This receipt concerns the six-page edition. The [eight-page extension](../local-rank.md) supersedes it. Use the pinned paper commit below to reproduce the earlier PDF and ZIP.
+
 [Paper source](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/commit/500309bfabe00042fb541f78214d2ba53dc99812) `500309bfabe00042fb541f78214d2ba53dc99812`. Python 3.12.5, Tectonic 0.17.0 with cached bundle and Poppler. The [instructions](../../research/claims/BUILD.md) include first-time builds. Use a full Git history for the target audit.
 
 ```sh

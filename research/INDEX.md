@@ -110,6 +110,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Count assignments without free sets of size one below the rank. Test which unused positions survive overlapping covers.
 
+- [A027: A label bound at the first failing rank](../research/approaches/A027.md) (completed)
+  - Owner: unassigned
+  - Next: Couple the choices of incident covers at both endpoints within the new label window.
+
 ## Claims
 
 - [C001: Peng’s uniform closed equation excludes both theories](../research/claims/C001.md) (established)

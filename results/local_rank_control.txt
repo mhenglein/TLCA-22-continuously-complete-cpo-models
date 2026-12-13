@@ -1,0 +1,19 @@
+First failing rank, elementary maximum, strict maximum, bound at next m
+6 30 15 63
+7 62 33 128
+8 126 68 256
+9 254 138 512
+10 510 278 1024
+11 1022 558 2047
+12 2046 1118 4095
+Rank six with all coatoms and exact singletons
+m  integer cover estimate  shorter-layer recursion
+8 54 57
+9 54 56
+10 55 57
+11 56 57
+12 57 58
+13 58 59
+14 60 61
+15 61 62
+16 63 63
