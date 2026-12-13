@@ -1,0 +1,51 @@
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'Independent.noBeta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Independent.noBetaEta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Independent.noExtensional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Independent.pointed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Independent.Model.equation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Independent.Model.code_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Independent.Interpretation.lower' depends on axioms: [propext]
+'Independent.Kit.greatest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Independent.Kit.floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Independent.Kit.stops' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Independent.Kit.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Independent.Core.Clock.limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Independent.distinct' depends on axioms: [propext, Quot.sound]
+'Independent.distinctBeta' depends on axioms: [propext, Quot.sound]
+'Independent.Tm.infinite' depends on axioms: [propext, Quot.sound]
+'Independent.Tm.separation' depends on axioms: [propext, Quot.sound]
+'Independent.Tm.diamond' depends on axioms: [propext, Quot.sound]
+'Independent.Tm.reflects' depends on axioms: [propext, Quot.sound]
+'Independent.Tm.T_closed' depends on axioms: [propext]
+'Independent.singleton' does not depend on any axioms
+'Independent.free' does not depend on any axioms
+'Independent.underBinder' does not depend on any axioms
+'Independent.etaFree' does not depend on any axioms
+'Independent.Tm.normalPair' depends on axioms: [propext, Quot.sound]
+'Independent.Tm.cancelHead' depends on axioms: [propext, Quot.sound]
+'Independent.Tm.baseScoped' depends on axioms: [propext]
+'Independent.Tm.keepsSyntax' depends on axioms: [propext, Quot.sound]
+'Independent.Tm.contextCollapse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Independent.Tm.greatestSmallBelow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Independent.Interpretation.counter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Independent.Kit.leastBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Independent.Kit.sequenceInf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Independent.Model.binary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Independent.Model.bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Independent.Tm.collapseOfMeet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Independent.Tm.collapseOfTests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Independent.exclude' depends on axioms: [propext, Quot.sound]
+'Independent.Core.rowLimit' depends on axioms: [propext]
+'Independent.Interpretation.ofMeet' depends on axioms: [propext]
+'Independent.Interpretation.greatestOfBridge' depends on axioms: [propext]
+Export SHA256 dccda9d563767335cef827a6e84ef2dfd9695bea63abb5c2b61823f54f12471e
+Lean default kernel accepts the solution
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 2196 declarations with no errors
+PASS: 40 exact axiom checks, Lean kernel and Nanoda

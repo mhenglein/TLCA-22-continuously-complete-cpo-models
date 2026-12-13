@@ -189,6 +189,46 @@
       ],
       "evidence": [],
       "reviews": []
+    },
+    {
+      "id": "C005",
+      "title": "All conversion classes inside one semantic class",
+      "status": "supported",
+      "path": "research/claims/C005.md",
+      "owner": "Codex TLCA-22",
+      "next_step": "Check arbitrary suffixes and the reading of equivalence classes.",
+      "depends_on": [
+        "A006",
+        "C003",
+        "C004",
+        "C006"
+      ],
+      "evidence": [
+        "standalone/Context.lean",
+        "standalone/Model.lean",
+        "standalone/Head.lean"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "C006",
+      "title": "Binary tests and two alternative limit laws",
+      "status": "supported",
+      "path": "research/claims/C006.md",
+      "owner": "Codex TLCA-22",
+      "next_step": "Review the restricted hypotheses and both limit alternatives.",
+      "depends_on": [
+        "A008",
+        "C003"
+      ],
+      "evidence": [
+        "standalone/Core.lean",
+        "standalone/Weak.lean",
+        "standalone/Clock.lean",
+        "standalone/Evaluate.lean",
+        "standalone/Context.lean"
+      ],
+      "reviews": []
     }
   ]
 }

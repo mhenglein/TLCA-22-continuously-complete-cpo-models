@@ -1,33 +1,34 @@
-# TLCA 22 · Can a continuous model have exactly λβ or λβη?
+# TLCA 22 · All conversion classes inside one semantic class
 
-**No in both cases.** Xuyang Peng found one closed equation that every continuously complete CPO model satisfies. Neither conversion relation proves it.
+**Neither λβ nor λβη is the exact closed theory of a continuously complete CPO λ-model.** The closed terms T K and T I always agree, yet they differ even under βη-conversion.
 
-[Honsell's question](https://tlca.di.unito.it/opltlca/problem22.pdf) · [Peng's paper, Theorem 1.3 and Proposition 5.3](https://hexagonmath.org/pdf/2612.01328v1) · [Upstream Lean proof](https://github.com/Galuisss/scott-models-and-the-complexity-of-the-omega-rule/blob/f4a96633fa508340a7f4743853e9401095ad109d/Scott.lean) · [Scope check](research/claims/C001.md)
+[Paper](research/claims/TLCA22.pdf) · [Main theorem](standalone/Model.lean#L89) · [Both exclusions](standalone/Result.lean#L19) · [Verification](results/context.md) · [Reviews](reviews/context.md)
 
-Let I = λx.x. Peng constructs a closed term U that absorbs every closed argument. In particular **U = U I** in every model. Syntactically U has the form H K, where H never reaches an abstraction. Its last argument K survives reduction. The extra I in (H K) I survives too. They cannot reduce to a common term.
+## What happens with two variables
 
-| Closed theory requested | Why it fails |
-| --- | --- |
-| λβ, allowing nonextensional models | U and U I have equal values but are not β-convertible. |
-| λβη, including all extensional models | The same pair fails even βη-conversion. |
+Put B = T x₀ x₁. Then B x₀ and B x₁ have the same value in every environment, even if x₀ and x₁ have different values. They are distinct terms modulo βη.
 
-The result covers arbitrary directed joins and all Scott-continuous self-maps. Bottom follows from the model laws. Representatives need not be unique. The [1995 ω₁ construction](research/approaches/A003.md) uses different continuity requirements.
+For any finite context, apply T to its variables in order to make B. **Every B M has the same value** at the given environment. It is the least value of any term in that context. **B M and B R are βη-convertible exactly when M and R are.** Thus one semantic class contains an injected copy of all βη classes. This also works for arguments without normal forms. With no variables B is T.
 
-## A self-contained proof
+- [Pages 1 and 2](research/claims/C005.md) define the counter, explain the assumptions and derive the general theorem.
+- [Page 3](research/claims/C006.md) shows which hypotheses suffice for the counter. Only countably many two-valued maps are needed once the order and limit conditions hold. This [restricted theorem](standalone/Context.lean#L78) compiles before any proof using full representation.
+- [Page 4](research/claims/C003.md) proves cancellation. [Pages 5 to 7](research/claims/C004.md) supply the order argument for full models. Compact descent replaces a well-order on arbitrary sets. Classical choice is still used.
 
-[Read the paper](research/claims/TLCA22.pdf) · [Order and semantics](research/claims/C004.md) · [Syntax](research/claims/C003.md) · [Lean statements](standalone/Result.lean#L12)
+## Check it
 
-The new pair is **T K and T I**. T runs a counter forever. On input zero the test compares zero with itself and advances. On input one it strips a successor from both sides, compares zero with itself and advances again. The loop never reaches a lambda that could consume the final argument.
-
-In the models, continuity forces the loop to a value that absorbs both K and I. A two-step diagonal supplies a common lower bound when two points have a common upper bound in the set under study. A separate argument shows that descending sequences below compact small points stop. Together these give the value needed by the counter.
-
-The proof starts from the model laws and raw term syntax. It reuses ideas from Peng, with no dependence on Peng's lemmas, implementation, Mathlib or the earlier proof in this repository. With Python 3.11+ and Lean 4.36.0, check it using
+With Python 3.11+ and Lean 4.36.0, the [standalone directory](standalone) is sufficient. From this checkout run
 
 ```sh
 python3 standalone/check.py
 ```
 
-[Clean replay and axiom audit](results/standalone.md) · [Review](reviews/standalone.md)
+The checker builds from Lean’s standard library, checks 40 exact axiom sets and replays one export in Lean and Nanoda. [Clean transcript](results/context.txt) · [Earlier check](results/standalone.md)
+
+## Scope and attribution
+
+[Honsell’s question](https://tlca.di.unito.it/opltlca/problem22.pdf) concerns all Scott-continuous self-maps and equations of closed terms. We allow arbitrary directed subsets, nonunique representatives and models without a designated bottom. The proof derives bottom. Neither exclusion assumes extensionality. [Exact definitions](research/problem.md) · [Different ω₁ convention](research/approaches/A003.md)
+
+[Xuyang Peng, Theorem 1.3 and Proposition 5.3](https://hexagonmath.org/pdf/2612.01328v1) answered both questions. [Upstream Lean proof](https://github.com/Galuisss/scott-models-and-the-complexity-of-the-omega-rule/blob/f4a96633fa508340a7f4743853e9401095ad109d/Scott.lean) · [Scope check](research/claims/C001.md). His proof informed the approach. The standalone proof has no dependency on his lemmas or implementation, Mathlib or the earlier formalization here. No priority claim is made.
 
 ## A shorter route through the order argument
 

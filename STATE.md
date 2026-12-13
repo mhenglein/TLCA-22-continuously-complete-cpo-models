@@ -6,7 +6,17 @@
 - [Independent checks](reviews/2026-12-13.md) and [clean replay](results/verification.md)
 - [Registry](research/INDEX.md) and [current checks](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/actions)
 
-No open mathematical obligation for this scope. No assertion about chain-only variants, arbitrary applicative structures without λ-model laws or the separate omega-rule theorem.
+No open mathematical obligation for this scope. The weaker result below has explicit extra hypotheses. We draw no conclusion about general chain-only variants, arbitrary applicative structures without λ-model laws or the separate omega-rule theorem.
+
+## Finite contexts and restricted assumptions
+
+[Context theorem](research/claims/C005.md) · [Binary tests](research/claims/C006.md) · [Paper](research/claims/TLCA22.pdf) · [Verification](results/context.md) · [Review](reviews/context.md)
+
+13 December 2026. For each finite context a single prefix sends every term to the same least term value and preserves and reflects βη-conversion. The two closed exclusions follow at zero variables. A sequence of small points replaces the arbitrary family in the stopping proof. The new proof of bottom uses directed completeness.
+
+The restricted result assumes ordered normalization of rows and continuous application for existing directed suprema. A meet of K and L suffices for the order argument. The counter needs only its binary tests and either increasing sequence suprema or N(x) ≤ x. No example separating this class from full models has been checked.
+
+[1038fd6](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/tree/1038fd6b8954b49bea2ee06ab0ed46c66622b3ec/standalone) passed 40 exact axiom checks and both kernel replays. [Issue 12](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/issues/12) tracks integration and release of claims.
 
 ## Direct proof
 
@@ -16,9 +26,9 @@ No open mathematical obligation for this scope. No assertion about chain-only va
 
 13 December 2026. The proof check is pinned to [1e0736d](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/commit/1e0736d5166759d37d0fc95aa946a249ed42ed59). [4d76a67](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/commit/4d76a674264db7a7d35187f5dcd4d34bf818af73) changes only the CI installer. The integration adds documents and review evidence. The [issue log](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/issues/1) records the final main revision, CI and release of scope and verification claims. No continuing ownership.
 
-## Independent route
+## Earlier standalone proof
 
-[Standalone proof](research/claims/C004.md) · [Syntax](research/claims/C003.md) · [PDF](research/claims/TLCA22.pdf) · [Verification](results/standalone.md) · [Reviews](reviews/standalone.md)
+[Original text](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/blob/74f5c969d5a957553dfee58f4b7030174d20567a/research/claims/C004.md) · [Syntax](research/claims/C003.md) · [Verification](results/standalone.md) · [Reviews](reviews/standalone.md)
 
 [C003 and C004](research/INDEX.md) give a self-contained proof of both exclusions. For the counter T the common equation is T K = T I. The proof uses Lean 4.36.0 and Std only. It was informed by Peng's strategy and assumes none of his lemmas. [A005](research/approaches/A005.md) records the failed conditional proof and its repair.
 

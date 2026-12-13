@@ -56,6 +56,14 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Replay the export and audit if a proof file or toolchain changes.
 
+- [C005: All conversion classes inside one semantic class](../research/claims/C005.md) (supported)
+  - Owner: Codex TLCA-22
+  - Next: Check arbitrary suffixes and the reading of equivalence classes.
+
+- [C006: Binary tests and two alternative limit laws](../research/claims/C006.md) (supported)
+  - Owner: Codex TLCA-22
+  - Next: Review the restricted hypotheses and both limit alternatives.
+
 ## Experiments
 
 No records yet.

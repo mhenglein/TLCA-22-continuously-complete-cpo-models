@@ -17,4 +17,11 @@ The [original question](problem.md) specifies the quantifiers. Check prior work 
 
 [A005](approaches/A005.md) gives the route, failure criteria and independence boundary.
 
-The [self-contained proof](claims/C004.md) and [syntax appendix](claims/C003.md) now have a separate [one-command check](../results/standalone.md). It uses the bundled standard library, 24 exact axiom checks and a second kernel.
+The [initial independent replay](../results/standalone.md) checked 24 declarations. The [new check](../results/context.md) covers 40.
+
+## Strengthen, simplify and separate the assumptions
+
+1. [A006](approaches/A006.md) replaces the pair of normal suffixes by arbitrary suffixes in every finite context. Check both implications, arbitrary assignments and the empty context. Recover both exclusions without assuming η soundness.
+2. [A007](approaches/A007.md) uses compact descent for the least upper bound, including the empty family. Check that the remaining infimum uses only a sequence and revisit the hypotheses for bottom.
+3. [A008](approaches/A008.md) compiles the restricted result before introducing full representation. Test two limit laws and the meet shortcut. For the original class derive every required property without assuming the meet. Treat strict separation of classes as a separate question.
+4. [Paper](claims/TLCA22.pdf), [review](../reviews/context.md) and [audit](../results/context.md) cover C003 to C006. Replay the Lean source from a clean checkout and check the integrated source by tree hash.

@@ -1,4 +1,4 @@
-"""Render the two claim records. Requires ReportLab and the DejaVu TTF family."""
+"""Render the context theorem, restricted proof and two appendices. Requires ReportLab and the DejaVu TTF family."""
 import re
 import sys
 from pathlib import Path
@@ -13,9 +13,9 @@ from reportlab.pdfgen.canvas import Canvas
 from reportlab.platypus import Paragraph
 
 CLAIMS = Path(__file__).parent / "claims"
-PROOF = "85d51c3e67d01abb54cb7796d01cb7b4464e27f8"
+PROOF = "1038fd6b8954b49bea2ee06ab0ed46c66622b3ec"
 REPO = "https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models"
-TITLE = "A counter that forces a closed equation"
+TITLE = "All conversion classes inside one semantic class"
 W, H = A4
 X = 44
 WIDTH = W - 2 * X
@@ -68,7 +68,7 @@ def paint(c, section, i, size, draw):
     line(W-X-72, H-36, "13 DEC 2026", "Sans", 9)
     line(X, H-80, heading, "Strong", 20, INK)
     line(X, 29, "TLCA 22     /     Independent proof     /     Lean 4.36.0", "Sans", 8.5)
-    line(W-X-33, 29, f"{i}  /  6", "Strong", 9, ACCENT)
+    line(W-X-33, 29, f"{i}  /  7", "Strong", 9, ACCENT)
     if draw:
         c.setStrokeColor(HexColor("#BACECF"))
         c.line(X, H-48, W-X, H-48)
@@ -102,7 +102,7 @@ def render(fontdir):
     c.setTitle(TITLE)
     c.setAuthor("TLCA 22 verification project")
     i = 0
-    for name in ["C004", "C003"]:
+    for name in ["C005", "C006", "C003", "C004"]:
         source = (CLAIMS / (name + ".md")).read_text(encoding="utf-8")
         for section in source.split("\n## ")[1:]:
             i += 1
@@ -119,7 +119,7 @@ def render(fontdir):
             y = paint(c, section, i, size, True)
             print(f"Page {i}   {size} pt   last baseline above {y:.0f} pt")
             c.showPage()
-    if i != 6:
+    if i != 7:
         raise ValueError("Unexpected section count")
     c.save()
 
