@@ -10,6 +10,7 @@ import Seven
 import Uniform
 import SpectrumThirty
 import TaggedOrder
+import TournamentTable
 
 #print axioms Independent.noBeta
 #print axioms Independent.noBetaEta
@@ -590,3 +591,15 @@ import TaggedOrder
 #print axioms Independent.Tagged.ProperCopies
 #print axioms Independent.Tagged.ordered
 #print axioms Independent.Tagged.rigidExamples
+
+#print axioms Independent.Spectrum.Tournament.Games
+#print axioms Independent.Spectrum.Tournament.Games.Good
+#print axioms Independent.Spectrum.Tournament.Games.eitherSide
+#print axioms Independent.Spectrum.Tournament.Games.recover
+#print axioms Independent.Spectrum.Tournament.Games.bound
+#print axioms Independent.Spectrum.Tournament.pair
+#print axioms Independent.Spectrum.Tournament.half
+#print axioms Independent.Spectrum.Table.oneMore
+#print axioms Independent.Spectrum.Reduced.window
+#print axioms Independent.Spectrum.window
+#print axioms Independent.Spectrum.sixWindow
