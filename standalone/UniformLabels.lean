@@ -1,4 +1,4 @@
-import UniformGround
+import UniformMoves
 
 /-! Recover the label order without naming any tests in the automorphism
 hypothesis. Surjectivity on the target face already detects the order. -/
@@ -34,6 +34,17 @@ theorem reachesOrder {a b : Label r} (m : Reaches h a b) : b.val ≤ a.val := by
   obtain ⟨i,q⟩ := hit c cb
   exact g.avoid i (atom_inj ((e i).symm.trans q))
 
+theorem reachIff (h : 2 ≤ r) (a b : Label r) :
+    Reaches h a b ↔ b.val ≤ a.val := by
+  refine ⟨reachesOrder,fun le => ?_⟩
+  by_cases ne : a = b
+  · subst b
+    exact ⟨id,fun _ _ t => t,fun _ _ t => t,fun d n => ⟨d,n,rfl⟩⟩
+  refine ⟨move a b,move_mono a b,move_pres h ne le,?_⟩
+  intro d n
+  have q : swapLabel a b d ≠ a := fun e => n ((swap_eq_a_iff ne).mp e)
+  exact ⟨_,q,by rw [move_atom_of_ne_a h ne q,swap_involutive ne]⟩
+
 private theorem orderedFix (p : Label r → Label r)
     (onto : ∀ i, ∃ j, p j = i) (inj : ∀ ⦃i k⦄, p i = p k → i = k)
     (mono : ∀ ⦃a b⦄, a.val ≤ b.val → (p a).val ≤ (p b).val) :
@@ -57,7 +68,7 @@ private theorem hasLabel (x : E r) (nz : x ≠ zero h) : ∃ a, x.has a :=
   Classical.byContradiction fun n =>
     nz (ext fun a => ⟨fun t => (n ⟨a,t⟩).elim,fun t => False.elim t⟩)
 
-theorem rigid (h : 2 ≤ r) (go : ∀ a b : Label r, b.val < a.val → Reaches h a b)
+theorem rigid (h : 2 ≤ r)
     (u : E r → E r) (onto : ∀ y, ∃ x, u x = y)
     (ord : ∀ x y, u x ≤ u y ↔ x ≤ y)
     (conj : ∀ f : E r → E r, Mono f → Pres h f →
@@ -99,7 +110,7 @@ theorem rigid (h : 2 ≤ r) (go : ∀ a b : Label r, b.val < a.val → Reaches h
     intro b a le
     rcases Nat.eq_or_lt_of_le le with e|lt
     · rw [Fin.ext e]; exact Nat.le_refl _
-    obtain ⟨f,m,k,w⟩ := go a b lt
+    obtain ⟨f,m,k,w⟩ := (reachIff h a b).mpr (Nat.le_of_lt lt)
     obtain ⟨g,gm,gk,t⟩ := conj f m k
     apply reachesOrder (h := h)
     refine ⟨g,gm,gk,fun d ne => ?_⟩
