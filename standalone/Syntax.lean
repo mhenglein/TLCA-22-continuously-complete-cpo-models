@@ -66,6 +66,21 @@ def substTop (arg body : Tm) : Tm :=
     | 0 => arg
     | i + 1 => .var i) body
 
+theorem not_free_shift : ∀ (cutoff : Nat) (t : Tm),
+    ¬ Free cutoff (shift cutoff t) := by
+  intro cutoff t
+  induction t generalizing cutoff with
+  | var i =>
+      simp [Free, shift]
+      split <;> omega
+  | app p q ihp ihq => simp [Free, shift, ihp, ihq]
+  | lam b ih =>
+      simp [Free, shift]
+      exact ih (cutoff + 1)
+
+theorem not_free_zero_shift (t : Tm) : ¬ Free 0 (shift 0 t) :=
+  not_free_shift 0 t
+
 /-! Some standard closed terms used by the separation theorem. -/
 
 def K : Tm := .lam (.lam (.var 1))
