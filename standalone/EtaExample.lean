@@ -36,13 +36,13 @@ theorem constant (l : Label) (x : Point) : letter l ⬝ x = letter l := by
     exact ⟨[],(letter l).close (hit l) (expand (atom l))
       (by simp [Good,Cross]),fun _ h => by cases h⟩
 
-theorem ab : Rel (letter A) (letter B) :=
-  baseRel (single A) (single B) (by simp [Cross,R])
+theorem ab : Rel false (letter A) (letter B) :=
+  baseRel (single A) (single B) (by simp [Cross,R,tag])
 
-theorem ac : ¬ Rel (letter A) (letter C) := by
+theorem ac : ¬ Rel false (letter A) (letter C) := by
   intro h
   have r := h (hit A) (hit C)
-  simp [R] at r
+  simp [R,tag] at r
 
 /-- Throw away every output except the consequences of the selected atom.
 The two guards cannot be true at the same point. -/
@@ -116,7 +116,7 @@ theorem twoValues {f : Point → Point} (c : Cont f) (h : AtMostTwo f) : Realize
     · exact ⟨p,fun x => by rw [e]; exact (k x).symm⟩
   obtain ⟨z,r⟩ := range
   apply (criterion f).mpr
-  refine ⟨c,fun x y _ => ?_⟩
+  refine ⟨c,fun _ x y _ => ?_⟩
   rcases r x with e|e
   · rw [e]
     exact related (c.mono (least y)) rr

@@ -1,6 +1,6 @@
 import Result
 import Example
-import EtaExample
+import EtaSwap
 
 #print axioms Independent.noBeta
 #print axioms Independent.noBetaEta
@@ -89,6 +89,16 @@ import EtaExample
 #print axioms Independent.Eta.missing
 #print axioms Independent.Eta.twoValues
 #print axioms Independent.Eta.selectors
+#print axioms Independent.Eta.exchange
+#print axioms Independent.Eta.permCo
+#print axioms Independent.Eta.permGood
+#print axioms Independent.Eta.permEnt
+#print axioms Independent.Eta.flipLetter
+#print axioms Independent.Eta.automorphism
+#print axioms Independent.Eta.equivariant
+#print axioms Independent.Eta.fixes
+#print axioms Independent.Eta.movesB
+#print axioms Independent.Eta.unnamed
 #print axioms Independent.Eta.binary
 #print axioms Independent.Eta.collapse
 #print axioms Independent.Eta.both

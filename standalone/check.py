@@ -12,7 +12,7 @@ HERE = Path(__file__).resolve().parent
 # Compile the restricted result before any full representation or compactness proofs.
 ORDER = """Order Core Clock Syntax Substitution Parallel Diamond Head Witness
 Weak Evaluate Context Web Cliques Graph Example
-EtaWeb EtaGraph EtaModel EtaExample Machine Cone Tests Separation Joins Maximum Model Result""".split()
+EtaWeb EtaGraph EtaModel EtaExample EtaSwap Machine Cone Tests Separation Joins Maximum Model Result""".split()
 BASE = {"propext", "Quot.sound"}
 CLASSICAL = BASE | {"Classical.choice"}
 GROUPS = [
@@ -32,7 +32,9 @@ GROUPS = [
         Eta.reflect Eta.extensional Eta.criterion Eta.graphCont Eta.interp
         Eta.eta Eta.ordered Eta.selectorMeet Eta.bounded Eta.sound
         Eta.constant Eta.ab Eta.ac Eta.values Eta.missing
-        Eta.twoValues Eta.selectors"""),
+        Eta.twoValues Eta.selectors Eta.exchange Eta.permCo Eta.permGood
+        Eta.permEnt Eta.flipLetter Eta.automorphism Eta.equivariant Eta.fixes
+        Eta.movesB Eta.unnamed"""),
     ({"propext"}, """Tm.T_closed Tm.baseScoped Core.rowLimit Interpretation.lower
         Interpretation.ofMeet Interpretation.greatestOfBridge"""),
     (set(), "singleton free underBinder etaFree Eta.peel"),
@@ -103,7 +105,7 @@ def verify(root):
 
     proof = root / "proof.ndjson"
     with proof.open("wb") as stream:
-        run(binaries / "leanexport", "Result", "Example", "EtaExample", "--", *ROOTS, stdout=stream)
+        run(binaries / "leanexport", "Result", "Example", "EtaSwap", "--", *ROOTS, stdout=stream)
     with proof.open("rb") as stream:
         print("Export SHA256", hashlib.file_digest(stream, "sha256").hexdigest(), flush=True)
     lean = read(binaries / "leanchecker", "--from-export", proof)

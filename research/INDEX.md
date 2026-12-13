@@ -46,6 +46,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-22
   - Next: Try both inverse laws on every point and every continuous relation-preserving map.
 
+- [A011: An automorphism exchanging two relations](../research/approaches/A011.md) (active)
+  - Owner: Codex TLCA-22
+  - Next: Recheck both inverses and show the recursive swap acts on points but breaks one relation.
+
 ## Claims
 
 - [C001: Peng’s uniform closed equation excludes both theories](../research/claims/C001.md) (established)

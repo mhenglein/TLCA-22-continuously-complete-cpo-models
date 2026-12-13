@@ -38,18 +38,18 @@ instance : Action Point where
       obtain ⟨i,h⟩ := occurs d l k
       exact hy i ⟨u,h,r⟩
 
-variable {p q x y : Point} {f g : Point → Point}
+variable {c : Bool} {p q x y : Point} {f g : Point → Point}
 
-theorem applyRel (r : Rel p q) (s : Rel x y) : Rel (p ⬝ x) (q ⬝ y) := by
+theorem applyRel (r : Rel c p q) (s : Rel c x y) : Rel c (p ⬝ x) (q ⬝ y) := by
   rintro a b ⟨u,h,i⟩ ⟨v,k,j⟩
   have l := r h k
   rw [R] at l
   exact l fun _ hi _ hj => s (i _ hi) (j _ hj)
 
-def Preserves (f : Point → Point) := ∀ ⦃x y⦄, Rel x y → Rel (f x) (f y)
+def Preserves (f : Point → Point) := ∀ ⦃c x y⦄, Rel c x y → Rel c (f x) (f y)
 
 theorem rowPreserves (p : Point) : Preserves (fun x => p ⬝ x) :=
-  fun _ _ r => applyRel (same p) r
+  fun _ _ _ r => applyRel (same p) r
 
 /-- For a directed family of pairs take a common stage for the rule
 and its finite demand. The two coordinate suprema may vary together. -/
@@ -93,8 +93,8 @@ structure Map where
 def rows (f : Point → Point) (a : Token) :=
   ∃ k : Legal (need a), (f (base k)).has (out a)
 
-theorem rowsRel (h : ∀ x y, Rel x y → Rel (f x) (g y)) {a b}
-    (p : rows f a) (q : rows g b) : R a b := by
+theorem rowsRel (h : ∀ x y, Rel c x y → Rel c (f x) (g y)) {a b}
+    (p : rows f a) (q : rows g b) : R c a b := by
   obtain ⟨u,k⟩ := p
   obtain ⟨v,l⟩ := q
   exact rLaw.mpr fun c => h _ _ (baseRel u v c) k l
@@ -114,7 +114,7 @@ def graph (f : Map) : Point where
     exact ⟨v,(f.run _).close (f.cont.mono inc k) (peel e).2 (valid.mp g).1⟩
   ok := by
     intro a b p q
-    refine coLaw.mpr ⟨rowsRel (f := f.run) (g := f.run) (fun _ _ r => f.rel r) p q,?_⟩
+    refine coLaw.mpr ⟨fun _ => rowsRel (f := f.run) (g := f.run) (fun _ _ r => f.rel r) p q,?_⟩
     obtain ⟨u,k⟩ := p
     obtain ⟨v,l⟩ := q
     intro c

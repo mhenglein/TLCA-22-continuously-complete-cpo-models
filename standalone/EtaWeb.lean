@@ -17,38 +17,44 @@ def out : Token → Token
 def Cross (P : Token → Token → Prop) (u v : List Token) :=
   ∀ i, i ∈ u → ∀ j, j ∈ v → P i j
 
-/-- R can relate A and B. C is in a different block. -/
-def R : Token → Token → Prop
-  | atom i, atom j => (i = C ↔ j = C)
+/-- The two partitions single out C and B respectively. -/
+def tag : Bool → Label
+  | false => C
+  | true => B
+
+def R (c : Bool) : Token → Token → Prop
+  | atom i, atom j => (i = tag c ↔ j = tag c)
   | rule u a, rule v b =>
-    (∀ i, i ∈ u → ∀ j, j ∈ v → R i j) → R a b
-  | rule _ a, atom j => R a (atom j)
-  | atom i, rule _ b => R (atom i) b
+    (∀ i, i ∈ u → ∀ j, j ∈ v → R c i j) → R c a b
+  | rule _ a, atom j => R c a (atom j)
+  | atom i, rule _ b => R c (atom i) b
 termination_by x y => sizeOf x + sizeOf y
 decreasing_by
   all_goals subst_vars; simp_wf
   all_goals first | omega | (rename_i hi hj; have := List.sizeOf_lt_of_mem hi; have := List.sizeOf_lt_of_mem hj; omega)
+
+def Both (a b : Token) := ∀ c, R c a b
 
 /-- Coherence is stronger. It determines which tokens coexist in a point. -/
 def Co : Token → Token → Prop
   | atom i, atom j => i = j
-  | rule u a, rule v b => R (rule u a) (rule v b) ∧
+  | rule u a, rule v b => Both (rule u a) (rule v b) ∧
     ((∀ i, i ∈ u → ∀ j, j ∈ v → Co i j) → Co a b)
-  | rule u a, atom j => R (rule u a) (atom j) ∧ Co a (atom j)
-  | atom i, rule v b => R (atom i) (rule v b) ∧ Co (atom i) b
+  | rule u a, atom j => Both (rule u a) (atom j) ∧ Co a (atom j)
+  | atom i, rule v b => Both (atom i) (rule v b) ∧ Co (atom i) b
 termination_by x y => sizeOf x + sizeOf y
 decreasing_by
   all_goals subst_vars; simp_wf
   all_goals first | omega | (rename_i hi hj; have := List.sizeOf_lt_of_mem hi; have := List.sizeOf_lt_of_mem hj; omega)
 
-variable {a b : Token}
+variable {a b : Token} {c : Bool}
 
-theorem weaker (h : Co a b) : R a b := by
-  cases a <;> cases b <;> simp only [Co,R] at h ⊢
-  · rw [h]
+theorem weaker (h : Co a b) : Both a b := by
+  cases a <;> cases b <;> simp only [Co] at h ⊢
+  · subst_vars; simp [Both,R]
   all_goals exact h.1
 
-theorem reverseR {a b : Token} (h : R a b) : R b a := by
+theorem reverseR {a b : Token} (h : R c a b) : R c b a := by
   cases a with
   | atom =>
     cases b <;> simp only [R] at h ⊢
@@ -73,13 +79,13 @@ theorem reverseCo {a b : Token} (h : Co a b) : Co b a := by
   | atom =>
     cases b <;> simp only [Co] at h ⊢
     · exact h.symm
-    · exact ⟨reverseR h.1,reverseCo h.2⟩
+    · exact ⟨(fun i => reverseR (h.1 i)),reverseCo h.2⟩
   | rule u a =>
     cases b with
-    | atom => simp only [Co] at h ⊢; exact ⟨reverseR h.1,reverseCo h.2⟩
+    | atom => simp only [Co] at h ⊢; exact ⟨(fun i => reverseR (h.1 i)),reverseCo h.2⟩
     | rule v b =>
       rw [Co] at h ⊢
-      refine ⟨reverseR h.1,fun cross => ?_⟩
+      refine ⟨(fun i => reverseR (h.1 i)),fun cross => ?_⟩
       apply reverseCo
       apply h.2
       exact fun i hi j hj => reverseCo (cross j hj i hi)
@@ -88,15 +94,15 @@ decreasing_by
   all_goals subst_vars; simp_wf
   all_goals first | omega | (have := List.sizeOf_lt_of_mem hi; have := List.sizeOf_lt_of_mem hj; omega)
 
-theorem rLaw : R a b ↔ (Cross R (need a) (need b) → R (out a) (out b)) := by
+theorem rLaw : R c a b ↔ (Cross (R c) (need a) (need b) → R c (out a) (out b)) := by
   cases a <;> cases b <;> simp [R,Cross,need,out]
 
 theorem coLaw :
-    Co a b ↔ R a b ∧ (Cross Co (need a) (need b) → Co (out a) (out b)) := by
+    Co a b ↔ Both a b ∧ (Cross Co (need a) (need b) → Co (out a) (out b)) := by
   cases a <;> cases b <;> simp [Co,Cross,need,out]
   intro h
   subst_vars
-  simp [R]
+  simp [Both,R]
 
 /-- a entails b. The input variance is reversed. -/
 inductive Ent : Token → Token → Prop
@@ -112,7 +118,7 @@ theorem Ent.step (p : ∀ i, i ∈ need a → ∃ j, j ∈ need b ∧ Ent j i)
     (q : Ent (out a) (out b)) : Ent a b :=
   .arrow Ent p (fun _ _ h => h) q
 
-theorem weakR {z} (e : Ent a b) (h : R a z) : R b z := by
+theorem weakR {z} (e : Ent a b) (h : R c a z) : R c b z := by
   induction e generalizing z with
   | id => exact h
   | trans _ _ ih jh => exact jh (ih h)
@@ -131,7 +137,7 @@ theorem weakCo {z} (e : Ent a b) (h : Co a z) : Co b z := by
   | trans _ _ ih jh => exact jh (ih h)
   | arrow w p sub q ih jh =>
     apply coLaw.mpr
-    refine ⟨weakR (.arrow w p sub q) (weaker h),fun c => ?_⟩
+    refine ⟨fun i => weakR (.arrow w p sub q) (weaker h i),fun c => ?_⟩
     apply jh
     apply (coLaw.mp h).2
     intro i hi k hk
@@ -181,12 +187,12 @@ def meet (x y : Point) : Point :=
   ⟨fun t => x.has t ∧ y.has t,fun _ h => x.good h.1,
    fun _ _ h e g => ⟨x.close h.1 e g,y.close h.2 e g⟩,fun _ _ p q => x.ok p.1 q.1⟩
 
-def Rel (x y : Point) := ∀ ⦃i j⦄, x.has i → y.has j → R i j
+def Rel (c : Bool) (x y : Point) := ∀ ⦃i j⦄, x.has i → y.has j → R c i j
 
-theorem related {x y z : Point} (h : x ≤ z) (k : y ≤ z) : Rel x y :=
-  fun _ _ p q => weaker (z.ok (h p) (k q))
+theorem related {x y z : Point} (h : x ≤ z) (k : y ≤ z) : Rel c x y :=
+  fun _ _ p q => weaker (z.ok (h p) (k q)) c
 
-theorem same (x : Point) : Rel x x := related rr rr
+theorem same (x : Point) : Rel c x x := related rr rr
 
 variable {ι : Type} {s : ι → Point} {x y : Point}
 
@@ -247,7 +253,7 @@ theorem baseLe (g : Legal u) (h : Fits u x) : base g ≤ x := by
   rintro t ⟨k,i,hi,p⟩
   exact x.close (h i hi) p k
 
-theorem baseRel (g : Legal u) (k : Legal v) (r : Cross R u v) : Rel (base g) (base k) := by
+theorem baseRel (g : Legal u) (k : Legal v) (r : Cross (R c) u v) : Rel c (base g) (base k) := by
   rintro a b ⟨_,i,hi,p⟩ ⟨_,j,hj,q⟩
   exact reverseR (weakR q (reverseR (weakR p (r i hi j hj))))
 

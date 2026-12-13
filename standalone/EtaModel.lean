@@ -17,14 +17,14 @@ abbrev Env := Nat → Point
 structure Meaning where
   val : Env → Point
   vary (σ : Point → Env) : (∀ i, Cont (fun x => σ x i)) → Cont (fun x => val (σ x))
-  resp {ρ σ : Env} : (∀ i, Rel (ρ i) (σ i)) → Rel (val ρ) (val σ)
+  resp {c : Bool} {ρ σ : Env} : (∀ i, Rel c (ρ i) (σ i)) → Rel c (val ρ) (val σ)
 
 def bind (b : Meaning) (ρ : Env) : Map where
   run x := b.val (push x ρ)
   cont := b.vary (fun x => push x ρ) fun
     | 0 => cid
     | _+1 => constC _
-  rel := fun _ _ h => b.resp fun
+  rel := fun _ _ _ h => b.resp fun
     | 0 => h
     | _+1 => same _
 
@@ -35,7 +35,7 @@ def abstraction (b : Meaning) : Meaning where
       | 0 => constC _
       | i+1 => h i
   resp := by
-    intro ρ σ h i j p q
+    intro c ρ σ h i j p q
     apply rowsRel (f := (bind b ρ).run) (g := (bind b σ).run) _ p q
     intro x y r
     apply b.resp (ρ := push x ρ) (σ := push y σ)
@@ -80,7 +80,7 @@ theorem selectorMeet (ρ : Env) : interp.SelectorMeet ρ :=
 /-- Even an infinite range suffices when it has a common upper bound. -/
 theorem bounded {f : Point → Point} (c : Cont f) {u : Point} (h : ∀ x, f x ≤ u) :
     Realized f :=
-  (criterion f).mpr ⟨c,fun _ _ _ => related (h _) (h _)⟩
+  (criterion f).mpr ⟨c,fun _ _ _ _ => related (h _) (h _)⟩
 
 theorem binary : Binary Point := by
   classical

@@ -340,6 +340,19 @@
       ],
       "evidence": [],
       "reviews": []
+    },
+    {
+      "id": "A011",
+      "title": "An automorphism exchanging two relations",
+      "status": "active",
+      "path": "research/approaches/A011.md",
+      "owner": "Codex TLCA-22",
+      "next_step": "Recheck both inverses and show the recursive swap acts on points but breaks one relation.",
+      "depends_on": [
+        "A010"
+      ],
+      "evidence": [],
+      "reviews": []
     }
   ]
 }
