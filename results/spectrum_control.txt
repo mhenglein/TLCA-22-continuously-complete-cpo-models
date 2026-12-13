@@ -1,0 +1,12 @@
+4/5 pair assignments 1048576 admit some extension 42550
+4/5 all five coatoms required 443512 by size [(19, 7680), (20, 55170), (21, 157258), (22, 133130), (23, 64950), (24, 20680), (25, 4200), (26, 444)]
+5/6 edge sets on three endpoints [(2, 60), (3, 20)] eight need 16 have 15
+arity 2 fixed-core size 3 no normalized tournament with three labels
+arity 3 fixed-core size 7 tournament size 9
+arity 4 fixed-core size 15 tournament size 19
+arity 5 fixed-core size 31 tournament size 39
+arity 6 fixed-core size 63 tournament size 79
+arity 7 fixed-core size 127 tournament size 159
+arity 8 fixed-core size 255 tournament size 319
+arity 9 fixed-core size 511 tournament size 639
+restricted / all inputs through pairs 7 27 full image 42
