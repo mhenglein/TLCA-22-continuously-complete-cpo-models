@@ -62,3 +62,6 @@ import Example
 #print axioms Independent.Web.minimum
 #print axioms Independent.Web.duplicate
 #print axioms Independent.Web.separation
+#print axioms Independent.Web.values
+#print axioms Independent.Web.selectors
+#print axioms Independent.Web.joint

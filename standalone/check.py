@@ -25,7 +25,8 @@ GROUPS = [
         Tm.reflects Tm.normalPair Tm.cancelHead Tm.keepsSyntax exclude
         Web.criterion Web.interp Web.ordered Web.orderedAbs Web.selectorMeet
         Web.graphApp Web.graphCont Web.bounded Web.rowPreserves Web.collect
-        Web.forbidden Web.missing Web.automorphism Web.twoValues Web.duplicate"""),
+        Web.forbidden Web.missing Web.automorphism Web.twoValues Web.duplicate
+        Web.values Web.selectors Web.joint"""),
     ({"propext"}, """Tm.T_closed Tm.baseScoped Core.rowLimit Interpretation.lower
         Interpretation.ofMeet Interpretation.greatestOfBridge"""),
     (set(), "singleton free underBinder etaFree"),

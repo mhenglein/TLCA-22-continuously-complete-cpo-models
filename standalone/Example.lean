@@ -165,4 +165,53 @@ theorem separation :
     fun ρ => ⟨ordered ρ,(interp.core ρ).limitsOfComplete,selectorMeet ρ⟩,
     missing.1,missing.2,fun h => missing.2 (h three missing.1)⟩
 
+/-- The three rows of the worked example, by token membership alone. -/
+theorem values : three bottom = bottom ∧
+    three (singleton A) = singleton A ∧ three (singleton B) = singleton C := by
+  refine ⟨Pos.anti (fun _ h => h.1) (least _),?_,?_⟩
+  · apply Pos.anti
+    · intro t h
+      rcases h.2 with rfl|rfl
+      · rfl
+      · have e : atom B = atom A := h.1
+        cases e
+    · rintro t rfl
+      exact ⟨rfl,.inl rfl⟩
+  · apply Pos.anti
+    · intro t h
+      rcases h.2 with rfl|rfl
+      · have e : atom A = atom B := h.1
+        cases e
+      · rfl
+    · rintro t rfl
+      exact ⟨rfl,.inr rfl⟩
+
+/-- Two closed terms have distinct denotations at every assignment. -/
+theorem selectors (ρ : Env) : interp.val Tm.K ρ ≠ interp.val Tm.L ρ := by
+  intro e
+  have eq := congrArg (fun p => p ⬝ singleton A ⬝ singleton B) e
+  change (interp.core ρ).K ⬝ singleton A ⬝ singleton B =
+    (interp.core ρ).L ⬝ singleton A ⬝ singleton B at eq
+  rw [Core.k,Core.l] at eq
+  exact different (by intro e; cases e) eq
+
+/-- For a directed family of pairs take a common stage for the rule
+and its finite demand. The two coordinate suprema may vary together. -/
+theorem joint {ι : Type} {p x : ι → Point} {a b : Point}
+    (ne : Nonempty ι)
+    (d : ∀ i j, ∃ k, p i ≤ p k ∧ x i ≤ x k ∧ p j ≤ p k ∧ x j ≤ x k)
+    (l : Lim p a) (m : Lim x b) : Lim (fun i => p i ⬝ x i) (a ⬝ b) := by
+  have dp : Dir p := ⟨ne,fun i j => by
+    obtain ⟨k,h,_,g,_⟩ := d i j
+    exact ⟨k,h,g⟩⟩
+  have dx : Dir x := ⟨ne,fun i j => by
+    obtain ⟨k,_,h,_,g⟩ := d i j
+    exact ⟨k,h,g⟩⟩
+  refine ⟨fun i => am (l.up i) (m.up i),?_⟩
+  rintro y hy t ⟨u,r,h⟩
+  obtain ⟨i,ri⟩ := occurs dp l r
+  obtain ⟨j,hj⟩ := collect dx m h
+  obtain ⟨k,ip,_,_,jx⟩ := d i j
+  exact hy k ⟨u,ip ri,fun t ht => jx (hj t ht)⟩
+
 end Independent.Web
