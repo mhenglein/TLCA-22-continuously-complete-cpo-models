@@ -17,6 +17,8 @@ import FamilyResult
 import TraceBound
 import TraceBoundAdaptive
 import TraceBoundCover
+import PrivateFree
+import PrivateBound
 
 #print axioms Independent.noBeta
 #print axioms Independent.noBetaEta
@@ -823,3 +825,12 @@ import TraceBoundCover
 #print axioms Adaptive.oneExtra
 #print axioms Adaptive.Tree.cover
 #print axioms Adaptive.oneExtraCount
+#print axioms PrivateFree.Table
+#print axioms PrivateFree.Cover
+#print axioms PrivateFree.Free
+#print axioms PrivateFree.traces
+#print axioms PrivateFree.positive
+#print axioms PrivateFree.step
+#print axioms PrivateBound.Profile
+#print axioms PrivateBound.sixty
+#print axioms PrivateBound.boundary

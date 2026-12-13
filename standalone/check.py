@@ -31,6 +31,7 @@ EndpointFive EndpointLocal EndpointCharge EndpointBound
 FamilyComplex FamilyExtract FamilyStage FamilyArrow FamilyFinite FamilyTower
 FamilySection FamilyLimit FamilyApply FamilyRel FamilyCode FamilyBind
 FamilyLift FamilyGround FamilyResult TraceBound TraceBoundAdaptive TraceBoundCover
+PrivateFree PrivateBound
 Machine Cone Tests Separation Joins Maximum Model Result""".split()
 BASE = {"propext", "Quot.sound"}
 CLASSICAL = BASE | {"Classical.choice"}
@@ -302,6 +303,15 @@ ROOTS.update({
     "Adaptive.oneExtra": CLASSICAL,
     "Adaptive.Tree.cover": {"propext"},
     "Adaptive.oneExtraCount": CLASSICAL,
+    "PrivateFree.Table": set(),
+    "PrivateFree.Cover": set(),
+    "PrivateFree.Free": set(),
+    "PrivateFree.traces": {"propext"},
+    "PrivateFree.positive": BASE,
+    "PrivateFree.step": CLASSICAL,
+    "PrivateBound.Profile": set(),
+    "PrivateBound.sixty": BASE,
+    "PrivateBound.boundary": set(),
 })
 
 
@@ -371,7 +381,8 @@ def verify(root):
         run(binaries / "leanexport", "Result", "Example", "EtaSwap", "RigidOrder", "RigidClosed",
             "RigidHom", "FiniteControls", "CubeControls", "Seven", "Uniform", "SpectrumThirty",
             "TaggedOrder", "TournamentTable", "LayerBound", "EndpointBound", "FamilyResult",
-            "TraceBound", "TraceBoundAdaptive", "TraceBoundCover", "--", *ROOTS, stdout=stream)
+            "TraceBound", "TraceBoundAdaptive", "TraceBoundCover", "PrivateFree",
+            "PrivateBound", "--", *ROOTS, stdout=stream)
     with proof.open("rb") as stream:
         print("Export SHA256", hashlib.file_digest(stream, "sha256").hexdigest(), flush=True)
     lean = read(binaries / "leanchecker", "--from-export", proof)
