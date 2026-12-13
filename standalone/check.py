@@ -1,0 +1,105 @@
+"""Check the TLCA 22 proof from standard Lean sources alone, in a fresh directory."""
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import tempfile
+
+HERE = Path(__file__).resolve().parent
+ORDER = """Order Machine Priority Infimum Cone Tests Joins Maximum Clock
+Syntax Substitution Parallel Diamond Head Witness Model Evaluate Result""".split()
+BASE = {"propext", "Quot.sound"}
+CLASSICAL = BASE | {"Classical.choice"}
+GROUPS = [
+    (CLASSICAL, """noBeta noBetaEta noExtensional pointed Model.equation
+        Model.code_mono Model.lower Kit.greatest Kit.floor Kit.stops
+        Kit.separate Kit.Clock.limit"""),
+    (BASE, """distinct distinctBeta Tm.infinite Tm.separation Tm.diamond
+        Tm.reflects normalPair"""),
+    ({"propext"}, "Tm.T_closed"),
+    (set(), "singleton free underBinder etaFree"),
+]
+ROOTS = {"Independent." + name: axioms for axioms, names in GROUPS for name in names.split()}
+
+
+def audit(report):
+    for name, expected in ROOTS.items():
+        tag = re.escape("'" + name + "'")
+        match = re.search(tag + r" depends on axioms:\s*\[([^]]*)\]", report)
+        if match:
+            found = {a.strip() for a in match[1].split(",")}
+        elif re.search(tag + r" does not depend on any axioms", report):
+            found = set()
+        else:
+            raise ValueError("Missing axiom report for " + name)
+        if found != expected:
+            raise ValueError(f"{name} expected {expected}, got {found}")
+
+
+def verify(root):
+    env = dict(os.environ, LEAN_PATH=str(root))
+    env.setdefault("LEAN_NUM_THREADS", "2")
+
+    def run(*args, **kw):
+        return subprocess.run(args, cwd=root, env=env, check=True, **kw)
+
+    def read(*args, **kw):
+        return run(*args, text=True, stdout=subprocess.PIPE, **kw).stdout.strip()
+
+    names = [m + ".lean" for m in ORDER + ["Audit"]]
+    if sorted(p.name for p in HERE.glob("*.lean")) != sorted(names):
+        raise ValueError("Source list differs from the audited build order")
+    for name in names + ["lean-toolchain", "nanoda.json"]:
+        shutil.copyfile(HERE / name, root / name)
+
+    if (root / "lean-toolchain").read_text().strip() != "leanprover/lean4:v4.36.0":
+        raise ValueError("Unexpected toolchain pin")
+    version = read("lean", "--version")
+    if not re.match(r"Lean \(version 4\.36\.0[,)]", version):
+        raise ValueError(version)
+    print(version, flush=True)
+    policy = json.loads((root / "nanoda.json").read_text())
+    if (set(policy["permitted_axioms"]) != CLASSICAL or
+            policy["unpermitted_axiom_hard_error"] is not True):
+        raise ValueError("Unexpected independent kernel policy")
+
+    allowed = {"Std"}
+    for module in ORDER + ["Audit"]:
+        file = module + ".lean"
+        source = (root / file).read_text()
+        imports = re.findall(r"^\s*import\s+(\S+)", source, re.M)
+        if not imports or set(imports) - allowed:
+            raise ValueError(f"Unexpected import in {file}")
+        if re.search(r"\b(sorry|admit|axiom|native_decide|unsafe)\b", source):
+            raise ValueError(f"Unexpected proof escape in {file}")
+        command = ["lean", "-DwarningAsError=true", file]
+        if module == "Audit":
+            report = read(*command)
+            print(report, flush=True)
+            audit(report)
+        else:
+            run(*command, "-o", module + ".olean")
+        allowed.add(module)
+
+    proof = root / "proof.ndjson"
+    with proof.open("wb") as stream:
+        run("leanexport", "Result", "--", *ROOTS, stdout=stream)
+    with proof.open("rb") as stream:
+        print("Export SHA256", hashlib.file_digest(stream, "sha256").hexdigest(), flush=True)
+    lean = read("leanchecker", "--from-export", proof)
+    print(lean, flush=True)
+    with proof.open("rb") as stream:
+        second = read("nanoda_bin", "nanoda.json", stdin=stream)
+    print(second, flush=True)
+    if ("Lean default kernel accepts the solution" not in lean or
+            not re.search(r"Checked [1-9][0-9]* declarations with no errors", second)):
+        raise ValueError("Missing replay confirmation")
+    print(f"PASS: {len(ROOTS)} exact axiom checks, Lean kernel and Nanoda")
+
+
+if __name__ == "__main__":
+    with tempfile.TemporaryDirectory(prefix="TLCA-22-standalone-") as tmp:
+        verify(Path(tmp))
