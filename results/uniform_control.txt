@@ -1,0 +1,7 @@
+n=2 ground=4 tuples=16 unbounded_faces=6
+  accepted=[12, 14] moves=6 permutations=1 isolated=2 swaps=3 range=3
+n=3 ground=11 tuples=1331 unbounded_faces=24
+  accepted=[329, 335, 341] moves=10 permutations=1 isolated=6 swaps=10 range=7
+n=4 ground=26 tuples=456976 unbounded_faces=120
+  accepted=[36100, 36124, 36148, 36172] moves=15 permutations=1 isolated=24 swaps=25 range=15
+PASS finite ground data only
