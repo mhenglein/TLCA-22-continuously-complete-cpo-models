@@ -8,6 +8,10 @@
 
 No open mathematical obligation for this scope. The weaker result below has explicit extra hypotheses. We draw no conclusion about general chain-only variants, arbitrary applicative structures without λ-model laws or the separate omega-rule theorem.
 
+## Finite ranges, step 1 of 5
+
+[A013](research/approaches/A013.md) is active. [#30](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/issues/30) owns the finite proof, record and integration, [#31](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/issues/31) owns RigidHom.lean and [#32](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/issues/32) is read-only. The [ordered plan](research/PLAN.md) lists the remaining hypotheses.
+
 ## Rigid extensional separation
 
 13 December 2026. [C009](research/claims/C009.md) gives an extensional pointed dcpo model satisfying C006. Every bijection preserving application fixes every point. Every continuous map with an upper bound on its range has a representative. A missing continuous map and a represented one have the same three-element range and agree on every closed term value. The underlying order still admits argument exchange.

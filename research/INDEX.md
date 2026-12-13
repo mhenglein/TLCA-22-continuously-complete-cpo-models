@@ -54,6 +54,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Retain both shapes and the order-only counterexample as controls.
 
+- [A013: Glue finite ranges and separate application homomorphisms](../research/approaches/A013.md) (active)
+  - Owner: Codex TLCA-22
+  - Next: Check the seven distinct values obstruction, the selector and the binary cut argument.
+
 ## Claims
 
 - [C001: Peng’s uniform closed equation excludes both theories](../research/claims/C001.md) (established)

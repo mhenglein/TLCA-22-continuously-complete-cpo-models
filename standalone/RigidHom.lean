@@ -1,10 +1,9 @@
-import Rigid
+import RigidClosed
 
 /-! Application homomorphisms out of a pointed carrier with binary cuts.
 
-The source need not be the C009 carrier and the target need not have a
-bottom.  A collision at two distinct source points lets a binary cut turn
-any chosen target value into the same value as the source bottom. -/
+No order is required on the target. If two different source points have
+the same image, a binary cut forces every point to have the image of bottom. -/
 namespace Independent
 
 universe u v
@@ -12,51 +11,33 @@ universe u v
 theorem constant_of_collision
     {D : Type u} [Pos D] [Action D]
     (bot : D) (least : ∀ x, bot ≤ x) (binary : Binary D)
-    {X : Type v} [Pos X] [Action X] {f : D → X}
-    (app : ∀ p x, f (p ⬝ x) = f p ⬝ f x)
+    {X : Type v} (op : X → X → X) {f : D → X}
+    (app : ∀ p x, f (p ⬝ x) = op (f p) (f x))
     {x y : D} (collision : f x = f y) (ne : x ≠ y) :
     ∀ z, f z = f bot := by
-  by_cases hxy : x ≤ y
-  · by_cases hyx : y ≤ x
-    · exact (ne (Pos.anti hxy hyx)).elim
-    · intro z
-      obtain ⟨p, hp⟩ := binary (fun t : D => t ≤ x) (below x) bot z (least z)
-      have px : p ⬝ x = bot := by
-        simpa only [ite_eq_left rr] using hp x
-      have py : p ⬝ y = z := by
-        simpa only [ite_eq_right hyx] using hp y
-      calc
-        f z = f (p ⬝ y) := by rw [py]
-        _ = f p ⬝ f y := app p y
-        _ = f p ⬝ f x := by rw [collision]
-        _ = f (p ⬝ x) := (app p x).symm
-        _ = f bot := by rw [px]
-  · intro z
-    obtain ⟨p, hp⟩ := binary (fun t : D => t ≤ y) (below y) bot z (least z)
-    have px : p ⬝ x = z := by
-      simpa only [ite_eq_right hxy] using hp x
-    have py : p ⬝ y = bot := by
-      simpa only [ite_eq_left rr] using hp y
-    calc
-      f z = f (p ⬝ x) := by rw [px]
-      _ = f p ⬝ f x := app p x
-      _ = f p ⬝ f y := by rw [collision]
-      _ = f (p ⬝ y) := (app p y).symm
-      _ = f bot := by rw [py]
+  have sep : ∀ a b, ¬ a ≤ b → f a = f b → ∀ z, f z = f bot := by
+    intro a b n eq z
+    obtain ⟨p,h⟩ := binary (fun t => t ≤ b) (below b) bot z (least z)
+    have pa : p ⬝ a = z := by simpa only [ite_eq_right n] using h a
+    have pb : p ⬝ b = bot := by simpa only [ite_eq_left rr] using h b
+    exact (congrArg f pa.symm).trans (by rw [app,eq,← app,pb])
+  by_cases h : x ≤ y
+  · exact sep y x (fun k => ne (Pos.anti h k)) collision.symm
+  · exact sep x y h collision
 
 theorem injective_of_nonconstant
     {D : Type u} [Pos D] [Action D]
     (bot : D) (least : ∀ x, bot ≤ x) (binary : Binary D)
-    {X : Type v} [Pos X] [Action X] {f : D → X}
-    (app : ∀ p x, f (p ⬝ x) = f p ⬝ f x)
+    {X : Type v} (op : X → X → X) {f : D → X}
+    (app : ∀ p x, f (p ⬝ x) = op (f p) (f x))
     (nonconstant : ∃ a b, f a ≠ f b) :
     Function.Injective f := by
   intro x y collision
   by_cases e : x = y
   · exact e
   · obtain ⟨a, b, hab⟩ := nonconstant
-    exact (hab ((constant_of_collision bot least binary app collision e a).trans
-      (constant_of_collision bot least binary app collision e b).symm)).elim
+    exact (hab ((constant_of_collision bot least binary op app collision e a).trans
+      (constant_of_collision bot least binary op app collision e b).symm)).elim
 
 /- A constant map is an application homomorphism when its chosen value is
   idempotent.  This is the negative control for any unconditional injectivity
@@ -92,29 +73,12 @@ theorem surjective_application_endomorphism
     (onto : ∀ y, ∃ x, f x = y)
     (app : ∀ p x, f (p ⬝ x) = f p ⬝ f x) :
     f = id := by
-  have nonconstant : ∃ a b, f a ≠ f b := by
-    apply Classical.byContradiction
-    intro h
-    have allEq : ∀ a b, f a = f b := by
-      intro a b
-      apply Classical.byContradiction
-      intro hab
-      exact h ⟨a, b, hab⟩
-    obtain ⟨u, hu⟩ := onto (bottom : D)
-    obtain ⟨v, hv⟩ := onto (mark A)
-    have collapse : (bottom : D) = mark A :=
-      hu.symm.trans ((allEq u v).trans hv)
-    exact (fun h => by
-      have ha : (bottom : D).has (atom A) := by
-        rw [collapse]
-        exact hit A
-      exact ha.elim) collapse
-  have inj : Function.Injective f :=
-    Independent.injective_of_nonconstant
-      (bot := (bottom : D))
-      (least := Independent.Eta.least (w := .chain))
-      (binary := Independent.Eta.binary (w := .chain)) app nonconstant
-  exact rigid f inj onto app
+  obtain ⟨a,ha⟩ := onto (mark A)
+  obtain ⟨b,hb⟩ := onto (mark B)
+  have ne : f a ≠ f b := by
+    rw [ha,hb]
+    exact separation.2.2.1
+  exact rigid f (injective_of_nonconstant bottom least binary Action.ap app ⟨a,b,ne⟩) onto app
 
 theorem bottom_idempotent : (bottom : D) ⬝ bottom = bottom :=
   (zeros bottom).mpr (.inl rfl) bottom
@@ -127,11 +91,6 @@ theorem bottom_constant_hom :
 theorem bottom_constant_not_injective :
     ¬ Function.Injective (fun _ : D => (bottom : D)) :=
   Independent.constant_not_injective (bottom : D)
-    ⟨bottom, mark A, by
-      intro h
-      have ha : (bottom : D).has (atom A) := by
-        rw [h]
-        exact hit A
-      exact ha.elim⟩
+    ⟨mark A,mark B,separation.2.2.1⟩
 
 end Independent.Eta.Rigid

@@ -3,6 +3,8 @@ import Example
 import EtaSwap
 import RigidOrder
 import RigidClosed
+import RigidHom
+import FiniteControls
 
 #print axioms Independent.noBeta
 #print axioms Independent.noBetaEta
@@ -135,3 +137,25 @@ import RigidClosed
 #print axioms Independent.Eta.Rigid.orderSymmetry
 #print axioms Independent.Eta.Rigid.orderOnly
 #print axioms Independent.Eta.Rigid.separation
+#print axioms Independent.FiniteRange.count
+#print axioms Independent.FiniteRange.above
+#print axioms Independent.FiniteRange.attained
+#print axioms Independent.FiniteRange.post
+#print axioms Independent.FiniteRange.cut
+#print axioms Independent.FiniteRange.removeCont
+#print axioms Independent.FiniteRange.removeSmaller
+#print axioms Independent.FiniteRange.selectCont
+#print axioms Independent.FiniteRange.selectSize
+#print axioms Independent.FiniteRange.combine
+#print axioms Independent.FiniteRange.six
+#print axioms Independent.FiniteRange.ofReflection
+#print axioms Independent.FiniteRange.two
+#print axioms Independent.FiniteRange.twoInsufficient
+#print axioms Independent.constant_of_collision
+#print axioms Independent.injective_of_nonconstant
+#print axioms Independent.constant_application_hom
+#print axioms Independent.constant_not_injective
+#print axioms Independent.Eta.Rigid.surjective_application_endomorphism
+#print axioms Independent.Eta.Rigid.bottom_idempotent
+#print axioms Independent.Eta.Rigid.bottom_constant_hom
+#print axioms Independent.Eta.Rigid.bottom_constant_not_injective

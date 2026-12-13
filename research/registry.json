@@ -448,6 +448,20 @@
       "reviews": [
         "reviews/rigid.md"
       ]
+    },
+    {
+      "id": "A013",
+      "title": "Glue finite ranges and separate application homomorphisms",
+      "status": "active",
+      "path": "research/approaches/A013.md",
+      "owner": "Codex TLCA-22",
+      "next_step": "Check the seven distinct values obstruction, the selector and the binary cut argument.",
+      "depends_on": [
+        "C006",
+        "C009"
+      ],
+      "evidence": [],
+      "reviews": []
     }
   ]
 }

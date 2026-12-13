@@ -37,3 +37,13 @@ The [initial independent replay](../results/standalone.md) checked 24 declaratio
 ## Remove all nonidentity application automorphisms
 
 [A012](approaches/A012.md) changes one label relation. Test the output pairs available from each input pair. Recover order using binary cuts and arbitrary points by induction on individual tokens. Replace the old symmetry argument on closed inputs with one-way transport. [C009](claims/C009.md) proves the rigid example and the contrasting obstruction for the bare order. See [reviews](../reviews/rigid.md) and [verification](../results/rigid.md).
+
+## Finite ranges after C009
+
+Use this order. The investigations build on the example and do not change Honsell's question. Keep the later targets provisional until independently checked.
+
+1. [A013](approaches/A013.md). Prove the implication from three outputs through six and strengthen application rigidity. Check which assumptions are used.
+2. Test the bound 2^n − 1 for n-coherent Scott domains. Derive a finite witness to any missing map using two copies of a finite truncated cube.
+3. Build the case n = 3 first. Seek a rigid extensional example representing all continuous maps through six values and omitting one with seven. Retain bounded ranges and the comparison on closed inputs.
+4. Prove or correct the uniform construction for all n ≥ 2. Verify both directions of the representation criterion, the limit model and the precise coherence level.
+5. Investigate the possible smallest missing range sizes. Separate existence of some missing cube from minimality. Test sizes 8 to 14 and possible stronger rigidity.

@@ -13,10 +13,22 @@ HERE = Path(__file__).resolve().parent
 ORDER = """Order Core Clock Syntax Substitution Parallel Diamond Head Witness
 Weak Evaluate Context Web Cliques Graph Example
 EtaWeb EtaGraph EtaModel EtaExample EtaSwap RigidPairs Rigid RigidOrder RigidClosed
+RigidHom FiniteRange Glue FiniteControls
 Machine Cone Tests Separation Joins Maximum Model Result""".split()
 BASE = {"propext", "Quot.sound"}
 CLASSICAL = BASE | {"Classical.choice"}
 GROUPS = [
+    (CLASSICAL, """FiniteRange.count FiniteRange.above FiniteRange.attained
+        FiniteRange.post FiniteRange.cut FiniteRange.removeCont
+        FiniteRange.removeSmaller FiniteRange.selectCont FiniteRange.selectSize
+        FiniteRange.combine FiniteRange.six FiniteRange.ofReflection
+        FiniteRange.two FiniteRange.twoInsufficient constant_of_collision
+        injective_of_nonconstant
+        Eta.Rigid.surjective_application_endomorphism
+        Eta.Rigid.bottom_idempotent
+        Eta.Rigid.bottom_constant_hom
+        Eta.Rigid.bottom_constant_not_injective"""),
+    (set(), "constant_application_hom constant_not_injective"),
     (CLASSICAL, """noBeta noBetaEta noExtensional pointed Model.equation
         Model.code_mono Model.binary Model.bridge Kit.greatest Kit.floor Kit.leastBound
         Kit.sequenceInf Kit.stops Kit.separate Core.Clock.limit Interpretation.counter
@@ -112,7 +124,8 @@ def verify(root):
 
     proof = root / "proof.ndjson"
     with proof.open("wb") as stream:
-        run(binaries / "leanexport", "Result", "Example", "EtaSwap", "RigidOrder", "RigidClosed", "--", *ROOTS, stdout=stream)
+        run(binaries / "leanexport", "Result", "Example", "EtaSwap", "RigidOrder", "RigidClosed",
+            "RigidHom", "FiniteControls", "--", *ROOTS, stdout=stream)
     with proof.open("rb") as stream:
         print("Export SHA256", hashlib.file_digest(stream, "sha256").hexdigest(), flush=True)
     lean = read(binaries / "leanchecker", "--from-export", proof)

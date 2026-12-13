@@ -1,0 +1,8 @@
+size presentations no_cut
+1 1 0
+2 1 0
+3 2 0
+4 7 0
+5 40 0
+6 357 0
+7 4824 8
