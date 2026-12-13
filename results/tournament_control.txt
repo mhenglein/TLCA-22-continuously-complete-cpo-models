@@ -1,0 +1,7 @@
+1 labels, 1 pair tables, good sets [(1, 1)]
+2 labels, 3 pair tables, good sets [(2, 3)]
+3 labels, 27 pair tables, good sets [(4, 27)]
+4 labels, 729 pair tables, good sets [(8, 495), (9, 234)]
+5 labels, 59049 pair tables, good sets [(16, 25389), (18, 13554), (19, 13698), (20, 5472), (21, 936)]
+triple winners, collision 123 and 345 at 3, total outputs 12
+triple winners, neither 4 nor 1235 good, total outputs 8

@@ -1,0 +1,234 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{tlca22}
+\newcommand{\proofrev}{2796b6064d5a2c5766bdb945ae3014914d5d45b3}
+\title{Counting the outputs of a monotone map\\by complementary pairs}
+\author{TLCA 22 verification project}
+\date{13 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $H$ be a monotone map on the subsets of a finite set $V$.
+Suppose $H(S)\subseteq S$ and every pair has nonempty image.
+Then $H$ takes at least $2^{|V|-1}$ distinct values. The bound is sharp.
+Choose one winner in the image of each pair. In each complementary
+pair of subsets, at least one side has the property that every
+outside vertex beats a member. The map is injective on all such
+sides. We apply this count to the least number of values of a
+continuous function missing from an ordered combinatory algebra.
+Two examples explain why the argument does not extend directly to
+choosing winners from triples.
+\end{abstract}
+
+\section{One winner per pair}
+
+Order the power set $\mathcal P(V)$ by inclusion. A map on it is
+\emph{monotone} if $S\subseteq T$ implies $H(S)\subseteq H(T)$.
+We call it \emph{contractive} if $H(S)\subseteq S$ for every $S$.
+
+\begin{theorem}\label{th:half}
+Let $V$ have $m\ge1$ elements. Every monotone contractive map
+$H\colon\mathcal P(V)\to\mathcal P(V)$ with $H(\{x,y\})\ne\varnothing$
+for distinct $x,y$ has at least $2^{m-1}$ distinct outputs.
+\end{theorem}
+
+For each unordered pair choose one of its members in the image of
+the pair. Write $x\to y$ if $x$ wins against $y$. In particular, when
+the image is the whole pair we still choose just one winner. This
+is a tournament, the two-element case of a hypergraph with a choice
+on each edge~\cite[\S1]{choice}. Monotonicity gives
+\begin{equation}\label{eq:keep}
+  x,y\in S,\quad x\to y\qquad\Longrightarrow\qquad x\in H(S).
+\end{equation}
+The proof needs only \eqref{eq:keep} and contractivity once the
+tournament is chosen.
+
+\begin{definition}
+Call $S\subseteq V$ \emph{good} if for every $x\notin S$ there is
+a $y\in S$ with $x\to y$.
+\end{definition}
+
+\begin{lemma}\label{lem:side}
+For every $S$, at least one of $S$ and $V\setminus S$ is good.
+\end{lemma}
+\begin{proof}
+Otherwise some $x\notin S$ loses to every member of $S$, and some
+$y\in S$ loses to every member of $V\setminus S$. Their match would
+have no winner.
+\end{proof}
+
+\begin{lemma}\label{lem:recover}
+Two good sets with equal images are equal.
+\end{lemma}
+\begin{proof}
+Suppose $H(S)=H(T)$ and take $x\in S\setminus T$. Since $T$ is
+good there is $y\in T$ with $x\to y$. If $y\in S$, then
+\eqref{eq:keep} gives $x\in H(S)=H(T)\subseteq T$, a contradiction.
+Thus $y\in T\setminus S$. Since $S$ is good there is $z\in S$
+with $y\to z$. The same argument gives $z\notin T$.
+Now $x\ne z$ because $x\to y\to z$. The winner of the pair $\{x,z\}$
+belongs to $H(S)$ by \eqref{eq:keep}, yet both vertices lie outside
+$T$. This is impossible. Hence $S\subseteq T$, and symmetry gives
+the reverse inclusion.
+\end{proof}
+
+\begin{proof}[Proof of \cref{th:half}]
+The $2^{m-1}$ complementary pairs are disjoint, and each contains
+a good set by \cref{lem:side}. Apply \cref{lem:recover}. For equality
+fix $b\in V$ and take $H(S)=S\setminus\{b\}$.
+\end{proof}
+
+\begin{example}
+On three labels orient $1\to2\to3\to1$. Send sets of size at most
+one to $\varnothing$, pairs to their singleton winners, and $V$ to
+itself. Each singleton has an outside vertex that loses to it. The good sets are the three pairs and $V$. Their
+images are $\{1\},\{2\},\{3\}$ and $V$.
+\end{example}
+
+\section{Finite tests for representation}\label{sec:tests}
+
+\begin{corollary}\label{cor:one}
+Let $k\ge2$ and $|V|=k+1$. Let $C$ send every subset $U$ of size
+below $k$ to a proper subset of $V$, monotonically, with
+$U\subseteq C(U)$. Then $C$ takes at least $2^k-1$ distinct values.
+\end{corollary}
+\begin{proof}
+Set
+\[
+  H(S)=
+  \begin{cases}
+   V\setminus C(V\setminus S),& |S|\ge2,\\
+   \varnothing,& |S|\le1 .
+  \end{cases}
+\]
+Complementing twice preserves monotonicity. Extensivity gives
+contractivity, and properness gives nonempty values on pairs.
+The image consists of the complements of the values of $C$ and
+one extra value, $\varnothing$. Now apply \cref{th:half}.
+Equality holds for $C(U)=U\cup\{b\}$ with fixed $b\in V$.
+\end{proof}
+
+Here is the application to the finite representation problem
+of~\cite{gaps}. A Scott domain is a partial order $D$ with bottom,
+all nonempty directed suprema, all bounded joins and a basis of
+compact points. A directed set contains an upper bound of each of
+its pairs. A compact point below a directed supremum lies below
+one member. Each point is the directed supremum of the compact
+points below it. We allow arbitrary cardinalities.
+Continuous maps are monotone and preserve nonempty directed suprema.
+
+Suppose application $px$ is separately continuous, and that
+$\forall x,\ px\le qx$ implies $p\le q$. Assume points $K,S,L$
+with $Kxy=x$, $Sxyz=xz(yz)$ and $Lxy=y$. Write $R_j$ when every
+continuous self-map with at most $j$ values is a row $x\mapsto px$.
+These order and combinator hypotheses describe a follow-up to the
+\href{https://tlca.di.unito.it/opltlca/problem22.pdf}{original
+question} on closed theories.
+
+\begin{proposition}\label{prop:window}
+Suppose $k\ge3$ and $R_{2^{k-1}-1}$. If a continuous self-map with
+at most $N<2^k-1$ values is missing, the finite reduction
+in~\cite[\S\S2--3]{gaps} gives a label set of size $m$ satisfying
+\[
+       k+2\le m,\qquad 2m+1\le N.
+\]
+In particular, if $R_{31}$ holds and a map with at most $62$ values
+is missing, then $8\le m\le30$.
+\end{proposition}
+\begin{proof}
+We recall the input to the count. Take a list $X$ of at most $N$
+entries covering the range of the missing map $f$. The finite
+obstruction of~\cite{cube,gaps} gives step codes with no common
+upper bound. Choose an inclusion-minimal such finite family.
+Among its triggers choose a shortest unbounded subfamily. If it had
+size $r<k$, the transfer between two copies of the proper-subset
+cube would be a missing map with $2^r-1$ values, contradicting
+$R_{2^{k-1}-1}$. Thus every set of fewer than $k$ triggers has a join.
+
+Label each trigger $u_i$ by $a_i=f(u_i)$. No entry of $X$ dominates
+all these labels, since its constant row would bound the step codes.
+Retain a smallest set $V$ of indices with this property. For
+$|U|<k$, $U\subseteq V$, define
+\[
+   w_U=f\Bigl(\bigvee_{i\in U}u_i\Bigr),\qquad
+   C(U)=\{i\in V:a_i\le w_U\}.
+\]
+These are entries of $X$ and their supports. The map $C$ is
+monotone and extensive, and all its values are proper. In particular
+$m=|V|\ge k$. If $m=k$, then $C(U)=U$ since each missing index
+can be kept out by extending $U$ to the complement of that index.
+If $m=k+1$, apply \cref{cor:one}. Either case requires at least
+$2^k-1$ different entries, contrary to the bound on $X$.
+
+Minimality gives an entry of $X$ with support $V\setminus\{i\}$
+for each $i$. These entries separate the labels, so $C(\{i\})=\{i\}$
+and $C(\varnothing)=\varnothing$. These three kinds of support are
+distinct for $m\ge3$. They give $2m+1$ entries in all.
+\end{proof}
+
+\section{Limits of the argument}
+
+For $m=k+2$, the analogous dual map need only be nonempty on
+triples and larger sets. Choose one winner per triple and let $H(S)$
+contain exactly the winners of triples in $S$. It is monotone and
+contractive. Call $S$ good if each outside $x$ wins on a triple with
+two members of $S$. Both lemmas can now fail, even on five labels.
+
+\begin{example}
+Let $V=\{1,2,3,4,5\}$. If the smallest label always wins, every
+good set contains both 4 and 5. Neither $\{4\}$ nor its complement
+is good. Here $H$ still has eight outputs, the subsets of
+$\{1,2,3\}$.
+\end{example}
+
+\begin{example}
+On any triple containing $\{1,2\}$ or $\{4,5\}$ choose the third
+label. Otherwise choose the smallest. Then $\{1,2,3\}$ and
+$\{3,4,5\}$ are good. Both have image $\{3\}$.
+\end{example}
+
+These examples disprove the extension of this proof. They leave
+open the general bound $2^k-1$ for $C$ and the classification of
+first omissions. The first unresolved interval is still 32--62.
+Even a failure of the finite bound would require a realization
+argument to give a model.
+
+\section{Formal verification}
+
+At \href{\repository/tree/\proofrev/standalone}{revision
+\texttt{2796b60}}, the Lean proof uses the standard library of
+Lean 4.36.0. From the repository root with Python 3.11 or later, run
+\begin{verbatim}
+python3 standalone/check.py
+\end{verbatim}
+The checker audits exact axiom sets and replays the export in Lean
+and Nanoda. The proof uses propositional extensionality, classical
+choice and quotient soundness.
+
+The \lean{Tournament}{20}{good sets},
+\lean{Tournament}{23}{complementary pairs},
+\lean{Tournament}{41}{recovery} and
+\lean{Tournament}{77}{count} give \lean{Tournament}{114}{the half bound}.
+The general set formulation of \cref{cor:one} follows on paper.
+For the application, Lean checks the complement construction
+\lean{TournamentTable}{11}{directly on tables}, the
+\lean{TournamentTable}{69}{bounds on a reduced table}, the
+\lean{TournamentTable}{83}{extraction} and the
+\lean{TournamentTable}{97}{specialization through 62}.
+The earlier \lean{SpectrumConflict}{45}{obstruction} and
+\lean{SpectrumTable}{80}{table construction} supply the order theory.
+The \href{\repository/blob/main/results/tournament_control.py}{finite
+checks} of the examples are separate from the proof.
+
+\begin{thebibliography}{9}
+\bibitem{choice}
+K.~S. Berenhaut, B.~P. Lidral-Porter, T.~H. Schoen and K.~P. Webb.
+\href{https://doi.org/10.3390/sym9030046}{Symmetry in domination for
+hypergraphs with choice}. \emph{Symmetry} 9(3), article 46, 2017.
+\bibitem{cube} TLCA 22 verification project.
+\claim{C011.pdf}{Finite tests for continuous representation}.
+\bibitem{gaps} TLCA 22 verification project.
+\claim{C014.pdf}{Gaps in the finite representation spectrum}.
+\end{thebibliography}
+\end{document}
