@@ -25,9 +25,9 @@ structure Reduced (r : Nat) (xs : List D) (ys : List A) extends Table r xs ys wh
   misses : ∀ i, i ∈ ys → ¬ atom i ≤ top i
   other : ∀ i, i ∈ ys → ∀ j, j ∈ ys → j ≠ i → atom j ≤ top i
 
-theorem reduce {r : Nat} {xs : List D} {ys : List A} (t : Table r xs ys)
+theorem reduceSub {r : Nat} {xs : List D} {ys : List A} (t : Table r xs ys)
     (nd : ys.Nodup) :
-    ∃ zs : List A, Nonempty (Reduced r xs zs) := by
+    ∃ (zs : List A) (u : Reduced r xs zs), zs ⊆ ys ∧ u.atom = t.atom ∧ u.val = t.val := by
   classical
   let B (zs : List A) := ∃ w, w ∈ xs ∧ ∀ i, i ∈ zs → t.atom i ≤ w
   let P (n : Nat) := ∃ zs : List A, zs ⊆ ys ∧ zs.Nodup ∧ ¬ B zs ∧ zs.length = n
@@ -49,7 +49,7 @@ theorem reduce {r : Nat} {xs : List D} {ys : List A} (t : Table r xs ys)
     exact Classical.choose_spec (drop i hi)
   have other (i) (hi : i ∈ zs) (j) (hj : j ∈ zs) (ne : j ≠ i) :
       t.atom j ≤ y i := (spec i hi).2 j ((List.mem_erase_of_ne ne).mpr hj)
-  refine ⟨zs,⟨{
+  refine ⟨zs,{
     atom := t.atom, val := t.val
     row := fun u a => t.row u (a.trans sub)
     up := fun u a => t.up u (a.trans sub)
@@ -62,13 +62,18 @@ theorem reduce {r : Nat} {xs : List D} {ys : List A} (t : Table r xs ys)
     top := y
     present := fun i hi => (spec i hi).1
     misses := ?_
-    other := other }⟩⟩
+    other := other },sub,rfl,rfl⟩
   intro i hi a
   apply b
   refine ⟨_,(spec i hi).1,fun j hj => ?_⟩
   by_cases e : j = i
   · exact e.symm ▸ a
   exact other i hi j hj e
+
+theorem reduce {r : Nat} {xs : List D} {ys : List A} (t : Table r xs ys)
+    (nd : ys.Nodup) : ∃ zs : List A, Nonempty (Reduced r xs zs) := by
+  obtain ⟨zs,u,_⟩ := reduceSub t nd
+  exact ⟨zs,⟨u⟩⟩
 
 variable [Action D] {s : Scott D} {f : D → D}
 
