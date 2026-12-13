@@ -6,8 +6,10 @@ namespace Independent.Eta
 open Web (Token)
 open Web.Token
 
+variable {w : Shape}
+
 /-- Fire any rule whose finite demand is supplied. -/
-def fire (p x : Point) : Point where
+def fire (p x : Point w) : Point w where
   has t := ∃ u, p.has (rule u t) ∧ Fits u x
   good := by
     rintro a ⟨u,k,_⟩
@@ -21,7 +23,7 @@ def fire (p x : Point) : Point where
     rw [Co] at l
     exact l.2 fun _ hi _ hj => x.ok (i _ hi) (j _ hj)
 
-instance : Action Point where
+instance : Action (Point w) where
   ap := fire
   row p := by
     constructor
@@ -38,7 +40,7 @@ instance : Action Point where
       obtain ⟨i,h⟩ := occurs d l k
       exact hy i ⟨u,h,r⟩
 
-variable {c : Bool} {p q x y : Point} {f g : Point → Point}
+variable {c : Bool} {p q x y : Point w} {f g : Point w → Point w}
 
 theorem applyRel (r : Rel c p q) (s : Rel c x y) : Rel c (p ⬝ x) (q ⬝ y) := by
   rintro a b ⟨u,h,i⟩ ⟨v,k,j⟩
@@ -46,14 +48,14 @@ theorem applyRel (r : Rel c p q) (s : Rel c x y) : Rel c (p ⬝ x) (q ⬝ y) := 
   rw [R] at l
   exact l fun _ hi _ hj => s (i _ hi) (j _ hj)
 
-def Preserves (f : Point → Point) := ∀ ⦃c x y⦄, Rel c x y → Rel c (f x) (f y)
+def Preserves (f : Point w → Point w) := ∀ ⦃c x y⦄, Rel c x y → Rel c (f x) (f y)
 
-theorem rowPreserves (p : Point) : Preserves (fun x => p ⬝ x) :=
+theorem rowPreserves (p : Point w) : Preserves (fun x => p ⬝ x) :=
   fun _ _ _ r => applyRel (same p) r
 
 /-- For a directed family of pairs take a common stage for the rule
 and its finite demand. The two coordinate suprema may vary together. -/
-theorem joint {ι : Type} {p x : ι → Point} {a b : Point}
+theorem joint {ι : Type} {p x : ι → Point w} {a b : Point w}
     (ne : Nonempty ι)
     (d : ∀ i j, ∃ k, p i ≤ p k ∧ x i ≤ x k ∧ p j ≤ p k ∧ x j ≤ x k)
     (l : Lim p a) (m : Lim x b) : Lim (fun i => p i ⬝ x i) (a ⬝ b) := by
@@ -85,21 +87,21 @@ theorem peel {a b} (e : Ent a b) :
     obtain ⟨l,m,d⟩ := jh.1 j h
     exact ⟨l,m,.trans d e⟩
 
-structure Map where
-  run : Point → Point
+structure Map (w : Shape) where
+  run : Point w → Point w
   cont : Cont run
   rel : Preserves run
 
-def rows (f : Point → Point) (a : Token) :=
-  ∃ k : Legal (need a), (f (base k)).has (out a)
+def rows (f : Point w → Point w) (a : Token) :=
+  ∃ k : Legal w (need a), (f (base k)).has (out a)
 
 theorem rowsRel (h : ∀ x y, Rel c x y → Rel c (f x) (g y)) {a b}
-    (p : rows f a) (q : rows g b) : R c a b := by
+    (p : rows f a) (q : rows g b) : R w c a b := by
   obtain ⟨u,k⟩ := p
   obtain ⟨v,l⟩ := q
   exact rLaw.mpr fun c => h _ _ (baseRel u v c) k l
 
-def graph (f : Map) : Point where
+def graph (f : Map w) : Point w where
   has := rows f.run
   good := by
     rintro t ⟨u,k⟩
@@ -121,11 +123,11 @@ def graph (f : Map) : Point where
     obtain ⟨z,m,n⟩ := common u v c
     exact (f.run z).ok (f.cont.mono m k) (f.cont.mono n l)
 
-theorem graphMono {f g : Map} (h : ∀ x, f.run x ≤ g.run x) : graph f ≤ graph g := by
+theorem graphMono {f g : Map w} (h : ∀ x, f.run x ≤ g.run x) : graph f ≤ graph g := by
   rintro a ⟨k,v⟩
   exact ⟨k,h _ v⟩
 
-theorem graphApp (f : Map) (x : Point) : graph f ⬝ x = f.run x := by
+theorem graphApp (f : Map w) (x : Point w) : graph f ⬝ x = f.run x := by
   apply Pos.anti
   · rintro t ⟨u,⟨g,k⟩,r⟩
     exact f.cont.mono (baseLe g r) k
@@ -133,14 +135,14 @@ theorem graphApp (f : Map) (x : Point) : graph f ⬝ x = f.run x := by
     obtain ⟨i,k⟩ := occurs (f.cont.map (partsDir x)) (f.cont.lim (partsDir x) (partsLim x)) h
     exact ⟨i.val,⟨i.property.legal,k⟩,i.property⟩
 
-def rowMap (p : Point) : Map := ⟨fun x => p ⬝ x,Action.row p,rowPreserves p⟩
+def rowMap (p : Point w) : Map w := ⟨fun x => p ⬝ x,Action.row p,rowPreserves p⟩
 
 /-- Recover every token by probing at the least point covering its demand.
 Conversely any rule firing there entails the token by input variance. -/
-theorem appGraph (p : Point) : graph (rowMap p) = p := by
+theorem appGraph (p : Point w) : graph (rowMap p) = p := by
   apply Pos.anti
   · rintro a ⟨g,u,k,h⟩
-    have good : Good a := valid.mpr ⟨(valid.mp (p.good k)).1,g⟩
+    have good : Good w a := valid.mpr ⟨(valid.mp (p.good k)).1,g⟩
     apply p.close k _ good
     exact Ent.step (fun i hi => (h i hi).2) (.id _)
   · intro a h
@@ -155,9 +157,9 @@ theorem extensional (h : ∀ x, p ⬝ x = q ⬝ x) : p = q :=
   Pos.anti (reflect fun x => by rw [h x]; exact rr)
     (reflect fun x => by rw [h x]; exact rr)
 
-def Realized (f : Point → Point) := ∃ p : Point, ∀ t, p ⬝ t = f t
+def Realized (f : Point w → Point w) := ∃ p : Point w, ∀ t, p ⬝ t = f t
 
-theorem criterion (f : Point → Point) : Realized f ↔ Cont f ∧ Preserves f := by
+theorem criterion (f : Point w → Point w) : Realized f ↔ Cont f ∧ Preserves f := by
   constructor
   · rintro ⟨p,h⟩
     rw [← funext h]

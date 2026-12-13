@@ -12,7 +12,8 @@ HERE = Path(__file__).resolve().parent
 # Compile the restricted result before any full representation or compactness proofs.
 ORDER = """Order Core Clock Syntax Substitution Parallel Diamond Head Witness
 Weak Evaluate Context Web Cliques Graph Example
-EtaWeb EtaGraph EtaModel EtaExample EtaSwap Machine Cone Tests Separation Joins Maximum Model Result""".split()
+EtaWeb EtaGraph EtaModel EtaExample EtaSwap RigidPairs Rigid RigidOrder RigidClosed
+Machine Cone Tests Separation Joins Maximum Model Result""".split()
 BASE = {"propext", "Quot.sound"}
 CLASSICAL = BASE | {"Classical.choice"}
 GROUPS = [
@@ -21,7 +22,10 @@ GROUPS = [
         Kit.sequenceInf Kit.stops Kit.separate Core.Clock.limit Interpretation.counter
         Tm.contextCollapse Tm.greatestSmallBelow Tm.collapseOfMeet Tm.collapseOfTests
         Web.binary Web.collapse Web.both Web.minimum Web.separation
-        Eta.binary Eta.collapse Eta.both Eta.strict Eta.minimum Eta.separation"""),
+        Eta.binary Eta.collapse Eta.both Eta.strict Eta.minimum Eta.separation
+        Eta.Rigid.zeros Eta.Rigid.Auto.marks Eta.Rigid.Auto.empty Eta.Rigid.detects
+        Eta.Rigid.Auto.order Eta.Rigid.Auto.basis Eta.Rigid.Auto.token Eta.Rigid.rigid
+        Eta.Rigid.range Eta.Rigid.comparison Eta.Rigid.separation"""),
     (BASE, """distinct distinctBeta Tm.infinite Tm.separation Tm.diamond
         Tm.reflects Tm.normalPair Tm.cancelHead Tm.keepsSyntax exclude
         Web.criterion Web.interp Web.ordered Web.orderedAbs Web.selectorMeet
@@ -34,9 +38,12 @@ GROUPS = [
         Eta.constant Eta.ab Eta.ac Eta.values Eta.missing
         Eta.twoValues Eta.selectors Eta.exchange Eta.permCo Eta.permGood
         Eta.permEnt Eta.flipLetter Eta.automorphism Eta.equivariant Eta.fixes
-        Eta.movesB Eta.unnamed Eta.keepBelow Eta.keepRow Eta.sameObservations"""),
+        Eta.movesB Eta.unnamed Eta.keepBelow Eta.keepRow Eta.sameObservations
+        Eta.Rigid.maximal Eta.Rigid.pairs Eta.Rigid.probe Eta.Rigid.monochrome
+        Eta.Rigid.good Eta.Rigid.paintEnt Eta.Rigid.transport Eta.Rigid.noLabel
+        Eta.Rigid.belowInput Eta.Rigid.represented Eta.Rigid.orderOnly"""),
     ({"propext"}, """Tm.T_closed Tm.baseScoped Core.rowLimit Interpretation.lower
-        Interpretation.ofMeet Interpretation.greatestOfBridge"""),
+        Interpretation.ofMeet Interpretation.greatestOfBridge Eta.Rigid.orderSymmetry"""),
     (set(), "singleton free underBinder etaFree Eta.peel"),
 ]
 ROOTS = {"Independent." + name: axioms for axioms, names in GROUPS for name in names.split()}
@@ -105,7 +112,7 @@ def verify(root):
 
     proof = root / "proof.ndjson"
     with proof.open("wb") as stream:
-        run(binaries / "leanexport", "Result", "Example", "EtaSwap", "--", *ROOTS, stdout=stream)
+        run(binaries / "leanexport", "Result", "Example", "EtaSwap", "RigidOrder", "RigidClosed", "--", *ROOTS, stdout=stream)
     with proof.open("rb") as stream:
         print("Export SHA256", hashlib.file_digest(stream, "sha256").hexdigest(), flush=True)
     lean = read(binaries / "leanchecker", "--from-export", proof)

@@ -50,6 +50,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Keep the same-range and closed-input comparison in the audit.
 
+- [A012: Rigidity from tests on pairs](../research/approaches/A012.md) (active)
+  - Owner: Codex TLCA-22
+  - Next: Recover all points from the action on labels.
+
 ## Claims
 
 - [C001: Peng’s uniform closed equation excludes both theories](../research/claims/C001.md) (established)

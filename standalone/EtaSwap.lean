@@ -46,11 +46,11 @@ private theorem mapped {P Q : Token → Token → Prop} {u v : List Token}
     exact (h a ha b hb).mpr (q a ha b hb)
 
 theorem exchange (c : Bool) (a b : Token) :
-    R c (perm a) (perm b) ↔ R (!c) a b := by
+    R .fork c (perm a) (perm b) ↔ R .fork (!c) a b := by
   cases a with
   | atom i =>
     cases b with
-    | atom j => cases i <;> cases j <;> cases c <;> simp [R,perm,swap,tag]
+    | atom j => cases i <;> cases j <;> cases c <;> simp [R,perm,swap,Edge]
     | rule v b =>
       simp only [perm,R]
       simpa only [perm] using exchange c (atom i) b
@@ -67,10 +67,10 @@ decreasing_by
   all_goals subst_vars; simp_wf
   all_goals first | omega | (have := List.sizeOf_lt_of_mem hi; have := List.sizeOf_lt_of_mem hj; omega)
 
-theorem bothPerm (a b : Token) : Both (perm a) (perm b) ↔ Both a b := by
+theorem bothPerm (a b : Token) : Both .fork (perm a) (perm b) ↔ Both .fork a b := by
   simp [Both,exchange,Bool.forall_bool,and_comm]
 
-theorem permCo (a b : Token) : Co (perm a) (perm b) ↔ Co a b := by
+theorem permCo (a b : Token) : Co .fork (perm a) (perm b) ↔ Co .fork a b := by
   cases a with
   | atom i =>
     cases b with
@@ -97,7 +97,7 @@ decreasing_by
   all_goals subst_vars; simp_wf
   all_goals first | omega | (have := List.sizeOf_lt_of_mem hi; have := List.sizeOf_lt_of_mem hj; omega)
 
-theorem permGood (a : Token) (h : Good a) : Good (perm a) := by
+theorem permGood (a : Token) (h : Good .fork a) : Good .fork (perm a) := by
   cases a with
   | atom => simp [perm,Good]
   | rule u a =>
@@ -126,7 +126,7 @@ theorem permEnt {a b} (h : Ent a b) : Ent (perm a) (perm b) := by
     · rw [output,output]
       exact jh
 
-def flip (x : Point) : Point where
+def flip (x : Point .fork) : Point .fork where
   has t := x.has (perm t)
   good := fun i h => by simpa only [twice] using permGood (perm i) (x.good h)
   close := fun i j h e g => x.close h (permEnt e) (permGood j g)
@@ -154,10 +154,10 @@ theorem flipLetter (l : Label) : flip (letter l) = letter (swap l) := by
   · apply baseLe (single _)
     intro i hi
     obtain rfl := List.mem_singleton.mp hi
-    change (letter l).has (perm (atom (swap l)))
+    change (letter (w := .fork) l).has (perm (atom (swap l)))
     cases l <;> simp only [perm,swap] <;> exact hit _
 
-theorem commutes (p x : Point) : flip (p ⬝ x) = flip p ⬝ flip x := by
+theorem commutes (p x : Point .fork) : flip (p ⬝ x) = flip p ⬝ flip x := by
   apply Pos.anti
   · rintro t ⟨u,k,h⟩
     refine ⟨u.map perm,?_,?_⟩
@@ -192,7 +192,7 @@ theorem automorphism :
 
 /-- An automorphism of application commutes with abstraction here
 because rows determine points and every argument has a preimage. -/
-theorem equivariant (t : Tm) (ρ : Env) :
+theorem equivariant (t : Tm) (ρ : Env .fork) :
     flip (interp.val t ρ) = interp.val t (fun i => flip (ρ i)) := by
   induction t generalizing ρ with
   | var => rfl
@@ -209,7 +209,7 @@ theorem equivariant (t : Tm) (ρ : Env) :
     | zero => exact flipTwice x
     | succ => rfl
 
-theorem fixes {t : Tm} (h : Tm.Closed t) (ρ : Env) :
+theorem fixes {t : Tm} (h : Tm.Closed t) (ρ : Env .fork) :
     flip (interp.val t ρ) = interp.val t ρ :=
   (equivariant t ρ).trans (interp.closed ρ h _)
 
@@ -217,16 +217,16 @@ theorem movesB : flip (letter B) ≠ letter B := by
   rw [flipLetter]
   exact different (by intro e; cases e)
 
-theorem unnamed (ρ : Env) : ¬ ∃ t, Tm.Closed t ∧ interp.val t ρ = letter B := by
+theorem unnamed (ρ : Env .fork) : ¬ ∃ t, Tm.Closed t ∧ interp.val t ρ = letter B := by
   rintro ⟨t,h,e⟩
   apply movesB
   rw [← e,fixes h]
 
 /-- Insert the unrepresented symmetry before the missing three-valued map.
 The result just retains the principal point of A or C if present. -/
-def keep (x : Point) : Point := three (flip x)
+def keep (x : Point .fork) : Point .fork := three (flip x)
 
-theorem keepBelow (x : Point) : keep x ≤ x := by
+theorem keepBelow (x : Point .fork) : keep x ≤ x := by
   rintro t (k|k)
   · have a : x.has (atom A) := by
       have h : x.has (perm (atom A)) := k.1
@@ -244,7 +244,7 @@ theorem keepRow : Realized keep :=
 /-- Even the range and the restriction to all closed inputs together
 fail to detect whether a continuous self-map is represented. -/
 theorem sameObservations :
-    Realized keep ∧ ¬ Realized three ∧ Cont keep ∧ Cont three ∧
+    Realized keep ∧ ¬ Realized (three (w := .fork)) ∧ Cont keep ∧ Cont (three (w := .fork)) ∧
     (∀ y, (∃ x, keep x = y) ↔ (∃ x, three x = y)) ∧
     (∀ t, Tm.Closed t → ∀ ρ, keep (interp.val t ρ) = three (interp.val t ρ)) ∧
     keep (letter B) ≠ three (letter B) := by

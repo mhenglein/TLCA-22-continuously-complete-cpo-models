@@ -18,7 +18,7 @@ On the last paragraph the reader checked the direct witnesses for P, the inclusi
 
 Two qualifications affected the exposition.
 
-1. Action stores separate continuity. The product argument is [joint](../standalone/EtaGraph.lean#L56) together with [monotonicity](../standalone/Core.lean#L18). Page 2 proves both and links the paired-limit calculation.
+1. Action stores separate continuity. The product argument is [joint](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/blob/0c6d5c12847dc8023d4f69dfdfed39eb26890ef1/standalone/EtaGraph.lean#L56) together with [monotonicity](../standalone/Core.lean#L18). Page 2 proves both and links the paired-limit calculation.
 2. The class Complete uses families indexed in the universe of the carrier. This includes all subsets of the carrier. [Range reindexing](../standalone/Order.lean#L31) and [continuity on arbitrary families](../standalone/Order.lean#L49) explain why the convention has no size restriction on directed subsets. Page 2 makes this explicit.
 
 During integration we corrected the comparison with the old non-extensional example. A rule returning the bare A on demand A distinguishes the two inputs before quotienting, but its outputs still have equal rows. The corrected nested rule on page 1 returns a rule with empty demand. That output already differs from bottom on the empty input. This correction concerns only the explanatory example in C007's semantics. Neither the Lean proof nor either graph identity depends on a quotient.

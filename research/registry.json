@@ -395,6 +395,19 @@
       "reviews": [
         "reviews/eta.md"
       ]
+    },
+    {
+      "id": "A012",
+      "title": "Rigidity from tests on pairs",
+      "status": "active",
+      "path": "research/approaches/A012.md",
+      "owner": "Codex TLCA-22",
+      "next_step": "Recover all points from the action on labels.",
+      "depends_on": [
+        "C008"
+      ],
+      "evidence": [],
+      "reviews": []
     }
   ]
 }

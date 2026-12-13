@@ -5,7 +5,9 @@ import Context
 environments and varies continuously under a continuous parameter. -/
 namespace Independent.Eta
 
-theorem graphCont {F : Point → Map} (c : ∀ z, Cont (fun x => (F x).run z)) :
+variable {w : Shape}
+
+theorem graphCont {F : Point w → Map w} (c : ∀ z, Cont (fun x => (F x).run z)) :
     Cont (fun x => graph (F x)) := by
   refine ⟨fun _ _ h => graphMono fun z => (c z).mono h,?_⟩
   intro ι s x d l y hy t h
@@ -13,13 +15,13 @@ theorem graphCont {F : Point → Map} (c : ∀ z, Cont (fun x => (F x).run z)) :
   obtain ⟨i,m⟩ := occurs ((c (base k)).map d) ((c (base k)).lim d l) r
   exact hy i (t := t) ⟨k,m⟩
 
-abbrev Env := Nat → Point
-structure Meaning where
-  val : Env → Point
-  vary (σ : Point → Env) : (∀ i, Cont (fun x => σ x i)) → Cont (fun x => val (σ x))
-  resp {c : Bool} {ρ σ : Env} : (∀ i, Rel c (ρ i) (σ i)) → Rel c (val ρ) (val σ)
+abbrev Env (w : Shape) := Nat → Point w
+structure Meaning (w : Shape) where
+  val : Env w → Point w
+  vary (σ : Point w → Env w) : (∀ i, Cont (fun x => σ x i)) → Cont (fun x => val (σ x))
+  resp {c : Bool} {ρ σ : Env w} : (∀ i, Rel c (ρ i) (σ i)) → Rel c (val ρ) (val σ)
 
-def bind (b : Meaning) (ρ : Env) : Map where
+def bind (b : Meaning w) (ρ : Env w) : Map w where
   run x := b.val (push x ρ)
   cont := b.vary (fun x => push x ρ) fun
     | 0 => cid
@@ -28,7 +30,7 @@ def bind (b : Meaning) (ρ : Env) : Map where
     | 0 => h
     | _+1 => same _
 
-def abstraction (b : Meaning) : Meaning where
+def abstraction (b : Meaning w) : Meaning w where
   val ρ := graph (bind b ρ)
   vary σ h := graphCont (F := fun x => bind b (σ x)) fun z =>
     b.vary (fun x => push z (σ x)) fun
@@ -44,7 +46,7 @@ def abstraction (b : Meaning) : Meaning where
     | zero => exact r
     | succ k => exact h k
 
-def meaning : Tm → Meaning
+def meaning : Tm → Meaning w
   | .var i => ⟨fun ρ => ρ i,fun _ h => h i,fun h => h i⟩
   | .app t s =>
     let p := meaning t
@@ -54,7 +56,7 @@ def meaning : Tm → Meaning
       fun h => applyRel (p.resp h) (q.resp h)⟩
   | .lam b => abstraction (meaning b)
 
-def interp : Interpretation Point where
+def interp : Interpretation (Point w) where
   val t := (meaning t).val
   var _ _ := rfl
   app _ _ _ := rfl
@@ -65,24 +67,24 @@ def interp : Interpretation Point where
     exact (graphApp (bind (meaning t) ρ) x).trans
       ((h x).trans (graphApp (bind (meaning r) σ) x).symm)
 
-theorem eta (ρ : Env) (p : Point) : (interp.core ρ).N p = p :=
+theorem eta (ρ : Env w) (p : Point w) : (interp.core ρ).N p = p :=
   extensional ((interp.core ρ).n_app p)
 
-theorem ordered (ρ : Env) : (interp.core ρ).Ordered := by
+theorem ordered (ρ : Env w) : (interp.core ρ).Ordered := by
   intro x y h
   rw [eta,eta]
   exact reflect h
 
-theorem selectorMeet (ρ : Env) : interp.SelectorMeet ρ :=
+theorem selectorMeet (ρ : Env w) : interp.SelectorMeet ρ :=
   ⟨meet (interp.val Tm.K ρ) (interp.val Tm.L ρ),
    fun _ h => h.1,fun _ h => h.2,fun _ p q _ h => ⟨p h,q h⟩⟩
 
 /-- Even an infinite range suffices when it has a common upper bound. -/
-theorem bounded {f : Point → Point} (c : Cont f) {u : Point} (h : ∀ x, f x ≤ u) :
+theorem bounded {f : Point w → Point w} (c : Cont f) {u : Point w} (h : ∀ x, f x ≤ u) :
     Realized f :=
   (criterion f).mpr ⟨c,fun _ _ _ _ => related (h _) (h _)⟩
 
-theorem binary : Binary Point := by
+theorem binary : Binary (Point w) := by
   classical
   intro p hp a b ab
   refine bounded (hp.branch (constC a) (constC b) (fun _ _ => ab)) (u := b) ?_
@@ -91,18 +93,18 @@ theorem binary : Binary Point := by
   · exact ab
   · exact rr
 
-theorem collapse (ρ : Env) (n) : Tm.Collapse interp ρ n :=
+theorem collapse (ρ : Env w) (n) : Tm.Collapse interp ρ n :=
   Tm.collapseOfMeet interp ρ (ordered ρ) (interp.core ρ).limitsOfComplete
     (selectorMeet ρ) binary n
 
-theorem both : ¬ Exact interp Tm.BetaConv ∧ ¬ Exact interp Tm.BetaEta :=
+theorem both : ¬ Exact (interp (w := w)) Tm.BetaConv ∧ ¬ Exact (interp (w := w)) Tm.BetaEta :=
   exclude interp (fun _ => bottom) (collapse _ 0)
 
 /-! Check the syntactic consequences with the actual de Bruijn substitution
 and η rule. Extensionality of arbitrary elements is used in the η case. -/
 
 open Tm in
-theorem renameVal (t : Tm) (r : Nat → Nat) (ρ σ : Env) (h : ∀ i, ρ (r i) = σ i) :
+theorem renameVal (t : Tm) (r : Nat → Nat) (ρ σ : Env w) (h : ∀ i, ρ (r i) = σ i) :
     interp.val (rename r t) ρ = interp.val t σ := by
   induction t generalizing r ρ σ with
   | var => exact h _
@@ -117,13 +119,13 @@ theorem renameVal (t : Tm) (r : Nat → Nat) (ρ σ : Env) (h : ∀ i, ρ (r i) 
     | zero => rfl
     | succ i => exact h i
 
-theorem shiftVal (t : Tm) (ρ : Env) (x : Point) :
+theorem shiftVal (t : Tm) (ρ : Env w) (x : Point w) :
     interp.val (Tm.shift 0 t) (push x ρ) = interp.val t ρ := by
   rw [Tm.sh]
   exact renameVal _ _ _ _ (fun _ => rfl)
 
 open Tm in
-theorem substVal (t : Tm) (s : Nat → Tm) (ρ σ : Env)
+theorem substVal (t : Tm) (s : Nat → Tm) (ρ σ : Env w)
     (h : ∀ i, interp.val (s i) ρ = σ i) : interp.val (subst s t) ρ = interp.val t σ := by
   induction t generalizing s ρ σ with
   | var => exact h _
@@ -138,7 +140,7 @@ theorem substVal (t : Tm) (s : Nat → Tm) (ρ σ : Env)
     | zero => rfl
     | succ i => exact (shiftVal (s i) ρ d).trans (h i)
 
-theorem betaVal {t u} (h : Tm.Beta t u) (ρ : Env) : interp.val t ρ = interp.val u ρ := by
+theorem betaVal {t u} (h : Tm.Beta t u) (ρ : Env w) : interp.val t ρ = interp.val u ρ := by
   induction h generalizing ρ with
   | red b a =>
     rw [interp.app,interp.beta,Tm.substTop]
@@ -149,7 +151,7 @@ theorem betaVal {t u} (h : Tm.Beta t u) (ρ : Env) : interp.val t ρ = interp.va
   | appLeft _ ih | appRight _ ih => rw [interp.app,interp.app,ih]
   | lam _ ih => exact interp.xi _ _ _ _ fun _ => ih _
 
-theorem sound {t u} (h : Tm.BetaEta t u) (ρ : Env) : interp.val t ρ = interp.val u ρ := by
+theorem sound {t u} (h : Tm.BetaEta t u) (ρ : Env w) : interp.val t ρ = interp.val u ρ := by
   induction h generalizing ρ with
   | refl => rfl
   | symm _ ih => exact (ih ρ).symm
@@ -165,7 +167,7 @@ theorem sound {t u} (h : Tm.BetaEta t u) (ρ : Env) : interp.val t ρ = interp.v
     rfl
 
 theorem strict :
-    (∀ t u, Tm.BetaEta t u → ∀ ρ, interp.val t ρ = interp.val u ρ) ∧
-    ¬ Exact interp Tm.BetaEta := ⟨fun _ _ h => sound h,both.2⟩
+    (∀ t u, Tm.BetaEta t u → ∀ ρ : Env w, interp.val t ρ = interp.val u ρ) ∧
+    ¬ Exact (interp (w := w)) Tm.BetaEta := ⟨fun _ _ h => sound h,(both (w := w)).2⟩
 
 end Independent.Eta

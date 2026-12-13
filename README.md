@@ -20,7 +20,7 @@ For any finite context, apply T to its variables in order to make B. **Every B M
 
 In this model two continuous maps have the same three outputs and agree on every closed term value. Only one has a representative. They disagree on b, a point that no closed term names. A reversible swap J fixes every closed term value and preserves application, yet J has no representative either. The closed theory strictly contains λβη.
 
-[Four-page proof](research/claims/C008.pdf) · [Text](research/claims/C008.md) · [Inverse laws](standalone/EtaGraph.lean#L128) · [Extensional model](standalone/EtaExample.lean#L144) · [Comparison](standalone/EtaSwap.lean#L246) · [Review](reviews/eta.md) · [Sources](sources/eta.md)
+[Four-page proof](research/claims/C008.pdf) · [Text](research/claims/C008.md) · [Inverse laws](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/blob/0c6d5c12847dc8023d4f69dfdfed39eb26890ef1/standalone/EtaGraph.lean#L128) · [Extensional model](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/blob/0c6d5c12847dc8023d4f69dfdfed39eb26890ef1/standalone/EtaExample.lean#L144) · [Comparison](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/blob/0c6d5c12847dc8023d4f69dfdfed39eb26890ef1/standalone/EtaSwap.lean#L246) · [Review](reviews/eta.md) · [Sources](sources/eta.md)
 
 ### A simpler non-extensional example
 

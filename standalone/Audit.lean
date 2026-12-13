@@ -1,6 +1,8 @@
 import Result
 import Example
 import EtaSwap
+import RigidOrder
+import RigidClosed
 
 #print axioms Independent.noBeta
 #print axioms Independent.noBetaEta
@@ -109,3 +111,27 @@ import EtaSwap
 #print axioms Independent.Eta.minimum
 #print axioms Independent.Eta.separation
 #print axioms Independent.Eta.peel
+
+#print axioms Independent.Eta.Rigid.maximal
+#print axioms Independent.Eta.Rigid.zeros
+#print axioms Independent.Eta.Rigid.pairs
+#print axioms Independent.Eta.Rigid.Auto.marks
+#print axioms Independent.Eta.Rigid.Auto.empty
+#print axioms Independent.Eta.Rigid.detects
+#print axioms Independent.Eta.Rigid.probe
+#print axioms Independent.Eta.Rigid.Auto.order
+#print axioms Independent.Eta.Rigid.Auto.basis
+#print axioms Independent.Eta.Rigid.Auto.token
+#print axioms Independent.Eta.Rigid.rigid
+#print axioms Independent.Eta.Rigid.monochrome
+#print axioms Independent.Eta.Rigid.good
+#print axioms Independent.Eta.Rigid.paintEnt
+#print axioms Independent.Eta.Rigid.transport
+#print axioms Independent.Eta.Rigid.noLabel
+#print axioms Independent.Eta.Rigid.belowInput
+#print axioms Independent.Eta.Rigid.represented
+#print axioms Independent.Eta.Rigid.range
+#print axioms Independent.Eta.Rigid.comparison
+#print axioms Independent.Eta.Rigid.orderSymmetry
+#print axioms Independent.Eta.Rigid.orderOnly
+#print axioms Independent.Eta.Rigid.separation
