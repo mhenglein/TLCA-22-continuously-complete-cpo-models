@@ -26,10 +26,29 @@ SpectrumConflict SpectrumTable SpectrumEdges SpectrumPairs SpectrumGap
 SpectrumSums SpectrumIncidence SpectrumSix SpectrumLink SpectrumThirty
 Tagged TaggedOrder Tournament TournamentTable
 LayerLocal LayerCounts LayerBound
+EndpointTrace EndpointGroup EndpointCount EndpointWeights
+EndpointFive EndpointLocal EndpointCharge EndpointBound
 Machine Cone Tests Separation Joins Maximum Model Result""".split()
 BASE = {"propext", "Quot.sound"}
 CLASSICAL = BASE | {"Classical.choice"}
 GROUPS = [
+    (set(), """Spectrum.binSum Spectrum.allowance Spectrum.Reduced.Rich Spectrum.Reduced.Short"""),
+    (BASE, """Spectrum.Reduced.supportAt"""),
+    ({"propext"}, """Spectrum.sumTimes"""),
+    (CLASSICAL, """Spectrum.traceCount Spectrum.Reduced.support Spectrum.Reduced.holes
+        Spectrum.Reduced.holeCount Spectrum.Reduced.holeBound Spectrum.Reduced.Trace
+        Spectrum.Reduced.fullTrace Spectrum.Reduced.Rich.fourth Spectrum.Reduced.Rich.first
+        Spectrum.Reduced.traceSub Spectrum.Reduced.Rich.second Spectrum.Reduced.Rich.groups
+        Spectrum.Reduced.Rich.rankSix Spectrum.Reduced.cost Spectrum.Reduced.endpoints
+        Spectrum.Reduced.payment Spectrum.Reduced.paymentSum Spectrum.Reduced.pairSize
+        Spectrum.Reduced.endpointLe Spectrum.Reduced.pairTwo Spectrum.Reduced.sparse
+        Spectrum.Reduced.weighted Spectrum.Reduced.costs Spectrum.fiveEstimate
+        Spectrum.Reduced.coverShort Spectrum.Reduced.richFive Spectrum.Reduced.interiorWeight
+        Spectrum.Reduced.fiveCounts Spectrum.Reduced.Mark Spectrum.Reduced.chooseAbove
+        Spectrum.Reduced.markedCounts Spectrum.Reduced.marks Spectrum.Reduced.fee
+        Spectrum.Reduced.charges Spectrum.Reduced.paidLayers Spectrum.endpointEstimate
+        Spectrum.Reduced.endpointsBound Spectrum.endpointWindow Spectrum.throughFiftySix
+        Spectrum.gapFiftySix"""),
     (set(), "Spectrum.Reduced.Layer"),
     (BASE, """Spectrum.Reduced.pairInside Spectrum.Reduced.pairLayer
         Spectrum.Reduced.liftLayer"""),
@@ -302,7 +321,7 @@ def verify(root):
     with proof.open("wb") as stream:
         run(binaries / "leanexport", "Result", "Example", "EtaSwap", "RigidOrder", "RigidClosed",
             "RigidHom", "FiniteControls", "CubeControls", "Seven", "Uniform", "SpectrumThirty",
-            "TaggedOrder", "TournamentTable", "LayerBound", "--", *ROOTS, stdout=stream)
+            "TaggedOrder", "TournamentTable", "LayerBound", "EndpointBound", "--", *ROOTS, stdout=stream)
     with proof.open("rb") as stream:
         print("Export SHA256", hashlib.file_digest(stream, "sha256").hexdigest(), flush=True)
     lean = read(binaries / "leanchecker", "--from-export", proof)

@@ -12,6 +12,7 @@ import SpectrumThirty
 import TaggedOrder
 import TournamentTable
 import LayerBound
+import EndpointBound
 
 #print axioms Independent.noBeta
 #print axioms Independent.noBetaEta
@@ -620,3 +621,50 @@ import LayerBound
 #print axioms Independent.Spectrum.sixLayers
 #print axioms Independent.Spectrum.throughFiftyThree
 #print axioms Independent.Spectrum.gapFiftyThree
+
+#print axioms Independent.Spectrum.binSum
+#print axioms Independent.Spectrum.traceCount
+#print axioms Independent.Spectrum.allowance
+#print axioms Independent.Spectrum.Reduced.support
+#print axioms Independent.Spectrum.Reduced.holes
+#print axioms Independent.Spectrum.Reduced.holeCount
+#print axioms Independent.Spectrum.Reduced.holeBound
+#print axioms Independent.Spectrum.Reduced.Rich
+#print axioms Independent.Spectrum.Reduced.Trace
+#print axioms Independent.Spectrum.Reduced.fullTrace
+#print axioms Independent.Spectrum.Reduced.Rich.fourth
+#print axioms Independent.Spectrum.Reduced.Rich.first
+#print axioms Independent.Spectrum.Reduced.traceSub
+#print axioms Independent.Spectrum.Reduced.Rich.second
+#print axioms Independent.Spectrum.Reduced.Short
+#print axioms Independent.Spectrum.Reduced.Rich.groups
+#print axioms Independent.Spectrum.Reduced.Rich.rankSix
+#print axioms Independent.Spectrum.Reduced.cost
+#print axioms Independent.Spectrum.Reduced.endpoints
+#print axioms Independent.Spectrum.Reduced.payment
+#print axioms Independent.Spectrum.Reduced.paymentSum
+#print axioms Independent.Spectrum.Reduced.pairSize
+#print axioms Independent.Spectrum.Reduced.supportAt
+#print axioms Independent.Spectrum.Reduced.endpointLe
+#print axioms Independent.Spectrum.Reduced.pairTwo
+#print axioms Independent.Spectrum.Reduced.sparse
+#print axioms Independent.Spectrum.Reduced.weighted
+#print axioms Independent.Spectrum.Reduced.costs
+#print axioms Independent.Spectrum.fiveEstimate
+#print axioms Independent.Spectrum.Reduced.coverShort
+#print axioms Independent.Spectrum.Reduced.richFive
+#print axioms Independent.Spectrum.Reduced.interiorWeight
+#print axioms Independent.Spectrum.Reduced.fiveCounts
+#print axioms Independent.Spectrum.Reduced.Mark
+#print axioms Independent.Spectrum.Reduced.chooseAbove
+#print axioms Independent.Spectrum.Reduced.markedCounts
+#print axioms Independent.Spectrum.sumTimes
+#print axioms Independent.Spectrum.Reduced.marks
+#print axioms Independent.Spectrum.Reduced.fee
+#print axioms Independent.Spectrum.Reduced.charges
+#print axioms Independent.Spectrum.Reduced.paidLayers
+#print axioms Independent.Spectrum.endpointEstimate
+#print axioms Independent.Spectrum.Reduced.endpointsBound
+#print axioms Independent.Spectrum.endpointWindow
+#print axioms Independent.Spectrum.throughFiftySix
+#print axioms Independent.Spectrum.gapFiftySix

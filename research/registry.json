@@ -1008,6 +1008,29 @@
       "reviews": [
         "reviews/layers.md"
       ]
+    },
+    {
+      "id": "A023",
+      "title": "Formal bounds from the endpoints of pairs",
+      "status": "active",
+      "path": "research/approaches/A023.md",
+      "owner": "Codex TLCA-22",
+      "next_step": "Check the direct choice of five labels, the integer charges, both kernel replays and the limit of the argument.",
+      "depends_on": [
+        "A022",
+        "C017"
+      ],
+      "evidence": [
+        "standalone/EndpointTrace.lean",
+        "standalone/EndpointGroup.lean",
+        "standalone/EndpointCount.lean",
+        "standalone/EndpointWeights.lean",
+        "standalone/EndpointFive.lean",
+        "standalone/EndpointLocal.lean",
+        "standalone/EndpointCharge.lean",
+        "standalone/EndpointBound.lean"
+      ],
+      "reviews": []
     }
   ]
 }

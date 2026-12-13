@@ -94,6 +94,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Use the necessary conditions on pair supports to test 57–62. A numerical tuple alone cannot establish realization.
 
+- [A023: Formal bounds from the endpoints of pairs](../research/approaches/A023.md) (active)
+  - Owner: Codex TLCA-22
+  - Next: Check the direct choice of five labels, the integer charges, both kernel replays and the limit of the argument.
+
 ## Claims
 
 - [C001: Peng’s uniform closed equation excludes both theories](../research/claims/C001.md) (established)
