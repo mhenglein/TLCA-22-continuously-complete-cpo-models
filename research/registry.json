@@ -479,7 +479,7 @@
       "status": "established",
       "path": "research/claims/C010.md",
       "owner": "",
-      "next_step": "C017 classifies first failures through 56 in Lean. Test 57–62 under the C011 assumptions. See C015 for proper embeddings.",
+      "next_step": "C017 classifies first failures through 56 in Lean. C019 excludes 57 and 58 on paper. Test 59–62 under the C011 assumptions. See C015 for proper embeddings.",
       "depends_on": [
         "A013",
         "C009"
@@ -567,7 +567,7 @@
       "status": "established",
       "path": "research/claims/C011.md",
       "owner": "",
-      "next_step": "C017 classifies first failures through 56 in Lean. Test 57–62 under the C011 assumptions. See C015 for proper embeddings.",
+      "next_step": "C017 classifies first failures through 56 in Lean. C019 excludes 57 and 58 on paper. Test 59–62 under the C011 assumptions. See C015 for proper embeddings.",
       "depends_on": [
         "A014",
         "C009",
@@ -664,7 +664,7 @@
       "status": "established",
       "path": "research/claims/C012.md",
       "owner": "",
-      "next_step": "C017 classifies first failures through 56 in Lean. Test 57–62 under the C011 assumptions. See C015 for proper embeddings.",
+      "next_step": "C017 classifies first failures through 56 in Lean. C019 excludes 57 and 58 on paper. Test 59–62 under the C011 assumptions. See C015 for proper embeddings.",
       "depends_on": [
         "A016",
         "C010",
@@ -758,7 +758,7 @@
       "status": "established",
       "path": "research/claims/C013.md",
       "owner": "",
-      "next_step": "C017 classifies first failures through 56 in Lean. Test 57–62 under the C011 assumptions. See C015 for proper embeddings.",
+      "next_step": "C017 classifies first failures through 56 in Lean. C019 excludes 57 and 58 on paper. Test 59–62 under the C011 assumptions. See C015 for proper embeddings.",
       "depends_on": [
         "A018",
         "C011",
@@ -934,7 +934,7 @@
       "status": "established",
       "path": "research/claims/C016.md",
       "owner": "",
-      "next_step": "Try the general count with more than one extra label. C017 leaves 57–62 as the first unclassified interval.",
+      "next_step": "Try the general count with more than one extra label. C019 leaves 59–62 as the first unclassified interval.",
       "depends_on": [
         "A021",
         "C014"
@@ -960,7 +960,7 @@
       "status": "completed",
       "path": "research/approaches/A022.md",
       "owner": "",
-      "next_step": "Use the necessary conditions on pair supports to test 57–62. A numerical tuple alone cannot establish realization.",
+      "next_step": "Use the necessary conditions on pair supports to test 59–62. A numerical tuple alone cannot establish realization.",
       "depends_on": [
         "A019",
         "C014",
@@ -985,7 +985,7 @@
       "status": "established",
       "path": "research/claims/C017.md",
       "owner": "",
-      "next_step": "Use the finite characterization of C018 to test the remaining first sizes, starting with 57–62.",
+      "next_step": "Use the finite characterization of C018 to test the remaining first sizes, starting with 59–62.",
       "depends_on": [
         "A022",
         "C014",
@@ -1028,7 +1028,7 @@
       "status": "completed",
       "path": "research/approaches/A023.md",
       "owner": "",
-      "next_step": "Test whether a compatible family of supports can give 57–62. See the finite realization question in issue 87.",
+      "next_step": "Test whether a compatible family of supports can give 59–62. Use C018 for minima and C019 for the loss estimate.",
       "depends_on": [
         "A022",
         "C017"
@@ -1113,6 +1113,75 @@
       ],
       "reviews": [
         "reviews/families.md"
+      ]
+    },
+    {
+      "id": "A025",
+      "title": "Incidences and adaptive queries",
+      "status": "completed",
+      "path": "research/approaches/A025.md",
+      "owner": "",
+      "next_step": "Use the two-erasure obstruction to test restricted tree hypotheses and the joint losses to test the remaining rank-six budgets.",
+      "depends_on": [
+        "A019",
+        "C016",
+        "C017",
+        "C018"
+      ],
+      "evidence": [
+        "notes/22-vc.md",
+        "notes/22-adaptive.md",
+        "notes/22-search.md",
+        "results/22-search/joint/proof.md",
+        "research/claims/C019.md",
+        "results/tables.md"
+      ],
+      "reviews": [
+        "reviews/tables.md"
+      ]
+    },
+    {
+      "id": "C019",
+      "title": "Counting monotone set assignments by incidences and adaptive queries",
+      "status": "established",
+      "path": "research/claims/C019.md",
+      "owner": "",
+      "next_step": "Resolve the general uniform inequality. The first numerical gap is 59–62 on paper. Lean proves the representation bound through 56.",
+      "depends_on": [
+        "A025",
+        "C013",
+        "C016",
+        "C017",
+        "C018"
+      ],
+      "evidence": [
+        "research/claims/C019.tex",
+        "research/claims/C019.pdf",
+        "standalone/TraceBound.lean",
+        "standalone/TraceBoundAdaptive.lean",
+        "standalone/TraceBoundCover.lean",
+        "experiments/22-vc/check.py",
+        "experiments/22-vc/adaptive.py",
+        "experiments/22-search/bounds.py",
+        "experiments/22-search/check.py",
+        "experiments/22-search/test_coatoms.py",
+        "experiments/22-search/search.py",
+        "experiments/22-search/joint/count.py",
+        "experiments/22-search/joint/check.py",
+        "results/22-vc/checks.md",
+        "results/22-vc/adaptive.md",
+        "results/22-search/run.jsonl",
+        "results/22-search/check.txt",
+        "results/22-search/bounds.txt",
+        "results/22-search/joint/proof.md",
+        "results/22-search/joint/count.txt",
+        "results/22-search/joint/check.txt",
+        "sources/tables.md",
+        "results/tables.md",
+        "results/tables.txt"
+      ],
+      "reviews": [
+        "reviews/tables.md"
       ]
     }
   ]
