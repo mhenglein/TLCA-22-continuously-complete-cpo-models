@@ -26,17 +26,17 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Preserve standalone replay and the separation of dependencies from attribution.
 
-- [A006: Collapse in finite contexts](../research/approaches/A006.md) (active)
-  - Owner: Codex TLCA-22
-  - Next: Check cancellation, arbitrary environments and both specializations.
+- [A006: Collapse in finite contexts](../research/approaches/A006.md) (completed)
+  - Owner: unassigned
+  - Next: Keep arbitrary suffixes in the cancellation statement.
 
-- [A007: Least upper bounds by compact descent](../research/approaches/A007.md) (active)
-  - Owner: Codex TLCA-22
-  - Next: Check the hypotheses of the new least-bound lemma.
+- [A007: Least upper bounds by compact descent](../research/approaches/A007.md) (completed)
+  - Owner: unassigned
+  - Next: Check whether compact descent can dispense with directed completeness for bottom.
 
-- [A008: How few maps does the counter use?](../research/approaches/A008.md) (active)
-  - Owner: Codex TLCA-22
-  - Next: Compare the restricted theorem with the full interpretation and test the two limits.
+- [A008: How few maps does the counter use?](../research/approaches/A008.md) (completed)
+  - Owner: unassigned
+  - Next: Test whether binary cuts alone can supply the order implication for N.
 
 ## Claims
 
@@ -50,19 +50,19 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C003: Head divergence separates the two suffixes](../research/claims/C003.md) (established)
   - Owner: unassigned
-  - Next: Recheck both η overlaps and head reflection if the syntax changes.
+  - Next: Recheck both η overlaps and cancellation if the syntax changes.
 
 - [C004: A counter that forces a closed equation](../research/claims/C004.md) (established)
   - Owner: unassigned
-  - Next: Replay the export and audit if a proof file or toolchain changes.
+  - Next: Recheck the compact descent and two-representative proof if the order changes.
 
-- [C005: All conversion classes inside one semantic class](../research/claims/C005.md) (supported)
-  - Owner: Codex TLCA-22
-  - Next: Check arbitrary suffixes and the reading of equivalence classes.
+- [C005: All conversion classes inside one semantic class](../research/claims/C005.md) (established)
+  - Owner: unassigned
+  - Next: Keep the zero-variable case and arbitrary environments in the audit.
 
-- [C006: Binary tests and two alternative limit laws](../research/claims/C006.md) (supported)
-  - Owner: Codex TLCA-22
-  - Next: Review the restricted hypotheses and both limit alternatives.
+- [C006: Binary tests and two alternative limit laws](../research/claims/C006.md) (established)
+  - Owner: unassigned
+  - Next: Seek a nontrivial model satisfying the restricted conditions without full representation.
 
 ## Experiments
 

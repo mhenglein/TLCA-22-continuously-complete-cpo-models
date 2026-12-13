@@ -55,3 +55,5 @@ The research infrastructure and proof build have separate gates. Run `python3 sc
 [PDF](../research/claims/TLCA22.pdf) · [Context](../research/claims/C005.md) · [Restricted result](../research/claims/C006.md) · [Syntax](../research/claims/C003.md) · [Order appendix](../research/claims/C004.md)
 
 Use ReportLab 4.4.9 and run `python3 research/render_paper.py /path/to/dejavu` with regular and bold DejaVu Sans and Serif and DejaVuSansMono.ttf. The four core pages are followed by a three-page order appendix. The renderer pins Lean links to the checked revision. Inspect all seven pages with `pdftoppm -png` and compare PDF link targets with the declaration lines. This is independent of the proof check.
+
+The final rendering was checked visually on all seven pages. All 30 link annotations resolved to the intended 29 unique targets. The 27 Lean links point to the checked declaration lines. Both external PDFs returned HTTP 200. PDF SHA-256 is `131d9975dc9bf9307bb86bf4786ec9e1b8502d328959222f6e3745f6958bdb7d`.

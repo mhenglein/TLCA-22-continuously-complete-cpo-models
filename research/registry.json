@@ -111,7 +111,7 @@
       "status": "established",
       "path": "research/claims/C003.md",
       "owner": "",
-      "next_step": "Recheck both η overlaps and head reflection if the syntax changes.",
+      "next_step": "Recheck both η overlaps and cancellation if the syntax changes.",
       "depends_on": [
         "A005"
       ],
@@ -121,10 +121,14 @@
         "standalone/Diamond.lean",
         "standalone/Head.lean",
         "results/standalone.md",
-        "results/standalone.txt"
+        "results/standalone.txt",
+        "standalone/Context.lean",
+        "results/context.md",
+        "results/context.txt"
       ],
       "reviews": [
-        "reviews/standalone.md"
+        "reviews/standalone.md",
+        "reviews/context.md"
       ]
     },
     {
@@ -133,10 +137,12 @@
       "status": "established",
       "path": "research/claims/C004.md",
       "owner": "",
-      "next_step": "Replay the export and audit if a proof file or toolchain changes.",
+      "next_step": "Recheck the compact descent and two-representative proof if the order changes.",
       "depends_on": [
         "A005",
-        "C003"
+        "A007",
+        "C003",
+        "C006"
       ],
       "evidence": [
         "standalone/Model.lean",
@@ -145,58 +151,89 @@
         "standalone/Result.lean",
         "research/claims/TLCA22.pdf",
         "results/standalone.md",
-        "results/standalone.txt"
+        "results/standalone.txt",
+        "standalone/Tests.lean",
+        "standalone/Joins.lean",
+        "standalone/Separation.lean",
+        "results/context.md",
+        "results/context.txt"
       ],
       "reviews": [
-        "reviews/standalone.md"
+        "reviews/standalone.md",
+        "reviews/context.md"
       ]
     },
     {
       "id": "A006",
       "title": "Collapse in finite contexts",
-      "status": "active",
+      "status": "completed",
       "path": "research/approaches/A006.md",
-      "owner": "Codex TLCA-22",
-      "next_step": "Check cancellation, arbitrary environments and both specializations.",
+      "owner": "",
+      "next_step": "Keep arbitrary suffixes in the cancellation statement.",
       "depends_on": [
         "A005"
       ],
-      "evidence": [],
-      "reviews": []
+      "evidence": [
+        "standalone/Context.lean",
+        "standalone/Head.lean",
+        "results/context.md",
+        "results/context.txt"
+      ],
+      "reviews": [
+        "reviews/context.md"
+      ]
     },
     {
       "id": "A007",
       "title": "Least upper bounds by compact descent",
-      "status": "active",
+      "status": "completed",
       "path": "research/approaches/A007.md",
-      "owner": "Codex TLCA-22",
-      "next_step": "Check the hypotheses of the new least-bound lemma.",
+      "owner": "",
+      "next_step": "Check whether compact descent can dispense with directed completeness for bottom.",
       "depends_on": [
         "A005"
       ],
-      "evidence": [],
-      "reviews": []
+      "evidence": [
+        "standalone/Cone.lean",
+        "standalone/Joins.lean",
+        "standalone/Tests.lean",
+        "standalone/Separation.lean",
+        "standalone/Maximum.lean",
+        "results/context.md",
+        "results/context.txt"
+      ],
+      "reviews": [
+        "reviews/context.md"
+      ]
     },
     {
       "id": "A008",
       "title": "How few maps does the counter use?",
-      "status": "active",
+      "status": "completed",
       "path": "research/approaches/A008.md",
-      "owner": "Codex TLCA-22",
-      "next_step": "Compare the restricted theorem with the full interpretation and test the two limits.",
+      "owner": "",
+      "next_step": "Test whether binary cuts alone can supply the order implication for N.",
       "depends_on": [
         "A006"
       ],
-      "evidence": [],
-      "reviews": []
+      "evidence": [
+        "standalone/Weak.lean",
+        "standalone/Clock.lean",
+        "standalone/Context.lean",
+        "results/context.md",
+        "results/context.txt"
+      ],
+      "reviews": [
+        "reviews/context.md"
+      ]
     },
     {
       "id": "C005",
       "title": "All conversion classes inside one semantic class",
-      "status": "supported",
+      "status": "established",
       "path": "research/claims/C005.md",
-      "owner": "Codex TLCA-22",
-      "next_step": "Check arbitrary suffixes and the reading of equivalence classes.",
+      "owner": "",
+      "next_step": "Keep the zero-variable case and arbitrary environments in the audit.",
       "depends_on": [
         "A006",
         "C003",
@@ -206,17 +243,24 @@
       "evidence": [
         "standalone/Context.lean",
         "standalone/Model.lean",
-        "standalone/Head.lean"
+        "standalone/Head.lean",
+        "standalone/Result.lean",
+        "research/claims/TLCA22.pdf",
+        "results/context-examples.lean",
+        "results/context.md",
+        "results/context.txt"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/context.md"
+      ]
     },
     {
       "id": "C006",
       "title": "Binary tests and two alternative limit laws",
-      "status": "supported",
+      "status": "established",
       "path": "research/claims/C006.md",
-      "owner": "Codex TLCA-22",
-      "next_step": "Review the restricted hypotheses and both limit alternatives.",
+      "owner": "",
+      "next_step": "Seek a nontrivial model satisfying the restricted conditions without full representation.",
       "depends_on": [
         "A008",
         "C003"
@@ -226,9 +270,14 @@
         "standalone/Weak.lean",
         "standalone/Clock.lean",
         "standalone/Evaluate.lean",
-        "standalone/Context.lean"
+        "standalone/Context.lean",
+        "results/context-examples.lean",
+        "results/context.md",
+        "results/context.txt"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/context.md"
+      ]
     }
   ]
 }

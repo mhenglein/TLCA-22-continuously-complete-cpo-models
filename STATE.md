@@ -16,7 +16,7 @@ No open mathematical obligation for this scope. The weaker result below has expl
 
 The restricted result assumes ordered normalization of rows and continuous application for existing directed suprema. A meet of K and L suffices for the order argument. The counter needs only its binary tests and either increasing sequence suprema or N(x) ≤ x. No example separating this class from full models has been checked.
 
-[1038fd6](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/tree/1038fd6b8954b49bea2ee06ab0ed46c66622b3ec/standalone) passed 40 exact axiom checks and both kernel replays. [Issue 12](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/issues/12) tracks integration and release of claims.
+[1038fd6](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/tree/1038fd6b8954b49bea2ee06ab0ed46c66622b3ec/standalone) passed 40 exact axiom checks and both kernel replays. [Issue 12](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/issues/12) records main integration, remote checks and release of claims. Both independent readings are recorded. No continuing file ownership.
 
 ## Direct proof
 

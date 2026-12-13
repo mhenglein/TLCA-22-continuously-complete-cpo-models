@@ -8,7 +8,7 @@
 
 Put B = T x₀ x₁. Then B x₀ and B x₁ have the same value in every environment, even if x₀ and x₁ have different values. They are distinct terms modulo βη.
 
-For any finite context, apply T to its variables in order to make B. **Every B M has the same value** at the given environment. It is the least value of any term in that context. **B M and B R are βη-convertible exactly when M and R are.** Thus one semantic class contains an injected copy of all βη classes. This also works for arguments without normal forms. With no variables B is T.
+For any finite context, apply T to its variables in order to make B. **Every B M has the same value** at the given environment. It is the least value of any term in that context. **B M and B R are βη-convertible exactly when M and R are.** This injects the βη classes into the set of βη classes represented among those equal terms. It makes no assumption that every η-conversion preserves values. This also works for arguments without normal forms. With no variables B is T.
 
 - [Pages 1 and 2](research/claims/C005.md) define the counter, explain the assumptions and derive the general theorem.
 - [Page 3](research/claims/C006.md) shows which hypotheses suffice for the counter. Only countably many two-valued maps are needed once the order and limit conditions hold. This [restricted theorem](standalone/Context.lean#L78) compiles before any proof using full representation.
