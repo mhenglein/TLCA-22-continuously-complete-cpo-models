@@ -479,7 +479,7 @@
       "status": "established",
       "path": "research/claims/C010.md",
       "owner": "",
-      "next_step": "C017 classifies first failures through 56 in Lean. C019 excludes 57 and 58 on paper. Test 59–62 under the C011 assumptions. See C015 for proper embeddings.",
+      "next_step": "C017 classifies first failures through 56 in Lean. C020 excludes 57 through 59 on paper. Test 60–62 under the C011 assumptions. See C015 for proper embeddings.",
       "depends_on": [
         "A013",
         "C009"
@@ -567,7 +567,7 @@
       "status": "established",
       "path": "research/claims/C011.md",
       "owner": "",
-      "next_step": "C017 classifies first failures through 56 in Lean. C019 excludes 57 and 58 on paper. Test 59–62 under the C011 assumptions. See C015 for proper embeddings.",
+      "next_step": "C017 classifies first failures through 56 in Lean. C020 excludes 57 through 59 on paper. Test 60–62 under the C011 assumptions. See C015 for proper embeddings.",
       "depends_on": [
         "A014",
         "C009",
@@ -664,7 +664,7 @@
       "status": "established",
       "path": "research/claims/C012.md",
       "owner": "",
-      "next_step": "C017 classifies first failures through 56 in Lean. C019 excludes 57 and 58 on paper. Test 59–62 under the C011 assumptions. See C015 for proper embeddings.",
+      "next_step": "C017 classifies first failures through 56 in Lean. C020 excludes 57 through 59 on paper. Test 60–62 under the C011 assumptions. See C015 for proper embeddings.",
       "depends_on": [
         "A016",
         "C010",
@@ -758,7 +758,7 @@
       "status": "established",
       "path": "research/claims/C013.md",
       "owner": "",
-      "next_step": "C017 classifies first failures through 56 in Lean. C019 excludes 57 and 58 on paper. Test 59–62 under the C011 assumptions. See C015 for proper embeddings.",
+      "next_step": "C017 classifies first failures through 56 in Lean. C020 excludes 57 through 59 on paper. Test 60–62 under the C011 assumptions. See C015 for proper embeddings.",
       "depends_on": [
         "A018",
         "C011",
@@ -934,7 +934,7 @@
       "status": "established",
       "path": "research/claims/C016.md",
       "owner": "",
-      "next_step": "Try the general count with more than one extra label. C019 leaves 59–62 as the first unclassified interval.",
+      "next_step": "Try the general count with more than one extra label. C020 leaves 60–62 as the first unclassified interval.",
       "depends_on": [
         "A021",
         "C014"
@@ -960,7 +960,7 @@
       "status": "completed",
       "path": "research/approaches/A022.md",
       "owner": "",
-      "next_step": "Use the necessary conditions on pair supports to test 59–62. A numerical tuple alone cannot establish realization.",
+      "next_step": "Use the necessary conditions on pair supports to test 60–62. A numerical tuple alone cannot establish realization.",
       "depends_on": [
         "A019",
         "C014",
@@ -985,7 +985,7 @@
       "status": "established",
       "path": "research/claims/C017.md",
       "owner": "",
-      "next_step": "Use the finite characterization of C018 to test the remaining first sizes, starting with 59–62.",
+      "next_step": "Use the finite characterization of C018 to test the remaining first sizes, starting with 60–62.",
       "depends_on": [
         "A022",
         "C014",
@@ -1028,7 +1028,7 @@
       "status": "completed",
       "path": "research/approaches/A023.md",
       "owner": "",
-      "next_step": "Test whether a compatible family of supports can give 59–62. Use C018 for minima and C019 for the loss estimate.",
+      "next_step": "Test whether a compatible family of supports can give 60–62. Use C018 for minima and C020 for the local cover count.",
       "depends_on": [
         "A022",
         "C017"
@@ -1146,7 +1146,7 @@
       "status": "established",
       "path": "research/claims/C019.md",
       "owner": "",
-      "next_step": "Resolve the general uniform inequality. The first numerical gap is 59–62 on paper. Lean proves the representation bound through 56.",
+      "next_step": "Resolve the general uniform inequality. The first numerical gap is 60–62 on paper. Lean proves the representation bound through 56.",
       "depends_on": [
         "A025",
         "C013",
@@ -1182,6 +1182,63 @@
       ],
       "reviews": [
         "reviews/tables.md"
+      ]
+    },
+    {
+      "id": "A026",
+      "title": "Free sets and minimum incident covers",
+      "status": "completed",
+      "path": "research/approaches/A026.md",
+      "owner": "",
+      "next_step": "Count assignments without free sets of size one below the rank. Test which unused positions survive overlapping covers.",
+      "depends_on": [
+        "A019",
+        "C014",
+        "C017",
+        "C018",
+        "C019"
+      ],
+      "evidence": [
+        "notes/22-private.md",
+        "experiments/22-private/check.py",
+        "results/22-private/controls.txt",
+        "research/claims/C020.md",
+        "results/22-private/README.md"
+      ],
+      "reviews": [
+        "reviews/private.md"
+      ]
+    },
+    {
+      "id": "C020",
+      "title": "Free sets and local covers in monotone set assignments",
+      "status": "established",
+      "path": "research/claims/C020.md",
+      "owner": "",
+      "next_step": "Prove the uniform assignment bound at all ranks. At rank six test 60–62, starting with 9–12 labels for 60 after minimization.",
+      "depends_on": [
+        "A026",
+        "C013",
+        "C014",
+        "C016",
+        "C017",
+        "C018",
+        "C019"
+      ],
+      "evidence": [
+        "research/claims/C020.tex",
+        "research/claims/C020.pdf",
+        "standalone/PrivateFree.lean",
+        "standalone/PrivateBound.lean",
+        "notes/22-private.md",
+        "experiments/22-private/check.py",
+        "results/22-private/controls.txt",
+        "results/22-private/README.md",
+        "results/22-private/lean.txt",
+        "sources/tables.md"
+      ],
+      "reviews": [
+        "reviews/private.md"
       ]
     }
   ]

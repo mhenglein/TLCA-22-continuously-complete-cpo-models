@@ -1,0 +1,5 @@
+Two largest outside values, free set 34567, outputs 163
+Private classes [1, 1, 1, 1, 1] free set 13456, outputs 130
+Equal outputs with and without 0 on inputs 456
+Private classes [1, 1, 1, 1, 2] free set 13456, outputs 130
+Equal outputs with and without 0 on inputs 345, 3456, 346, 356, 456

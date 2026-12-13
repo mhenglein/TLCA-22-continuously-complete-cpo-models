@@ -92,11 +92,11 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A022: Counting overlapping sets of outputs](../research/approaches/A022.md) (completed)
   - Owner: unassigned
-  - Next: Use the necessary conditions on pair supports to test 59–62. A numerical tuple alone cannot establish realization.
+  - Next: Use the necessary conditions on pair supports to test 60–62. A numerical tuple alone cannot establish realization.
 
 - [A023: Formal bounds from the endpoints of pairs](../research/approaches/A023.md) (completed)
   - Owner: unassigned
-  - Next: Test whether a compatible family of supports can give 59–62. Use C018 for minima and C019 for the loss estimate.
+  - Next: Test whether a compatible family of supports can give 60–62. Use C018 for minima and C020 for the local cover count.
 
 - [A024: A finite characterization of least missing sizes](../research/approaches/A024.md) (completed)
   - Owner: unassigned
@@ -105,6 +105,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [A025: Incidences and adaptive queries](../research/approaches/A025.md) (completed)
   - Owner: unassigned
   - Next: Use the two-erasure obstruction to test restricted tree hypotheses and the joint losses to test the remaining rank-six budgets.
+
+- [A026: Free sets and minimum incident covers](../research/approaches/A026.md) (completed)
+  - Owner: unassigned
+  - Next: Count assignments without free sets of size one below the rank. Test which unused positions survive overlapping covers.
 
 ## Claims
 
@@ -146,19 +150,19 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C010: Three outputs suffice through six](../research/claims/C010.md) (established)
   - Owner: unassigned
-  - Next: C017 classifies first failures through 56 in Lean. C019 excludes 57 and 58 on paper. Test 59–62 under the C011 assumptions. See C015 for proper embeddings.
+  - Next: C017 classifies first failures through 56 in Lean. C020 excludes 57 through 59 on paper. Test 60–62 under the C011 assumptions. See C015 for proper embeddings.
 
 - [C011: Testing full representation with finite cubes](../research/claims/C011.md) (established)
   - Owner: unassigned
-  - Next: C017 classifies first failures through 56 in Lean. C019 excludes 57 and 58 on paper. Test 59–62 under the C011 assumptions. See C015 for proper embeddings.
+  - Next: C017 classifies first failures through 56 in Lean. C020 excludes 57 through 59 on paper. Test 60–62 under the C011 assumptions. See C015 for proper embeddings.
 
 - [C012: A rigid model with first failure at seven](../research/claims/C012.md) (established)
   - Owner: unassigned
-  - Next: C017 classifies first failures through 56 in Lean. C019 excludes 57 and 58 on paper. Test 59–62 under the C011 assumptions. See C015 for proper embeddings.
+  - Next: C017 classifies first failures through 56 in Lean. C020 excludes 57 through 59 on paper. Test 60–62 under the C011 assumptions. See C015 for proper embeddings.
 
 - [C013: Sharp finite tests for continuous representation](../research/claims/C013.md) (established)
   - Owner: unassigned
-  - Next: C017 classifies first failures through 56 in Lean. C019 excludes 57 and 58 on paper. Test 59–62 under the C011 assumptions. See C015 for proper embeddings.
+  - Next: C017 classifies first failures through 56 in Lean. C020 excludes 57 through 59 on paper. Test 60–62 under the C011 assumptions. See C015 for proper embeddings.
 
 - [C014: Gaps in the finite representation spectrum](../research/claims/C014.md) (established)
   - Owner: unassigned
@@ -170,11 +174,11 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C016: Counting the outputs of a monotone map by complementary pairs](../research/claims/C016.md) (established)
   - Owner: unassigned
-  - Next: Try the general count with more than one extra label. C019 leaves 59–62 as the first unclassified interval.
+  - Next: Try the general count with more than one extra label. C020 leaves 60–62 as the first unclassified interval.
 
 - [C017: Finite ranges of continuous maps in ordered combinatory algebras](../research/claims/C017.md) (established)
   - Owner: unassigned
-  - Next: Use the finite characterization of C018 to test the remaining first sizes, starting with 59–62.
+  - Next: Use the finite characterization of C018 to test the remaining first sizes, starting with 60–62.
 
 - [C018: A finite characterization of first failures of continuous representation](../research/claims/C018.md) (established)
   - Owner: unassigned
@@ -182,7 +186,11 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C019: Counting monotone set assignments by incidences and adaptive queries](../research/claims/C019.md) (established)
   - Owner: unassigned
-  - Next: Resolve the general uniform inequality. The first numerical gap is 59–62 on paper. Lean proves the representation bound through 56.
+  - Next: Resolve the general uniform inequality. The first numerical gap is 60–62 on paper. Lean proves the representation bound through 56.
+
+- [C020: Free sets and local covers in monotone set assignments](../research/claims/C020.md) (established)
+  - Owner: unassigned
+  - Next: Prove the uniform assignment bound at all ranks. At rank six test 60–62, starting with 9–12 labels for 60 after minimization.
 
 ## Experiments
 
