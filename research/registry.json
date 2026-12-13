@@ -163,6 +163,19 @@
       ],
       "evidence": [],
       "reviews": []
+    },
+    {
+      "id": "A007",
+      "title": "Least upper bounds by compact descent",
+      "status": "active",
+      "path": "research/approaches/A007.md",
+      "owner": "Codex TLCA-22",
+      "next_step": "Check the hypotheses of the new least-bound lemma.",
+      "depends_on": [
+        "A005"
+      ],
+      "evidence": [],
+      "reviews": []
     }
   ]
 }

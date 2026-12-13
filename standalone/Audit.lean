@@ -30,3 +30,5 @@ import Result
 #print axioms Independent.Tm.contextCollapse
 #print axioms Independent.Tm.greatestSmallBelow
 #print axioms Independent.Model.counter
+#print axioms Independent.Kit.leastBound
+#print axioms Independent.Kit.sequenceInf

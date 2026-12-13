@@ -30,6 +30,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-22
   - Next: Check cancellation, arbitrary environments and both specializations.
 
+- [A007: Least upper bounds by compact descent](../research/approaches/A007.md) (active)
+  - Owner: Codex TLCA-22
+  - Next: Check the hypotheses of the new least-bound lemma.
+
 ## Claims
 
 - [C001: Peng’s uniform closed equation excludes both theories](../research/claims/C001.md) (established)

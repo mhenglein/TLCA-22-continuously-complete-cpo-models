@@ -9,13 +9,13 @@ import subprocess
 import tempfile
 
 HERE = Path(__file__).resolve().parent
-ORDER = """Order Machine Priority Infimum Cone Tests Joins Maximum Clock
+ORDER = """Order Machine Cone Tests Separation Joins Maximum Clock
 Syntax Substitution Parallel Diamond Head Witness Model Evaluate Context Result""".split()
 BASE = {"propext", "Quot.sound"}
 CLASSICAL = BASE | {"Classical.choice"}
 GROUPS = [
     (CLASSICAL, """noBeta noBetaEta noExtensional pointed Model.equation
-        Model.code_mono Model.lower Kit.greatest Kit.floor Kit.stops
+        Model.code_mono Model.lower Kit.greatest Kit.floor Kit.leastBound Kit.sequenceInf Kit.stops
         Kit.separate Kit.Clock.limit Model.counter Tm.contextCollapse Tm.greatestSmallBelow"""),
     (BASE, """distinct distinctBeta Tm.infinite Tm.separation Tm.diamond
         Tm.reflects Tm.normalPair Tm.cancelHead Tm.keepsSyntax"""),

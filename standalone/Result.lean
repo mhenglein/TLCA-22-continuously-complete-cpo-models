@@ -37,7 +37,7 @@ theorem noExtensional [Complete D] (_ : Extensional D) : ¬ Exact m BetaEta :=
   noBetaEta m
 
 include m in
-theorem pointed : ∃ z : D, ∀ y, z ≤ y := by
+theorem pointed [Complete D] : ∃ z : D, ∀ y, z ≤ y := by
   obtain ⟨v,_⟩ := m.full _ cid
   obtain ⟨b,_,l⟩ := (m.kit (fun _ => v)).bottom
   exact ⟨b,l⟩
