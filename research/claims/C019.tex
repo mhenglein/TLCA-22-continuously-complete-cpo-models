@@ -1,0 +1,526 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{tlca22}
+\newcommand{\proofrev}{805c1b1f8c7943a4b8f8d53e6008b7b2a6bff310}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\set}[1]{\{#1\}}
+\title{Counting monotone set assignments\\by incidences and adaptive queries}
+\author{TLCA 22 verification project}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $C$ send every set of fewer than $k$ labels to a proper
+superset or the set itself, monotonically for inclusion.
+We prove that at rank six the image has at least 59 members.
+The proof counts two ways in which large pair values prevent
+smaller values from occurring. It ends with a finite integer
+calculation. For ordered combinatory algebras on Scott domains
+this extends a representation bound from 56 to 58.
+For general $k$ the conjectured minimum is $2^k-1$.
+Fixed membership queries cannot prove it in general.
+We give a five-label example and prove that adaptive queries
+suffice at every rank with one extra label.
+\end{abstract}
+
+\section{The counting problem}\label{sec:intro}
+
+Fix a finite set $V$ of $m\ge k\ge2$ labels. An \emph{assignment}
+of rank $k$ is a map on \emph{all} subsets of size below $k$,
+including the empty set, such that
+\begin{equation}\label{eq:table}
+   S\subseteq C(S)\subsetneq V,\qquad
+   S\subseteq T\ \Longrightarrow\ C(S)\subseteq C(T).
+\end{equation}
+We count distinct outputs. The outputs need not be inputs.
+An assignment is not required to be idempotent.
+
+\begin{theorem}\label{th:six}
+Every assignment of rank six has at least 59 outputs.
+\end{theorem}
+
+The proof combines the incidence estimates of~\cite{counts}
+with a restriction on the simultaneous use of two sizes.
+If a largest possible pair output $B$ also occurs on a larger
+local input, two strictly smaller pair outputs must lie inside
+$B$. At labels that select $B$ these two outputs cannot be used.
+The resulting losses eliminate all but three integer cases.
+We treat these directly in \cref{sec:finish}.
+
+\begin{corollary}\label{cor:application}
+On a Scott domain with separately Scott-continuous application,
+suppose that $Kxy=x$, $Sxyz=xz(yz)$ and $Lxy=y$ for some $K,S,L$,
+and that $\bigl(\forall x,\ px\le qx\bigr)\Rightarrow p\le q$.
+Write $R_j$ if every continuous self-map taking at most $j$
+values is a row $x\mapsto px$. Then $R_{31}$ implies $R_{58}$.
+\end{corollary}
+\begin{proof}
+By the extraction in~\cite[\S2]{counts}, a missing map with
+at most 58 values under $R_{31}$ would give a rank-six table
+$v$ on at least eight labels. Its singleton entries are $a_i$.
+No entry dominates them all. Set
+$C(S)=\{i:a_i\le v(S)\}$. This satisfies \eqref{eq:table}
+by monotonicity and has at most 58 outputs, contrary to
+\cref{th:six}. This projection may identify distinct entries.
+\end{proof}
+
+A Scott domain here has a least element, joins of bounded sets
+and suprema of nonempty directed sets. Each point is the directed
+supremum of the compact points below it. Directed means that any
+two members have a common upper bound in the set. A compact point
+below a directed supremum lies below a member. Continuous maps
+are monotone and preserve nonempty directed suprema.
+There is no countability or fixed coherence assumption.
+Under $R_2$, the only first failures through 58 are therefore
+$3,7,15,31$, by~\cite{uniform,counts} and \cref{cor:application}.
+A first failure at $j$ means $R_{j-1}$ and failure of $R_j$.
+
+The question whether \emph{all} finite first failures are of
+the form $2^k-1$ is equivalent to
+$|\im C|\ge2^k-1$ for every assignment~\cite[Theorem~4.2]{family}.
+For a matching upper bound, fix a $k$-set $A$ and use
+$C(S)=S\cup(V\setminus A)$. This finite question differs from
+Honsell's problem~\cite{honsell} about closed equations when all
+continuous maps are represented. In \cref{sec:traces,sec:adaptive}
+we test two sufficient conditions for the general lower bound.
+
+\section{Pair outputs and local counts}\label{sec:pairs}
+
+Suppose, for a contradiction, that a rank-six assignment has
+at most 58 outputs. Choose one with the fewest labels.
+For any rank $k$ we have
+\begin{equation}\label{eq:cap}
+                     |C(S)|\le m-k+|S|.
+\end{equation}
+Otherwise adjoining the missing labels would give a short
+input with full output. Thus at $m=k$ the map is the identity.
+For $m=k+1$ the bound $2^k-1$ follows from~\cite{pairs}
+or \cref{th:one} below.
+
+A \emph{coatom} is $V\setminus\{i\}$. All coatoms occur.
+If one were absent, restricting the inputs to that coatom
+and intersecting outputs with it would preserve properness,
+contradicting minimality. Apply this also to the assignment
+\[
+                    S\longmapsto \{j:C(\{j\})\subseteq C(S)\}.
+\]
+Its outputs lie inside $C(S)$ and their number cannot increase.
+When its output is $V\setminus\{i\}$, the original output must
+be the same coatom. Hence $C(\{j\})$ omits every $i\ne j$.
+So $C$ fixes singletons and the empty set.
+We use this normalization only for the numerical problem.
+
+Set $b=m-4$. A \emph{maximal pair output} has size $b$, the
+maximum allowed by \eqref{eq:cap} for pairs. Its endpoints are
+the labels in pairs giving that output. We use the reduced
+table estimates of~\cite[\S\S3--5]{counts} in the following form.
+\begin{enumerate}
+\item $8\le m\le15$, and a maximal pair output has at most $b-2$
+      endpoints. More would already give 63 outputs by grouping
+      according to the labels outside that output.
+\item In a reduced rank-five table with $r$ labels the number
+      of distinct outputs on nonempty inputs of size at most two
+      is at least 15. Through size three it is at least 24,
+      at least 25 for $r=5$, and at least 26 for $r=6$.
+      At five labels all supports are exact. At six the two
+      cases of the estimate give $3+23$ and $6+21$.
+\end{enumerate}
+Here a table may take values in a finite partially ordered set.
+It is reduced when no entry dominates every singleton value,
+and for each singleton some entry dominates all the others
+but misses this one. The entries witnessing reduction need
+not be attained on the local inputs. Globally we take the
+image of $C$ ordered by inclusion. Its supports are the sets
+themselves because singleton values are exact.
+
+At label $i$ select a minimum cover of $V$ by distinct
+$C(\{i,j\})$, retaining one partner $j$ per value. The union
+over all partners is $V$. The minimum size $r_i$ is at least
+five, since four partners together with $i$ still form a short
+input. Each selected value has a private label absent from the
+others. In particular the selected values form an antichain.
+The local table on the retained partners sends $U$ to
+$C(U\cup\{i\})$ for $|U|<5$. Its singleton values are the
+selected pair outputs. Their union is $V$, and the global
+coatoms missing their private labels witness local reduction.
+For any incident pair output $B$,
+\begin{equation}\label{eq:partners}
+                    r_i\le1+m-|B|,
+\end{equation}
+by choosing one partner for each label outside $B$.
+
+\begin{lemma}\label{lem:four}
+If a maximal pair output $B=C(\{i,j\})$ occurs at $i$,
+we can select it and the four outputs $B_x=C(\{i,x\})$
+with $x\notin B$. At most four of these five are maximal.
+\end{lemma}
+\begin{proof}
+The triple $\{i,j,x\}$ forces $B_x\subseteq B\cup\{x\}$
+by \eqref{eq:cap}. These five values are distinct and cover $V$.
+Suppose all are maximal. Write $B_x=(B\setminus\{h_x\})\cup\{x\}$.
+For $x\ne y$ outside $B$, the output on $\{i,x,y\}$ cannot
+contain $B\cup\{x,y\}$. Thus all $h_x$ are a single $h\ne i$.
+
+Put $H=B\setminus\{h\}$ and $W=V\setminus H$, of size five.
+For each proper $T\subset W$ containing an outside partner,
+$C(T\cup\{i\})=H\cup T$ by monotonicity and the cap.
+The cap makes $C(T)$ strictly smaller. Both meet $W$ in $T$.
+For $T=\varnothing$ or $\{h\}$ we have $C(T)=T$.
+Two distinct choices of an outside partner give upper bounds
+$H\cup T\cup\{x\}$ on $C(T\cup\{i\})$, so its intersection
+with $W$ is again $T$. It differs from $T$ by at least $i$.
+This gives two values for each proper $T$ and one more from
+$C(W)$, hence $2\cdot31+1=63$, a contradiction.
+\end{proof}
+
+\section{Counting lost incidences}\label{sec:finish}
+
+Let $h$ count the labels with $r_i\ge7$. Use the selections of
+\cref{lem:four} wherever possible. If there is just one maximal
+pair output, select it at every endpoint.
+Let $M$ count distinct maximal pair outputs and $L$ the other
+distinct pair outputs. Write
+\[
+ E=\sum_{D\ {\rm nonmaximal\ pair\ output}}(b-1-|D|),
+ \qquad Z=M+2L+E .
+\]
+Let $P$ count the different values attained on inputs of sizes
+two and three together, and $N$ those on sizes two through four.
+The empty value, singletons and coatoms lie outside this last
+collection by \eqref{eq:cap}, so $N\le57-2m$.
+
+Count each local value once at each label, using nonempty local
+inputs through size two for the short count and through size
+three for the long count. Let $\ell$ count pairs $(i,D)$ where
+$D$ is a pair output containing $i$ but absent from the long
+count at $i$. Then
+\begin{align}
+ (m-3)P &\ge 15m+Z, \label{eq:short}\\
+ (m-2)(57-2m) &\ge 25m-h+P+Z+\ell .\label{eq:long}
+\end{align}
+Indeed a local value at $i$ must contain $i$. For the short count
+the capacity per value is $m-3$, reduced by $b+1-|D|$ for a pair
+output $D$. For the long count start with $m-2$, subtract one
+for each of the $P$ values, then subtract the same $Z$ as before.
+This leaves precisely $|D|$ places for $D$, of which the unused
+ones contribute to $\ell$. A value attained at several input
+sizes contributes only once.
+
+\begin{lemma}\label{lem:loss}
+Let $c$ count maximal pair outputs never attained on a local
+input of size two or three. Among the other $M-c$, let $t$
+be the largest number of labels selecting the same output.
+Put $t=0$ if $M=c$, and $w=\max(0,2t-2-E)$. Then
+\begin{align}
+ \ell&\ge 2c+w,\qquad 7h\le E(b-2), \label{eq:loss}\\
+ 5m+2h&\le \min\{4(m-h),c(b-2)+(M-c)t\}
+                      + L(b-1)-E-w .\label{eq:selection}
+\end{align}
+\end{lemma}
+\begin{proof}
+Each of the $c$ values can occur locally only as a selected
+singleton, hence at an endpoint. At least two labels in each
+such value are not endpoints.
+
+When $M>c$, choose $B$ attaining $t$. At a label where a larger
+local input gives $B$, two of the selected atoms $D,F$ on that
+input lie strictly inside $B$. Indeed they are incomparable
+and their union lies in $B$. At a label selecting $B$, no
+nonempty local input can give $D$. A selected atom on such
+an input would lie strictly below $B$, contradicting the
+antichain property. The same applies to $F$. Among the $t$
+labels selecting $B$ at least $t-(b-|D|)$ belong to $D$
+and at least $t-(b-|F|)$ to $F$. These are distinct incidences,
+even at a common label. Since $D,F$ are nonmaximal,
+\[
+              (b-|D|)+(b-|F|)\le 2+E .
+\]
+Thus at least $w$ incidences are lost at nonmaximal values.
+We use just one $B$, so no disjointness between losses from
+different such $B$ is assumed. This proves the first inequality.
+
+At a label with $r_i\ge7$, every incident output has size at
+most $b-2$ by \eqref{eq:partners}. Each such output contributes
+at least one to $E$ and has at most $b-2$ positions. This proves
+the second inequality. There are at least $5m+2h$ selections.
+By \cref{lem:four} at most $4(m-h)$ are maximal, and the
+endpoint bound and definition of $t$ give the other bound in
+the minimum. The $w$ unavailable positions are also unavailable
+for selecting nonmaximal values. This gives \eqref{eq:selection},
+a separate constraint on selections.
+\end{proof}
+
+\begin{proof}[Proof of \cref{th:six}]
+We give the entire finite calculation. For $8\le m\le15$,
+$0\le h\le m$, put $A=(m-2)(57-2m)-25m+h$. For each integer
+$0\le Z\le A$ take all nonnegative solutions of
+$M+2L+E=Z$. Take $0\le c\le M$ and $0\le t\le b-2$,
+with $t=0$ if $c=M$. Keep exactly those tuples satisfying
+\eqref{eq:selection} and
+\[
+       7h\le E(b-2),\qquad
+       Z+\left\lceil\frac{15m+Z}{m-3}\right\rceil+2c+w\le A .
+\]
+These tests follow from \eqref{eq:short}--\eqref{eq:loss}.
+The two enumeration methods described in \cref{sec:verification}
+leave the following possibilities.
+\[
+\begin{array}{rrrrrrrr}
+\toprule m& h& Z& M& L& E& c& t\\ \midrule
+10&0&20&0&10&0&0&0\\
+10&0&21&1&10&0&0&0\\
+10&0&21&1&10&0&0&1\\ \bottomrule
+\end{array}
+\]
+When $M=1$, the unique maximal pair output is selected at both
+endpoints of a pair giving it, so $t\ge2$.
+
+When $M=0$, all ten pair outputs have size five. The 50 required
+selections exhaust the 50 available positions. Every value is
+selected at all its labels and every label selects five values.
+Two intersecting outputs are therefore given by pairs with a
+common endpoint. Their union lies in a triple output of size
+at most seven, so their intersection has size at least three.
+Each five-set has only one disjoint five-set. At least 40 of
+the 45 pairs intersect, giving total intersection size at least
+120. Counting instead at the labels gives $10\binom52=100$.
+This is the last contradiction.
+\end{proof}
+
+\section{Fixed questions and products}\label{sec:traces}
+
+Extend $C$ by the value $V$ on inputs of size at least $k$.
+Write $\mathcal F$ for this image including the one extra value.
+A set $B$ is \emph{shattered} if every subset of $B$ occurs as
+$X\cap B$ for some $X\in\mathcal F$. A shattered $k$-set would
+force the desired $2^k$ values in $\mathcal F$.
+
+\begin{proposition}\label{prop:fixed}
+A shattered $k$-set is guaranteed precisely for $k=2,3$.
+For $k=4r+s$ with $r\ge1$, $s\ge0$, examples exist with
+largest shattered size $3r+s$.
+\end{proposition}
+\begin{proof}
+First remove missing coatoms as in \cref{sec:pairs}.
+Any shattered set in the restriction lifts. Choose a minimal
+cover of $V$ by singleton outputs. At least $k$ are necessary,
+since fewer would have their union contained in a proper output.
+Take one private label from each of $k$ members. The singleton
+outputs give singleton traces. The empty input misses all these
+labels by monotonicity, and the coatoms supply the traces of
+size $k-1$. Top completes the list at ranks two and three.
+
+For rank four arrange five labels in cyclic order. To each
+short input add $i-1$ whenever it contains $i,i+2$, with
+indices taken modulo five and all tests on the original input.
+This preserves inclusion. Writing digits for sets, the two
+types of triples $012$ and $013$ give $0124$ and $0123$.
+The image comprises the empty set, five singletons, five
+adjacent pairs, five enlarged diagonals, five coatoms and top.
+On $0123$ the trace $03$ is absent. Neither $03$ nor $034$
+is an output. Rotate to obtain the other four obstructions.
+Every triple admits every trace, in fact at least twice,
+by inspecting the 22 listed outputs.
+
+Take disjoint blocks and sum their ranks. On short inputs
+use the union of the extended block outputs. At least one
+block input is short. Every tuple except all tops can be
+attained with short total size, using exactly the block rank
+for each top and short witnesses elsewhere. Thus the extended
+image is the direct product. A set is shattered exactly when
+each block intersection is shattered. Take $r$ pentagons and
+$s$ one-label blocks of rank one, with empty the only short
+input on such a block. This gives the claimed dimension and
+$22^r2^s-1$ proper outputs.
+\end{proof}
+
+The example defeats the fixed questions, while exceeding the
+conjectured count. A complete binary tree may instead ask
+whether $i\in X$ for a label chosen from previous answers.
+Require an output consistent with every leaf. Depth $k$
+gives at least $2^k$ outputs by disjointness, the complete
+mistake tree criterion of Littlestone~\cite[Definition~2]{littlestone}.
+In the pentagon, ask about any three labels and then distinguish
+two outputs having the resulting trace. Concatenating trees on
+blocks gives full depth in the examples of \cref{prop:fixed}.
+
+\section{Adaptive queries}\label{sec:adaptive}
+
+Pass to complements by setting $H(S)=V\setminus C(V\setminus S)$.
+Then $H$ is increasing, $H(S)\subseteq S$ and
+$|S\setminus H(S)|\le d=m-k$ by \eqref{eq:cap}. We call the
+missing elements erasures. Output complementation exchanges
+the answers to every question, while input complementation
+only reindexes witnesses. Conversely, for any such $H$,
+complementation gives \eqref{eq:table} on short inputs.
+Resetting $H$ to empty on inputs of size at most $d$ can only
+decrease its image, since the empty output already occurs.
+
+\begin{theorem}\label{th:one}
+An increasing contractive map $H$ on all subsets of an
+$n$-set that erases at most one element of each input
+admits a complete query tree of depth $\max(0,n-1)$.
+\end{theorem}
+\begin{proof}
+Induct on $n$. Depth zero suffices for $n\le1$.
+From any pair at least one label $i$ survives. Query $i$.
+For the negative answer restrict to inputs omitting $i$.
+For the positive answer insert $i$ in the input and project
+the output away from $i$. The resulting map $f$ on the other
+$n-1$ labels still satisfies the hypotheses. We must use
+inputs satisfying $P$, the condition that $i$ survives.
+It is upward closed, holds on some singleton, and any singleton
+failing it retains its own label under $f$.
+
+We prove that these three conditions suffice for depth $r-1$
+on $1\le r<n$ labels, by a second induction on $r$. Take
+$j$ with $P(\{j\})$. At $r=1$ this is a witness.
+If some $b\ne j$ survives its singleton, query $b$.
+Fix its input bit to the answer and project away $b$.
+Monotonicity and contraction realize the prescribed answer.
+In each child the induced condition is upward closed, and
+$\{j\}$ is still good. A singleton failing the new condition
+also failed before insertion of $b$, so retains its own label.
+The inner induction applies to both children.
+
+Otherwise every singleton is good, and at $r\ge2$ a singleton
+other than $\{j\}$ has empty output. Apply the outer induction
+to $f$. Every nonempty input witness is good and the erased
+singleton can replace an empty input witness. This completes
+the inner induction. The two children of $i$ have depth
+$n-2$ as required.
+\end{proof}
+
+\begin{proposition}\label{prop:four}
+At rank four, if $C$ fixes singletons, its extended image has
+a complete query tree of depth four, for every $m\ge4$.
+\end{proposition}
+\begin{proof}
+Remove missing coatoms as before, lifting trees by unchanged
+answers on the retained coordinates. This preserves the given
+singleton condition. Thus $H$ has all singletons and coatoms,
+as well as empty and full outputs. For distinct $p,a$ put
+$D(p,a)=H(V\setminus\{p,a\})$, of size at least two.
+Choose $p$ and a largest possible class $J$ of labels $a\ne p$
+with common value $W=D(p,a)$, maximizing over $p$ as well.
+Choose $j\in W$. It lies outside $J\cup\{p\}$.
+For some $a\in J$, $D(j,p)\ne D(j,a)$, since otherwise
+the class at $j$ containing $p$ would include all of $J$.
+
+Pick $x\in H(V\setminus\{j,p,a\})$, possible by the erasure
+bound. It lies in $D(j,p),D(j,a)$ and $W$. Query $x$.
+The negative branch includes the restriction to inputs
+omitting $x$, with at most $m-4$ erasures on $m-1$ labels.
+Complementing there gives rank three, so \cref{prop:fixed}
+supplies depth three. In the positive branch query $j$.
+If absent use
+\[
+                \{x\},\quad D(j,p),\quad D(j,a),\quad V\setminus\{j\}.
+\]
+The distinct middle values lie strictly between the endpoints.
+A label distinguishing them splits the four outputs evenly,
+and one further question per side suffices.
+If present use $W,V\setminus\{p\},V\setminus\{a\},V$.
+The labels $p,a$ give all four patterns.
+\end{proof}
+
+\begin{example}\label{ex:badroot}
+With two erasures, a label surviving on a smallest nonempty
+output witness can fail as a first question. Take
+$V=\{0,\ldots,m-1\}$, $m\ge7$, and $z=m-1$. Return empty
+through size two and the input from size $m-1$ upwards.
+On $012$ return $\{0\}$ and on $\{3,4,z\}$ return $\{z\}$.
+Otherwise retain all ordinary labels, retain $0$ only when
+$1,2$ are present, and retain $z$ only when $3,4$ are present.
+These rules only retain input labels. The two exceptional
+triples discard extra labels and have empty outputs below
+them. Monotonicity and the erasure bound follow.
+
+The number of outputs containing $0$ is
+$5+2^{m-4}+2^{m-6}$. There is $\{0\}$ and there are four
+exceptional coatoms missing one of $1,2,3,4$. The remaining
+outputs without $z$ contain $012$ and any subset of the
+other ordinary labels. To get just $012$ use input
+$\{0,1,2,z\}$. With $z$ the remaining outputs contain
+$0,1,2,3,4,z$ and any subset of the rest.
+This count is below $2^{m-3}$, already 15 against 16 at
+$m=7$. Yet the $m-2$ ordinary labels are shattered.
+Use the trace itself at size at least three, add $0$ to
+a pair and add both $0,z$ to a singleton. This refutes the
+arbitrary first choice, while full depth still holds.
+\end{example}
+
+\section{Verification and scope}\label{sec:verification}
+
+The \href{\repository/tree/\proofrev/standalone}{formal sources}
+at \texttt{805c1b1} use Lean 4.36.0 and its standard library.
+With that release on the path and Python 3.11 or later, run
+\begin{verbatim}
+python3 standalone/check.py
+\end{verbatim}
+The checker audits the individual axiom sets and replays the
+export in Lean's kernel and Nanoda. The allowed axioms are
+propositional extensionality, classical choice and quotient
+soundness. The earlier
+\lean{EndpointBound}{59}{rank-six extraction} gives a
+\lean{EndpointBound}{68}{formal bound through 56}.
+The two further exclusions in \cref{cor:application} use
+the paper proof and finite arithmetic. No solver status
+enters that proof.
+
+The \href{\repository/blob/\proofrev/experiments/22-search/joint/count.py}
+{first program} implements the integer loops in \cref{sec:finish}.
+The \href{\repository/blob/\proofrev/experiments/22-search/joint/check.py}
+{second} enumerates multisets of nonmaximal sizes, maximal
+selections and the number $M-c$. When $M>c$ it bounds $t$
+below by the average number of selections still needed on
+these $M-c$ values, rounded up. It uses the two smallest
+available sizes to underestimate the lost positions.
+Both checks use only the Python standard library.
+\begin{verbatim}
+python3 experiments/22-search/joint/count.py
+python3 experiments/22-search/joint/check.py
+\end{verbatim}
+The \href{\repository/tree/\proofrev/results/22-search/joint}{saved
+calculations} give the same two final contradictions.
+
+The \lean{TraceBound}{13}{five-bit assignment},
+\lean{TraceBound}{18}{missing traces} and
+\lean{TraceBound}{23}{two witnesses per trace} are checked on
+all masks, in cyclic order $0,1,4,3,2$. Separate lemmas count
+\lean{TraceBound}{29}{distinct witnesses} and
+\lean{TraceBound}{69}{leaves against list length}.
+The latter uses a list of distinct outputs for the cardinality
+application. The \lean{TraceBoundAdaptive}{8}{tree on inputs},
+\lean{TraceBoundAdaptive}{14}{transport of witnesses},
+\lean{TraceBoundAdaptive}{62}{conditional induction} and
+\lean{TraceBoundAdaptive}{176}{one-erasure theorem} use
+membership on a finite list of distinct active labels.
+The conversion by complements, product proof, rank-four
+argument and \cref{ex:badroot} are ordinary mathematics.
+
+It remains open whether 59 through 62 can occur as first
+failures. At general rank the counting inequality remains
+open, even if an adaptive tree should turn out to be too
+strong a requirement. In particular, we have no justification for imposing exact singleton values
+on a putative counterexample to the tree criterion.
+
+\begin{thebibliography}{9}
+\bibitem{honsell} F.~Honsell.
+\href{https://tlca.di.unito.it/opltlca/problem22.pdf}{TLCA problem 22},
+submitted 2007, list updated 2014.
+\bibitem{littlestone} N.~Littlestone.
+\href{https://ai.stanford.edu/~pabbeel/depth_qual/littlestone1988.pdf}
+{Learning quickly when irrelevant attributes abound:
+A new linear-threshold algorithm}.
+\emph{Machine Learning} 2 (1988), 285--318.
+\bibitem{uniform} TLCA 22 verification project.
+\claim{C013.pdf}{Sharp finite tests for continuous representation}.
+\bibitem{pairs} TLCA 22 verification project.
+\claim{C016.pdf}{Counting the outputs of a monotone map by complementary pairs}.
+\bibitem{counts} TLCA 22 verification project.
+\claim{C017.pdf}{Finite ranges of continuous maps in ordered combinatory algebras}.
+\bibitem{family} TLCA 22 verification project.
+\claim{C018.pdf}{A finite characterization of first failures of continuous representation}.
+\end{thebibliography}
+\end{document}
