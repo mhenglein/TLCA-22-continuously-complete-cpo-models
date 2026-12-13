@@ -50,6 +50,6 @@ Use this order. The investigations build on the example and do not change Honsel
 
 1. [A013](approaches/A013.md). [C010](claims/C010.md) proves the implication through six and surjective rigidity. Directed completeness and extensionality can be dropped for the implication.
 2. [A014](approaches/A014.md). [C011](claims/C011.md) proves the 2^n − 1 bound for n-coherent Scott domains and a missing map using two copies of a truncated cube. Its proof does not show minimality of the missing range.
-3. Build the case n = 3 first. Seek a rigid extensional example representing all continuous maps through six values and omitting one with seven. Retain bounded ranges and the comparison on closed inputs.
+3. [A016](approaches/A016.md). Build the case n = 3 first. Seek a rigid extensional example representing all continuous maps through six values and omitting one with seven. Retain bounded ranges and the comparison on closed inputs.
 4. Prove or correct the uniform construction for all n ≥ 2. Verify both directions of the representation criterion, the limit model and the precise coherence level.
 5. Investigate the possible smallest missing range sizes. Separate existence of some missing cube from minimality. Test sizes 8 to 14 and possible stronger rigidity.

@@ -12,6 +12,10 @@ No open mathematical obligation for this scope. The weaker result below has expl
 
 [LaTeX sources and PDFs](README.md) are on public main. [A015](research/approaches/A015.md) is complete. [Verification](results/publication.md) covers clean builds, comparisons and public file readback. The [plan](research/PLAN.md) requires the same publication standard for later papers. [Step 2](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/issues/35) adds the [sixth paper](research/claims/C011.tex).
 
+## Seven outputs, step 3 of 5
+
+[A016](research/approaches/A016.md) is active in [issue 43](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/issues/43). Its first target is the seven-value lower bound for a failed ternary relation. A complete rigid model still needs the representation, comparison and rigidity arguments.
+
 ## Finite representation, step 2 of 5
 
 [C011](research/claims/C011.md) proves the 2^n − 1 sufficiency bound for n-coherent Scott domains, a finite witness using two copies of a truncated cube, and the criterion by domination. C009 is sharp for n = 2. The [proof revision](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/tree/2049ab056a9b87a7cc271fe22b39f08f2d026f3b/standalone) passed 186 exact axiom checks and both kernels.

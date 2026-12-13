@@ -594,6 +594,20 @@
       "reviews": [
         "reviews/cubes.md"
       ]
+    },
+    {
+      "id": "A016",
+      "title": "A rigid extensional model with first failure at seven",
+      "status": "active",
+      "path": "research/approaches/A016.md",
+      "owner": "Codex TLCA-22",
+      "next_step": "Verify the failed-triple lower bound and ground flag before the tower.",
+      "depends_on": [
+        "C010",
+        "C011"
+      ],
+      "evidence": [],
+      "reviews": []
     }
   ]
 }

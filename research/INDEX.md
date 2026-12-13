@@ -66,6 +66,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Retain editable LaTeX, PDF, bounded build and verified links for each later paper.
 
+- [A016: A rigid extensional model with first failure at seven](../research/approaches/A016.md) (active)
+  - Owner: Codex TLCA-22
+  - Next: Verify the failed-triple lower bound and ground flag before the tower.
+
 ## Claims
 
 - [C001: Peng’s uniform closed equation excludes both theories](../research/claims/C001.md) (established)
