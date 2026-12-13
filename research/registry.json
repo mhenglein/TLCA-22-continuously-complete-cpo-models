@@ -59,10 +59,10 @@
     {
       "id": "A004",
       "title": "Direct compactness tests in the ambient order",
-      "status": "active",
+      "status": "completed",
       "path": "research/approaches/A004.md",
-      "owner": "TLCA-22 short",
-      "next_step": "Check both proof paths from a fresh checkout.",
+      "owner": "",
+      "next_step": "Recheck only if the core or proof path changes.",
       "depends_on": [],
       "evidence": [
         "formal/Direct.lean"
@@ -72,17 +72,18 @@
     {
       "id": "C002",
       "title": "Prime separation and a direct maximum proof",
-      "status": "supported",
+      "status": "established",
       "path": "research/claims/C002.md",
       "owner": "",
-      "next_step": "Replay both exports and check the import boundary.",
+      "next_step": "Keep the import exclusion test when upgrading the source pin.",
       "depends_on": [
         "A004"
       ],
       "evidence": [
         "formal/Direct.lean",
         "formal/Imports.lean",
-        "formal/TLCA22.lean"
+        "formal/TLCA22.lean",
+        "results/direct.md"
       ],
       "reviews": [
         "reviews/direct.md"

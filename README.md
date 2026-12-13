@@ -13,6 +13,12 @@ Let I = λx.x. Peng constructs a closed term U that absorbs every closed argumen
 
 The result covers arbitrary directed joins and all Scott-continuous self-maps. Bottom follows from the model laws. Representatives need not be unique. The [1995 ω₁ construction](research/approaches/A003.md) uses different continuity requirements.
 
+## A shorter route through the order argument
+
+[The direct proof](research/claims/C002.md) performs Peng's finite tests in the original order. It removes the step that constructs a new complete lattice under each point and transfers compactness back. The same test gives a compact witness that detects any existing join of core elements. For models where the two Boolean selectors have a meet, [a separate shortcut](formal/Direct.lean#L310) gives the maximum immediately.
+
+[Lean proof](formal/Direct.lean) · [Import check](formal/Imports.lean) · [Review](reviews/direct.md) · [Replay](results/direct.md)
+
 ## Check the result
 
 With Python 3.11+, Git and Lean 4.36.0, run
@@ -21,6 +27,6 @@ With Python 3.11+, Git and Lean 4.36.0, run
 python3 scripts/check_formal.py
 ```
 
-[Direct Lean consequences](formal/TLCA22.lean) · [Reproduction](formal/README.md) · [Verification record](results/verification.md) · [Independent checks](reviews/2026-12-13.md) · [Sources and dates](sources/README.md) · [State](STATE.md) · [Index](research/INDEX.md)
+[Direct Lean consequences](formal/TLCA22.lean) · [Reproduction](formal/README.md) · [Original verification](results/verification.md) · [Independent checks](reviews/2026-12-13.md) · [Sources and dates](sources/README.md) · [State](STATE.md) · [Index](research/INDEX.md)
 
 This repository verifies Peng's result. [Hexagon](https://hexagonmath.org/abs/2612.01328v1) records the 12 December 2026 preprint as primarily AI-generated with no human understanding reported at deposit. The reviews here are independent AI checks. The formal result concerns the [stated λ-model laws](research/problem.md).

@@ -18,9 +18,9 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Keep the ω₁ construction separate.
 
-- [A004: Direct compactness tests in the ambient order](../research/approaches/A004.md) (active)
-  - Owner: TLCA-22 short
-  - Next: Check both proof paths from a fresh checkout.
+- [A004: Direct compactness tests in the ambient order](../research/approaches/A004.md) (completed)
+  - Owner: unassigned
+  - Next: Recheck only if the core or proof path changes.
 
 ## Claims
 
@@ -28,9 +28,9 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Replay if the pinned proof changes.
 
-- [C002: Prime separation and a direct maximum proof](../research/claims/C002.md) (supported)
+- [C002: Prime separation and a direct maximum proof](../research/claims/C002.md) (established)
   - Owner: unassigned
-  - Next: Replay both exports and check the import boundary.
+  - Next: Keep the import exclusion test when upgrading the source pin.
 
 ## Experiments
 

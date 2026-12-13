@@ -8,3 +8,7 @@ The [original question](problem.md) specifies the quantifiers. Check prior work 
 2. Check that U and U I are closed and outside both congruences. Prove equality for every environment of every full model. Specialize separately, without assuming η for the β case.
 3. Test the types on a singleton model and a free variable. Compare the source and formal statements independently. Replay only the Scott proof and local consequences from pinned sources, with exact axiom checks.
 4. A failure to build leaves verification pending. A missing semantic case reopens only that case. A verified uniform witness closes both questions. No search or novelty claim is needed.
+
+## Follow-up on proof robustness
+
+[Direct comparison plan](approaches/A004.md) and [proof](claims/C002.md). Compare the original and alternative proofs with the same definitions. Fail if the direct proof imports the old maximum, check both in the same export and preserve the original result's attribution.

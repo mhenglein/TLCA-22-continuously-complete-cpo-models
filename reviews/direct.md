@@ -9,3 +9,5 @@ The second reviewer checked the implementation in the worktree based on c86104f,
 The second reviewer requested a readable account of selection, the finite lower set and the minimal pair, and fresh replay before accepting the direct argument. See the [proof](../research/claims/C002.md). We keep both routes in the audit. The optional `ofMeet` shortcut is separate. It explains the simpler special case without smuggling a meet assumption into the general proof.
 
 This is a local alternative to part of Peng's proof. No claim to a wholly independent solution, priority, shorter proof of every supporting theorem or a new class of models.
+
+**Outcome.** Accepted for this scope after the [fresh replay](../results/direct.md). No outstanding mathematical objection.
