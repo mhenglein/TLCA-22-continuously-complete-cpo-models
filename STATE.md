@@ -10,17 +10,19 @@ No open mathematical obligation for this scope. The weaker result below has expl
 
 ## Editable papers and current work
 
-[Five LaTeX sources and PDFs](README.md) are on public main. [A015](research/approaches/A015.md) is complete. [Verification](results/publication.md) covers clean builds, comparisons and public file readback. The [plan](research/PLAN.md) requires the same publication standard for later papers. [Step 2](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/issues/35) owns the quantitative result. The target is a bound and a finite witness. No sharp model is claimed here.
+[LaTeX sources and PDFs](README.md) are on public main. [A015](research/approaches/A015.md) is complete. [Verification](results/publication.md) covers clean builds, comparisons and public file readback. The [plan](research/PLAN.md) requires the same publication standard for later papers. [Step 2](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/issues/35) adds the [sixth paper](research/claims/C011.tex).
 
 ## Finite representation, step 2 of 5
 
-[A014](research/approaches/A014.md) is active. The integrator owns the proof and records in [issue 35](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/issues/35). Separate workers supplied [enumeration](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/issues/36) and [finite obstruction](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/issues/37) proofs. [Issue 40](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/issues/40) concerns prior work. Clean replay and independent readings remain pending.
+[C011](research/claims/C011.md) proves the 2^n − 1 sufficiency bound for n-coherent Scott domains, a finite witness using two copies of a truncated cube, and the criterion by domination. C009 is sharp for n = 2. The [proof revision](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/tree/2049ab056a9b87a7cc271fe22b39f08f2d026f3b/standalone) passed 186 exact axiom checks and both kernels.
+
+[LaTeX](research/claims/C011.tex) · [PDF](research/claims/C011.pdf) · [Verification](results/cubes.md) · [Review](reviews/cubes.md) · [Sources](sources/cubes.md). A014 ownership released. Next test whether a rigid extensional 3-coherent example can represent all maps through six while missing one at seven. The general spectrum is open.
 
 ## Finite ranges, step 1 of 5
 
 [C010](research/claims/C010.md) proves the three-to-six implication with bounded representation, meets and comparison of normalized rows. The [rigid model](research/claims/C009.md) admits only the identity as a surjective application endomorphism. Every nonconstant application homomorphism from it is injective. See [prior work on simplicity](sources/finite.md).
 
-[Paper](research/claims/C010.pdf) · [Review](reviews/finite.md) · [Clean replay](results/finite.md) · [Issue 30](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/issues/30). The [proof revision](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/tree/3a6a882898d3d6a6b7d628375cb7c534ff51ad36/standalone) passed all 150 axiom checks and both kernels. A013 ownership released. Next in the [ordered plan](research/PLAN.md) is the quantitative representation bound and the finite witness. A first failure at seven still requires a model.
+[Paper](research/claims/C010.pdf) · [Review](reviews/finite.md) · [Clean replay](results/finite.md) · [Issue 30](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/issues/30). The [proof revision](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/tree/3a6a882898d3d6a6b7d628375cb7c534ff51ad36/standalone) passed all 150 axiom checks and both kernels. A013 ownership released. A first failure at seven still requires a model.
 
 ## Rigid extensional separation
 

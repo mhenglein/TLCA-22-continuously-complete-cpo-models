@@ -58,9 +58,9 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Prove the n-coherent bound and the two-copy witness, then test sharpness at seven.
 
-- [A014: A quantitative representation test by truncated cubes](../research/approaches/A014.md) (active)
-  - Owner: Codex TLCA-22
-  - Next: Verify compact step reconstruction, minimal triggers, both splittings, exact size, the bound and the coherent control.
+- [A014: A quantitative representation test by truncated cubes](../research/approaches/A014.md) (completed)
+  - Owner: unassigned
+  - Next: Seek a 3-coherent rigid extensional example with first missing size seven. The spectrum is a later problem.
 
 - [A015: Editable LaTeX and matching papers](../research/approaches/A015.md) (completed)
   - Owner: unassigned
@@ -106,7 +106,11 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C010: Three outputs suffice through six](../research/claims/C010.md) (established)
   - Owner: unassigned
-  - Next: Prove the n-coherent bound and the two-copy witness, then test sharpness at seven.
+  - Next: C011 gives the quantitative bound. Sharpness at seven and the full spectrum are separate questions.
+
+- [C011: Testing full representation with finite cubes](../research/claims/C011.md) (established)
+  - Owner: unassigned
+  - Next: Seek a 3-coherent rigid extensional example with first missing size seven. The spectrum is a later problem.
 
 ## Experiments
 

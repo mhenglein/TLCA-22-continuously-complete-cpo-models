@@ -479,7 +479,7 @@
       "status": "established",
       "path": "research/claims/C010.md",
       "owner": "",
-      "next_step": "Prove the n-coherent bound and the two-copy witness, then test sharpness at seven.",
+      "next_step": "C011 gives the quantitative bound. Sharpness at seven and the full spectrum are separate questions.",
       "depends_on": [
         "A013",
         "C009"
@@ -505,16 +505,29 @@
     {
       "id": "A014",
       "title": "A quantitative representation test by truncated cubes",
-      "status": "active",
+      "status": "completed",
       "path": "research/approaches/A014.md",
-      "owner": "Codex TLCA-22",
-      "next_step": "Verify compact step reconstruction, minimal triggers, both splittings, exact size, the bound and the coherent control.",
+      "owner": "",
+      "next_step": "Seek a 3-coherent rigid extensional example with first missing size seven. The spectrum is a later problem.",
       "depends_on": [
         "C010",
         "C009"
       ],
-      "evidence": [],
-      "reviews": []
+      "evidence": [
+        "standalone/CubeCount.lean",
+        "standalone/CubeObstruction.lean",
+        "standalone/StepCodes.lean",
+        "standalone/CubeSplit.lean",
+        "standalone/WitnessCube.lean",
+        "standalone/Quantitative.lean",
+        "standalone/CubeControls.lean",
+        "results/cubes.md",
+        "results/cubes_control.py",
+        "results/cubes_control.txt"
+      ],
+      "reviews": [
+        "reviews/cubes.md"
+      ]
     },
     {
       "id": "A015",
@@ -546,6 +559,40 @@
       ],
       "reviews": [
         "reviews/publication.md"
+      ]
+    },
+    {
+      "id": "C011",
+      "title": "Testing full representation with finite cubes",
+      "status": "established",
+      "path": "research/claims/C011.md",
+      "owner": "",
+      "next_step": "Seek a 3-coherent rigid extensional example with first missing size seven. The spectrum is a later problem.",
+      "depends_on": [
+        "A014",
+        "C009",
+        "C010"
+      ],
+      "evidence": [
+        "standalone/CubeCount.lean",
+        "standalone/CubeObstruction.lean",
+        "standalone/StepCodes.lean",
+        "standalone/CubeSplit.lean",
+        "standalone/WitnessCube.lean",
+        "standalone/Quantitative.lean",
+        "standalone/CubeControls.lean",
+        "results/cubes.md",
+        "results/cubes_control.py",
+        "results/cubes_control.txt",
+        "sources/cubes.md",
+        "results/cubes.txt",
+        "research/claims/C011.pdf",
+        "research/claims/C011.tex",
+        "standalone/check.py",
+        "standalone/Audit.lean"
+      ],
+      "reviews": [
+        "reviews/cubes.md"
       ]
     }
   ]
