@@ -260,7 +260,7 @@
       "status": "established",
       "path": "research/claims/C006.md",
       "owner": "",
-      "next_step": "Seek a nontrivial model satisfying the restricted conditions without full representation.",
+      "next_step": "See C007 for the separation. The alternative limit law remains a separate hypothesis.",
       "depends_on": [
         "A008",
         "C003"
@@ -282,15 +282,50 @@
     {
       "id": "A009",
       "title": "Cliques with two relations",
-      "status": "active",
+      "status": "completed",
       "path": "research/approaches/A009.md",
-      "owner": "Codex TLCA-22",
-      "next_step": "Test the graph criterion and the explicit obstruction to full representation.",
+      "owner": "",
+      "next_step": "Keep the non-extensional scope explicit.",
       "depends_on": [
         "C006"
       ],
-      "evidence": [],
-      "reviews": []
+      "evidence": [
+        "standalone/Web.lean",
+        "standalone/Cliques.lean",
+        "standalone/Graph.lean",
+        "standalone/Example.lean",
+        "sources/cliques.md",
+        "results/cliques.md"
+      ],
+      "reviews": [
+        "reviews/cliques.md"
+      ]
+    },
+    {
+      "id": "C007",
+      "title": "A λ-model with every binary test and a missing three-valued map",
+      "status": "established",
+      "path": "research/claims/C007.md",
+      "owner": "",
+      "next_step": "Determine separately whether an extensional model can exhibit this separation.",
+      "depends_on": [
+        "A009",
+        "C006"
+      ],
+      "evidence": [
+        "standalone/Web.lean",
+        "standalone/Cliques.lean",
+        "standalone/Graph.lean",
+        "standalone/Example.lean",
+        "standalone/Audit.lean",
+        "standalone/check.py",
+        "research/claims/C007.pdf",
+        "results/cliques.md",
+        "results/cliques.txt"
+      ],
+      "reviews": [
+        "reviews/cliques.md"
+      ]
     }
   ]
 }

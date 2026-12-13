@@ -8,13 +8,19 @@
 
 No open mathematical obligation for this scope. The weaker result below has explicit extra hypotheses. We draw no conclusion about general chain-only variants, arbitrary applicative structures without λ-model laws or the separate omega-rule theorem.
 
+## A nontrivial model without full representation
+
+13 December 2026. [C007](research/claims/C007.md) satisfies the meet, ordered normalization, increasing sequence and binary hypotheses of C006 in every environment. Its points form a pointed dcpo. A self-map has a representative exactly when it is Scott-continuous and preserves the extra relation. Every continuous map with at most two outputs passes. A map with exactly three fails. The carrier has distinct points with identical rows. Whether an extensional example exists is a separate question.
+
+[Paper](research/claims/C007.pdf) · [Review](reviews/cliques.md) · [Clean replay](results/cliques.md) · [Issue 17](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/issues/17). The [proof revision](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/tree/30318f987ac4f10c5623c4f817dc61a7d9bd6ac6/standalone) passed 63 exact axiom checks and both kernel replays. No continuing file ownership.
+
 ## Finite contexts and restricted assumptions
 
 [Context theorem](research/claims/C005.md) · [Binary tests](research/claims/C006.md) · [Paper](research/claims/TLCA22.pdf) · [Verification](results/context.md) · [Review](reviews/context.md)
 
 13 December 2026. For each finite context a single prefix sends every term to the same least term value and preserves and reflects βη-conversion. The two closed exclusions follow at zero variables. A sequence of small points replaces the arbitrary family in the stopping proof. The new proof of bottom uses directed completeness.
 
-The restricted result assumes ordered normalization of rows and continuous application for existing directed suprema. A meet of K and L suffices for the order argument. The counter needs only its binary tests and either increasing sequence suprema or N(x) ≤ x. No example separating this class from full models has been checked.
+The restricted result assumes ordered normalization of rows and continuous application for existing directed suprema. A meet of K and L suffices for the order argument. The counter needs only its binary tests and either increasing sequence suprema or N(x) ≤ x. C007 verifies the first alternative without full representation.
 
 [1038fd6](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/tree/1038fd6b8954b49bea2ee06ab0ed46c66622b3ec/standalone) passed 40 exact axiom checks and both kernel replays. [Issue 12](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/issues/12) records main integration, remote checks and release of claims. Both independent readings are recorded. No continuing file ownership.
 

@@ -14,6 +14,14 @@ For any finite context, apply T to its variables in order to make B. **Every B M
 - [Page 3](research/claims/C006.md) shows which hypotheses suffice for the counter. Only countably many two-valued maps are needed once the order and limit conditions hold. This [restricted theorem](standalone/Context.lean#L78) compiles before any proof using full representation.
 - [Page 4](research/claims/C003.md) proves cancellation. [Pages 5 to 7](research/claims/C004.md) supply the order argument for full models. Compact descent replaces a well-order on arbitrary sets. Classical choice is still used.
 
+## How much representation is enough?
+
+There is a nontrivial model with **every continuous two-valued map** and a **missing three-valued map**. Points are sets of tokens. If A occurs, return {A}. If B occurs, return {C}. Otherwise return the empty point. A and B cannot occur together. Every represented map preserves a relation linking {A} to {B}. These two outputs break that link.
+
+The model has a least point, all nonempty directed suprema, meets and ordered abstraction. It represents every Scott-continuous self-map with an upper bound on its range. Even a reversible swap can fail to be represented. The model is non-extensional. This proves the assumptions used on page 3 can hold without full representation.
+
+[Three-page proof](research/claims/C007.pdf) · [Text](research/claims/C007.md) · [Criterion](standalone/Cliques.lean#L124) · [Lean example](standalone/Example.lean#L158) · [Review](reviews/cliques.md) · [Sources](sources/cliques.md)
+
 ## Check it
 
 With Python 3.11+ and Lean 4.36.0, the [standalone directory](standalone) is sufficient. From this checkout run
@@ -22,7 +30,7 @@ With Python 3.11+ and Lean 4.36.0, the [standalone directory](standalone) is suf
 python3 standalone/check.py
 ```
 
-The checker builds from Lean’s standard library, checks 40 exact axiom sets and replays one export in Lean and Nanoda. [Clean transcript](results/context.txt) · [Earlier check](results/standalone.md)
+The checker builds from Lean’s standard library, checks 63 exact axiom sets and replays one export in Lean and Nanoda. [Clean transcript](results/cliques.txt) · [Model verification](results/cliques.md) · [Context proof](results/context.md) · [Earlier check](results/standalone.md)
 
 ## Scope and attribution
 

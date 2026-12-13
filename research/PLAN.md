@@ -17,7 +17,7 @@ The [original question](problem.md) specifies the quantifiers. Check prior work 
 
 [A005](approaches/A005.md) gives the route, failure criteria and independence boundary.
 
-The [initial independent replay](../results/standalone.md) checked 24 declarations. The [new check](../results/context.md) covers 40.
+The [initial independent replay](../results/standalone.md) checked 24 declarations. The [context check](../results/context.md) covers 40 and the [example check](../results/cliques.md) covers 63.
 
 ## Strengthen, simplify and separate the assumptions
 
@@ -25,3 +25,7 @@ The [initial independent replay](../results/standalone.md) checked 24 declaratio
 2. [A007](approaches/A007.md) uses compact descent for the least upper bound, including the empty family. Check that the remaining infimum uses only a sequence and revisit the hypotheses for bottom.
 3. [A008](approaches/A008.md) compiles the restricted result before introducing full representation. Test two limit laws and the meet shortcut. For the original class derive every required property without assuming the meet. Treat strict separation of classes as a separate question.
 4. [Paper](claims/TLCA22.pdf), [review](../reviews/context.md) and [audit](../results/context.md) cover C003 to C006. Replay the Lean source from a clean checkout and check the integrated source by tree hash.
+
+## Test the weaker hypotheses on a nontrivial model
+
+[A009](approaches/A009.md) separates coherence of a point from a relation preserved by application. Check the exact criterion on all self-maps, then verify arbitrary environments and apply C006. Test an order automorphism and determine the smallest possible range of a missing map in this model. [C007](claims/C007.md) answers both tests. The [review](../reviews/cliques.md) checks the interpretation and the proof separately.

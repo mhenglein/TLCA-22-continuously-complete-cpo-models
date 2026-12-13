@@ -38,9 +38,9 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Test whether binary cuts alone can supply the order implication for N.
 
-- [A009: Cliques with two relations](../research/approaches/A009.md) (active)
-  - Owner: Codex TLCA-22
-  - Next: Test the graph criterion and the explicit obstruction to full representation.
+- [A009: Cliques with two relations](../research/approaches/A009.md) (completed)
+  - Owner: unassigned
+  - Next: Keep the non-extensional scope explicit.
 
 ## Claims
 
@@ -66,7 +66,11 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C006: Binary tests and two alternative limit laws](../research/claims/C006.md) (established)
   - Owner: unassigned
-  - Next: Seek a nontrivial model satisfying the restricted conditions without full representation.
+  - Next: See C007 for the separation. The alternative limit law remains a separate hypothesis.
+
+- [C007: A λ-model with every binary test and a missing three-valued map](../research/claims/C007.md) (established)
+  - Owner: unassigned
+  - Next: Determine separately whether an extensional model can exhibit this separation.
 
 ## Experiments
 
