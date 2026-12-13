@@ -95,3 +95,35 @@ Record commands, inputs, seeds, limits, tool versions, source hashes, and the
 commit used. Run the repository checks after organizational changes and the
 experiment commands relevant to changed files. Run `scripts/reproduce.py` from
 a clean committed checkout before calling a result reproducible.
+
+## Publication standard for all current and future papers
+
+Apply these rules to main articles, companions and appendices. A paper is a
+single-column 11pt A4 LaTeX article in Latin Modern or Computer Modern with
+matching mathematics. Use black text on white, approximately 3 cm margins,
+ordinary justified paragraphs, indentation, page numbers and natural pagination.
+Keep the standard title, existing author, date, abstract and numbered sections.
+Use semantic statement and proof environments, proper math mode, aligned
+displays, automatic labels and references, a cited bibliography and unobtrusive
+clickable links. Use the shared style for these conventions. Omit banners,
+colour panels, manual page breaks, page targets and repeated disclosures.
+
+State the principal theorem, contribution and central idea early. Keep the
+mathematics readable independently of Lean. Preserve the original quantifiers,
+all assumptions, dependencies, examples, counterexamples, attributions and
+scope limits. Separate formal theorems, paper proofs, computational checks and
+open questions. Do not invent authors, affiliations or claims of priority.
+Preserve required AI disclosures. Collect the software versions, commands,
+exact proof links and scope of verification in a section or appendix.
+
+The editable TeX files are authoritative. Publish matching PDFs at the existing
+public paths, including `research/claims/TLCA22.pdf`. Ship all local styles,
+figures and bibliography files in a downloadable standalone source package.
+Link PDFs, TeX, package and build instructions from README. For every edition,
+compare against the preceding manuscripts, preserve direct URLs and repair
+changed page references. Build from clean source, resolve missing glyphs,
+undefined references, overflows and significant warnings, then render and
+inspect every page. Obtain an independent reading for fidelity and readability.
+Check clean reproduction and compare the public default branch with the
+verified revision. Keep earlier verification receipts dated and distinguish
+their scope. Repository publication does not authorize external submission.

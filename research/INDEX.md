@@ -82,6 +82,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-22
   - Next: Test the minimum-size obstruction, including 8 through 14. Check the limits of surjective rigidity.
 
+- [A020: Academic edition of the TLCA 22 papers](../research/approaches/A020.md) (active)
+  - Owner: Codex TLCA-22
+  - Next: Check each manuscript against its previous edition, proof and public files.
+
 ## Claims
 
 - [C001: Peng’s uniform closed equation excludes both theories](../research/claims/C001.md) (established)

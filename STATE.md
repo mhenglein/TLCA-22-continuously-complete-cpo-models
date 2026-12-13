@@ -12,6 +12,8 @@ No open mathematical obligation for this scope. The weaker result below has expl
 
 [LaTeX sources and PDFs](README.md) are on public main. [A015](research/approaches/A015.md) is complete. [Verification](results/publication.md) covers clean builds, comparisons and public file readback. The [plan](research/PLAN.md) requires the same publication standard for later papers. [Step 2](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/issues/35) adds the [sixth paper](research/claims/C011.tex).
 
+[A020](research/approaches/A020.md) coordinates the academic edition and source package. The previous PDF paths remain stable.
+
 ## Minimum sizes, step 5 of 5
 
 [A019](research/approaches/A019.md) · [Issue 57](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/issues/57). Work is active on the finite counting problem and the limits of rigidity. No classification follows from the examples alone.

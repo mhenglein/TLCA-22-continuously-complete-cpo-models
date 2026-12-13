@@ -815,6 +815,20 @@
       ],
       "evidence": [],
       "reviews": []
+    },
+    {
+      "id": "A020",
+      "title": "Academic edition of the TLCA 22 papers",
+      "status": "active",
+      "path": "research/approaches/A020.md",
+      "owner": "Codex TLCA-22",
+      "next_step": "Check each manuscript against its previous edition, proof and public files.",
+      "depends_on": [
+        "A017",
+        "A018"
+      ],
+      "evidence": [],
+      "reviews": []
     }
   ]
 }
