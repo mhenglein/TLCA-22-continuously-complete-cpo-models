@@ -74,6 +74,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Keep the PDF as the reading copy and check future LaTeX and PDF pairs on public main.
 
+- [A018: Sharp finite range bounds for every arity](../research/approaches/A018.md) (active)
+  - Owner: Codex TLCA-22
+  - Next: Verify the n-ary ground stage, limit construction and rigidity under C011.
+
 ## Claims
 
 - [C001: Peng’s uniform closed equation excludes both theories](../research/claims/C001.md) (established)

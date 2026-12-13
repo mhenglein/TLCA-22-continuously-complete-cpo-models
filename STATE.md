@@ -12,6 +12,10 @@ No open mathematical obligation for this scope. The weaker result below has expl
 
 [LaTeX sources and PDFs](README.md) are on public main. [A015](research/approaches/A015.md) is complete. [Verification](results/publication.md) covers clean builds, comparisons and public file readback. The [plan](research/PLAN.md) requires the same publication standard for later papers. [Step 2](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/issues/35) adds the [sixth paper](research/claims/C011.tex).
 
+## Uniform sharpness, step 4 of 5
+
+[A018](research/approaches/A018.md) tests the proposed construction for each n ≥ 2. [Issue 50](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/issues/50) owns the integration. The proof obligation is a single construction with the sharp count, all interpretation laws, agreement on closed inputs and surjective rigidity. The known examples at two and three do not prove the uniform result.
+
 ## Seven outputs, step 3 of 5
 
 [C012](research/claims/C012.pdf) attains the bound from C011 at n = 3. A rigid extensional λ-model represents every bounded continuous map and every continuous map through six values. One continuous map with seven values is missing. A represented map below the identity has the same range and agrees on all closed inputs. Every surjective application endomorphism is the identity.

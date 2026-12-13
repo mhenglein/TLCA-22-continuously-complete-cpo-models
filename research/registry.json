@@ -703,6 +703,20 @@
       "reviews": [
         "reviews/seven.md"
       ]
+    },
+    {
+      "id": "A018",
+      "title": "Sharp finite range bounds for every arity",
+      "status": "active",
+      "path": "research/approaches/A018.md",
+      "owner": "Codex TLCA-22",
+      "next_step": "Verify the n-ary ground stage, limit construction and rigidity under C011.",
+      "depends_on": [
+        "C011",
+        "C012"
+      ],
+      "evidence": [],
+      "reviews": []
     }
   ]
 }
