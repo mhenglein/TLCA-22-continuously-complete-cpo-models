@@ -1,4 +1,4 @@
-import Tests
+import Separation
 
 /-! A failed join would yield infinitely many strict decreases in two
 coordinates, although each coordinate must stabilize. -/
@@ -8,6 +8,53 @@ universe u
 variable {D : Type u} [Pos D] [Action D] {M : Kit D} {a b x y : D}
 
 variable [Complete D]
+
+/-- There is no need for an infimum of the entire set of small upper bounds.
+A failure of leastness produces a compact starting point for descent. -/
+theorem leastBound {P : D → Prop} (sm : ∀ a, P a → M.Small a)
+    (cl : Lower (fun t => ¬ Bounds P t)) (project : Projects P) :
+    ∃ z, M.Small z ∧ Bounds P z ∧ ∀ y, Bounds P y → z ≤ y := by
+  classical
+  obtain ⟨b,hb,ub⟩ := raiseSmall sm cl project
+  obtain ⟨f,cf,above,_,low⟩ := extend sm cl project (fun _ => b)
+    (fun _ _ => ub) (fun _ _ _ _ => rfl)
+  let U := {z // M.Small z ∧ Bounds P z}
+  let meet (v : U) {t} (ht : Bounds P t) : U :=
+    ⟨v.val ⬝ t,v.property.1.act t,fun a ha => (sm a ha).below (v.property.2 a ha) (ht a ha)⟩
+  apply Classical.byContradiction
+  intro none
+  have fails (v : U) : ∃ t, Bounds P t ∧ ¬ v.val ≤ t := by
+    apply Classical.byContradiction
+    intro n
+    exact none ⟨v.val,v.property.1,v.property.2,fun y hy =>
+      Classical.byContradiction fun h => n ⟨y,hy,h⟩⟩
+  have up : Bounds P (M.G f) := fun a ha => (sm a ha).code cf (above a ha)
+  let r := meet ⟨b,hb,ub⟩ up
+  obtain ⟨t,ht,miss⟩ := fails r
+  obtain ⟨k,hk,ck,kr,out⟩ := separate r.property.1 miss
+  have bk : Bounds P k := by
+    apply Classical.byContradiction
+    intro n
+    have l := hk.below (tr kr (hb.right (M.G f))) (rr : k ≤ k)
+    rw [M.beta cf] at l
+    exact out (tr l (low k n t ht))
+  have next (v : U) : ∃ w : U, w.val ≤ v.val ∧ ¬ v.val ≤ w.val := by
+    obtain ⟨y,hy,ne⟩ := fails v
+    exact ⟨meet v hy,v.property.1.left y,fun e => ne (tr e (v.property.1.right _))⟩
+  let seq : Nat → U := Nat.rec ⟨k,hk,bk⟩ (fun _ v => (next v).choose)
+  have step (n) : (seq (n+1)).val ≤ (seq n).val ∧ ¬ (seq n).val ≤ (seq (n+1)).val :=
+    (next (seq n)).choose_spec
+  have dec (i j : Nat) (h : i ≤ j) : (seq j).val ≤ (seq i).val := by
+    induction h with
+    | refl => exact rr
+    | @step n _ ih => exact tr (step n).1 ih
+  obtain ⟨n,h⟩ := stops (fun i => (seq i).val) (fun i => (seq i).property.1) ck dec
+  exact (step n).2 (h _ (Nat.le_succ _))
+
+structure Join (p q z : D) : Prop where
+  fst : p ≤ z
+  snd : q ≤ z
+  least (t : D) : p ≤ t → q ≤ t → z ≤ t
 
 structure Bad (M : Kit D) where
   p : D
@@ -41,10 +88,11 @@ theorem Bad.smaller (w : M.Bad) :
     rw [eq]
     exact (avoids w.cp).either (avoids w.cq)
   apply w.bad
-  suffices ∃ z, M.Small z ∧ Bounds P z by
-    obtain ⟨z,h,k⟩ := this
-    exact bounded w.hp w.hq h ((iffB z).mp k).1 ((iffB z).mp k).2
-  apply raiseSmall sm cl
+  suffices ∃ z, M.Small z ∧ Bounds P z ∧ ∀ y, Bounds P y → z ≤ y by
+    obtain ⟨z,h,k,g⟩ := this
+    exact ⟨z,h,((iffB z).mp k).1,((iffB z).mp k).2,
+      fun y l r => g y ((iffB y).mpr ⟨l,r⟩)⟩
+  apply leastBound sm cl
   intro t h
   have ex : ∃ z, M.Small z ∧ Join (w.p ⬝ t) (w.q ⬝ t) z := by
     apply Classical.byContradiction

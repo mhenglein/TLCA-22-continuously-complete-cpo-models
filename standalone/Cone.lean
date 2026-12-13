@@ -1,4 +1,4 @@
-import Infimum
+import Machine
 
 /-! The geometry of the set of upper bounds. -/
 namespace Independent.Kit
@@ -6,6 +6,16 @@ open Action
 universe u
 variable {D : Type u} [Pos D] [Action D] {M : Kit D} {a b x y : D}
 
+
+/-- Diagonal fixed point preserving every applicable lower constraint. -/
+theorem diagonal (M : Kit D) {f : D → D} (cf : Cont f) :
+    ∃ z, z = f z ∧ ∀ a, M.Small a → (∀ x, a ⬝ x ≤ f x) → a ≤ z := by
+  let v := M.G (fun t => f (t ⬝ t))
+  have h := cf.comp diag
+  refine ⟨v ⬝ v,M.beta h v,fun a ha k => ?_⟩
+  have u : a ≤ v := ha.code h fun x =>
+    tr ((ha.act x).below (ha.left _) (ha.square _)) (k _)
+  exact ha.below u u
 
 def Bounds (P : D → Prop) (x : D) := ∀ a, P a → a ≤ x
 def Linked (P : D → Prop) (x y : D) := ∃ z, Bounds P z ∧ z ≤ x ∧ z ≤ y
@@ -71,11 +81,53 @@ theorem Small.ofLower {r : D} (k : r ≤ M.K) (s : r ≤ M.S)
     rwa [M.k] at e
   exact ⟨k,s,Pos.anti j i⟩
 
+/-- Prescribe the values on the open set of upper bounds. Outside it,
+take the ambient join of the projected constraints. -/
+def Projects (P : D → Prop) := ∀ t, ¬ Bounds P t → ∃ z,
+  (∀ a, P a → a ⬝ t ≤ z) ∧ (∀ b, (∀ a, P a → a ⬝ t ≤ b) → z ≤ b)
+
+theorem extend (cl : Lower (fun t => ¬ Bounds P t)) (project : Projects P)
+    (g : D → D) (into : ∀ t, Bounds P t → Bounds P (g t))
+    (flat : ∀ t r, Bounds P t → t ≤ r → g t = g r) :
+    ∃ f, Cont f ∧ (∀ a, P a → ∀ t, a ⬝ t ≤ f t) ∧
+      (∀ t, Bounds P t → f t = g t) ∧
+      (∀ t, ¬ Bounds P t → ∀ y, Bounds P y → f t ≤ y) := by
+  classical
+  let f (t : D) := if h : ¬ Bounds P t then (project t h).choose else g t
+  have onB (t) (h : Bounds P t) : f t = g t := dite_eq_right (not_not_intro h)
+  have proj {t} (h : ¬ Bounds P t) (b : D) :
+      f t ≤ b ↔ ∀ a, P a → a ⬝ t ≤ b := by
+    simp only [f,dite_eq_left h]
+    exact ⟨fun u a ha => tr ((project t h).choose_spec.1 a ha) u,
+      (project t h).choose_spec.2 b⟩
+  have same {t r} (h : Bounds P t) (j : t ≤ r) : f t = f r := by
+    rw [onB t h,onB r (fun _ ha => tr (h _ ha) j),flat t r h j]
+  have above (a) (ha : P a) (t) : a ⬝ t ≤ f t := by
+    by_cases h : Bounds P t
+    · rw [onB t h]
+      exact tr ((sm _ ha).left t) (into t h _ ha)
+    · exact ((proj h _).mp rr) _ ha
+  have cf : Cont f := by
+    constructor
+    · intro t r j
+      by_cases h : Bounds P t
+      · rw [same h j]
+        exact rr
+      · exact (proj h _).mpr fun a ha => tr (am rr j) (above _ ha r)
+    · intro ι s t d l y hy
+      by_cases h : Bounds P t
+      · obtain ⟨i,hi'⟩ := Classical.not_forall.mp fun k => cl.lim s d l k h
+        rw [← same (Classical.byContradiction hi') (l.up i)]
+        exact hy i
+      · exact (proj h _).mpr fun a ha => ((row a).lim d l).least y
+          fun i => tr (above a ha _) (hy i)
+  exact ⟨f,cf,above,onB,fun _ h y hy =>
+    (proj h y).mpr fun a ha => tr ((sm _ ha).left _) (hy a ha)⟩
+
 /-- If the complement of B is closed and the projected constraints have
 a join there, B contains a small point. -/
 theorem raiseSmall (cl : Lower (fun t => ¬ Bounds P t))
-    (project : ∀ t, ¬ Bounds P t → ∃ z,
-      (∀ a, P a → a ⬝ t ≤ z) ∧ (∀ b, (∀ a, P a → a ⬝ t ≤ b) → z ≤ b)) :
+    (project : Projects P) :
     ∃ z, M.Small z ∧ Bounds P z := by
   classical
   have bk : Bounds P M.K := fun a ha => (sm _ ha).k
@@ -85,20 +137,13 @@ theorem raiseSmall (cl : Lower (fun t => ¬ Bounds P t))
   have linked : Linked P M.K L := by
     apply Classical.byContradiction
     intro dis
-    let f (t : D) := if h : ¬ Bounds P t then (project t h).choose
-      else if Linked P t M.K then L else M.K
-    have proj {t} (h : ¬ Bounds P t) (b : D) :
-        f t ≤ b ↔ ∀ a, P a → a ⬝ t ≤ b := by
-      simp only [f,dite_eq_left h]
-      exact ⟨fun u a ha => tr ((project t h).choose_spec.1 a ha) u,
-        (project t h).choose_spec.2 b⟩
-    have hi {t} (h : Bounds P t) : Bounds P (f t) := by
-      simp only [f,dite_eq_right (not_not_intro h)]
+    let g (t : D) := if Linked P t M.K then L else M.K
+    have into (t) (_ : Bounds P t) : Bounds P (g t) := by
+      unfold g
       split
       · exact bl
       · exact bk
-    have same {t r} (h : Bounds P t) (j : t ≤ r) : f t = f r := by
-      have hr : Bounds P r := fun _ ha => tr (h _ ha) j
+    have flat (t r) (h : Bounds P t) (j : t ≤ r) : g t = g r := by
       have e : Linked P t M.K ↔ Linked P r M.K := by
         constructor
         · rintro ⟨a,ha,b,c⟩
@@ -106,28 +151,12 @@ theorem raiseSmall (cl : Lower (fun t => ¬ Bounds P t))
         · rintro ⟨a,ha,b,c⟩
           obtain ⟨v,hv,q,k⟩ := floor sm h ha j b
           exact ⟨v,hv,q,tr k c⟩
-      simp only [f,dite_eq_right (not_not_intro h),dite_eq_right (not_not_intro hr),e]
-    have above (a) (ha : P a) (t) : a ⬝ t ≤ f t := by
-      by_cases h : Bounds P t
-      · exact tr ((sm _ ha).left t) (hi h _ ha)
-      · exact ((proj h _).mp rr) _ ha
-    have cf : Cont f := by
-      constructor
-      · intro t r j
-        by_cases h : Bounds P t
-        · rw [same h j]
-          exact rr
-        · exact (proj h _).mpr fun a ha => tr (am rr j) (above _ ha r)
-      · intro ι s t d l y hy
-        by_cases h : Bounds P t
-        · obtain ⟨i,hi'⟩ := Classical.not_forall.mp fun k => cl.lim s d l k h
-          rw [← same (Classical.byContradiction hi') (l.up i)]
-          exact hy i
-        · exact (proj h _).mpr fun a ha => ((row a).lim d l).least y
-            fun i => tr (above a ha _) (hy i)
+      simp only [g,e]
+    obtain ⟨f,cf,above,onB,_⟩ := extend sm cl project g into flat
     obtain ⟨t,e,ht⟩ := M.diagonal cf
     have bt : Bounds P t := fun a ha => ht _ (sm _ ha) (above _ ha)
-    simp only [f,dite_eq_right (not_not_intro bt)] at e
+    rw [onB t bt] at e
+    unfold g at e
     split at e
     · rename_i l
       obtain ⟨a,ha,b,c⟩ := l

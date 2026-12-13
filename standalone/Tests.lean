@@ -93,13 +93,64 @@ theorem hereditary (ha : M.Small a) (ca : Compact a)
   simp only [f,ite_eq_left (rr : b ≤ b)] at j
   exact ⟨i,tr j (ha.right _)⟩
 
+/-- First failed test of a sequence. No order on the carrier is used. -/
+private theorem firstFail (p : Nat → Prop) :
+    ∃ n, ((∃ i, p i) → p n) ∧ (∀ i, p i → n ≤ i) := by
+  by_cases h : ∃ i, p i
+  · obtain ⟨i,hi⟩ := h
+    induction i using Nat.strongRecOn with
+    | ind i ih =>
+      by_cases k : ∃ j, j < i ∧ p j
+      · obtain ⟨j,l,u⟩ := k
+        exact ih j l u
+      · exact ⟨i,fun _ => hi,fun j hj => Nat.le_of_not_lt fun l => k ⟨j,l,hj⟩⟩
+  · exact ⟨0,fun k => (h k).elim,fun _ _ => Nat.zero_le _⟩
+
+omit [Complete D] in
+theorem sequenceInf (s : Nat → D) (sm : ∀ i, M.Small (s i)) :
+    ∃ m, M.Small m ∧ (∀ i, m ≤ s i) ∧
+      ∀ a, M.Small a → (∀ i, a ≤ s i) → a ≤ m := by
+  let fail (t : D) (i : Nat) := ¬ t ≤ s i
+  let n (t) := (firstFail (fail t)).choose
+  have spec (t) := (firstFail (fail t)).choose_spec
+  have pass (t) (h : t ≤ s (n t)) (i) : t ≤ s i :=
+    byContradiction fun k => (spec t).1 ⟨i,k⟩ h
+  let f (t : D) := s (n t) ⬝ t
+  have persist {x y} (h : x ≤ y) (j : ¬ x ≤ s (n y)) : n x = n y := by
+    have k : fail x (n x) := (spec x).1 ⟨_,j⟩
+    exact Nat.le_antisymm ((spec x).2 _ j) ((spec y).2 _ fun u => k (tr h u))
+  have cf : Cont f := by
+    constructor
+    · intro x y h
+      by_cases k : x ≤ s (n y)
+      · have g := sm (n x)
+        exact (g.act x).below (tr (g.right _) k) (tr (g.right _) h)
+      · unfold f
+        rw [persist h k]
+        exact am rr h
+    · intro ι r x d l y hy
+      apply ((row (s (n x))).lim d l).least y
+      intro i
+      by_cases k : x ≤ s (n x)
+      · have g := sm (n x)
+        exact tr ((g.act (r i)).below (tr (g.right _) (tr (l.up i) (pass x k _)))
+          (g.right _)) (hy i)
+      · obtain ⟨j,hj⟩ := not_forall.mp fun h => k (l.least _ h)
+        obtain ⟨z,m,q⟩ := d.2 i j
+        have w := hy z
+        unfold f at w
+        rw [persist (l.up z) (fun u => hj (tr q u))] at w
+        exact tr (am rr m) w
+  obtain ⟨z,e,u⟩ := M.diagonal cf
+  have hz := sm (n z)
+  exact ⟨z,by rw [e]; exact hz.act z,pass z (tr (show z ≤ f z from Eq.mp (congrArg (fun t => z ≤ t) e) rr) (hz.left _)),
+    fun a ha h => u a ha (fun x => am (h _) rr)⟩
+
 /-- A compact ceiling forces descending chains below it to stabilize. -/
 theorem stops (s : Nat → D) (sm : ∀ i, M.Small (s i)) (ca : Compact (s 0))
     (dec : ∀ i j, i ≤ j → s j ≤ s i) : ∃ n, ∀ k, n ≤ k → s n ≤ s k := by
-  let P (x : D) := ∃ i, s i = x
-  have hs (x) (h : P x) : M.Small x := by obtain ⟨i,rfl⟩ := h; exact sm i
-  obtain ⟨m,_,h,g⟩ := infimum P hs (b := s 0) ⟨0,rfl⟩
-  have ma := h _ ⟨0,rfl⟩
+  obtain ⟨m,_,h,g⟩ := sequenceInf s sm
+  have ma := h 0
   let p (i : Nat) (x : D) := x ≤ s i
   have low (i) : Lower (p i) := below _
   have fil (i j) : ∃ k, ∀ x, p k x → p i x ∧ p j x :=
@@ -113,13 +164,13 @@ theorem stops (s : Nat → D) (sm : ∀ i, M.Small (s i)) (ca : Compact (s 0))
     split
     · rename_i v
       apply g _ ((sm 0).act x)
-      rintro _ ⟨i,rfl⟩
+      intro i
       exact tr ((sm 0).right _) (v i)
     · exact (sm 0).left x
   obtain ⟨n,k⟩ := hit ca d l u
   have a := (sm n).below (tr (dec 0 n (Nat.zero_le _)) k) (rr : s n ≤ s n)
   rw [M.beta (tests (low n) ma)] at a
   simp only [test,ite_eq_left (show p n (s n) from rr)] at a
-  exact ⟨n,fun j _ => tr a (h _ ⟨j,rfl⟩)⟩
+  exact ⟨n,fun j _ => tr a (h j)⟩
 
 end Independent.Kit
