@@ -1,37 +1,13 @@
-# Current research state
+# TLCA 22 · Verification state
 
-This file is intentionally short. It is the first page a new researcher reads.
-Update it when the frontier changes, and keep exact evidence in the linked
-records.
+**Both answers are negative.** [C001](research/claims/C001.md) records Xuyang Peng's result. [Honsell's question](research/problem.md) requires all Scott-continuous self-maps. The same closed equation works even when the carrier has no designated bottom and application rows may have multiple representatives.
 
-## Problem
+- [Plan](research/PLAN.md) and [sources](sources/README.md)
+- [Independent checks](reviews/2026-12-13.md) and [clean replay](results/verification.md)
+- [Registry](research/INDEX.md) and [current checks](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/actions)
 
-Replace this paragraph with the one-sentence problem from `research/problem.md`.
+No open mathematical obligation for this scope. No assertion about chain-only variants, arbitrary applicative structures without λ-model laws or the separate omega-rule theorem.
 
-## Established
+## Integration
 
-- None yet. Add links to `Cxxx` records only when the record has the required evidence and independent review.
-
-## Supported but unproved
-
-- None yet.
-
-## Refuted or superseded
-
-- None yet. Preserve the reason and link the replacement or counterexample.
-
-## Open frontier
-
-- Write the current discriminating questions here.
-- Name the route that would most change the project if resolved.
-
-## Active work and ownership
-
-| Record | Owner/session | Scope | Base commit | Next obligation | Status |
-|---|---|---|---|---|---|
-| None | None | None | None | Create the first scoped investigation | READY |
-
-## Last integration
-
-No research result has been integrated yet. Record the main commit, checks,
-reviewed records, and remaining branches after the first integration.
+13 December 2026. The proof check is pinned to [1e0736d](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/commit/1e0736d5166759d37d0fc95aa946a249ed42ed59). [4d76a67](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/commit/4d76a674264db7a7d35187f5dcd4d34bf818af73) changes only the CI installer. The integration adds documents and review evidence. The [issue log](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/issues/1) records the final main revision, CI and release of scope and verification claims. No continuing ownership.

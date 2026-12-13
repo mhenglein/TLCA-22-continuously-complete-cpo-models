@@ -1,4 +1,60 @@
 {
   "version": 1,
-  "records": []
+  "records": [
+    {
+      "id": "A001",
+      "title": "Scope and literature audit",
+      "status": "completed",
+      "path": "research/approaches/A001.md",
+      "owner": "",
+      "next_step": "Recheck if the source changes.",
+      "depends_on": [],
+      "evidence": [
+        "sources/README.md"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "A002",
+      "title": "Fixed point selection",
+      "status": "abandoned",
+      "path": "research/approaches/A002.md",
+      "owner": "",
+      "next_step": "Use the explicit witness instead of selector uniqueness.",
+      "depends_on": [],
+      "evidence": [],
+      "reviews": []
+    },
+    {
+      "id": "A003",
+      "title": "Uncountable limit",
+      "status": "abandoned",
+      "path": "research/approaches/A003.md",
+      "owner": "",
+      "next_step": "Keep the ω₁ construction separate.",
+      "depends_on": [],
+      "evidence": [],
+      "reviews": []
+    },
+    {
+      "id": "C001",
+      "title": "Peng’s uniform closed equation excludes both theories",
+      "status": "established",
+      "path": "research/claims/C001.md",
+      "owner": "",
+      "next_step": "Replay if the pinned proof changes.",
+      "depends_on": [
+        "A001"
+      ],
+      "evidence": [
+        "sources/README.md",
+        "formal/TLCA22.lean",
+        "formal/audit.json",
+        "results/verification.md"
+      ],
+      "reviews": [
+        "reviews/2026-12-13.md"
+      ]
+    }
+  ]
 }

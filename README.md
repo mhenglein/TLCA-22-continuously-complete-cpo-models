@@ -1,100 +1,26 @@
-# Frontier research template
+# TLCA 22 · Can a continuous model have exactly λβ or λβη?
 
-This repository is a starter for a hard, open research problem. It keeps the
-scientific state, attempted routes, evidence, reviews, and reproducibility
-checks in one clone that humans and agents can share.
+**No in both cases.** Xuyang Peng found one closed equation that every continuously complete CPO model satisfies. Neither conversion relation proves it.
 
-It is a new implementation inspired by the structure and working practices of
-[subtype-entailment](https://github.com/mhenglein/subtype-entailment), especially
-its stable research records, explicit uncertainty, independent checking, and
-fresh-clone reproduction. The reference snapshot was commit
-`7df2216127d065e952e6b639a4074608df78ba7c`.
+[Honsell's question](https://tlca.di.unito.it/opltlca/problem22.pdf) · [Peng's paper, Theorem 1.3 and Proposition 5.3](https://hexagonmath.org/pdf/2612.01328v1) · [Upstream Lean proof](https://github.com/Galuisss/scott-models-and-the-complexity-of-the-omega-rule/blob/f4a96633fa508340a7f4743853e9401095ad109d/Scott.lean) · [Scope check](research/claims/C001.md)
 
-## Start a new problem
+Let I = λx.x. Peng constructs a closed term U that absorbs every closed argument. In particular **U = U I** in every model. Syntactically U has the form H K, where H never reaches an abstraction. Its last argument K survives reduction. The extra I in (H K) I survives too. They cannot reduce to a common term.
 
-Use [Use this template](https://github.com/mhenglein/frontier-research-template/generate)
-to create your own remote repository. If you are inspecting the starter itself,
-clone it read-only; do not push project work back to the template repository.
-Use Python 3.11 or newer. The default macOS `python3` can still be 3.9, so
-check `python3 --version` first.
+| Closed theory requested | Why it fails |
+| --- | --- |
+| λβ, allowing nonextensional models | U and U I have equal values but are not β-convertible. |
+| λβη, including all extensional models | The same pair fails even βη-conversion. |
 
-```sh
-git clone https://github.com/YOUR-ACCOUNT/YOUR-PROBLEM.git my-problem
-cd my-problem
-python3 --version
-python3 scripts/check.py
-python3 scripts/research.py new A "First discriminating investigation"
-```
+The result covers arbitrary directed joins and all Scott-continuous self-maps. Bottom follows from the model laws. Representatives need not be unique. The [1995 ω₁ construction](research/approaches/A003.md) uses different continuity requirements.
 
-Then edit `research/problem.md`, commit the problem statement, and create the
-first issue or workstream before doing substantial research.
+## Check the result
 
-The repository can also be used as a GitHub template. Template settings do not
-transfer to a repository created from it, so enable Issues, Actions, and the
-research checks after the first workflow run. This template does not claim that
-branch protection or required reviews are active.
-
-## The working model
-
-`research/problem.md` defines the question and its scope. `STATE.md` is the
-short current frontier. `research/registry.json` is the canonical metadata for
-approaches (`Axxx`), claims (`Cxxx`), experiments (`Exxx`), and conjectures
-(`Qxxx`). `research/INDEX.md` is generated from that registry and is navigation,
-not a second source of truth.
-
-Each record names an owner, status, dependencies, evidence, reviews, and one
-next step. Use `UNKNOWN` when a bounded search does not decide the question.
-Record failed and inconclusive attempts so future work does not repeat them.
-
-```sh
-python3 scripts/research.py build
-python3 scripts/research.py check
-python3 scripts/research.py lookup A001  # after creating A001
-python3 scripts/check.py
-```
-
-`scripts/reproduce.py` makes a clean temporary clone of the exact committed
-checkout, reruns the base checks and registered experiments, and writes a
-machine-readable receipt. Add `--formal` to include the pinned Lean audit:
-
-Commit your problem setup and new records before running reproduction.
-
-```sh
-python3 scripts/reproduce.py --output /tmp/research-reproduction
-# With the pinned Lean toolchain installed:
-python3 scripts/reproduce.py --output /tmp/research-reproduction-formal --formal
-```
-
-The default checks skip registered research experiments with `NOT_RUN`. This
-keeps a fresh clone useful before a project has configured its experiment
-environment. See [the experiment protocol](docs/reproduction.md).
-
-Optional formal support lives under `formal/` and is documented in
-`formal/README.md`. If the pinned Lean toolchain is installed, run:
+With Python 3.11+, Git and Lean 4.36.0, run
 
 ```sh
 python3 scripts/check_formal.py
 ```
 
-Formal checking is evidence for the checked declarations. It does not replace
-an ordinary mathematical readback of definitions, quantifiers, hypotheses, or
-the route from the input to the conclusion.
+[Direct Lean consequences](formal/TLCA22.lean) · [Reproduction](formal/README.md) · [Verification record](results/verification.md) · [Independent checks](reviews/2026-12-13.md) · [Sources and dates](sources/README.md) · [State](STATE.md) · [Index](research/INDEX.md)
 
-## First contribution
-
-Read `AGENTS.md`, `research/problem.md`, and `STATE.md`. Search the registry and
-existing approach records before opening a new route. Choose one exact question,
-write a short proof outline or falsification plan, and claim only the files you
-will edit. Use a named branch and separate worktree for implementation. Have an
-independent person or checker review important claims before moving them to
-`established` or `refuted`.
-
-The project is progressing when it discharges a named obligation, rules out a
-route, or improves the evidence for a claim. Commit counts, agent agreement,
-and green syntax checks are useful signals but are not scientific results.
-
-## License
-
-The template is intended to be released under the MIT License. The repository's
-`LICENSE` file is the legal source for that grant; add or retain it when you
-publish a derived project.
+This repository verifies Peng's result. [Hexagon](https://hexagonmath.org/abs/2612.01328v1) records the 12 December 2026 preprint as primarily AI-generated with no human understanding reported at deposit. The reviews here are independent AI checks. The formal result concerns the [stated λ-model laws](research/problem.md).

@@ -1,30 +1,10 @@
-# Research plan
+# Verification plan
 
-This plan records priorities, not assignments. Current ownership belongs in
-`STATE.md` and `research/registry.json`.
+13 December 2026 · Codex TLCA-22 · base 9375007 · A001 / C001
 
-## Priority order
+The [original question](problem.md) specifies the quantifiers. Check prior work before pursuing [fixed point selection](approaches/A002.md) or [limits](approaches/A003.md). Peng's result makes both original routes unnecessary if it transfers.
 
-1. Make the exact problem and notation unambiguous.
-2. Map existing results and their hypotheses.
-3. Run the cheapest falsification tests for the most important assumptions.
-4. Develop one end-to-end route with named obligations.
-5. Obtain independent mathematical review and selective formal checks.
-6. Reproduce the accepted evidence from a clean clone.
-
-## Route template
-
-For each route, record:
-
-- `Axxx` and the exact target.
-- Why this route could answer the problem.
-- The next obligation that would distinguish it from alternatives.
-- Dependencies on `Cxxx`, `Exxx`, or `Qxxx` records.
-- A bound, resource limit, or stopping condition.
-- What result would make the route `completed`, `blocked`, or `abandoned`.
-
-## Decision log
-
-| Date | Decision | Evidence | Consequence |
-|---|---|---|---|
-| YYYY-MM-DD | Replace this row with the first route decision. | Link a record. | State the next question. |
+1. Read Theorem 1.3 and Proposition 5.3. Try to falsify the transfer with an unpointed carrier or nonunique representatives. Look for hidden compactness or countability assumptions.
+2. Check that U and U I are closed and outside both congruences. Prove equality for every environment of every full model. Specialize separately, without assuming η for the β case.
+3. Test the types on a singleton model and a free variable. Compare the source and formal statements independently. Replay only the Scott proof and local consequences from pinned sources, with exact axiom checks.
+4. A failure to build leaves verification pending. A missing semantic case reopens only that case. A verified uniform witness closes both questions. No search or novelty claim is needed.

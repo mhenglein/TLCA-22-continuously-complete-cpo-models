@@ -1,9 +1,8 @@
 cff-version: 1.2.0
-message: "If you use this template, cite the repository and the exact commit used. Cite original scientific sources separately."
-title: "Frontier research template"
+message: "Cite Xuyang Peng, Scott Models and the Complexity of the Omega Rule, https://hexagonmath.org/abs/2612.01328v1 for the result. Cite this repository only for the verification."
+title: "TLCA 22 - Scope and verification of Peng's closed equation"
 type: software
 authors:
-  - family-names: Henglein
-    given-names: Marcus
-repository-code: "https://github.com/mhenglein/frontier-research-template"
+  - name: "TLCA 22 verification contributors"
+repository-code: "https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models"
 license: MIT
