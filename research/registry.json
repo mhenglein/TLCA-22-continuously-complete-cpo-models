@@ -423,7 +423,7 @@
       "status": "established",
       "path": "research/claims/C009.md",
       "owner": "",
-      "next_step": "A different question is whether every continuous map with up to three outputs can be represented while some four-output map fails.",
+      "next_step": "See C010 for the three-to-six implication and surjective rigidity. Test whether the first failure can occur at seven.",
       "depends_on": [
         "A012",
         "C006",
@@ -452,16 +452,55 @@
     {
       "id": "A013",
       "title": "Glue finite ranges and separate application homomorphisms",
-      "status": "active",
+      "status": "completed",
       "path": "research/approaches/A013.md",
-      "owner": "Codex TLCA-22",
-      "next_step": "Check the seven distinct values obstruction, the selector and the binary cut argument.",
+      "owner": "",
+      "next_step": "Prove the n-coherent bound and the two-copy witness, then test sharpness at seven.",
       "depends_on": [
         "C006",
         "C009"
       ],
-      "evidence": [],
-      "reviews": []
+      "evidence": [
+        "standalone/FiniteRange.lean",
+        "standalone/Glue.lean",
+        "standalone/FiniteControls.lean",
+        "standalone/RigidHom.lean",
+        "results/finite_control.py",
+        "results/finite_orders.txt",
+        "results/finite.md"
+      ],
+      "reviews": [
+        "reviews/finite.md"
+      ]
+    },
+    {
+      "id": "C010",
+      "title": "Three outputs suffice through six",
+      "status": "established",
+      "path": "research/claims/C010.md",
+      "owner": "",
+      "next_step": "Prove the n-coherent bound and the two-copy witness, then test sharpness at seven.",
+      "depends_on": [
+        "A013",
+        "C009"
+      ],
+      "evidence": [
+        "standalone/FiniteRange.lean",
+        "standalone/Glue.lean",
+        "standalone/FiniteControls.lean",
+        "standalone/RigidHom.lean",
+        "results/finite_control.py",
+        "results/finite_orders.txt",
+        "results/finite.md",
+        "standalone/Audit.lean",
+        "standalone/check.py",
+        "research/claims/C010.pdf",
+        "results/finite.txt",
+        "sources/finite.md"
+      ],
+      "reviews": [
+        "reviews/finite.md"
+      ]
     }
   ]
 }

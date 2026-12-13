@@ -16,6 +16,12 @@ For any finite context, apply T to its variables in order to make B. **Every B M
 
 ## How much representation is enough?
 
+**Three outputs force four, five and six.** [C010](research/claims/C010.md) assumes a pointed order with binary meets, application and combinators, pointwise comparison of normalized rows and codes for all bounded continuous self-maps. Then representing every continuous map with at most three outputs suffices through six. The first possible failure above three has at least seven outputs. The existence of a first failure at seven still needs a model.
+
+Every nonconstant application homomorphism out of the rigid model below is injective. Every surjective application endomorphism is the identity.
+
+[Three-page proof](research/claims/C010.pdf) · [Finite range theorem](standalone/Glue.lean#L146) · [Rigidity](standalone/RigidHom.lean#L71) · [Review](reviews/finite.md) · [Sources](sources/finite.md) · [Remaining questions](research/PLAN.md)
+
 **A rigid extensional model can still miss a continuous map.** In [C009](research/claims/C009.md), any bijection f satisfying f(p · x) = f(p) · f(x) fixes every point. The model is extensional. Every continuous self-map with an upper bound on its range has a unique representative. This covers every continuous map with at most two outputs.
 
 Here is the smallest possible failure in this model. Write 0 for bottom.
@@ -51,7 +57,7 @@ With Python 3.11+ and Lean 4.36.0, the [standalone directory](standalone) is suf
 python3 standalone/check.py
 ```
 
-The checker builds from Lean’s standard library, checks 128 exact axiom sets and replays one export in Lean and Nanoda. [Clean transcript](results/rigid.txt) · [Rigid model verification](results/rigid.md) · [Extensional model verification](results/eta.md) · [Earlier example](results/cliques.md) · [Context proof](results/context.md) · [Earlier check](results/standalone.md)
+The checker builds from Lean’s standard library, checks 150 exact axiom sets and replays one export in Lean and Nanoda. [Clean transcript](results/finite.txt) · [Finite ranges](results/finite.md) · [Rigid model verification](results/rigid.md) · [Extensional model verification](results/eta.md) · [Earlier example](results/cliques.md) · [Context proof](results/context.md) · [Earlier check](results/standalone.md)
 
 ## Scope and attribution
 

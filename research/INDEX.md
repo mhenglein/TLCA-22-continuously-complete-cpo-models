@@ -54,9 +54,9 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Retain both shapes and the order-only counterexample as controls.
 
-- [A013: Glue finite ranges and separate application homomorphisms](../research/approaches/A013.md) (active)
-  - Owner: Codex TLCA-22
-  - Next: Check the seven distinct values obstruction, the selector and the binary cut argument.
+- [A013: Glue finite ranges and separate application homomorphisms](../research/approaches/A013.md) (completed)
+  - Owner: unassigned
+  - Next: Prove the n-coherent bound and the two-copy witness, then test sharpness at seven.
 
 ## Claims
 
@@ -94,7 +94,11 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C009: A rigid extensional λ-model with a missing continuous map](../research/claims/C009.md) (established)
   - Owner: unassigned
-  - Next: A different question is whether every continuous map with up to three outputs can be represented while some four-output map fails.
+  - Next: See C010 for the three-to-six implication and surjective rigidity. Test whether the first failure can occur at seven.
+
+- [C010: Three outputs suffice through six](../research/claims/C010.md) (established)
+  - Owner: unassigned
+  - Next: Prove the n-coherent bound and the two-copy witness, then test sharpness at seven.
 
 ## Experiments
 

@@ -10,7 +10,9 @@ No open mathematical obligation for this scope. The weaker result below has expl
 
 ## Finite ranges, step 1 of 5
 
-[A013](research/approaches/A013.md) is active. [#30](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/issues/30) owns the finite proof, record and integration, [#31](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/issues/31) owns RigidHom.lean and [#32](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/issues/32) is read-only. The [ordered plan](research/PLAN.md) lists the remaining hypotheses.
+[C010](research/claims/C010.md) proves the three-to-six implication with bounded representation, meets and comparison of normalized rows. The [rigid model](research/claims/C009.md) admits only the identity as a surjective application endomorphism. Every nonconstant application homomorphism from it is injective. See [prior work on simplicity](sources/finite.md).
+
+[Paper](research/claims/C010.pdf) · [Review](reviews/finite.md) · [Clean replay](results/finite.md) · [Issue 30](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/issues/30). The [proof revision](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/tree/3a6a882898d3d6a6b7d628375cb7c534ff51ad36/standalone) passed all 150 axiom checks and both kernels. A013 ownership released. Next in the [ordered plan](research/PLAN.md) is the quantitative representation bound and the finite witness. A first failure at seven still requires a model.
 
 ## Rigid extensional separation
 
