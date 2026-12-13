@@ -1,0 +1,9 @@
+points 11 ordered triples 1331
+allowed [329, 335, 341]
+minimal failing occurrence sets [102, 96, 90]
+every minimal failure uses three occurrences
+ordered transitions 360 of 576 symmetries ['abcd']
+noncumulative control 6 symmetries ['abcd', 'abdc', 'acbd', 'acdb', 'adbc', 'adcb']
+bad range 7 violations [6, 6, 6]
+good range 7 violations [0, 0, 0]
+PASS finite data only

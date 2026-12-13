@@ -15,10 +15,51 @@ Weak Evaluate Context Web Cliques Graph Example
 EtaWeb EtaGraph EtaModel EtaExample EtaSwap RigidPairs Rigid RigidOrder RigidClosed
 RigidHom FiniteRange Glue FiniteControls
 CubeCount CubeObstruction StepCodes CubeSplit WitnessCube Quantitative CubeControls
+SevenLower SevenStage SevenArrow SevenFinite SevenTower SevenSection SevenLimit
+SevenApply SevenRel SevenCode SevenLift SevenZero SevenRigid SevenBind SevenResult
+SevenGround SevenMoves SevenProfile SevenExample SevenConsistency Seven
 Machine Cone Tests Separation Joins Maximum Model Result""".split()
 BASE = {"propext", "Quot.sound"}
 CLASSICAL = BASE | {"Classical.choice"}
 GROUPS = [
+    ({"propext"}, """Seven.distinct Seven.localBound Seven.groundTests
+        Seven.Ground.thirdMono Seven.Ground.badMono Seven.Ground.badSmall"""),
+    (CLASSICAL, """Seven.seven Seven.keepsSix Seven.throughSix
+        Seven.Arrow.join Seven.Arrow.bc Seven.Arrow.strong
+        Seven.Arrow.finite Seven.Stage.next Seven.maximum
+        Seven.Link.base Seven.Link.next Seven.cancel
+        Seven.cut Seven.down_app Seven.up_app
+        Seven.moveZ Seven.split Seven.tail
+        Seven.adj Seven.sameEmb Seven.recovers
+        Seven.direct Seven.attained Seven.compact
+        Seven.algebraic Seven.coordinateJoin Seven.scott
+        Seven.coherent Seven.evalStep Seven.evalLim
+        Seven.onInput Seven.onFunction Seven.reflects
+        Seven.extensional Seven.approxApp Seven.pairOfCoordinates
+        Seven.embedRel Seven.appRel Seven.rowRel
+        Seven.embedZ Seven.safeApp Seven.safeLam
+        Seven.commute Seven.finiteEval Seven.beta
+        Seven.criterion Seven.rules Seven.small
+        Seven.Rules.substVal Seven.Rules.sound Seven.groundCont
+        Seven.groundCode Seven.missing Seven.represented
+        Seven.sevenValues Seven.sameRange Seven.safeAgree
+        Seven.goodBelow Seven.nontrivial Seven.rootZero
+        Seven.ofZero Seven.detects Seven.Auto.fixesBottom
+        Seven.Auto.order Seven.Auto.fixesRoot Seven.Auto.groundProjection
+        Seven.Auto.fixesApprox Seven.Auto.rigid Seven.surjRigid
+        Seven.notTwo Seven.closedAgree Seven.missingUnbounded
+        Seven.comparisonSize Seven.sharp Seven.Ground.exchange
+        Seven.Ground.bc Seven.Ground.strong Seven.ground
+        Seven.exGround Seven.model Seven.separation
+        Seven.inhabited Seven.precise Seven.rigid"""),
+    (set(), """Seven.together Seven.Ground.same"""),
+    ({"Quot.sound"}, """Seven.Arrow.ext Seven.Arrow.tests"""),
+    ({"Classical.choice"}, """Seven.Rules.code_mono Seven.Rules.pair_code Seven.Rules.interp
+        Seven.Rules.closed"""),
+    ({"Classical.choice", "propext"}, """Seven.Rules.eta"""),
+    (BASE, """Seven.Ground.firstKeep Seven.Ground.secondKeep Seven.Ground.thirdKeep
+        Seven.Ground.goodKeep Seven.Ground.badFails Seven.Ground.profile
+        Seven.Ground.fourFixed Seven.Ground.fixed"""),
     (set(), """WitnessCube.compose WitnessCube.Face.existsJoin
         WitnessCube.fewer"""),
     (BASE, """WitnessCube.Cube.ext WitnessCube.transferCont
@@ -145,7 +186,7 @@ def verify(root):
     proof = root / "proof.ndjson"
     with proof.open("wb") as stream:
         run(binaries / "leanexport", "Result", "Example", "EtaSwap", "RigidOrder", "RigidClosed",
-            "RigidHom", "FiniteControls", "CubeControls", "--", *ROOTS, stdout=stream)
+            "RigidHom", "FiniteControls", "CubeControls", "Seven", "--", *ROOTS, stdout=stream)
     with proof.open("rb") as stream:
         print("Export SHA256", hashlib.file_digest(stream, "sha256").hexdigest(), flush=True)
     lean = read(binaries / "leanchecker", "--from-export", proof)
