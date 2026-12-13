@@ -25,10 +25,18 @@ UniformSupport UniformExchange UniformMoves UniformLabels UniformBase Uniform
 SpectrumConflict SpectrumTable SpectrumEdges SpectrumPairs SpectrumGap
 SpectrumSums SpectrumIncidence SpectrumSix SpectrumLink SpectrumThirty
 Tagged TaggedOrder Tournament TournamentTable
+LayerLocal LayerCounts LayerBound
 Machine Cone Tests Separation Joins Maximum Model Result""".split()
 BASE = {"propext", "Quot.sound"}
 CLASSICAL = BASE | {"Classical.choice"}
 GROUPS = [
+    (set(), "Spectrum.Reduced.Layer"),
+    (BASE, """Spectrum.Reduced.pairInside Spectrum.Reduced.pairLayer
+        Spectrum.Reduced.liftLayer"""),
+    (CLASSICAL, """Spectrum.localBounds Spectrum.Reduced.layer Spectrum.Reduced.above
+        Spectrum.Reduced.localCounts Spectrum.Reduced.layerDisjoint Spectrum.Reduced.layerCounts
+        Spectrum.layerEstimate Spectrum.Reduced.sixLayers Spectrum.sixLayers
+        Spectrum.throughFiftyThree Spectrum.gapFiftyThree"""),
     (set(), """Spectrum.Tournament.Games Spectrum.Tournament.Games.Good
         Spectrum.Tournament.pair"""),
     (CLASSICAL, """Spectrum.Tournament.Games.eitherSide Spectrum.Tournament.Games.recover
@@ -294,7 +302,7 @@ def verify(root):
     with proof.open("wb") as stream:
         run(binaries / "leanexport", "Result", "Example", "EtaSwap", "RigidOrder", "RigidClosed",
             "RigidHom", "FiniteControls", "CubeControls", "Seven", "Uniform", "SpectrumThirty",
-            "TaggedOrder", "TournamentTable", "--", *ROOTS, stdout=stream)
+            "TaggedOrder", "TournamentTable", "LayerBound", "--", *ROOTS, stdout=stream)
     with proof.open("rb") as stream:
         print("Export SHA256", hashlib.file_digest(stream, "sha256").hexdigest(), flush=True)
     lean = read(binaries / "leanchecker", "--from-export", proof)

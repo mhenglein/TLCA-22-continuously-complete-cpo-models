@@ -11,6 +11,7 @@ import Uniform
 import SpectrumThirty
 import TaggedOrder
 import TournamentTable
+import LayerBound
 
 #print axioms Independent.noBeta
 #print axioms Independent.noBetaEta
@@ -603,3 +604,19 @@ import TournamentTable
 #print axioms Independent.Spectrum.Reduced.window
 #print axioms Independent.Spectrum.window
 #print axioms Independent.Spectrum.sixWindow
+
+#print axioms Independent.Spectrum.localBounds
+#print axioms Independent.Spectrum.Reduced.Layer
+#print axioms Independent.Spectrum.Reduced.layer
+#print axioms Independent.Spectrum.Reduced.above
+#print axioms Independent.Spectrum.Reduced.pairInside
+#print axioms Independent.Spectrum.Reduced.localCounts
+#print axioms Independent.Spectrum.Reduced.layerDisjoint
+#print axioms Independent.Spectrum.Reduced.pairLayer
+#print axioms Independent.Spectrum.Reduced.liftLayer
+#print axioms Independent.Spectrum.Reduced.layerCounts
+#print axioms Independent.Spectrum.layerEstimate
+#print axioms Independent.Spectrum.Reduced.sixLayers
+#print axioms Independent.Spectrum.sixLayers
+#print axioms Independent.Spectrum.throughFiftyThree
+#print axioms Independent.Spectrum.gapFiftyThree

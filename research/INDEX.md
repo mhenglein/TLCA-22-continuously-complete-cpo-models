@@ -90,6 +90,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Use the lower bound on the label count in the rank-six investigation. Treat the failed extensions as controls.
 
+- [A022: Counting overlapping sets of outputs](../research/approaches/A022.md) (active)
+  - Owner: Codex TLCA-22
+  - Next: Check the proposed jump through 53 and the residual label count. Test the limit of the three inequalities.
+
 ## Claims
 
 - [C001: Peng’s uniform closed equation excludes both theories](../research/claims/C001.md) (established)

@@ -953,6 +953,27 @@
       "reviews": [
         "reviews/tournament.md"
       ]
+    },
+    {
+      "id": "A022",
+      "title": "Counting overlapping sets of outputs",
+      "status": "active",
+      "path": "research/approaches/A022.md",
+      "owner": "Codex TLCA-22",
+      "next_step": "Check the proposed jump through 53 and the residual label count. Test the limit of the three inequalities.",
+      "depends_on": [
+        "A019",
+        "C014",
+        "C016"
+      ],
+      "evidence": [
+        "standalone/LayerLocal.lean",
+        "standalone/LayerCounts.lean",
+        "standalone/LayerBound.lean",
+        "results/layer_control.py",
+        "results/layer_control.txt"
+      ],
+      "reviews": []
     }
   ]
 }
