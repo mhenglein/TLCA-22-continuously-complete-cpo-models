@@ -1,4 +1,4 @@
-import standalone.Syntax
+import Syntax
 
 /-!
   Independent reduction interfaces for the de Bruijn syntax.
