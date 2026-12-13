@@ -1,0 +1,188 @@
+% Compile with Tectonic or XeLaTeX. See the project README for the font setup.
+\documentclass{article}
+\usepackage{tlca22}
+\paper{A λ-model with every binary test}
+      {30318f987ac4f10c5623c4f817dc61a7d9bd6ac6}
+      {3}{13 DEC 2026}
+
+\begin{document}
+
+\sheet[11.3]{Two outputs always work. Three can fail.}
+
+\textbf{Theorem.} There is a nontrivial pointed directed-complete partial order D with a
+λ-interpretation satisfying the meet and binary test hypotheses of \claim{C006.md}{C006}. Every
+Scott-continuous self-map with at most two values is represented. Some continuous map with
+exactly three values has no representative. Even an order automorphism can lack one.
+
+A point p represents f if p · x = f(x) for every x. Continuity means monotonicity and
+preservation of all nonempty directed suprema. Bottom need not be preserved.
+\href{https://tlca.di.unito.it/opltlca/problem22.pdf}{Honsell’s full condition} asks for a
+representative for every such f.
+
+\textbf{Example.} Think of points as sets. A point can contain at most one of the labels A, B,
+C. Each singleton label is a point. Write ⊥ for the empty set. The missing map is
+
+\begin{formula}
+F(x) = \{A\}    if A belongs to x
+\leavevmode{}       \{C\}    if B belongs to x
+\leavevmode{}       ⊥      otherwise.
+\end{formula}
+
+At ⊥, \{A\} and \{B\} this gives three distinct values. Membership of a label is witnessed at a
+single stage of a directed union. This makes F continuous once we verify that these unions give
+suprema.
+
+The key is to impose two relations. Coherence says which tokens can coexist in one point. A
+weaker relation R links A to B even though they cannot coexist. Every represented function sends
+linked points to linked points. F breaks it.
+
+\textbf{Tokens.} A token is a label or a finite tree u → a. Here u is a finite list of tokens,
+possibly empty or with repetitions, and a is an output token. For a relation P write P[u,v] when
+every member of u is P-related to every member of v. Write H for coherence. On labels, H is
+equality and R has blocks \{A,B\} and \{C\}. A label and a rule satisfy both relations. For
+pairs of rules set
+
+\begin{formula}
+R(u → a, v → b)  iff  R[u,v] implies R(a,b).
+H(u → a, v → b)  iff  R(u → a, v → b) and
+\leavevmode{}                       (H[u,v] implies H(a,b)).
+\end{formula}
+
+Define R first, then H. Within each definition the recursive calls shorten the first tree.
+Symmetry follows by induction, exchanging the two lists. Both relations are reflexive by
+induction, using reflexivity on the output for rules. H implies R by equality on labels and by
+definition on rules. A point is a set of pairwise H-coherent tokens, including the diagonal.
+Order points by inclusion. The empty point is least and intersection gives binary meets.
+Directed unions are points because any two members of the union occur together at a common
+stage. Thus unions give directed suprema. The carrier is infinite. For each natural n take the
+rule with n copies of A as input and A as output. All these distinct rules can coexist.
+
+\begin{references}
+\lean{Web}{10}{Tokens} ·
+\lean{Web}{17}{Relations} ·
+\lean{Web}{80}{Points} ·
+\lean{Web}{119}{Suprema} ·
+\lean{Example}{158}{Theorem} ·
+\lean{Example}{136}{Minimum} ·
+\lean{Example}{169}{Three values}
+\end{references}
+
+\sheet{Which maps have representatives?}
+
+Write x \textasciitilde{} y if every token in x is R-related to every token in y. Any two points
+with a common upper bound are related, since H implies R. In particular x \textasciitilde{} x.
+Related points need not have a common upper bound. The singletons \{A\} and \{B\} show why.
+
+\textbf{Application.} Let |u| be the set listed by u. Fire every rule whose input is present.
+
+\begin{formula}
+p · x = \{a  :  (u → a) belongs to p for some u with |u| ⊆ x\}.
+\end{formula}
+
+Two rules fired at x have H-related demands, since every input token belongs to x. Coherence of
+the rules gives coherence of the outputs. Thus p · x is a point. Application is monotone in both
+arguments. A rule in a directed union occurs at some stage. Its finite demand in a directed
+union is supplied at one stage by directedness, even for the empty list since the family is
+nonempty. Taking a common later stage proves joint continuity.
+
+Suppose p \textasciitilde{} q and x \textasciitilde{} y. Take a rule in p firing at x and a rule
+in q firing at y. The demands are R-related. Their outputs are R-related by the rule for R.
+Hence p · x \textasciitilde{} q · y. Taking q = p proves necessity in the following equivalence.
+
+\begin{formula}
+f is represented  iff  f is continuous and preserves \textasciitilde{}.
+\end{formula}
+
+\textbf{Sufficiency.} For such an f take the graph
+
+\begin{formula}
+G(f) = \{u → a  :  |u| is a point and a belongs to f(|u|)\}.
+\end{formula}
+
+To check a pair of graph rules, suppose first that R[u,v]. Then |u| \textasciitilde{} |v|, so
+preservation gives R on the outputs. If H[u,v], the union of the two finite points is a point.
+Both outputs belong to its image by monotonicity. Hence they are coherent. This proves both
+requirements for G(f) to be a point.
+
+By monotonicity G(f) · x is contained in f(x). Conversely the finite subpoints of x form a
+directed family under union, starting with the empty point and covering x. Continuity puts each
+token of f(x) in the image of some finite subpoint. List that subpoint to obtain a rule firing
+at x. Thus G(f) · x = f(x).
+
+\textbf{A pair to test.} The rules [A] → A and [B] → A form a point. It returns \{A\} on either
+singleton and ⊥ on the empty input. Replace the second output by C. The demands cannot coexist,
+so the test using H alone would still allow this pair. The rule for R forbids it. The necessity
+proof covers every code, even one that uses other demands.
+
+Compare \href{https://arxiv.org/pdf/1303.7329}{Bucciarelli, Carraro and Salibra, §2.4.1},
+condition (1) on finite coherent demands. The extra R test is what rules out this pair here.
+
+\begin{references}
+\lean{Cliques}{8}{Application} ·
+\lean{Example}{200}{Joint continuity} ·
+\lean{Web}{126}{Finite demands} ·
+\lean{Cliques}{35}{Preservation} ·
+\lean{Cliques}{86}{Graph} ·
+\lean{Cliques}{124}{Criterion}
+\end{references}
+
+\sheet{Abstraction and the sharp bound}
+
+\textbf{Interpretation.} Assign arbitrary points to variables. Use lookup for variables and ·
+for application. For a body b in environment ρ use G(f) for its abstraction, where f(x) is the
+value of b in the environment extended by x.
+
+Induct on terms with two assertions. Coordinatewise related environments give related values.
+Also, values vary continuously when each coordinate varies continuously with a parameter in D.
+Variables and applications follow from lookup and page 2. For abstraction, vary the new
+coordinate alone to obtain continuity of f. Relate two arguments while keeping ρ fixed to obtain
+preservation. This licenses G(f).
+
+Now take one rule from each graph for two related environments. If the demands are R-related,
+the extended environments are related. The induction hypothesis on the body gives R on the
+outputs. This verifies R on the rules. For continuity, membership of u → a tests just the body
+at the fixed finite point |u|, provided it is a point. This test is monotone and succeeds at a
+directed limit only if it succeeds at a stage. This completes the induction.
+
+\textbf{Laws.} Evaluation of G gives β. Pointwise inclusion entails graph inclusion by
+definition. In particular equal body functions, even across environments, give equal
+abstractions (ξ). Write K and L for the selectors λx y. x and λx y. y. They differ since they
+select different results on \{A\}, \{B\}. Their intersection is their meet.
+
+\begin{formula}
+S = λf g x. f x (g x)       I = S K K       N(p) = S (K I) p
+\end{formula}
+
+Write p also for a variable assigned the point p. In two β steps S (K I) p reduces to λx. (K I)
+x (p x). Its body evaluates to p · x. Hence N(p) is G(x ↦ p · x), and pointwise order of rows
+orders these codes. All increasing sequences have suprema. This supplies the order and limit
+conditions of C006.
+
+\textbf{Tests.} Any continuous map with range bounded above preserves \textasciitilde{}. This
+includes every cut returning p on a Scott-closed set and q elsewhere for p ≤ q. The set is
+lower, so this map is monotone. If a directed supremum lies outside the set, some stage lies
+outside by closure. Thus the cut is continuous. Any continuous map taking at most two values
+also has bounded range, since its value at ⊥ is least in its range.
+
+\textbf{Failure.} Swap only the bare tokens B and C, fixing every rule tree. This preserves
+coherence, hence induces an order automorphism. Keep just A and C in the output to get F. The
+mask \{A,C\} is not itself a point. Both maps preserve directed unions. Both send the related
+pair \{A\}, \{B\} to the unrelated pair \{A\}, \{C\}. Neither is represented. The distinct
+points ⊥ and \{A\} both lack rules. Their rows coincide, so the model is non-extensional.
+
+By C006, in every finite context one prefix makes the values of all terms equal. In particular
+\claim{C005.md}{the closed terms T K and T I} agree here although they differ even modulo βη.
+This model’s closed theory equals neither λβ nor λβη.
+
+\begin{references}
+\lean{Graph}{60}{Interpretation} ·
+\lean{Graph}{90}{Order} ·
+\lean{Example}{190}{Selectors} ·
+\lean{Graph}{107}{Tests} ·
+\lean{Example}{79}{Swap} ·
+\lean{Example}{94}{Failure} ·
+\lean{Example}{143}{Equal rows} ·
+\lean{Graph}{120}{Corollary}
+\end{references}
+
+\end{document}

@@ -501,6 +501,26 @@
       "reviews": [
         "reviews/finite.md"
       ]
+    },
+    {
+      "id": "A015",
+      "title": "Editable LaTeX and matching papers",
+      "status": "active",
+      "path": "research/approaches/A015.md",
+      "owner": "Codex TLCA-22",
+      "next_step": "Build five editions from clean source and verify public files.",
+      "depends_on": [
+        "C005",
+        "C006",
+        "C003",
+        "C004",
+        "C007",
+        "C008",
+        "C009",
+        "C010"
+      ],
+      "evidence": [],
+      "reviews": []
     }
   ]
 }
