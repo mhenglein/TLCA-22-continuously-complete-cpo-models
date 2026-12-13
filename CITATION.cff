@@ -1,6 +1,6 @@
 cff-version: 1.2.0
-message: "Cite Xuyang Peng, Scott Models and the Complexity of the Omega Rule, https://hexagonmath.org/abs/2612.01328v1 for the result. Cite this repository only for the verification."
-title: "TLCA 22 - Scope and verification of Peng's closed equation"
+message: "Cite Xuyang Peng, Scott Models and the Complexity of the Omega Rule, https://hexagonmath.org/abs/2612.01328v1 for both negative answers. Cite this repository for the verification, independent proof and studies of finite representation and rigidity."
+title: "TLCA 22 - Continuous completeness and closed equations"
 type: software
 authors:
   - name: "TLCA 22 verification contributors"

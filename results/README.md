@@ -1,5 +1,7 @@
 # Results
 
+See the [current article checks](journal.md) and [build instructions](../research/claims/BUILD.md). Earlier receipts describe the files, page numbers and commands at the cited revisions.
+
 Store small, reproducible outputs here: JSON receipts, minimized witnesses,
 counterexamples, checksums, and compact tables. Give each output a stable name
 and link it from its `Exxx`, `Cxxx`, or `Axxx` record.

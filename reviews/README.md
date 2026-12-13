@@ -1,5 +1,7 @@
 # Reviews
 
+See the [edition comparison](journal.md) and [spectrum readings](spectrum.md). Page references in earlier readings describe the manuscripts available at the reviewed revisions.
+
 Keep independent reviews here when they are longer than an issue comment. Name
 the reviewed commit and records, then separate:
 

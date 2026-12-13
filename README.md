@@ -4,15 +4,19 @@
 
 **Both answers are no.** [Xuyang Peng, Theorem 1.3 and Proposition 5.3](https://hexagonmath.org/pdf/2612.01328v1) settled the question. See the [scope check](research/claims/C001.md) and [prior sources](sources/README.md).
 
-[Read the seven-page paper](research/claims/TLCA22.pdf) · [Edit the LaTeX](research/claims/TLCA22.tex) · [Lean theorem](standalone/Model.lean#L89) · [Both exclusions](standalone/Result.lean#L19)
+[Read the main paper](research/claims/TLCA22.pdf) · [Edit the LaTeX](research/claims/TLCA22.tex) · [Lean theorem](standalone/Model.lean#L89) · [Both exclusions](standalone/Result.lean#L19)
 
-**What this proof adds.** One prefix sends every term in a fixed finite context to the same value and still distinguishes all βη classes syntactically. In particular T K and T I always agree, though they differ even modulo βη. The [standalone proof](standalone) uses Lean’s standard library. It derives bottom, allows nonunique representatives and assumes no extensionality. See the [exact conventions](research/problem.md), [independent AI reviews](reviews/context.md) and [earlier proof paths](formal/README.md).
+**What the independent proof adds.** One prefix sends every term in a fixed finite context to the same value and still distinguishes all βη classes syntactically. In particular T K and T I always agree, though they differ even modulo βη. The [standalone proof](standalone) uses Lean’s standard library. It derives bottom, allows nonunique representatives and assumes no extensionality. See the [exact conventions](research/problem.md), [independent AI reviews](reviews/context.md) and [earlier proof paths](formal/README.md).
 
-**Sharp bound.** [For every n ≥ 2](research/claims/C013.pdf) there is a rigid extensional model on an n-coherent Scott domain whose smallest missing range has size 2^n − 1. Every bounded continuous map has a code. A missing map agrees on every closed input with a represented map of the same range. [Uniform theorem](standalone/Uniform.lean#L46) · [Worked case of seven](research/claims/C012.pdf)
+**Finite ranges.** A model first fails at size m if it represents every continuous self-map with fewer than m values and misses one with m values. For the [Scott domains and combinators specified here](research/claims/C014.md), assuming representation through two, the only first failures through 31 are **3, 7, 15 and 31**. The proof rules out [8–14](standalone/SpectrumGap.lean#L34) and [16–30](standalone/SpectrumThirty.lean#L113). The [examples](standalone/Uniform.lean#L46) attain every size 2^n − 1 for n ≥ 2, with all bounded maps represented and agreement on closed inputs.
 
-**Open follow-up.** Can a different model have a smallest missing size outside 3, 7, 15, … under the same domain and representation assumptions? Finding some missing map of a cube size does not settle the minimum.
+**Open question.** Can any other first size occur? [32–62 is the first unresolved interval](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/issues/57). Finding one missing map of a cube size does not establish minimality.
+
+**Rigidity.** Every surjective application endomorphism of these examples is the identity. Yet [every nontrivial combinatory algebra contains disjoint proper copies](research/claims/C015.pdf) if only application must be preserved.
 
 ## Papers
+
+[Download all LaTeX sources](research/claims/TLCA22-sources.zip) · [Build instructions](research/claims/BUILD.md) · [Edition checks](results/journal.md)
 
 | Checked result | Reading copy | Source | Proof guide |
 | --- | --- | --- | --- |
@@ -24,19 +28,20 @@
 | Testing full representation with finite cubes | [PDF](research/claims/C011.pdf) | [LaTeX](research/claims/C011.tex) | [C011](research/claims/C011.md) |
 | A rigid model with first failure at seven | [PDF](research/claims/C012.pdf) | [LaTeX](research/claims/C012.tex) | [C012](research/claims/C012.md) |
 | Sharp finite tests for every arity | [PDF](research/claims/C013.pdf) | [LaTeX](research/claims/C013.tex) | [C013](research/claims/C013.md) |
+| Gaps in the finite representation spectrum | [PDF](research/claims/C014.pdf) | [LaTeX](research/claims/C014.tex) | [C014](research/claims/C014.md) |
+| Disjoint copies in combinatory algebras | [PDF](research/claims/C015.pdf) | [LaTeX](research/claims/C015.tex) | [C015](research/claims/C015.md) |
 
 ## Reproduce
 
-Use Python 3.11+ and Lean 4.36.0. The checker builds in a fresh directory, audits 468 exact axiom sets and replays the export in Lean and Nanoda. [Transcript](results/uniform.txt) · [Verification](results/uniform.md)
+Use Python 3.11 or later. With Lean 4.36.0, the first command builds in a fresh directory, checks 574 exact axiom sets and replays the proofs in Lean and Nanoda. The second command rebuilds the papers and ZIP with Tectonic 0.17.0.
 
 ```sh
 python3 standalone/check.py
+python3 research/render_paper.py
 ```
 
-For the papers use Tectonic 0.17.0, Poppler and DejaVu 2.37. Supply the directory with the font files. The command below uses Debian’s path. The [shared style](research/claims/tlca22.sty) and references are local. [Build details](results/publication.md) · [First six](results/tidy.md) · [Latest checks](results/uniform.md)
+[Proof transcript](results/spectrum.txt) · [Checks and limits](results/spectrum.md) · [Style](research/claims/tlca22.sty) · [Earlier edition](results/tidy.md) · [Uniform construction](results/uniform.md)
 
-```sh
-python3 research/render_paper.py /usr/share/fonts/truetype/dejavu
-```
+The project used AI for research, writing and independent internal readings. See the [mathematical reviews](reviews/spectrum.md) and [manuscript comparisons](reviews/journal.md). They are internal checks.
 
 [Current state](STATE.md) · [Plan](research/PLAN.md) · [Claims and evidence](research/INDEX.md) · [Earlier order proof](research/claims/C002.md) · [Contributing](CONTRIBUTING.md)

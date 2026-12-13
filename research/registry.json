@@ -423,7 +423,7 @@
       "status": "established",
       "path": "research/claims/C009.md",
       "owner": "",
-      "next_step": "See C010 for the three-to-six implication and surjective rigidity. Test whether the first failure can occur at seven.",
+      "next_step": "C010 proves surjective rigidity. C012 gives the first failure at seven. See C015 for proper embeddings.",
       "depends_on": [
         "A012",
         "C006",
@@ -479,7 +479,7 @@
       "status": "established",
       "path": "research/claims/C010.md",
       "owner": "",
-      "next_step": "C013 resolves uniform sharpness. Classify least missing sizes under the C011 hypotheses. Separate arbitrary and surjective endomorphisms.",
+      "next_step": "C014 classifies first failures through 31. Test 32–62 under the C011 assumptions. See C015 for proper embeddings.",
       "depends_on": [
         "A013",
         "C009"
@@ -567,7 +567,7 @@
       "status": "established",
       "path": "research/claims/C011.md",
       "owner": "",
-      "next_step": "C013 resolves uniform sharpness. Classify least missing sizes under the C011 hypotheses. Separate arbitrary and surjective endomorphisms.",
+      "next_step": "C014 classifies first failures through 31. Test 32–62 under the C011 assumptions. See C015 for proper embeddings.",
       "depends_on": [
         "A014",
         "C009",
@@ -664,7 +664,7 @@
       "status": "established",
       "path": "research/claims/C012.md",
       "owner": "",
-      "next_step": "C013 resolves uniform sharpness. Classify least missing sizes under the C011 hypotheses. Separate arbitrary and surjective endomorphisms.",
+      "next_step": "C014 classifies first failures through 31. Test 32–62 under the C011 assumptions. See C015 for proper embeddings.",
       "depends_on": [
         "A016",
         "C010",
@@ -758,7 +758,7 @@
       "status": "established",
       "path": "research/claims/C013.md",
       "owner": "",
-      "next_step": "Classify least missing sizes under the C011 hypotheses. Separate arbitrary and surjective endomorphisms.",
+      "next_step": "C014 classifies first failures through 31. Test 32–62 under the C011 assumptions. See C015 for proper embeddings.",
       "depends_on": [
         "A018",
         "C011",
@@ -807,14 +807,20 @@
       "status": "active",
       "path": "research/approaches/A019.md",
       "owner": "Codex TLCA-22",
-      "next_step": "Test the minimum-size obstruction, including 8 through 14. Check the limits of surjective rigidity.",
+      "next_step": "Decide whether a first failure in 32–62 is possible. Start with six inputs and seven labels in the support count.",
       "depends_on": [
         "C010",
         "C011",
         "C013"
       ],
-      "evidence": [],
-      "reviews": []
+      "evidence": [
+        "sources/spectrum.md",
+        "results/spectrum.md",
+        "results/spectrum.txt"
+      ],
+      "reviews": [
+        "reviews/spectrum.md"
+      ]
     },
     {
       "id": "A020",
@@ -822,13 +828,84 @@
       "status": "active",
       "path": "research/approaches/A020.md",
       "owner": "Codex TLCA-22",
-      "next_step": "Check each manuscript against its previous edition, proof and public files.",
+      "next_step": "Verify GitHub main against the source and build checks for the ten papers.",
       "depends_on": [
         "A017",
         "A018"
       ],
-      "evidence": [],
-      "reviews": []
+      "evidence": [
+        "AGENTS.md",
+        "research/render_paper.py",
+        "research/claims/tlca22.sty",
+        "research/claims/BUILD.md",
+        "research/claims/TLCA22-sources.zip",
+        "results/publication_check.py",
+        "results/journal.md"
+      ],
+      "reviews": [
+        "reviews/journal.md"
+      ]
+    },
+    {
+      "id": "C014",
+      "title": "Gaps in the finite representation spectrum",
+      "status": "established",
+      "path": "research/claims/C014.md",
+      "owner": "",
+      "next_step": "Prove or refute the support count for arbitrary rank. A counterexample still needs a model.",
+      "depends_on": [
+        "A019",
+        "C010",
+        "C011",
+        "C013"
+      ],
+      "evidence": [
+        "standalone/SpectrumConflict.lean",
+        "standalone/SpectrumEdges.lean",
+        "standalone/SpectrumGap.lean",
+        "standalone/SpectrumIncidence.lean",
+        "standalone/SpectrumLink.lean",
+        "standalone/SpectrumPairs.lean",
+        "standalone/SpectrumSix.lean",
+        "standalone/SpectrumSums.lean",
+        "standalone/SpectrumTable.lean",
+        "standalone/SpectrumThirty.lean",
+        "results/spectrum_control.py",
+        "results/spectrum_control.txt",
+        "research/claims/C014.tex",
+        "research/claims/C014.pdf",
+        "sources/spectrum.md",
+        "results/spectrum.md",
+        "results/spectrum.txt"
+      ],
+      "reviews": [
+        "reviews/spectrum.md"
+      ]
+    },
+    {
+      "id": "C015",
+      "title": "Disjoint copies in combinatory algebras",
+      "status": "established",
+      "path": "research/claims/C015.md",
+      "owner": "",
+      "next_step": "Determine what happens for strict embeddings or strong embeddings.",
+      "depends_on": [
+        "A019",
+        "C010",
+        "C013"
+      ],
+      "evidence": [
+        "standalone/Tagged.lean",
+        "standalone/TaggedOrder.lean",
+        "research/claims/C015.tex",
+        "research/claims/C015.pdf",
+        "sources/spectrum.md",
+        "results/spectrum.md",
+        "results/spectrum.txt"
+      ],
+      "reviews": [
+        "reviews/spectrum.md"
+      ]
     }
   ]
 }

@@ -9,33 +9,33 @@
 \maketitle
 
 \begin{abstract}
-We construct an extensional lambda model on a $3$-coherent algebraic Scott
-domain.  Every continuous self-map with a bounded range is represented, and
-every map with at most six values is represented.  A continuous map with seven
-values is missing.  The missing map has the same range and the same values on
-all closed denotations as a represented map below the identity.  Every
-surjective application endomorphism of the model is the identity.  This gives
+We construct an extensional $\lambda$-model on a $3$-coherent algebraic Scott
+domain. Every continuous self-map with a bounded range is represented, and
+every continuous map with at most six values is represented. A continuous map with seven
+values is missing. The missing map has the same range and the same values on
+all closed denotations as a represented map below the identity. Every
+surjective application endomorphism of the model is the identity. This gives
 the sharp seven-output example for the finite test at coherence level three.
-It is a deliberately incomplete model and therefore does not settle the exact
-closed-theory question in Honsell's Problem 22.
+The example lacks full representation. The original closed-theory question
+has different hypotheses.
 \end{abstract}
 
 \section{Statement and scope}
 
-Application is written by juxtaposition.  A point $p$ represents a map
-$f\colon D\to D$ when $px=f(x)$ for all $x$.  A range is bounded when one
-point bounds it above.  A map is continuous when it is monotone and preserves
-suprema of nonempty directed families.  A poset is $3$-coherent when every
+Application is written by juxtaposition. A point $p$ represents a map
+$f\colon D\to D$ when $px=f(x)$ for all $x$. A range is bounded when one
+point bounds it above. A map is continuous when it is monotone and preserves
+suprema of nonempty directed families. A poset is $3$-coherent when every
 unbounded family contains an unbounded subfamily of size at most three.
 
 \begin{theorem}[The seven-output model]\label{th:seven-model}
-There is an extensional lambda model $D$ with the following properties.
+There is an extensional $\lambda$-model $D$ with the following properties.
 \begin{enumerate}
 \item $D$ is an algebraic dcpo with a least point and joins of all bounded
-families.  Application is jointly continuous.
+families. Application is jointly continuous.
 \item If $px\leq qx$ for every $x$, then $p\leq q$.
-\item Every continuous self-map with a bounded range is represented.  In
-particular, every such map with at most six values is represented.
+\item Every continuous self-map with a bounded range is represented. Every continuous
+self-map with at most six values is represented.
 \item Some continuous self-map $F$ with seven values has no representative.
 There is a represented map $G\leq\mathrm{id}_D$ with the same range as $F$,
 and $F$ and $G$ agree on every closed term value in every environment.
@@ -45,21 +45,22 @@ $\alpha(px)=\alpha(p)\alpha(x)$ is the identity.
 Moreover, the order of $D$ is $3$-coherent and is not $2$-coherent.
 \end{theorem}
 
-The order-reflection hypothesis in item~2 makes representatives unique.  The
-model proves beta-eta soundness for its term interpretation.  It does not have
-full continuous completeness.  The exact original problem is the question of
+The order-reflection hypothesis in item~2 makes representatives unique. The
+model proves $\beta\eta$ soundness for its term interpretation. It does not have
+full continuous completeness. The exact original problem is treated in the \claim{TLCA22.pdf}{main paper}. Honsell asked
 whether one continuously complete CPO model has closed theory exactly
 $\lambda\beta$ or exactly $\lambda\beta\eta$~\cite{honsell}.
-The failure of $2$-coherence follows from C011~\cite{c011}: if the order were
+The finite bound~\cite{c011} rules out $2$-coherence.
+Indeed, if the order were
 $2$-coherent, representation through three values would imply full
 representation, contradicting item~4.
 
 \section{The finite ground stage}
 
 Let the ground carrier be the eleven subsets of
-$\{a,b,c,d\}$ of size at most two, ordered by inclusion.  Write $0$ for the
-empty set and use a letter for a singleton.  A test is a relation on ordered
-triples.  Each displayed triple represents all six permutations of its entries.
+$\{a,b,c,d\}$ of size at most two, ordered by inclusion. Write $0$ for the
+empty set and use a letter for a singleton. A test is a relation on ordered
+triples. Each displayed triple represents all six permutations of its entries.
 The truncated-cube presentation follows Bauer, Plotkin and Scott~\cite{bps}.
 The three tests are
 \begin{align}
@@ -67,93 +68,107 @@ The three tests are
  R_1&:\quad abc,\quad abd,\\
  R_2&:\quad abc,\quad abd,\quad acd.
 \end{align}
-The triple $bcd$ is exceptional for $R_2$.  Every bounded triple is related in
-all three tests.  Each relation is downward closed, and shrinking an
-exceptional triple makes it bounded unless the triple is unchanged.  Every
-pair has a common upper bound.
+The triple $bcd$ passes none of these tests. In addition to the
+listed exceptional triples, every bounded triple passes all three tests. Each relation is downward closed, and shrinking an
+exceptional triple makes it bounded unless the triple is unchanged. Each pair of entries of a related triple has a common upper bound.
 
-The following finite property drives the inverse-limit construction.
+The ground order has bounded joins by union. The following property
+will also be required of every subsequent stage.
 
 \begin{lemma}[Ground family property]\label{lem:ground-family}
-Fix one of the three tests.  Suppose a family of triples has the property that
+Fix one of the three tests. Suppose a family of triples has the property that
 every three members, with repetition allowed, have one related triple above
-them coordinatewise.  Then one related triple is above the entire family.
+them coordinatewise. Then one related triple is above the entire family.
 \end{lemma}
 \begin{proof}
 If the union of all entries has at most two labels, repeat that union in all
-three coordinates.  It is a bounded related triple.  Otherwise choose three
-members witnessing three distinct labels.  Their related upper triple is
-exceptional.  Write its entries, in their actual order, as $u,v,w$.
-Since every chosen member is a singleton at its witnessing coordinate, choose
-witnesses $A,B,C$ with $A_1=u$, $B_2=v$ and $C_3=w$.
+three coordinates. It is a bounded related triple. Otherwise choose three
+members witnessing three distinct labels. Their related upper triple is
+exceptional. Write its entries, in their actual order, as $u,v,w$.
+Each coordinate of this exceptional triple is a singleton. A witnessing
+entry contains its chosen label and lies below this singleton, so the two
+are equal. The three labels occupy different coordinates. Reorder the
+witnesses as $A,B,C$ with $A_1=u$, $B_2=v$ and $C_3=w$.
 
-Let $T$ be any member of the family.  A related upper triple for $T,A,B$
-has a common upper bound for its first two coordinates.  Therefore $T_1$ lies
-in the union of $u$ and $v$.  Using $T,A,C$ gives that $T_1$ lies in the union
-of $u$ and $w$.  Hence $T_1\leq u$.  The same argument gives
-$T_2\leq v$ and $T_3\leq w$.  The original exceptional triple $(u,v,w)$
+Let $T$ be any member of the family. A related upper triple for $T,A,B$
+has a common upper bound for its first two coordinates. Therefore $T_1$ lies
+in the union of $u$ and $v$. Using $T,A,C$ gives that $T_1$ lies in the union
+of $u$ and $w$. Hence $T_1\leq u$. The same argument gives
+$T_2\leq v$ and $T_3\leq w$. The original exceptional triple $(u,v,w)$
 therefore bounds every member, including infinite families.
 \end{proof}
 
 Taking diagonal triples in the lemma shows that the ground order is
-$3$-coherent.  It also supplies the induction step for the function stages.
+$3$-coherent. It also supplies the induction step for the function stages.
 
 \section{Function stages}
 
-Let $E$ be a finite stage equipped with the induced tests.  The next stage
+Let $E$ be a finite stage equipped with the induced tests. The next stage
 $E^+$ consists of all monotone self-maps of $E$ that preserve every test,
-ordered pointwise.  The constant zero map is least.  A triple of maps is
-related in test $j$ when the following conditions hold:
+ordered pointwise. The constant zero map is least. A triple of maps is
+related in test $j$ if both of the following hold.
 \begin{enumerate}
 \item after deleting any one map, the remaining maps have a common upper map
 in the function stage
 \item applying the maps coordinatewise to every $j$-related input triple
 produces a $j$-related output triple.
 \end{enumerate}
-This relation is downward closed.  A common upper map implies both conditions.
+This relation is downward closed. A common upper map implies both conditions.
 
 \begin{proposition}[Successor preservation]\label{prop:successor}
-If $E$ has bounded joins and is $3$-coherent, then $E^+$ has bounded joins and
-is $3$-coherent.  The family property of Lemma~\ref{lem:ground-family}
+Suppose $E$ has bounded joins, is $3$-coherent and satisfies the
+family property for each downward closed test. Assume also that
+bounded triples pass each test and related triples have bounded pairs.
+Then $E^+$ has bounded joins and
+is $3$-coherent. The family property of Lemma~\ref{lem:ground-family}
 holds at $E^+$.
 \end{proposition}
 \begin{proof}
-Suppose every three maps in a family have an upper map.  Their pointwise join
-exists by bounded completeness and $3$-coherence of $E$.  It is monotone.  For
-related inputs, evaluate the maps on the input triple.  Every three output
+Suppose every three maps in a family have an upper map. Their pointwise join
+exists by bounded completeness and $3$-coherence of $E$. It is monotone. For
+related inputs, evaluate the maps on the input triple. Every three output
 triples have a related upper triple, obtained by evaluating an upper map.
-Lemma~\ref{lem:ground-family} gives one related upper triple.  The pointwise
-join lies below it, so it preserves the test.  This proves bounded completeness
+The family property at $E$ gives one related upper triple. The pointwise
+join lies below it, so it preserves the test. This proves bounded completeness
 and $3$-coherence of the successor.
 
 For the family property, take a family of triples of maps satisfying its
-three-member hypothesis.  Each coordinate column has a join by the preceding
-argument.  After deleting a column, all maps in the remaining columns have a
-common upper map.  Any three of them occur in at most three members of the
+three-member hypothesis. In each coordinate column every three maps are bounded by the
+corresponding coordinate of a related upper triple. Thus the column
+has a join by the preceding argument. After deleting a column, all maps in the remaining columns have a
+common upper map. Any three of them occur in at most three members of the
 family, and the related upper triple for those members supplies the required
-bound.  Applying Lemma~\ref{lem:ground-family} to output triples proves the
-evaluation clause for the coordinate joins.
+bound. By $3$-coherence all maps in the two columns therefore have a
+common bound. On a related input, any three output triples have a
+related upper triple by evaluating the upper triple of maps. Apply the
+family property at $E$ and downward closure to the coordinate joins.
 \end{proof}
 
-At the ground stage, use constant maps and evaluation at $0$.  At a successor,
+At the ground stage, use constant maps and evaluation at $0$. At a successor,
 if $e$ and $p$ are the embedding and projection already constructed, define
 \begin{equation}\label{eq:successor-links}
   e'(f)=e\mathbin{\circ}f\mathbin{\circ}p,
   \qquad
   p'(g)=p\mathbin{\circ}g\mathbin{\circ}e.
 \end{equation}
-They preserve the tests.  The link laws are
+They preserve the tests. The link laws are
 \begin{equation}\label{eq:link-laws}
   pe=\mathrm{id},\qquad ep\leq\mathrm{id}.
 \end{equation}
-At a successor, cancellation of $pe$ and monotonicity prove the same laws.
+At a successor, cancellation of $pe$ and monotonicity prove the same laws. At the first link, a related tuple has bounded proper subtuples,
+so its constant maps have the required bounds. Evaluation at bottom
+uses the constant input tuple. At later links, composition with
+the old links carries any common bound to a new bound. The evaluation
+clause follows by transporting the input tuple along one link,
+applying the given tuple of maps and transporting the outputs back
+along the other.
 
 \section{The inverse limit}
 
 At the limit, a point is a compatible sequence
-$x=(x_k)_{k\geq0}$ satisfying $p(x_{k+1})=x_k$.  Order and tests are
-coordinatewise.  Let $\pi_k$ read coordinate $k$, and let $\iota_k$ extend a
-point at coordinate $k$ by projections below and embeddings above.  The link
+$x=(x_k)_{k\geq0}$ satisfying $p(x_{k+1})=x_k$. Order and tests are
+coordinatewise. Let $\pi_k$ read coordinate $k$, and let $\iota_k$ extend a
+point at coordinate $k$ by projections below and embeddings above. The link
 laws give
 \begin{align}
  \pi_k\iota_k&=\mathrm{id},\\
@@ -161,58 +176,64 @@ laws give
  P_k&=\iota_k\pi_k\leq P_{k+1}\leq\mathrm{id},
  \qquad P_k\mathrel{\uparrow}\mathrm{id}.
 \end{align}
-The last equality means that every fixed coordinate is eventually unchanged.
+The last equality means that every fixed coordinate is eventually unchanged. Both $\iota_k$ and $\pi_k$ preserve the tests by the link
+properties and coordinatewise definition. A map out of a finite
+stage is continuous if monotone since every directed family there
+has a greatest member.
 The embedded ground zero is least.
 
 \begin{proposition}[Limit domain]\label{prop:limit-domain}
 The inverse limit is an algebraic dcpo with joins of bounded families and is
-$3$-coherent.  Each $\pi_k$ preserves directed suprema and each
+$3$-coherent. Each $\pi_k$ preserves directed suprema and each
 $\iota_k$ is continuous.
 \end{proposition}
 \begin{proof}
 For a directed family, each finite coordinate has a greatest value because its
-stage is finite.  Projection sends the coordinate maximum to the preceding
-coordinate image, so the coordinate maxima form the supremum.  Each
-$\iota_k(t)$ is compact by attainment at coordinate $k$.  The compact points
+stage is finite. Projection sends the coordinate maximum to the preceding
+coordinate image, so the coordinate maxima form the supremum. Each
+$\iota_k(t)$ is compact by attainment at coordinate $k$. The compact points
 below a sequence are directed because every one is below some $P_kx$, and
 their supremum is $x$.
 
 For a coordinatewise bounded family, let $b_k$ be the join of its $k$th
-coordinates.  Then $b_k\leq p(b_{k+1})$, so the points $\iota_k(b_k)$ increase.
-Their supremum is the join.  It dominates every member at each coordinate, and
-every upper bound dominates each $\iota_k(b_k)$.  The empty family gives the
-least point.  If every three members are bounded, each coordinate family is
-bounded at its finite stage.  The same argument applies after deleting a
-coordinate from a related triple.  Thus the limit has the required joins,
-coherence and tests.  No projection is assumed to preserve arbitrary bounded
+coordinates. Then $b_k\leq p(b_{k+1})$, so the points $\iota_k(b_k)$ increase.
+Their supremum is the join. It dominates every member at each coordinate, and
+every upper bound dominates each $\iota_k(b_k)$. The empty family gives the
+least point. If every three members are bounded, each coordinate family is
+bounded at its finite stage. The same argument applies after deleting a
+coordinate from a related triple. Thus the limit has the required joins,
+coherence and tests. No projection is assumed to preserve arbitrary bounded
 joins.
 \end{proof}
 
 \section{Application and representation}
 
-For $a,x$ in the limit, define application by finite evaluations:
-\begin{align}\label{eq:limit-application}
+For $a,x$ in the limit, use the following finite evaluations and their supremum.
+\begin{equation}\label{eq:limit-application}
+\begin{aligned}
   v_k(a,x)&=\iota_k\bigl(a_{k+1}(x_k)\bigr),
   &a\,x&=\sup_k v_k(a,x),\\
   a_{k+1}(t)&=p\bigl(a_{k+2}(e(t))\bigr).
-\end{align}
-Compatibility and $e(x_k)\leq x_{k+1}$ make the approximants increasing.  Two
-identities are central:
-\begin{align}\label{eq:embedded-identities}
+\end{aligned}
+\end{equation}
+Compatibility and $e(x_k)\leq x_{k+1}$ make the approximants increasing. The two identities we need are
+\begin{equation}\label{eq:embedded-identities}
+\begin{aligned}
   \pi_k\bigl(a\,\iota_k(t)\bigr)&=a_{k+1}(t),\\
   \iota_{k+1}(f)\,x&=\iota_k\bigl(f(x_k)\bigr).
-\end{align}
-On an embedded input, all later evaluations project to the value at $k$.  On
+\end{aligned}
+\end{equation}
+On an embedded input, all later evaluations project to the value at $k$. On
 an embedded function, the definition of the next-stage map gives the second
 identity.
 
-Every approximant is monotone.  In a directed family of pairs, the two finite
+Every approximant is monotone. In a directed family of pairs, the two finite
 coordinates needed by one approximant occur together at a common upper member.
-Thus each $v_k$ preserves directed suprema.  Taking the two suprema in either
+Thus each $v_k$ preserves directed suprema. Taking the two suprema in either
 order gives the least bound of the same doubly indexed values, which proves
-joint continuity.  Related triples of functions and arguments give related
-approximants by the successor test.  At each fixed coordinate, the three
-answers stabilize at a common stage because the stage is finite.  Application
+joint continuity. Related triples of functions and arguments give related
+approximants by the successor test. At each fixed coordinate, the three
+answers stabilize at a common stage because the stage is finite. Application
 therefore preserves all tests.
 
 \begin{theorem}[Representation criterion]\label{th:representation}
@@ -222,59 +243,82 @@ exactly the continuous self-maps that preserve all three tests.
 \begin{proof}
 The first identity in~\eqref{eq:embedded-identities} reflects pointwise row
 order at every positive coordinate and at coordinate zero by projection.
-Thus application reflects row order and is extensional.  Every row preserves
+Thus application reflects row order and is extensional. Every row preserves
 the tests by applying a constant triple of functions.
 
-Conversely, let $h$ be continuous and test-preserving.  Define allowed maps
+Conversely, let $h$ be continuous and test-preserving. Define allowed maps
 \[
   a_{k+1}=\pi_k h\iota_k,
   \qquad a_0=p(a_1).
 \]
-They are compatible.  For each $k$, the $k$th approximant of the row $a$ is
-$P_kh(P_kx)$, which is below $h(x)$.  For a fixed $j$, the supremum over all
-$k$ of $P_kh(P_jx)$ is $h(P_jx)$.  Every mixed term lies below the diagonal
-term at $\max(k,j)$, so $h(P_jx)\leq ax$.  Taking the supremum over $j$ gives
-$h(x)\leq ax$.  Hence $a$ represents $h$.
+They are compatible. For each $k$, the $k$th approximant of the row $a$ is
+$P_kh(P_kx)$, which is below $h(x)$. For a fixed $j$, the supremum over all
+$k$ of $P_kh(P_jx)$ is $h(P_jx)$. Every mixed term lies below the diagonal
+term at $\max(k,j)$, so $h(P_jx)\leq ax$. Taking the supremum over $j$ gives
+$h(x)\leq ax$. Hence $a$ represents $h$.
 \end{proof}
 
-\section{Lambda interpretation and closed values}
+\begin{corollary}[Why six suffice]\label{cor:seven-count}
+Every continuous self-map whose range is bounded or has at most
+six values is represented.
+\end{corollary}
+\begin{proof}
+A bounded range passes every test. Suppose a monotone $f$ fails
+a test on a related triple $(x,y,z)$. Then $f(x),f(y),f(z)$
+have no common bound. Choose upper bounds $u_{xy},u_{xz},u_{yz}$
+of the respective input pairs. Evaluate $f$ on the seven points
+\[
+ 0,\quad x,\quad y,\quad z,\quad u_{xy},\quad u_{xz},\quad u_{yz}.
+\]
+Index these columns by the proper subsets of the three positions.
+An output dominates $f(x)$ if its column includes $x$. Otherwise
+the input lies below $u_{yz}$, and $f(u_{yz})$ cannot dominate
+$f(x)$ since it already dominates $f(y),f(z)$. The same argument
+for the other two positions distinguishes all seven outputs.
+Apply \cref{th:representation}.
+\end{proof}
+
+\section{Interpretation and closed values}
 
 Interpret variables by lookup, applications by the operation above and
-abstractions by the unique code of the body map.  Induction on terms gives
+abstractions by the unique code of the body map. Induction on terms gives
 monotonicity in assignments, continuity when each variable depends
 continuously on a parameter, and preservation of related triples of
 assignments.
 
-For a binder, fix the environment and vary the new argument.  The body map is
+For a binder, fix the environment and vary the new argument. The body map is
 continuous and preserves each test by induction, since the other variables
-form constant triples.  It therefore has a code.  With the argument fixed,
-the body varies continuously with the environment.  If $y$ bounds the codes
+form constant triples. It therefore has a code. With the argument fixed,
+the body varies continuously with the environment. If $y$ bounds the codes
 along a directed family, then $y\,x$ bounds the corresponding body values for
-every $x$.  At the limit it bounds the limiting body value, and row reflection
-puts the limiting code below $y$.  This proves continuity of abstraction.
+every $x$. At the limit it bounds the limiting body value, and row reflection
+puts the limiting code below $y$. This proves continuity of abstraction.
 
-For related environments, bound each pair of variables by monotonicity.  At a
+For three related environments each pair has a common upper
+environment. Choose bounds variable by variable. By monotonicity of
+the body in the old variables and row reflection, the code at this
+upper environment bounds both abstraction codes. This proves the
+deletion clause of the successor test. At a
 positive coordinate, embed a related input triple, extend the environments and
-apply the induction hypothesis.  Projecting gives the required test at that
-coordinate.  Coordinate zero follows by projection.  This completes the
+apply the induction hypothesis. Projecting gives the required test at that
+coordinate. Coordinate zero follows by projection. This completes the
 logical-relations induction.
 
-The code equation and induction on substitution give beta.  Equal body maps
-have equal codes by extensionality, giving xi.  The code of the row of a point
-is that point by uniqueness, giving eta when the variable is fresh.
+The code equation and induction on substitution give $\beta$. Equal body maps
+have equal codes by extensionality, giving $\xi$. The code of the row of a point
+is that point by uniqueness, giving $\eta$ when the variable is fresh.
 
 To control closed values, mark the ground zero and then mark maps that send
-marked inputs to marked outputs.  Constants and evaluation at zero preserve
-marking, so the links preserve it.  At a limit require every coordinate to be
-marked.  Application preserves marking by stabilization.  A code is marked
-when its row preserves marking.  Testing a row on embedded marked inputs and
+marked inputs to marked outputs. Constants and evaluation at zero preserve
+marking, so the links preserve it. At a limit require every coordinate to be
+marked. Application preserves marking by stabilization. A code is marked
+when its row preserves marking. Testing a row on embedded marked inputs and
 projecting proves that its code is marked at the next stage, and then at zero.
-Term induction therefore sends marked free variables to marked values.  Every
+Term induction therefore sends marked free variables to marked values. Every
 closed term has a marked value in every environment.
 
 \begin{example}[The seven-valued pair]\label{ex:seven-pair}
-On the ground stage, extend the following maps by unions on pairs and send
-$0$ to $0$:
+Define two ground maps by the table, extend by unions on pairs and fix $0$.
 \begin{center}
 \begin{tabular}{@{}lcccc@{}}
 \toprule
@@ -285,18 +329,19 @@ Comparison map $G_0$ & $0$ & $b$ & $c$ & $d$\\
 \bottomrule
 \end{tabular}
 \end{center}
-Both maps hit every singleton and pair from $b,c,d$, together with zero.  They
-therefore have exactly seven values.  Lift them by composing on the right with
-$\pi_0$ and on the left with $\iota_0$, obtaining $F$ and $G$.  The map $F$
-sends the embedded $abc$ to $bcd$ and fails all three tests.  The map $G$ lies
+Both maps are monotone and continuous on the finite ground stage.
+Both maps hit every singleton and pair from $b,c,d$, together with zero. They
+therefore have exactly seven values. Lift them by composing on the right with
+$\pi_0$ and on the left with $\iota_0$, obtaining $F$ and $G$. The map $F$
+sends the embedded $abc$ to $bcd$ and fails all three tests. The map $G$ lies
 below $P_0\leq\mathrm{id}$ and hence preserves the tests by downward closure.
-Both maps return zero on every marked input.  Thus they have the same range and
+Both maps return zero on every marked input. Thus they have the same range and
 agree on every closed denotation, while only $G$ is represented.
 \end{example}
 
 \section{Rigidity of application endomorphisms}
 
-We now prove the last item of Theorem~\ref{th:seven-model}.  The argument uses
+We now prove the last item of Theorem~\ref{th:seven-model}. The argument uses
 the binary cut method of Manzonetto and Salibra~\cite[Proposition~5(i)]{ms}.
 
 \begin{lemma}[Binary cuts recover collisions]\label{lem:binary-cut}
@@ -304,139 +349,127 @@ For $y,z\in D$, the map
 \begin{equation}\label{eq:binary-cut}
   c_{y,z}(t)=\begin{cases}0,&t\leq y,\\z,&t\nleq y\end{cases}
 \end{equation}
-is continuous and has a representative.  If a nonconstant application
-endomorphism identifies $x$ and $y$ with $x\nleq y$, it is constant.
+is continuous and has a representative. If an application endomorphism identifies $x$ and $y$ with
+$x\nleq y$, it is constant.
 \end{lemma}
 \begin{proof}
 The principal lower set of $y$ is closed under directed suprema, so the cut is
-continuous.  Its range is bounded and therefore has a code.  If $\alpha(x)=
+continuous. Its range is bounded and therefore has a code. If $\alpha(x)=
 \alpha(y)$, apply the code of~\eqref{eq:binary-cut} and use the homomorphism
-law to obtain $\alpha(z)=\alpha(0)$ for every $z$.  This contradicts
-nonconstancy.
+law to obtain $\alpha(z)=\alpha(0)$ for every $z$. Thus the endomorphism is constant.
 \end{proof}
 
-Every surjective application endomorphism is nonconstant, so the lemma makes it
-injective and hence an automorphism.  The left zeros, points $p$ satisfying
-$px=p$ for every $x$, are exactly the embedded ground points.  Constants give
-one direction.  In the other direction, the embedded-input identity forces
+For any two distinct inputs we may arrange $x\nleq y$ by
+interchanging them if necessary. Every surjective application
+endomorphism is nonconstant, so the lemma makes it injective and hence an automorphism. The left zeros, points $p$ satisfying
+$px=p$ for every $x$, are exactly the embedded ground points. Constants give
+one direction. In the other direction, the embedded-input identity forces
 each successive coordinate to be the constant map with the preceding value.
 
 Two distinct left zeros can be exchanged by a row precisely when they are
-incomparable.  Monotonicity forbids a swap on comparable points.  For
+incomparable. Monotonicity forbids a swap on comparable points. For
 incomparable ground points $u,v$, define a map that sends points above $u$ to
 $v$, points above $v$ to $u$, their overlap to the union, and all remaining
-points to zero.  The map is monotone and continuous on the finite stage.  Its
-lift has at most four values and is therefore a row.  Every nonzero ground
-point has an incomparable singleton, while zero has no exchange.  An
+points to zero. When the overlap occurs, the union exists since the input bounds it.
+The map is monotone and continuous on the finite stage. Its
+lift has at most four values and is therefore a row. Every nonzero ground
+point has an incomparable singleton, while zero has no exchange. An
 application automorphism consequently fixes zero.
 
-The cuts recover the order:
+The cuts give the equivalence
 \begin{equation}\label{eq:order-from-cuts}
   x\leq y\quad\Longleftrightarrow\quad
   \text{every row taking $y$ to $0$ also takes $x$ to $0$}.
 \end{equation}
 Thus an application automorphism preserves and reflects the order.
 
-The ground order has four atoms.  The following moves between sets of three
-distinct atoms are rows:
+The ground order has four atoms. Rows realize the following moves
+between sets of three distinct atoms.
 \begin{align}
  bcd&\longmapsto acd, &\text{drop }a,\quad b\longmapsto a,\\
  acd&\longmapsto abd, &\text{drop }b,\quad c\longmapsto b,\\
  abd&\longmapsto abc, &\text{drop }c,\quad d\longmapsto c.
 \end{align}
-Delete the indicated atom, relabel and extend by unions.  Each map is monotone,
+Delete the indicated atom, relabel and extend by unions. Each map is monotone,
 preserves bounded triples and sends exceptional tuples to tuples satisfying
-every test satisfied by the source.  The reverse moves fail a test.  Conjugating
-these rows by an automorphism preserves the movement graph.  The four image
+every test satisfied by the source. The reverse moves fail a test. Conjugating
+these rows by an automorphism preserves the movement graph. The four image
 sets have nested sets of passed tests of sizes $0,1,2,3$, so each set and each
-complementary label is fixed.  The atoms below a ground point determine it,
+complementary label is fixed. The atoms below a ground point determine it,
 and the automorphism fixes every ground point.
 
-Let $P_0x$ be the largest ground point below $x$.  Then
-$\alpha P_0=P_0\alpha=P_0$.  Inductively, use
+Let $P_0x$ be the largest ground point below $x$. Then
+$\alpha P_0=P_0\alpha=P_0$. Inductively, use
 \begin{equation}\label{eq:projection-application}
   P_{k+1}(a)\,x=P_k\bigl(a\,P_kx\bigr).
 \end{equation}
 Replacing $a$ by $\alpha a$ and using the induction hypothesis shows
-$P_{k+1}\alpha=P_{k+1}$.  Applying $\alpha$ to~\eqref{eq:projection-application}
-and using surjectivity gives $\alpha P_{k+1}=P_{k+1}\alpha$.  Since
-$P_k\mathrel{\uparrow}\mathrm{id}$, every point is fixed.  This proves the
+$P_{k+1}\alpha=P_{k+1}$. Applying $\alpha$ to~\eqref{eq:projection-application}
+and using surjectivity gives $\alpha P_{k+1}=P_{k+1}\alpha$. Since
+$P_k\mathrel{\uparrow}\mathrm{id}$, every point is fixed. This proves the
 rigidity assertion.
 
 \section{Formal verification and limits}
 
 The clean proof revision is
-\href{\repository/tree/a750c30cbe350fba7051405ad83129f5569c3802/standalone}{a750c30cbe350fba7051405ad83129f5569c3802}.
+\href{\repository/tree/\proofrev/standalone}{\texttt{a750c30}}.
 With Lean 4.36.0 and Python 3.11 or later, run
 \begin{verbatim}
 python3 standalone/check.py
 python3 results/seven_control.py
 \end{verbatim}
-The checker builds an empty copied source tree, rejects proof escapes and
-audits exact root axiom sets before exporting and replaying the proof in Lean
-and Nanoda.  The recorded receipt is
-\href{\repository/blob/main/results/seven.md}{results/seven.md}, the finite
-control is \href{\repository/blob/main/results/seven_control.py}{seven_control.py},
-the source notes are \href{\repository/blob/main/sources/seven.md}{sources/seven.md}
-and the independent review is
-\href{\repository/blob/main/reviews/seven.md}{reviews/seven.md}.
+The checker uses fresh sources, audits exact axiom sets and replays
+the export in Lean and Nanoda. See the
+\href{\repository/blob/main/results/seven.md}{receipt},
+\href{\repository/blob/main/results/seven_control.py}{finite check},
+\href{\repository/blob/main/sources/seven.md}{sources} and
+\href{\repository/blob/main/reviews/seven.md}{independent review}.
 
-The formal theorem and construction are
-\lean{SevenResult}{48}{the exact statement},
-\lean{Seven}{34}{the concrete model},
-\lean{Seven}{36}{nontriviality},
-\lean{Seven}{38}{the six and seven bounds},
-\lean{Seven}{42}{rigidity},
+The \lean{Seven}{34}{model} satisfies the
+\lean{SevenResult}{48}{stated properties}, including
+\lean{Seven}{38}{the exact threshold} and \lean{Seven}{42}{rigidity}.
+See also \lean{Seven}{36}{nontriviality}.
+The proof uses \lean{SevenGround}{145}{ground tests},
+\lean{SevenConsistency}{49}{bounded unions},
 \lean{SevenConsistency}{134}{ground consistency},
-\lean{SevenArrow}{100}{the function stages},
-\lean{SevenLimit}{68}{the limit},
-\lean{Seven}{50}{joint continuity},
-\lean{SevenApply}{61}{evaluation},
-\lean{SevenCode}{51}{represented maps},
-\lean{SevenBind}{227}{interpretation},
-\lean{SevenBind}{256}{closed inputs} and
-\lean{SevenBind}{339}{beta-eta soundness}.
-The finite controls use
-\lean{Quantitative}{53}{the failure of two-coherence},
-\lean{SevenProfile}{71}{the test order},
-\lean{SevenRigid}{13}{ground points} and
-\lean{SevenRigid}{53}{arbitrary points}.  The lower-bound links are
-\lean{SevenLower}{26}{seven values},
-\lean{SevenLower}{70}{through six}, and
-\lean{SevenResult}{29}{failure of two-coherence}.
-The family and successor details are
-\lean{SevenGround}{145}{the tests},
-\lean{SevenConsistency}{49}{unions},
-\lean{SevenArrow}{75}{joins} and
+\lean{SevenArrow}{75}{successor joins},
+\lean{SevenArrow}{100}{successor consistency} and
 \lean{SevenTower}{52}{the links}.
-The limit embeddings and joins are
-\lean{SevenSection}{86}{the embedding},
+At the limit see \lean{SevenSection}{86}{embedding},
 \lean{SevenLimit}{24}{directed joins},
 \lean{SevenLimit}{68}{bounded joins} and
-\lean{SevenLimit}{100}{coherence}.  Application and relatedness are
-\lean{SevenApply}{83}{the function identity},
-\lean{SevenRel}{40}{the tests} and
-\lean{SevenCode}{51}{the coding criterion}.  The binder and closed-value
-arguments are \lean{SevenBind}{116}{the binder},
-\lean{SevenRel}{61}{related rows},
-\lean{SevenLift}{55}{the range} and
-\lean{SevenResult}{24}{closed-value agreement}.  Finally,
-\lean{SevenZero}{74}{the bottom},
-\lean{SevenProfile}{71}{the profile},
-\lean{SevenResult}{15}{surjectivity} and
-\href{\repository/blob/main/sources/seven.md}{the attribution record} cover
-the rigidity argument.
+\lean{SevenLimit}{100}{coherence}.
 
-This construction is not a continuously complete model.  It proves beta-eta
-soundness and gives a sharp finite obstruction under its additional test
-structure.  The original exact-theory problem has different quantifiers and is
-not answered by this paper.  The uniform extension is
-\claim{C013.pdf}{C013}, with its main declaration at
-\lean{Uniform}{46}{the uniform theorem}.
+The \lean{SevenApply}{61}{input} and
+\lean{SevenApply}{83}{function} identities support
+\lean{Seven}{50}{joint continuity},
+\lean{SevenRel}{40}{preservation},
+\lean{SevenRel}{61}{related rows} and
+\lean{SevenCode}{51}{the coding criterion}.
+See \lean{SevenBind}{116}{abstraction},
+\lean{SevenBind}{227}{interpretation},
+\lean{SevenBind}{339}{$\beta\eta$ soundness},
+\lean{SevenBind}{256}{closed inputs},
+\lean{SevenLift}{55}{equal ranges} and
+\lean{SevenResult}{24}{closed agreement}.
+
+The \lean{SevenLower}{26}{seven distinct values} imply
+\lean{SevenLower}{70}{representation through six}. The
+\lean{Quantitative}{53}{finite test} rules out
+\lean{SevenResult}{29}{two-coherence}. Rigidity follows from
+\lean{SevenZero}{74}{fixing bottom},
+\lean{SevenProfile}{71}{the test order},
+\lean{SevenRigid}{13}{ground points},
+\lean{SevenRigid}{53}{finite projections} and
+\lean{SevenResult}{15}{surjectivity}. Full representation fails,
+so the original exact-theory question has different hypotheses.
+For the generalization see \claim{C013.pdf}{the uniform construction}
+and its
+\href{\repository/blob/a3e3e12219d6a55e19c80a4d892bb3622eb1ac84/standalone/Uniform.lean\#L46}{Lean theorem}.
 
 \begin{thebibliography}{9}
 \bibitem{honsell}
-Furio Honsell, \emph{TLCA 22, Problem 22}, submitted 20 April 2007,
+Furio Honsell, \emph{TLCA Problem 22}, submitted 20 April 2007,
 revised 4 February 2014.
 \href{https://tlca.di.unito.it/opltlca/problem22.pdf}{problem sheet}.
 

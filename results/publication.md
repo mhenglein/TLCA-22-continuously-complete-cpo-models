@@ -1,5 +1,7 @@
 # Editable papers
 
+This receipt covers the first five papers at A015. For the current edition use the [build instructions](../research/claims/BUILD.md) and [edition checks](journal.md).
+
 13 December 2026 · [A015](../research/approaches/A015.md) · [Issue 38](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/issues/38) · [Papers](../README.md)
 
 The five self-contained LaTeX texts share [tlca22.sty](../research/claims/tlca22.sty). Each includes all paragraphs, displayed calculations and inline references. There is no separate bibliography database or external figure. The PDF files stay at their original paths. The earlier Markdown claim records remain readable. Earlier build commands and PDF hashes in historical receipts refer to their original revisions.

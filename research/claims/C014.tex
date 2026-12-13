@@ -28,7 +28,9 @@ Write application as $px$, associated to the left. A point $p$ is a
 continuous self-map with at most $j$ outputs has a code. A
 \emph{first failure} at $j\ge1$ means $R_{j-1}$ and failure of $R_j$.
 The question concerns the first such size, even though a model may
-omit maps at many sizes.
+omit maps at many sizes. We impose extra order assumptions on these
+models. Honsell's \href{https://tlca.di.unito.it/opltlca/problem22.pdf}{original
+question} about exact closed theories has a different scope.
 
 \begin{definition}\label{def:scope}
 Here a Scott domain is a partial order $D$ with bottom $\bot$,
@@ -59,7 +61,7 @@ Both bounds are attained by rigid extensional models.
 The truncated cube on $r$ labels consists of all $2^r-1$ proper
 subsets, ordered by inclusion. Its role in the study of coherence
 goes back to the domain constructions discussed
-in~\cite[Proposition~3.1]{bps}. A missing map gives a missing
+in~\cite[Proposition~3.1]{bps}. Under $R_2$, a missing map gives a missing
 transfer between two copies of such a cube~\cite{cube}. This
 alone does not compare their range sizes. We choose a shortest
 obstruction among the inputs of a fixed family of step codes. It
@@ -154,11 +156,13 @@ choice of $Y$ by \eqref{eq:step}.
 
 \section{A finite table of outputs}\label{sec:table}
 
-Fix $k\in\{4,5\}$ and assume $R_{2^{k-1}-1}$. For a missing map $f$
-the preceding lemma implies $r\ge k$. Crucially, \emph{every}
+Fix $k\in\{4,5\}$ and assume $R_{2^{k-1}-1}$. To get a contradiction,
+suppose a missing map $f$ has at most $2^k-2$ outputs, that is,
+fourteen or thirty as the respective upper bounds. The preceding
+lemma implies $r\ge k$. Crucially, \emph{every}
 subset of $Y$ of size below $k$ has bounded triggers, since $T$
-was shortest within $Y$. Suppose a finite list $X$ covers all
-values of $f$. It may repeat values or include unused elements.
+was shortest within $Y$. Take a list $X$ of length at most
+$2^k-2$ covering all values of $f$. It may repeat values or include unused elements.
 For $i\in Y$ and $U\subseteq Y$ of size below $k$, put
 \[
  a_i=f(u_i),\qquad v(U)=f\Bigl(\bigvee_{i\in U}u_i\Bigr).
@@ -308,7 +312,8 @@ The last two columns use only $Q\ge0$ in \eqref{eq:interior}.
 \bottomrule
 \end{array}
 \]
-Therefore at least $31$ entries are required. The models
+Thus the cover would require at least $31$ entries, contradicting
+its length bound of $30$. The models
 in~\cite{uniform} for $r=4$ and $5$ show that the two conclusions
 cannot be increased by one.
 \end{proof}
@@ -406,8 +411,8 @@ Science} 546 (2014), 17--29.
 \bibitem{six} TLCA 22 verification project.
 \claim{C010.pdf}{Three outputs suffice through six}.
 \bibitem{cube} TLCA 22 verification project.
-\claim{C011.pdf}{The finite transfer and the quantitative bound}.
+\claim{C011.pdf}{Finite tests for continuous representation}.
 \bibitem{uniform} TLCA 22 verification project.
-\claim{C013.pdf}{Rigid extensional models at every truncated cube size}.
+\claim{C013.pdf}{Sharp finite tests for continuous representation}.
 \end{thebibliography}
 \end{document}

@@ -119,9 +119,12 @@ theories for individual iweb-models, including the indicated filter
 models in Cpo, and obtain a common extra equation for extensional
 reflexive Scott domains. The carrier condition of bounded-complete
 algebraicity alone does not identify an arbitrary nonextensional
-retract with an iweb-model. The $\omega_1$-preserving morphisms of
-the variant in~\cite[Theorem~5]{dhp} have different continuity
-requirements. We draw no conclusion here for chain-only variants.
+retract with an iweb-model. Di Gianantonio, Honsell and Plotkin
+\cite[Definitions~3--4 and Theorem~5]{dhp} obtain exact
+$\lambda\beta\eta$ in their $\omega_1$-continuously complete
+$\omega_1$-CPO model. Its morphisms need only preserve
+$\omega_1$-chain suprema. This lies outside our directed-continuity
+hypotheses. We draw no conclusion here for chain-only variants.
 
 \section{A counter with no weak-head normal form}\label{sec:counter}
 
@@ -518,7 +521,9 @@ by leastness of $m$ and constancy along comparisons in $B$.
 At a directed supremum outside $B$, any upper bound of the images
 bounds the limit of each continuous row $a$, hence bounds their
 least upper bound. At a supremum in $B$ the family eventually enters
-$B$, where comparable inputs have equal images. This proves continuity.
+$B$, where comparable inputs have equal images. Indeed, if the family
+never entered $B$, closedness of its complement would put the supremum
+outside $B$ as well. This proves continuity.
 The fixed point from \cref{lem:diagonal} belongs to $B$. It cannot be
 linked, since then it would equal the unlinked $L$, or unlinked,
 since then it would equal $K$, which is linked.
@@ -532,8 +537,9 @@ Then $z\le zz\le Kz$, so $zz\le(zz)z\le(Kz)z=z$.
 
 \section{The greatest small point}\label{sec:maximum}
 
-It remains to get least upper bounds in the ambient order. We first
-show why descent from a compact small point stops.
+We seek joins in the ambient order, that is, least upper bounds in
+$D$ among \emph{all} upper bounds. We first show why descent from
+a compact small point stops.
 
 \begin{lemma}\label{lem:inf}
 Every sequence $(s_i)_{i\ge0}$ of small points has a greatest small
@@ -592,7 +598,8 @@ $k\nleq y$. But $k=kk\le G(f)k=f(k)$. Outside $B$ we would have
 $f(k)\le y$ since $ak\le a\le y$ for each $a\in\mathcal P$.
 Thus $k\in B$. If no small $z\in B$ is least, choose $v\in B$ with
 $z\nleq v$ and replace $z$ by $zv$. This remains small in $B$
-by idempotence of each $a$, and strictly decreases since $zv\le v$.
+since $a=aa\le zv$ for each $a\in\mathcal P$. The step is strict
+because $zv\le z$ and $zv\le v$ while $z\nleq v$.
 Starting at $k$ and iterating by classical choice contradicts
 \cref{lem:stop}.
 \end{proof}
@@ -602,7 +609,9 @@ For $\mathcal P=\varnothing$, \cref{prop:ambient} gives a least
 point of $D$. It is small and compact since directed sets are
 nonempty. For compact small $p,q$ take $\mathcal P=\{p,q\}$.
 The complement of $B$ is closed by compactness. Suppose this pair
-has no ambient join that is small. By \cref{prop:ambient}, some
+has no ambient join that is small. If $pt,qt$ had an ambient join
+for every $t\notin B$, the two hypotheses of \cref{prop:ambient}
+would hold, giving exactly such a join of $p,q$. Thus some
 $t\notin B$ gives a pair $pt,qt$ without an ambient join. The two
 new points remain compact and small by \cref{lem:proj,lem:stop}.
 Both decrease weakly and at least one strictly since $t\notin B$.
@@ -637,9 +646,10 @@ The \lean{Model}{89}{context theorem} and
 See the \lean{Witness}{14}{closed terms},
 \lean{Core}{58}{projection lemma}, \lean{Weak}{76}{term induction}
 and \lean{Context}{83}{context inputs}. The
-\lean{Context}{117}{restricted theorem} uses the
+\lean{Context}{117}{meet specialization} of the
+\lean{Evaluate}{126}{counter argument} uses the
 \lean{Evaluate}{110}{meet argument}, \lean{Clock}{85}{tests}
-and \lean{Clock}{35}{limit alternatives}.
+and \lean{Clock}{35}{row limit}.
 
 \paragraph{Syntax.}
 The \lean{Parallel}{40}{cost lemma},

@@ -80,11 +80,11 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A019: Which smallest missing ranges are possible?](../research/approaches/A019.md) (active)
   - Owner: Codex TLCA-22
-  - Next: Test the minimum-size obstruction, including 8 through 14. Check the limits of surjective rigidity.
+  - Next: Decide whether a first failure in 32–62 is possible. Start with six inputs and seven labels in the support count.
 
 - [A020: Academic edition of the TLCA 22 papers](../research/approaches/A020.md) (active)
   - Owner: Codex TLCA-22
-  - Next: Check each manuscript against its previous edition, proof and public files.
+  - Next: Verify GitHub main against the source and build checks for the ten papers.
 
 ## Claims
 
@@ -122,23 +122,31 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C009: A rigid extensional λ-model with a missing continuous map](../research/claims/C009.md) (established)
   - Owner: unassigned
-  - Next: See C010 for the three-to-six implication and surjective rigidity. Test whether the first failure can occur at seven.
+  - Next: C010 proves surjective rigidity. C012 gives the first failure at seven. See C015 for proper embeddings.
 
 - [C010: Three outputs suffice through six](../research/claims/C010.md) (established)
   - Owner: unassigned
-  - Next: C013 resolves uniform sharpness. Classify least missing sizes under the C011 hypotheses. Separate arbitrary and surjective endomorphisms.
+  - Next: C014 classifies first failures through 31. Test 32–62 under the C011 assumptions. See C015 for proper embeddings.
 
 - [C011: Testing full representation with finite cubes](../research/claims/C011.md) (established)
   - Owner: unassigned
-  - Next: C013 resolves uniform sharpness. Classify least missing sizes under the C011 hypotheses. Separate arbitrary and surjective endomorphisms.
+  - Next: C014 classifies first failures through 31. Test 32–62 under the C011 assumptions. See C015 for proper embeddings.
 
 - [C012: A rigid model with first failure at seven](../research/claims/C012.md) (established)
   - Owner: unassigned
-  - Next: C013 resolves uniform sharpness. Classify least missing sizes under the C011 hypotheses. Separate arbitrary and surjective endomorphisms.
+  - Next: C014 classifies first failures through 31. Test 32–62 under the C011 assumptions. See C015 for proper embeddings.
 
 - [C013: Sharp finite tests for continuous representation](../research/claims/C013.md) (established)
   - Owner: unassigned
-  - Next: Classify least missing sizes under the C011 hypotheses. Separate arbitrary and surjective endomorphisms.
+  - Next: C014 classifies first failures through 31. Test 32–62 under the C011 assumptions. See C015 for proper embeddings.
+
+- [C014: Gaps in the finite representation spectrum](../research/claims/C014.md) (established)
+  - Owner: unassigned
+  - Next: Prove or refute the support count for arbitrary rank. A counterexample still needs a model.
+
+- [C015: Disjoint copies in combinatory algebras](../research/claims/C015.md) (established)
+  - Owner: unassigned
+  - Next: Determine what happens for strict embeddings or strong embeddings.
 
 ## Experiments
 

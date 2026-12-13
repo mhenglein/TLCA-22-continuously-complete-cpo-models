@@ -8,21 +8,23 @@
 
 No open mathematical obligation for this scope. The weaker result below has explicit extra hypotheses. We draw no conclusion about general chain-only variants, arbitrary applicative structures without λ-model laws or the separate omega-rule theorem.
 
-## Editable papers and current work
+## Current papers and checks
 
-[LaTeX sources and PDFs](README.md) are on public main. [A015](research/approaches/A015.md) is complete. [Verification](results/publication.md) covers clean builds, comparisons and public file readback. The [plan](research/PLAN.md) requires the same publication standard for later papers. [Step 2](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/issues/35) adds the [sixth paper](research/claims/C011.tex).
-
-[A020](research/approaches/A020.md) coordinates the academic edition and source package. The previous PDF paths remain stable.
+[Ten papers](README.md#papers) share the [publication standard](AGENTS.md) and a [downloadable source package](research/claims/TLCA22-sources.zip). [A020](research/approaches/A020.md) records the academic edition. [Build checks](results/journal.md) · [Internal comparisons](reviews/journal.md) · [Integration and public readback](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/issues/65).
 
 ## Minimum sizes, step 5 of 5
 
-[A019](research/approaches/A019.md) · [Issue 57](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/issues/57). Work is active on the finite counting problem and the limits of rigidity. No classification follows from the examples alone.
+[C014](research/claims/C014.pdf) excludes first failures at 8–14 and 16–30 in the C011 Scott setting. With two-output representation the first possible sizes through 31 are exactly 3, 7, 15 and 31. [A019](research/approaches/A019.md) remains open. The first gap is 32–62. Try [counting supports on sets of size below six](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/issues/58), starting at seven labels. A counterexample to this finite bound still needs a model construction. [Classification](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/issues/57).
+
+[C015](research/claims/C015.pdf) shows that any nontrivial total algebra with K and S admits pairwise disjoint proper application embeddings. This rules out strengthening surjective rigidity to all nonconstant endomorphisms. The embeddings omit bottom when the ordered assumptions hold. No conclusion follows for all strict embeddings or embeddings whose combinators work on the whole target.
+
+[Checks and scope](results/spectrum.md) · [574 exact axiom checks and kernel replay](results/spectrum.txt) · [Reviews](reviews/spectrum.md) · [Sources](sources/spectrum.md). The issue log records the final commits and file releases. The open questions do not reserve write paths.
 
 ## Uniform sharpness, step 4 of 5
 
 [C013](research/claims/C013.pdf) constructs a rigid extensional model for each n ≥ 2. Its first missing size is 2^n − 1. It represents all continuous maps with a bounded range. The missing map and a represented map below identity have the same range and agree on every closed input. Every smaller coherence level fails. The examples prove attainability. To classify the minima one must still show that every minimum has this form or exhibit a different one.
 
-[Sharp theorem](standalone/Uniform.lean#L46) · [Precise scope](research/claims/C013.md) · [LaTeX](research/claims/C013.tex) · [Replay](results/uniform.md) · [Reviews](reviews/uniform.md) · [Sources](sources/uniform.md) · [A018](research/approaches/A018.md) · [Integration](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/issues/50). The clean proof check covers 468 exact axiom sets and two kernels.
+[Sharp theorem](standalone/Uniform.lean#L46) · [Precise scope](research/claims/C013.md) · [LaTeX](research/claims/C013.tex) · [Replay](results/uniform.md) · [Reviews](reviews/uniform.md) · [Sources](sources/uniform.md) · [A018](research/approaches/A018.md) · [Integration](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/issues/50). The step 4 check covered 468 exact axiom sets and two kernels.
 
 ## Seven outputs, step 3 of 5
 
@@ -30,11 +32,11 @@ No open mathematical obligation for this scope. The weaker result below has expl
 
 [Claim and declarations](research/claims/C012.md) · [LaTeX](research/claims/C012.tex) · [Fresh replay](results/seven.md) · [Reviews](reviews/seven.md) · [Sources](sources/seven.md) · [A016](research/approaches/A016.md). The clean standalone check covers 294 exact axiom sets. Both kernels accepted the export. See [issue 43](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/issues/43) for the public readback.
 
-C013 extends this result to n ≥ 2. A witness of some cube size does not determine the minimum. Proper injective application endomorphisms remain a separate issue.
+C013 extends this result to n ≥ 2. A witness of some cube size does not determine the minimum. [C015](research/claims/C015.md) supplies proper injective application endomorphisms.
 
 ## Reading and verification
 
-[Eight papers](README.md#papers) have editable LaTeX and matching PDFs. Markdown claim pages index the results and evidence. [First six papers](results/tidy.md) · [Conversion audit](results/publication.md) · [Seventh and C011 update](results/seven.md) · [Uniform construction](results/uniform.md).
+Earlier editions remain in Git history. Markdown claim pages index the results and evidence. [First six papers](results/tidy.md) · [Conversion audit](results/publication.md) · [Seventh and C011 update](results/seven.md) · [Uniform construction](results/uniform.md).
 
 ## Finite representation, step 2 of 5
 
