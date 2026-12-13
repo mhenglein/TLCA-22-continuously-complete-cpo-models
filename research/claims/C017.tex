@@ -20,8 +20,8 @@ the values that survive. When several inputs give the same value,
 an input of least size gives the strongest bound on its support.
 Using this restriction twice accounts for all overlaps. Lean checks this bound.
 A further argument on paper counts which labels occur in a pair
-giving each value. It extends the conclusion through $55$ and
-leaves only $56$ to $62$ below the next known example.
+giving each value. After identifying equal supports, the argument extends
+the conclusion through $56$. The next known example fails at $63$.
 \end{abstract}
 
 \section{The interval of representation}
@@ -59,9 +59,9 @@ from seven to fourteen and from fifteen to thirty~\cite{six,gaps}.
 Rigid extensional examples attain every first failure $2^r-1$
 for $r\ge2$~\cite{uniform}. Together with \cref{th:main} this makes
 $3,7,15,31$ the only possible first failures through $53$ under $R_2$.
-The proof in \cref{sec:more} also excludes $54$ and $55$.
+The proof in \cref{sec:more} also excludes $54$, $55$ and $56$.
 The next example fails at $63$. We leave open whether any of
-the seven intermediate sizes $56,\ldots,62$ can occur.
+the six intermediate sizes $57,\ldots,62$ can occur.
 
 \section{From a missing map to a table}\label{sec:table}
 
@@ -275,6 +275,8 @@ A first failure between $56$ and $62$ would require a reduced
 table on $8$ to $15$ labels.
 \end{theorem}
 
+\subsection{A bound from the number of endpoints}
+
 The key distinction is between a label lying in a support and a
 label occurring in a pair that produced the value. We first count
 what happens when almost all labels in a large support occur.
@@ -311,7 +313,8 @@ Now $|T|+2<k$, and \eqref{eq:cap} forces
 \]
 By monotonicity, the support of $v(T\cup\{z\})$ thus contains
 $T$ and lies in $T\cup B$. This value lies in group $T$ and
-differs from both earlier values since it dominates $a_z$.
+dominates $a_z$. Neither earlier value does so, since even
+the greater of the two misses $z$.
 This proves the claim. The pair extension gives a fourth value.
 
 For $T=W$, the values on $W$ and its extensions by one label
@@ -385,8 +388,58 @@ $1+d(w)$ relative to $m-2$. Rounding up in this order gives
 \bottomrule
 \end{array}
 \]
-By \eqref{eq:outer} we have $|X|\ge56$ and $m\le15$.
-Since $X$ is the range, this proves both assertions.
+By \eqref{eq:outer} any such missing map has at least $56$
+distinct values. This excludes a counterexample to $R_{55}$.
+For the remaining sizes below $63$, the last column also rules
+out $m=16$. Thus $8\le m\le15$.
+\end{proof}
+
+\subsection{Projecting to supports}\label{sec:project}
+
+\begin{corollary}\label{cor:projection}
+Under the hypotheses of \cref{th:main}, $R_{31}$ implies $R_{56}$.
+\end{corollary}
+\begin{proof}
+Suppose a missing map has at most $56$ values. Take the table
+from \cref{lem:input}. Replace each entry by its support, order
+these sets by inclusion and identify equal sets. The new table
+is monotone. Singleton values become singletons, every support
+is proper, and all sets missing one label remain entries.
+Thus the new table is reduced, has at most $56$ entries and
+the support of each new entry is the entry itself. From here on
+all counts refer to this table. The estimates in the proof of
+\cref{th:extra} apply because they use only the reduced table
+properties. Its last table leaves just $m=9,10,11$.
+
+Let $s$ count labels $i$ occurring in a pair $\{i,j\}$ with
+support $B$ of size $m-4$. Above each such $i$, retain $j$ and
+the four labels outside $B$. The five new singleton values cover
+$V$ by union. Indeed one is $B$ and each other contains the
+corresponding outside label. No entry can dominate them all.
+Thus we have a rank-five table on five labels. It is reduced
+because each four-label input must have exactly itself as local
+support. Now \eqref{eq:cap} makes all local supports exact.
+Consequently the local singletons, pairs and triples give
+$5+10+10=25$ distinct members of $\mathcal N$ above $a_i$.
+For every other label we retain the bound of $24$. Hence
+\[
+ (m-2)N\ge 24m+s+P+Z .
+\]
+
+Distribute the weight $d(w)$ of each pair value equally among
+its $e(w)$ actual endpoints. The inequalities for $e(w)$ in the
+proof of \cref{th:extra} give at least $1/(m-6)$ per endpoint.
+For a label outside the $s$ we have $d(w)\ge2$ on every incident
+pair value, so the share is at least $2/(m-5)$. Each label is
+incident to at least five values. Therefore
+\[
+ Z+s\ge s\left(1+\frac5{m-6}\right)+(m-s)\frac{10}{m-5}
+ \ \ge\ m\min\left\{1+\frac5{m-6},\frac{10}{m-5}\right\}.
+\]
+For $m=9,10,11$ this gives $Z+s\ge23,20,19$, respectively,
+after rounding up. Using $P\ge25,24,22$ from the previous
+table gives $N\ge38,36,34$, respectively. In all three cases
+$2m+1+N\ge57$, a contradiction.
 \end{proof}
 
 \section{Formal verification}
@@ -425,8 +478,8 @@ The \lean{TournamentTable}{83}{earlier reduction} gives
 \lean{LayerBound}{83}{exclusion of first failures}.
 The \href{\repository/blob/main/results/layer_control.py}{finite
 checks} for \cref{ex:overlap} and the feasible numerical tuples
-are independent of the proof. The refinement in \cref{sec:more}
-is proved only on paper. A separate
+are independent of the proof. The refinements in \cref{sec:more}, including
+\cref{cor:projection}, are proved only on paper. A separate
 \href{\repository/blob/main/results/endpoint_control.py}{arithmetic
 check} includes examples with zero, one or two missing endpoints.
 

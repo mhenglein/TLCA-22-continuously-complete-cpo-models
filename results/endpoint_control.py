@@ -1,4 +1,5 @@
 """Independent numerical and finite checks for the paper-only refinement of C017."""
+from fractions import Fraction
 from itertools import combinations
 
 
@@ -19,6 +20,22 @@ def arithmetic():
         n = min(a for a in range(24*m+p+z+1) if a*(m-2) >= 24*m+p+z)
         assert 2*m+1+n >= (63 if m == 16 else 56)
         print(m, z, p, n, 2*m+1+n)
+
+
+def projected():
+    # Recompute the weighted constraints over all numbers of labels that
+    # occur as endpoints of pairs of maximum support.
+    for m in (9, 10, 11):
+        bounds = []
+        for s in range(m+1):
+            z = Fraction(5*s, m-6) + Fraction(10*(m-s), m-5)
+            weight = min(t for t in range(5*m+1) if t >= z)
+            p = min(t for t in range(63) if t*(m-3) >= 15*m+weight)
+            n = min(t for t in range(63) if t*(m-2) >= 24*m+s+p+weight)
+            bounds.append((weight+s, n))
+        w, n = map(min, zip(*bounds))
+        print("projection", m, "minimum Z+s", w, "minimum N", n, "total", 2*m+1+n)
+        assert 2*m+1+n >= 57
 
 
 def subsets(s, k):
@@ -43,6 +60,15 @@ def table(k, missing):
     used = {y: frozenset().union(*(t for t in pairs if f[t] == y)) for y in values}
     assert used[b] == endpoints
     assert sum(map(len, used.values())) >= (k-1)*len(v)
+    if k == 6:
+        for i, j in combinations(sorted(endpoints), 2):
+            link = (v-b) | {j}
+            atoms = {a: f[frozenset([i, a])] for a in link}
+            assert len(link) == 5 and frozenset().union(*atoms.values()) == v
+            for t in subsets(link, 5):
+                out = f[t | {i}]
+                assert {a for a in link if atoms[a] <= out} == t
+            assert len({f[t | {i}] for t in subsets(link, 4) if t}) == 25
     if missing <= 1:
         for t in subsets(w, k):
             small = {f[t]} | {f[t | {i}] for i in b}
@@ -64,7 +90,14 @@ def table(k, missing):
 
 
 if __name__ == "__main__":
+    # The rank-five proper-subset table has 15 nonempty outputs through
+    # size two. This attains |B|+13 and rules out a proposed |B|+14.
+    cube = subsets(range(5), 5)
+    count = sum(1 for t in cube if 1 <= len(t) <= 2)
+    assert count == 2 + 13 and count < 2 + 14
+    print("rank five proper subsets, nonempty through size two", count)
     arithmetic()
+    projected()
     for rank in (5, 6):
         for omitted in (0, 1, 2):
             table(rank, omitted)
