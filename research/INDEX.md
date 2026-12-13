@@ -38,6 +38,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Test whether binary cuts alone can supply the order implication for N.
 
+- [A009: Cliques with two relations](../research/approaches/A009.md) (active)
+  - Owner: Codex TLCA-22
+  - Next: Test the graph criterion and the explicit obstruction to full representation.
+
 ## Claims
 
 - [C001: Peng’s uniform closed equation excludes both theories](../research/claims/C001.md) (established)

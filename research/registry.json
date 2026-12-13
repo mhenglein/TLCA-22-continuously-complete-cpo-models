@@ -278,6 +278,19 @@
       "reviews": [
         "reviews/context.md"
       ]
+    },
+    {
+      "id": "A009",
+      "title": "Cliques with two relations",
+      "status": "active",
+      "path": "research/approaches/A009.md",
+      "owner": "Codex TLCA-22",
+      "next_step": "Test the graph criterion and the explicit obstruction to full representation.",
+      "depends_on": [
+        "C006"
+      ],
+      "evidence": [],
+      "reviews": []
     }
   ]
 }
