@@ -73,14 +73,6 @@ theorem floor {c d w : D} (u : Bounds P c) (v : Bounds P d)
   have l : z ⬝ z ≤ y ⬝ z := am zy rr
   simpa only [y,M.beta cg,g,ite_eq_left key] using l
 
-omit sm in
-theorem Small.ofLower {r : D} (k : r ≤ M.K) (s : r ≤ M.S)
-    (i : r ≤ r ⬝ r) : M.Small r := by
-  have j : r ⬝ r ≤ r := by
-    have e := am (tr i (am k (rr : r ≤ r))) (rr : r ≤ r)
-    rwa [M.k] at e
-  exact ⟨k,s,Pos.anti j i⟩
-
 /-- Prescribe the values on the open set of upper bounds. Outside it,
 take the ambient join of the projected constraints. -/
 def Projects (P : D → Prop) := ∀ t, ¬ Bounds P t → ∃ z,
@@ -175,7 +167,7 @@ theorem raiseSmall (cl : Lower (fun t => ¬ Bounds P t))
     exact ⟨h,j⟩
   have ex : z ≤ r z := Eq.mp (congrArg (fun t => z ≤ t) e) rr
   have z1 := tr ex (low M.K _).2
-  refine ⟨z,Small.ofLower (tr ex (low _ _).1) (tr z1 (low _ _).1)
+  refine ⟨z,Core.Small.ofLower (tr ex (low _ _).1) (tr z1 (low _ _).1)
     (tr z1 (low _ _).2),fun a ha => k a (sm _ ha) (fun t => ?_)⟩
   have h := sm _ ha
   have j := h.act t

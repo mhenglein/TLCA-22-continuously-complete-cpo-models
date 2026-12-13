@@ -1,56 +1,19 @@
-import Clock
-import Witness
+import Context
+import Maximum
 
-/-! Exact hypotheses of the interpretation. In particular, fullness is
-pointwise existence. There is no continuity hypothesis on a choice function. -/
+/-! Recover the hypotheses of the counter from arbitrary representation.
+No order or continuity of a section is part of the model input. -/
 
 namespace Independent
 open Action Tm
 universe u
 variable {D : Type u} [Pos D] [Action D]
 
-def push (d : D) (ρ : Nat → D) : Nat → D
-  | 0 => d
-  | i+1 => ρ i
-
-structure Model (D : Type u) [Pos D] [Action D] where
-  val : Tm → (Nat → D) → D
-  var (i ρ) : val (.var i) ρ = ρ i
-  app (t u ρ) : val (.app t u) ρ = val t ρ ⬝ val u ρ
-  beta (t ρ d) : val (.lam t) ρ ⬝ d = val t (push d ρ)
-  xi (t r ρ σ) : (∀ d, val t (push d ρ) = val r (push d σ)) →
-    val (.lam t) ρ = val (.lam r) σ
+structure Model (D : Type u) [Pos D] [Action D] extends Interpretation D where
   full (f : D → D) : Cont f → ∃ x, ∀ t, x ⬝ t = f t
 
 namespace Model
 variable (m : Model D) (ρ : Nat → D)
-
-theorem agree (t : Tm) (n : Nat) (h : Scoped n t) (σ : Nat → D)
-    (e : ∀ i, i < n → ρ i = σ i) : m.val t ρ = m.val t σ := by
-  induction t generalizing ρ σ n with
-  | var i => rw [m.var,m.var,e i h]
-  | app t u it iu =>
-    change Scoped n t ∧ Scoped n u at h
-    rw [m.app,m.app,it _ _ h.1 _ e,iu _ _ h.2 _ e]
-  | lam t it =>
-    apply m.xi
-    intro x
-    apply it _ (n+1) h
-    intro i hi
-    cases i with
-    | zero => rfl
-    | succ i => exact e i (Nat.lt_of_succ_lt_succ hi)
-
-theorem closed {t} (h : Closed t) (σ) : m.val t σ = m.val t ρ :=
-  m.agree σ _ 0 h ρ (fun _ k => (Nat.not_lt_zero _ k).elim)
-
-def Abs (x : D) := ∃ t σ, x = m.val (.lam t) σ
-
-theorem extAbs {x y} (hx : m.Abs x) (hy : m.Abs y)
-    (e : ∀ t, x ⬝ t = y ⬝ t) : x = y := by
-  obtain ⟨r,σ,rfl⟩ := hx
-  obtain ⟨s,τ,rfl⟩ := hy
-  exact m.xi _ _ _ _ fun t => by rw [← m.beta,← m.beta,e]
 
 def eta (x : D) := m.val (.lam (.app (.var 1) (.var 0))) (push x ρ)
 
@@ -68,15 +31,6 @@ theorem code_eq {f x} (h : Cont f) (hx : m.Abs x) (e : ∀ y, x ⬝ y = f y) :
     m.code ρ f = x := by
   apply m.extAbs _ hx (fun y => (m.code_app ρ h y).trans (e y).symm)
   simp only [code,dite_eq_left h]
-  exact ⟨_,_,rfl⟩
-
-theorem k (x y) : m.val K ρ ⬝ x ⬝ y = x := by simp only [K,m.beta,m.var,push]
-theorem l (x y) : m.val L ρ ⬝ x ⬝ y = y := by simp only [L,m.beta,m.var,push]
-theorem s (x y z) : m.val S ρ ⬝ x ⬝ y ⬝ z = x ⬝ z ⬝ (y ⬝ z) := by
-  simp only [S,m.beta,m.app,m.var,push]
-
-theorem absS (x y) : m.Abs (m.val S ρ ⬝ x ⬝ y) := by
-  rw [S,m.beta,m.beta]
   exact ⟨_,_,rfl⟩
 
 def pairTerm : Tm := .lam (.lam (.lam (.app (.app (.var 0) (.var 2)) (.var 1))))
@@ -108,41 +62,37 @@ theorem code_mono {f g} (cf : Cont f) (cg : Cont g) (fg : ∀ x, f x ≤ g x) :
   exact am rr (am rr (fg x))
 
 noncomputable def kit : Kit D where
-  K := m.val K ρ
-  S := m.val S ρ
-  L := m.val L ρ
-  k := m.k ρ
-  s := m.s ρ
-  l := m.l ρ
+  toCore := m.core ρ
   G := m.code ρ
   beta := m.code_app ρ
-  norm x := m.code_eq ρ (row x) (m.absS _ _ _) fun y => by rw [m.s,m.k,m.s,m.k]
+  norm x := m.code_eq ρ (row x) (m.absS _ _ _) ((m.core ρ).n_app x)
   gm := m.code_mono ρ
 
-theorem norm {x} (h : m.Abs x) : (m.kit ρ).G (ap x) = x :=
-  m.code_eq ρ (row x) h (fun _ => rfl)
+theorem bridge [Complete D] : m.Bridge ρ := by
+  obtain ⟨a,ha,top⟩ := (m.kit ρ).greatest
+  exact ⟨a,ha.k,m.lower ρ (m.kit ρ).ordered L 0 L_closed ha ρ
+    (fun _ i => (Nat.not_lt_zero _ i).elim),top⟩
 
-/-- A small point bounds every term from below in any environment
-above that point on its free variables. -/
-theorem lower (t : Tm) (n : Nat) (h : Scoped n t) {a} (ha : (m.kit ρ).Small a)
-    (σ) (env : ∀ i, i < n → a ≤ σ i) : a ≤ m.val t σ := by
-  induction t generalizing n a σ with
-  | var i => rw [m.var]; exact env i h
-  | app t u it iu =>
-    change Scoped n t ∧ Scoped n u at h
-    rw [m.app]
-    exact ha.below (it n h.1 ha _ env) (iu n h.2 ha _ env)
-  | lam t it =>
-    have ab : m.Abs (m.val (.lam t) σ) := ⟨_,_,rfl⟩
-    rw [← m.norm ρ ab]
-    apply ha.code (row _)
-    intro d
-    rw [m.beta]
-    apply it (n+1) h (ha.act d)
-    intro i hi
-    cases i with
-    | zero => exact ha.right d
-    | succ i => exact tr (ha.left _) (env i (Nat.lt_of_succ_lt_succ hi))
+include m in
+theorem binary : Binary D := by
+  classical
+  exact fun _ hp a b h => m.full _ (hp.branch (constC a) (constC b) (fun _ _ => h))
 
 end Model
+
+namespace Tm
+variable (m : Model D) (ρ : Nat → D) [Complete D]
+
+/-- Every n-variable βη class can be distinguished syntactically inside
+a single semantic class. The common value is least among n-variable
+term values at this same environment, which may assign arbitrary points. -/
+theorem contextCollapse (n : Nat) :
+    Scoped n (contextBase n) ∧
+    (∀ t, Scoped n t → m.val (contextBase n) ρ ≤ m.val t ρ ∧
+      m.val (.app (contextBase n) t) ρ = m.val (contextBase n) ρ) ∧
+    (∀ t s, BetaEta (.app (contextBase n) t) (.app (contextBase n) s) ↔ BetaEta t s) :=
+  collapseOfTests m.toInterpretation ρ (m.kit ρ).ordered (m.core ρ).limitsOfComplete
+    (m.bridge ρ) (m.testsOfBinary ρ m.binary) n
+
+end Tm
 end Independent

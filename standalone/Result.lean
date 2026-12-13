@@ -1,4 +1,4 @@
-import Context
+import Model
 
 /-! Honsell's two questions, specialization to extensional models,
 and checks of the interpretation and conversion conventions. -/
@@ -8,9 +8,6 @@ open Tm
 universe u
 variable {D : Type u} [Pos D] [Action D] (m : Model D)
 
-def Exact (R : Tm → Tm → Prop) :=
-  ∀ s t, Closed s → Closed t → ((∀ ρ, m.val s ρ = m.val t ρ) ↔ R s t)
-
 def Extensional (D : Type u) [Pos D] [Action D] :=
   ∀ x y : D, (∀ z, x ⬝ z = y ⬝ z) → x = y
 
@@ -19,21 +16,15 @@ theorem Model.equation [Complete D] (ρ : Nat → D) :
   have h := (contextCollapse m ρ 0).2.1
   exact (h _ K_closed).2.trans (h _ I_closed).2.symm
 
-theorem distinct : ¬ BetaEta (.app T K) (.app T I) :=
-  fun h => normalPair ((keepsSyntax 0).mp h)
-
-theorem distinctBeta : ¬ BetaConv (.app T K) (.app T I) :=
-  fun h => distinct h.weaken
-
-theorem noBeta [Complete D] : ¬ Exact m BetaConv :=
+theorem noBeta [Complete D] : ¬ Exact m.toInterpretation BetaConv :=
   fun e => distinctBeta ((e (.app T K) (.app T I) (And.intro T_closed K_closed)
     (And.intro T_closed I_closed)).mp (fun ρ => m.equation ρ))
 
-theorem noBetaEta [Complete D] : ¬ Exact m BetaEta :=
+theorem noBetaEta [Complete D] : ¬ Exact m.toInterpretation BetaEta :=
   fun e => distinct ((e (.app T K) (.app T I) (And.intro T_closed K_closed)
     (And.intro T_closed I_closed)).mp (fun ρ => m.equation ρ))
 
-theorem noExtensional [Complete D] (_ : Extensional D) : ¬ Exact m BetaEta :=
+theorem noExtensional [Complete D] (_ : Extensional D) : ¬ Exact m.toInterpretation BetaEta :=
   noBetaEta m
 
 include m in
