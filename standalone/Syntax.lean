@@ -4,7 +4,7 @@ import Std
   A small, independent de Bruijn presentation of untyped lambda terms.
 
   This file intentionally has no dependency on the repository's semantic
-  development.  The one-based operations below are total on raw syntax; the
+  development.  The zero-based operations below are total on raw syntax; the
   `Scoped` predicate records the usual well-scoped fragment.
 -/
 
@@ -193,6 +193,13 @@ theorem WHSteps.zero (t u : Tm) (h : WHSteps 0 t u) : t = u := h
 
 theorem WHSteps.succ {n : Nat} {t u : Tm} (h : WHSteps (n + 1) t u) :
     ∃ v, WHBeta t v ∧ WHSteps n v u := h
+
+theorem WHStar.len {u v} (j : WHStar u v) : ∃ n, WHSteps n u v := by
+  induction j with
+  | refl => exact ⟨0,rfl⟩
+  | tail a _ ih =>
+    obtain ⟨n,l⟩ := ih
+    exact ⟨n+1,_,a,l⟩
 
 end Tm
 

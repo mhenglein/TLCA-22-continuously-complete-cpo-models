@@ -157,13 +157,6 @@ theorem reflects {s t : Tm} {n k b} (p : Par n s t) (h : WHSteps k t (.lam b)) :
 termination_by (k,n)
 decreasing_by all_goals subst_vars; decreasing_tactic
 
-theorem WHStar.len {u v} (j : WHStar u v) : ∃ n, WHSteps n u v := by
-  induction j with
-  | refl => exact ⟨0,rfl⟩
-  | tail a _ ih =>
-    obtain ⟨n,l⟩ := ih
-    exact ⟨n+1,_,a,l⟩
-
 theorem Red.noHead (r : Red s t) (h : NoHeadLambda s) : NoHeadLambda t := by
   rintro ⟨b,k⟩
   obtain ⟨n,l⟩ := WHStar.len k

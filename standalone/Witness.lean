@@ -183,16 +183,9 @@ theorem watchStep (n x) (hx : Closed x) : WHStar (app (app W (scott n)) x) x := 
   exact trueBranch _ _ (And.intro (And.intro (And.intro E_closed E_closed)
     (scott_closed n)) (scott_closed n)) hx (diagTest n)
 
-theorem lengthWH (h : WHStar a b) : ∃ k, WHSteps k a b := by
-  induction h with
-  | refl => exact ⟨0,rfl⟩
-  | tail j _ ih =>
-    obtain ⟨k,l⟩ := ih
-    exact ⟨k+1,_,j,l⟩
-
 theorem infinite : InfiniteWH T := by
   refine ⟨fun n => app H (scott n),rfl,fun n => ?_⟩
-  obtain ⟨k,e⟩ := lengthWH (watchStep n (app H (scott (n+1)))
+  obtain ⟨k,e⟩ := WHStar.len (watchStep n (app H (scott (n+1)))
     (And.intro H_closed (scott_closed _)))
   exact ⟨k+3,by omega,_,.app (.app (.red _ _)),_,.app (.red _ _),_,.red _ _,e⟩
 
