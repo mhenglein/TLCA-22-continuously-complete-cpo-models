@@ -42,6 +42,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Keep the non-extensional scope explicit.
 
+- [A010: Extensional points by saturating finite rules](../research/approaches/A010.md) (active)
+  - Owner: Codex TLCA-22
+  - Next: Try both inverse laws on every point and every continuous relation-preserving map.
+
 ## Claims
 
 - [C001: Peng’s uniform closed equation excludes both theories](../research/claims/C001.md) (established)

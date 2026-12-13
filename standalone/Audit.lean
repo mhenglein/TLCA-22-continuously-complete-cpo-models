@@ -1,5 +1,6 @@
 import Result
 import Example
+import EtaGraph
 
 #print axioms Independent.noBeta
 #print axioms Independent.noBetaEta
@@ -65,3 +66,13 @@ import Example
 #print axioms Independent.Web.values
 #print axioms Independent.Web.selectors
 #print axioms Independent.Web.joint
+
+#print axioms Independent.Eta.weakR
+#print axioms Independent.Eta.weakCo
+#print axioms Independent.Eta.joint
+#print axioms Independent.Eta.graphApp
+#print axioms Independent.Eta.appGraph
+#print axioms Independent.Eta.reflect
+#print axioms Independent.Eta.extensional
+#print axioms Independent.Eta.criterion
+#print axioms Independent.Eta.peel

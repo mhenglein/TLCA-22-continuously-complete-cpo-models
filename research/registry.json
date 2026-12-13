@@ -326,6 +326,20 @@
       "reviews": [
         "reviews/cliques.md"
       ]
+    },
+    {
+      "id": "A010",
+      "title": "Extensional points by saturating finite rules",
+      "status": "active",
+      "path": "research/approaches/A010.md",
+      "owner": "Codex TLCA-22",
+      "next_step": "Try both inverse laws on every point and every continuous relation-preserving map.",
+      "depends_on": [
+        "C006",
+        "C007"
+      ],
+      "evidence": [],
+      "reviews": []
     }
   ]
 }
