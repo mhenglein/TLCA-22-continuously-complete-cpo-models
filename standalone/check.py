@@ -9,17 +9,20 @@ import subprocess
 import tempfile
 
 HERE = Path(__file__).resolve().parent
-ORDER = """Order Machine Cone Tests Separation Joins Maximum Clock
-Syntax Substitution Parallel Diamond Head Witness Model Evaluate Context Result""".split()
+# Compile the restricted result before any full representation or compactness proofs.
+ORDER = """Order Core Clock Syntax Substitution Parallel Diamond Head Witness
+Weak Evaluate Context Machine Cone Tests Separation Joins Maximum Model Result""".split()
 BASE = {"propext", "Quot.sound"}
 CLASSICAL = BASE | {"Classical.choice"}
 GROUPS = [
     (CLASSICAL, """noBeta noBetaEta noExtensional pointed Model.equation
-        Model.code_mono Model.lower Kit.greatest Kit.floor Kit.leastBound Kit.sequenceInf Kit.stops
-        Kit.separate Kit.Clock.limit Model.counter Tm.contextCollapse Tm.greatestSmallBelow"""),
+        Model.code_mono Model.binary Model.bridge Kit.greatest Kit.floor Kit.leastBound
+        Kit.sequenceInf Kit.stops Kit.separate Core.Clock.limit Interpretation.counter
+        Tm.contextCollapse Tm.greatestSmallBelow Tm.collapseOfMeet Tm.collapseOfTests"""),
     (BASE, """distinct distinctBeta Tm.infinite Tm.separation Tm.diamond
-        Tm.reflects Tm.normalPair Tm.cancelHead Tm.keepsSyntax"""),
-    ({"propext"}, "Tm.T_closed Tm.baseScoped"),
+        Tm.reflects Tm.normalPair Tm.cancelHead Tm.keepsSyntax exclude"""),
+    ({"propext"}, """Tm.T_closed Tm.baseScoped Core.rowLimit Interpretation.lower
+        Interpretation.ofMeet Interpretation.greatestOfBridge"""),
     (set(), "singleton free underBinder etaFree"),
 ]
 ROOTS = {"Independent." + name: axioms for axioms, names in GROUPS for name in names.split()}

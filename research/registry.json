@@ -176,6 +176,19 @@
       ],
       "evidence": [],
       "reviews": []
+    },
+    {
+      "id": "A008",
+      "title": "How few maps does the counter use?",
+      "status": "active",
+      "path": "research/approaches/A008.md",
+      "owner": "Codex TLCA-22",
+      "next_step": "Compare the restricted theorem with the full interpretation and test the two limits.",
+      "depends_on": [
+        "A006"
+      ],
+      "evidence": [],
+      "reviews": []
     }
   ]
 }

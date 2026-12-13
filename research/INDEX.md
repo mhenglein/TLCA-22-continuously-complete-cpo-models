@@ -34,6 +34,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-22
   - Next: Check the hypotheses of the new least-bound lemma.
 
+- [A008: How few maps does the counter use?](../research/approaches/A008.md) (active)
+  - Owner: Codex TLCA-22
+  - Next: Compare the restricted theorem with the full interpretation and test the two limits.
+
 ## Claims
 
 - [C001: Peng’s uniform closed equation excludes both theories](../research/claims/C001.md) (established)
