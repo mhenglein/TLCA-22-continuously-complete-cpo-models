@@ -30,7 +30,7 @@ EndpointTrace EndpointGroup EndpointCount EndpointWeights
 EndpointFive EndpointLocal EndpointCharge EndpointBound
 FamilyComplex FamilyExtract FamilyStage FamilyArrow FamilyFinite FamilyTower
 FamilySection FamilyLimit FamilyApply FamilyRel FamilyCode FamilyBind
-FamilyLift FamilyGround FamilyResult TraceBound TraceBoundAdaptive
+FamilyLift FamilyGround FamilyResult TraceBound TraceBoundAdaptive TraceBoundCover
 Machine Cone Tests Separation Joins Maximum Model Result""".split()
 BASE = {"propext", "Quot.sound"}
 CLASSICAL = BASE | {"Classical.choice"}
@@ -300,6 +300,8 @@ ROOTS.update({
     "TraceBound.count": CLASSICAL,
     "TraceBound.treeCount": BASE,
     "Adaptive.oneExtra": CLASSICAL,
+    "Adaptive.Tree.cover": {"propext"},
+    "Adaptive.oneExtraCount": CLASSICAL,
 })
 
 
@@ -369,7 +371,7 @@ def verify(root):
         run(binaries / "leanexport", "Result", "Example", "EtaSwap", "RigidOrder", "RigidClosed",
             "RigidHom", "FiniteControls", "CubeControls", "Seven", "Uniform", "SpectrumThirty",
             "TaggedOrder", "TournamentTable", "LayerBound", "EndpointBound", "FamilyResult",
-            "TraceBound", "TraceBoundAdaptive", "--", *ROOTS, stdout=stream)
+            "TraceBound", "TraceBoundAdaptive", "TraceBoundCover", "--", *ROOTS, stdout=stream)
     with proof.open("rb") as stream:
         print("Export SHA256", hashlib.file_digest(stream, "sha256").hexdigest(), flush=True)
     lean = read(binaries / "leanchecker", "--from-export", proof)

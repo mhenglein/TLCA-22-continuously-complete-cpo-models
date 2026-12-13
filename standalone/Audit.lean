@@ -16,6 +16,7 @@ import EndpointBound
 import FamilyResult
 import TraceBound
 import TraceBoundAdaptive
+import TraceBoundCover
 
 #print axioms Independent.noBeta
 #print axioms Independent.noBetaEta
@@ -820,3 +821,5 @@ import TraceBoundAdaptive
 #print axioms TraceBound.count
 #print axioms TraceBound.treeCount
 #print axioms Adaptive.oneExtra
+#print axioms Adaptive.Tree.cover
+#print axioms Adaptive.oneExtraCount
