@@ -305,3 +305,4 @@ import Seven
 #print axioms Independent.Seven.inhabited
 #print axioms Independent.Seven.precise
 #print axioms Independent.Seven.rigid
+#print axioms Independent.Seven.joint

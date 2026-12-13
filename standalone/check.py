@@ -52,7 +52,7 @@ GROUPS = [
         Seven.Ground.bc Seven.Ground.strong Seven.ground
         Seven.exGround Seven.model Seven.separation
         Seven.inhabited Seven.precise Seven.rigid"""),
-    (set(), """Seven.together Seven.Ground.same"""),
+    (set(), """Seven.together Seven.Ground.same Seven.joint"""),
     ({"Quot.sound"}, """Seven.Arrow.ext Seven.Arrow.tests"""),
     ({"Classical.choice"}, """Seven.Rules.code_mono Seven.Rules.pair_code Seven.Rules.interp
         Seven.Rules.closed"""),
