@@ -162,7 +162,8 @@ to it. If $x$ is private to $B$, then $x\ne i$ and
 $C(\{i,x\})=B$, since all incident values are in the cover.
 
 Suppose all classes except possibly one are singletons.
-Take the $k-2$ forced representatives and adjoin $i$.
+Take the unique private label of each of these $k-2$ classes
+and adjoin $i$.
 A label missing from the output must be private to the last
 value, since the other values are covered by the output.
 Use this missing label as the last representative.
@@ -187,10 +188,11 @@ Every coatom $V\setminus\{i\}$ occurs. Otherwise restrict the
 inputs to that coatom and intersect outputs with it. Properness
 would persist, contradicting minimality.
 
-The assignment $S\mapsto\{j:C(\{j\})\subseteq C(S)\}$ has no
-more outputs, so it too has every coatom. Its values lie
-inside $C(S)$. When it takes the value $V\setminus\{i\}$, so
-does $C$. Thus $i\notin C(\{j\})$ for every $j\ne i$.
+Set $C'(S)=\{j:C(\{j\})\subseteq C(S)\}$. This is monotone
+and contains $S$. Since $j\in C(\{j\})$, we have
+$C'(S)\subseteq C(S)\subsetneq V$. It has no more values than
+$C$, so minimality gives every coatom for $C'$ too.
+When $C'(S)=V\setminus\{i\}$, the same holds for $C(S)$. Thus $i\notin C(\{j\})$ for every $j\ne i$.
 Consequently $C$ fixes singletons and the empty set.
 
 At rank five the table count in~\cite[\S\S3--4]{gaps} gives
@@ -287,8 +289,9 @@ endpoint bound for the $M$ largest values, gives \eqref{eq:all}.
 
 Count positions $(i,D)$ with $i\in D$. Through local size two
 we have at least $15m$ positions on the $P$ values. Through
-local size three we have at least 25 at $r_i=5$. If also
-$e_i>5$, an unchosen incident value gives at least one
+local size three we have at least 25 when $r_i=e_i=5$.
+When $r_i=5<e_i$ we still have 25, and an unchosen incident
+value gives at least one
 additional position by \cref{lem:choice}. It belongs to the
 global count since it is attained by a pair. For $r_i=6$
 we already have 26, and for $r_i\ge7$ we use 24. Thus the
@@ -355,9 +358,9 @@ from these numbers.
 The local cover also gives a restriction independent of the
 rank-five estimates. Assume that the conjectured count first fails
 at rank $k$. The results through rank five give $k\ge6$.
-Write $K=2^{k-1}$. Fix any budget $n\le2K-2$ at which a
-rank-$k$ assignment exists, and take one with the fewest labels
-$m$. As in \cref{sec:local}, every coatom occurs and singletons
+Write $K=2^{k-1}$. Fix any $n\le2K-2$ for which a rank-$k$
+assignment with at most $n$ distinct outputs exists. Among such
+assignments take one with the fewest labels $m$. As in \cref{sec:local}, every coatom occurs and singletons
 and the empty set are fixed. The proof there uses only minimality
 and $m>k$, which follows from \eqref{eq:cap}.
 
@@ -412,8 +415,8 @@ D(U)$ and makes $D$ monotone. A full output would give a value of
 $C$ containing the union of the cover, which is $V$.
 The previous rank bound applies to every such assignment.
 By \cref{lem:interior}, $D$ takes at least $K-2-r$ values
-on nonempty inputs through size $k-3$. This lower bound is
-harmless when negative. Distinct projected values require
+on nonempty inputs through size $k-3$. When negative, this
+bound merely weakens the trivial bound of zero. Distinct projected values require
 distinct original values, all containing $i$.
 
 Let $N$ count the distinct original values on inputs of sizes
