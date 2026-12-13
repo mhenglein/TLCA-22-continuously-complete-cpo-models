@@ -22,10 +22,22 @@ UniformStage UniformGround UniformLower UniformArrow UniformFinite UniformTower
 UniformSection UniformLimit UniformApply UniformRel UniformCode UniformBind
 UniformSound UniformLift UniformZero UniformRigid UniformResult UniformFace
 UniformSupport UniformExchange UniformMoves UniformLabels UniformBase Uniform
+SpectrumConflict SpectrumTable SpectrumEdges SpectrumPairs SpectrumGap
 Machine Cone Tests Separation Joins Maximum Model Result""".split()
 BASE = {"propext", "Quot.sound"}
 CLASSICAL = BASE | {"Classical.choice"}
 GROUPS = [
+    (CLASSICAL, """Spectrum.leastSize Spectrum.shortest Spectrum.conflict
+        Spectrum.Conflict.cube Spectrum.reduce Spectrum.Conflict.table
+        Spectrum.Reduced.miss Spectrum.Reduced.tight Spectrum.Reduced.anti
+        Spectrum.Reduced.away Spectrum.Reduced.fresh Spectrum.Reduced.edges
+        Spectrum.Reduced.pair Spectrum.Reduced.extra Spectrum.Reduced.fourPairs
+        Spectrum.Reduced.fifteen Spectrum.Conflict.lower
+        Spectrum.throughFourteen Spectrum.throughFourteenModel Spectrum.gap
+        Spectrum.sharp"""),
+    (set(), """Spectrum.Local Spectrum.Reduced.outside Spectrum.Reduced.Middle
+        Spectrum.First"""),
+    (BASE, """Spectrum.injectiveList"""),
     (set(), """Uniform.Proper Uniform.Strong Uniform.powTwo Uniform.boundedJoin
         Uniform.localBound Uniform.Proper.map Uniform.above Uniform.chain
         Uniform.Rules.body_cont Uniform.Rules.body_keep Uniform.renameVal
@@ -251,7 +263,7 @@ def verify(root):
     proof = root / "proof.ndjson"
     with proof.open("wb") as stream:
         run(binaries / "leanexport", "Result", "Example", "EtaSwap", "RigidOrder", "RigidClosed",
-            "RigidHom", "FiniteControls", "CubeControls", "Seven", "Uniform", "--", *ROOTS, stdout=stream)
+            "RigidHom", "FiniteControls", "CubeControls", "Seven", "Uniform", "SpectrumGap", "--", *ROOTS, stdout=stream)
     with proof.open("rb") as stream:
         print("Export SHA256", hashlib.file_digest(stream, "sha256").hexdigest(), flush=True)
     lean = read(binaries / "leanchecker", "--from-export", proof)

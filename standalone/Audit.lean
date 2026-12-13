@@ -8,6 +8,7 @@ import FiniteControls
 import CubeControls
 import Seven
 import Uniform
+import SpectrumGap
 
 #print axioms Independent.noBeta
 #print axioms Independent.noBetaEta
@@ -481,3 +482,30 @@ import Uniform
 #print axioms Independent.Uniform.three
 #print axioms Independent.Uniform.seven
 #print axioms Independent.Uniform.fifteen
+
+#print axioms Independent.Spectrum.leastSize
+#print axioms Independent.Spectrum.Local
+#print axioms Independent.Spectrum.shortest
+#print axioms Independent.Spectrum.conflict
+#print axioms Independent.Spectrum.Conflict.cube
+#print axioms Independent.Spectrum.reduce
+#print axioms Independent.Spectrum.Conflict.table
+#print axioms Independent.Spectrum.injectiveList
+#print axioms Independent.Spectrum.Reduced.miss
+#print axioms Independent.Spectrum.Reduced.tight
+#print axioms Independent.Spectrum.Reduced.anti
+#print axioms Independent.Spectrum.Reduced.away
+#print axioms Independent.Spectrum.Reduced.outside
+#print axioms Independent.Spectrum.Reduced.fresh
+#print axioms Independent.Spectrum.Reduced.edges
+#print axioms Independent.Spectrum.Reduced.Middle
+#print axioms Independent.Spectrum.Reduced.pair
+#print axioms Independent.Spectrum.Reduced.extra
+#print axioms Independent.Spectrum.Reduced.fourPairs
+#print axioms Independent.Spectrum.Reduced.fifteen
+#print axioms Independent.Spectrum.Conflict.lower
+#print axioms Independent.Spectrum.throughFourteen
+#print axioms Independent.Spectrum.throughFourteenModel
+#print axioms Independent.Spectrum.First
+#print axioms Independent.Spectrum.gap
+#print axioms Independent.Spectrum.sharp
