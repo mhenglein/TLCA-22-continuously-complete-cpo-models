@@ -1,0 +1,23 @@
+rank five 6 weight 24 pairs 12 pairs or triples 21
+rank five 7 weight 14 pairs 10 pairs or triples 17
+rank five 8 weight 11 pairs 8 pairs or triples 16
+rank five 9 weight 9 pairs 8 pairs or triples 15
+rank five 10 weight 8 pairs 7 pairs or triples 14
+rank five 11 weight 8 pairs 7 pairs or triples 14
+rank five 12 weight 7 pairs 6 pairs or triples 13
+m Z P N total
+8 20 28 40 57
+9 15 25 37 56
+10 13 24 35 56
+11 11 22 33 56
+12 10 22 32 57
+13 10 21 32 59
+14 9 20 31 60
+15 9 20 30 61
+16 8 20 30 63
+rank 5 missing endpoints 0 entries 51
+rank 5 missing endpoints 1 entries 72
+rank 5 missing endpoints 2 entries 94
+rank 6 missing endpoints 0 entries 99
+rank 6 missing endpoints 1 entries 144
+rank 6 missing endpoints 2 entries 196

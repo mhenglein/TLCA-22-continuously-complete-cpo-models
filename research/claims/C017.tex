@@ -2,7 +2,7 @@
 \usepackage{tlca22}
 \newcommand{\proofrev}{eb043d9b0ec18b60e46e90c9df704720463ff8ea}
 \newcommand{\supp}{\operatorname{supp}}
-\title{Representing continuous maps\\from thirty-one values to fifty-three}
+\title{Finite ranges of continuous maps\\in ordered combinatory algebras}
 \author{TLCA 22 verification project}
 \date{13 December 2026}
 
@@ -16,11 +16,12 @@ continuous self-map with at most $31$ values is represented by a
 row, then so is every such map with at most $53$ values.
 A missing map would give a finite table. We restrict the table to
 inputs containing one chosen label, reduce it again, and count
-the values that survive. A value attained at several input sizes
-has a smaller possible support. Using this restriction twice
-accounts for all overlaps. A first failure below $63$ and above
-$31$ would now require $54$ to $62$ outputs and a reduced table
-on $8$ to $16$ labels.
+the values that survive. When several inputs give the same value,
+an input of least size gives the strongest bound on its support.
+Using this restriction twice accounts for all overlaps. Lean checks this bound.
+A further argument on paper counts which labels occur in a pair
+giving each value. It extends the conclusion through $55$ and
+leaves only $56$ to $62$ below the next known example.
 \end{abstract}
 
 \section{The interval of representation}
@@ -50,15 +51,17 @@ of the compact elements below it. A directed set contains an upper
 bound of every pair of its members. A compact element below a
 directed supremum is below a member. Continuous maps are monotone
 and preserve nonempty directed suprema. We impose no countability
-or fixed coherence bound.
+or fixed coherence bound. Binary meets used in the obstruction
+exist as joins of the common lower bounds.
 
 Earlier results give $R_3\Rightarrow R_6$ and the successive jumps
 from seven to fourteen and from fifteen to thirty~\cite{six,gaps}.
 Rigid extensional examples attain every first failure $2^r-1$
 for $r\ge2$~\cite{uniform}. Together with \cref{th:main} this makes
 $3,7,15,31$ the only possible first failures through $53$ under $R_2$.
-The next example fails at $63$. We leave open whether any of the
-nine intermediate sizes $54,\ldots,62$ can occur.
+The proof in \cref{sec:more} also excludes $54$ and $55$.
+The next example fails at $63$. We leave open whether any of
+the seven intermediate sizes $56,\ldots,62$ can occur.
 
 \section{From a missing map to a table}\label{sec:table}
 
@@ -68,7 +71,7 @@ coherence in~\cite[Proposition~3.1]{bps}. The following definition
 keeps the number of labels separate from the number of values.
 
 \begin{definition}
-A table of rank $k$ has a finite label set $V$, a finite set $X$
+A table of rank $k\ge3$ has a finite label set $V$, a finite set $X$
 of entries in a partial order, and a map
 \[
  v\colon \{U\subseteq V:|U|<k\}\longrightarrow X
@@ -93,12 +96,17 @@ of rank six with $m=|V|\ge8$ and $X$ the range of the map.
 \begin{proof}
 Apply the finite obstruction of~\cite[\S\S2--3]{gaps} as in
 \cite[Proposition~2.2]{pairs}. To recall the role of rank,
-an inclusion-minimal inconsistent family of step codes has a
-shortest subfamily with unbounded input triggers. If its size
+let $f$ be the missing map. For compact $u,b$ with $b\le f(u)$,
+a step code returns $b$ on inputs above or equal to $u$ and
+bottom elsewhere. The finite obstruction gives an
+inclusion-minimal finite family of these codes without a common
+upper bound. The triggers $u$ cannot be bounded,
+since a bound $x$ would make $K(f(x))$ bound the codes. Take a
+shortest subfamily with unbounded triggers. If its size
 were $r\le5$, the transfer between two truncated cubes
 would give a missing map with $2^r-1\le31$ values. Hence every
-set of fewer than six triggers has a join. Evaluating the given
-map there defines $v$. A bound on all singleton values would
+set of fewer than six triggers in the original family has a join.
+Evaluating $f$ at these joins defines $v$. A bound on all singleton values would
 give a constant row bounding all the codes. Reduce the table.
 Six labels require all $63$ proper supports. Seven require at
 least $63$ entries by the complementary pair count of~\cite{pairs}.
@@ -120,7 +128,8 @@ all singleton values.
 
 \section{What survives above one label}
 
-Let $\mathcal Q,\mathcal P,\mathcal N$ consist of the distinct
+Fix any reduced table of rank six. Let $\mathcal Q,\mathcal P,\mathcal N$
+consist of the distinct
 entries obtained on inputs of sizes $2$, $2$ to $3$, and $2$ to
 $4$, respectively. Denote their cardinalities by $Q,P,N$.
 These families are nested. The support of each member of
@@ -148,11 +157,11 @@ of~\cite[\S4]{gaps},
  4r\le q(r-3),\qquad 10r+q\le n(r-2).
 \end{equation}
 For clarity, the first bound uses four different pair values
-through each label. Starting with a label, add another outside
-the current support. The pair formed by the two labels gives
-a new value, since the previous pair values lie below the
-current entry. Repeat until the fourth pair, without evaluating
-the five-element input. A pair value has support size at most
+through each label. Start with one label and successively add a
+label outside the support of the current entry. Pair the new label
+with the original one. This gives a new value, since all earlier
+pair values lie below the current entry. Stop at the fourth pair,
+without evaluating the five-element input. A pair value has support size at most
 $r-3$.
 
 For the second bound, restrict above one more label and reduce
@@ -162,8 +171,8 @@ Together with the $s$ singleton values this gives at least ten,
 as is seen separately at $s=4,5$ and for $s\ge6$. These are
 pair or triple values of the rank-five table above the chosen
 label. Count all $r$ labels. Every pair or triple value has
-support size at most $r-2$, with a saving of one for each pair
-value. This gives the second inequality.
+support size at most $r-2$, with a saving of one for each value
+attained on a pair, even when a triple also gives it. This gives the second inequality.
 
 Rounding up in \eqref{eq:local} gives
 \[
@@ -178,9 +187,8 @@ Rounding up in \eqref{eq:local} gives
 \]
 In particular $r+q\ge14$ and $r+n\ge23$.
 The $r$ singleton values are disjoint from the other two
-families by their supports in the reduced table. In the original
-table the singletons are pair values, the pairs are triple
-values and the triples are quadruple values. All of them
+families by their supports in the reduced table. Restoring $i$ to each input turns the local singletons, pairs and
+triples into pairs, triples and quadruples, respectively. All of them
 dominate $a_i$. This proves both assertions.
 \end{proof}
 
@@ -256,9 +264,134 @@ labels outside $B$ forces its new support to be exactly the
 union of $B$ and those labels. Monotonicity gives one inclusion
 and the size bound gives the other.
 
+\section{A refinement using the endpoints of pairs}\label{sec:more}
+
+The preceding section completes the proof of \cref{th:main}
+checked in Lean. The following refinement is proved on paper.
+
+\begin{theorem}\label{th:extra}
+Under the same hypotheses, $R_{31}$ implies $R_{55}$.
+A first failure between $56$ and $62$ would require a reduced
+table on $8$ to $15$ labels.
+\end{theorem}
+
+The key distinction is between a label lying in a support and a
+label occurring in a pair that produced the value. We first count
+what happens when almost all labels in a large support occur.
+
+\begin{lemma}\label{lem:groups}
+In a reduced table of rank $k\in\{5,6\}$ on $m$ labels,
+suppose a pair has support $B$ of size $m-k+2$. Let $I$ be the
+union of all pairs with support $B$. If $|B\setminus I|\le1$,
+then $|X|\ge2^k-1$. At rank five, the number of values on nonempty
+inputs of size at most two is at least $15$, and on nonempty
+inputs of size at most three it is at least $25$.
+\end{lemma}
+\begin{proof}
+Put $W=V\setminus B$. Group the entries according to
+$\supp(w)\cap W$. For each $T\subsetneq W$ and each pair $E$
+with support $B$, monotonicity and \eqref{eq:cap} give
+\[
+ \supp(v(T\cup E))=T\cup B.
+\]
+Thus $v(T)$ and every $v(T\cup\{i\})$ for $i\in I$ lie in group
+$T$. Each misses at least one member of $B$ by \eqref{eq:cap}.
+
+We claim that at least three distinct values in this group occur
+on $T$ and its extensions by one label of $B$. If the values
+just listed give at most two, they have a greatest one because
+$v(T)$ is below all of them. Its support contains $T\cup I$
+and has at most $|T|+|B|-1$ elements. This is impossible if $I=B$. Thus $I=B\setminus\{z\}$ for
+some $z$, and this support equals $T\cup I$. The value
+$v(T)$ has strictly smaller support by \eqref{eq:cap}, so the
+greatest value is $v(T\cup\{i\})$ for some $i\in I$.
+Now $|T|+2<k$, and \eqref{eq:cap} forces
+\[
+ \supp(v(T\cup\{i,z\}))=T\cup B.
+\]
+By monotonicity, the support of $v(T\cup\{z\})$ thus contains
+$T$ and lies in $T\cup B$. This value lies in group $T$ and
+differs from both earlier values since it dominates $a_z$.
+This proves the claim. The pair extension gives a fourth value.
+
+For $T=W$, the values on $W$ and its extensions by one label
+of $B$ belong to the last group. They give at least three
+values, since otherwise a greatest one would dominate every
+label. We obtain $4(2^{k-2}-1)+3=2^k-1$ entries.
+
+For $k=5$ we can also count by input size. In the empty group
+we have the $|B|$ singletons of $B$ and the pair value. Each of
+the three groups with $|T|=1$ gives three values through size
+two and four through size three. Each of the three groups with
+$|T|=2$ gives one through size two and three through size three.
+The last group gives at least $v(W)$ through size three.
+The totals are at least $|B|+13$ and $|B|+23$, respectively.
+\end{proof}
+
+\begin{proof}[Proof of \cref{th:extra}]
+Consider a reduced rank-$k$ table, $k\in\{5,6\}$, where no
+pair satisfies the hypotheses
+of \cref{lem:groups}. Write $b=m-k+2$. Every pair value $w$ has
+a positive integer weight
+\[
+ d(w)=b+1-|\supp(w)|.
+\]
+Let $e(w)$ count the distinct endpoints of pairs producing $w$.
+If $d(w)=1$, then $e(w)\le b-2$ by our assumption, even if
+different values have the same support. Otherwise $e(w)\le b-1$.
+The case $b=2$ necessarily satisfies \cref{lem:groups}.
+Thus $b\ge3$, and
+\[
+ e(w)\le b-1,\qquad e(w)\le (b-2)d(w).
+\]
+The sum of the endpoint counts is at least $(k-1)m$ by the pair
+argument. Put $Z=\sum_{w\in\mathcal Q}d(w)$, with $\mathcal Q$
+the family of pair values in the table in question.
+
+First apply this to the local rank-five table on $r$ labels.
+We need $r+q\ge15$ and $r+n\ge24$. If \cref{lem:groups}
+applies, both follow at once. Otherwise $r\ge6$ and
+\[
+ q(r-4)\ge4r,\quad Z(r-5)\ge4r,\quad
+ n(r-2)\ge10r+Z.
+\]
+The last bound uses the same ten incidences per label as in
+\eqref{eq:local}, subtracting $d(w)$ from the bound $r-2$ for
+each pair value. Thus $r+q\ge 8+(r-4)+16/(r-4)\ge16$.
+For $r=6,\ldots,12$ the bounds on $Z$ and $n$ give,
+respectively, $n\ge21,17,16,15,14,14,13$. For $r\ge13$
+we have $n>10$. This proves both local estimates.
+
+Suppose $R_{31}$ holds and a missing map has fewer than $63$
+values. Take the table in \cref{lem:input}. By \cref{prop:layers}
+it suffices to consider
+$8\le m\le16$. The case of \cref{lem:groups} is impossible.
+Using $Z$ for the weight sum in this table, we get
+\[
+ Z(m-6)\ge5m,\quad P(m-3)\ge15m+Z,\quad
+ N(m-2)\ge24m+P+Z.
+\]
+Indeed each pair costs $d(w)$ places relative to $m-3$ and
+$1+d(w)$ relative to $m-2$. Rounding up in this order gives
+\[
+\begin{array}{lrrrrrrrrr}
+\toprule
+ m&8&9&10&11&12&13&14&15&16\\
+\midrule
+ Z&20&15&13&11&10&10&9&9&8\\
+ P&28&25&24&22&22&21&20&20&20\\
+ N&40&37&35&33&32&32&31&30&30\\
+ 2m+1+N&57&56&56&56&57&59&60&61&63\\
+\bottomrule
+\end{array}
+\]
+By \eqref{eq:outer} we have $|X|\ge56$ and $m\le15$.
+Since $X$ is the range, this proves both assertions.
+\end{proof}
+
 \section{Formal verification}
 
-The proof at \href{\repository/tree/\proofrev/standalone}{revision
+The proof of \cref{th:main} at \href{\repository/tree/\proofrev/standalone}{revision
 \texttt{eb043d9}} uses Lean 4.36.0 and its standard library. With
 that release and Python 3.11 or later, run
 \begin{verbatim}
@@ -269,9 +402,11 @@ axiom set of each specified declaration and replays the export
 in Lean and Nanoda. The main theorem uses propositional
 extensionality, classical choice and quotient soundness.
 
-The formal version allows a finite list covering the range, with
-repetitions or unused entries. It counts distinct values in a
-separate list. A short input list may repeat labels, but it must
+The formal bound concerns the length of any list covering the
+range, even with repetitions or unused entries. On paper we may
+list each value of the finite range once to obtain $|X|$. The Lean
+contradiction uses the given short cover directly. It counts
+distinct table values in a separate list. A short input list may repeat labels, but it must
 contain two distinct labels to count in the
 \lean{LayerLocal}{46}{interior families}. Monotonicity in both
 directions identifies lists with the same underlying set.
@@ -290,7 +425,10 @@ The \lean{TournamentTable}{83}{earlier reduction} gives
 \lean{LayerBound}{83}{exclusion of first failures}.
 The \href{\repository/blob/main/results/layer_control.py}{finite
 checks} for \cref{ex:overlap} and the feasible numerical tuples
-are independent of the proof.
+are independent of the proof. The refinement in \cref{sec:more}
+is proved only on paper. A separate
+\href{\repository/blob/main/results/endpoint_control.py}{arithmetic
+check} includes examples with zero, one or two missing endpoints.
 
 \begin{thebibliography}{9}
 \bibitem{bps} A.~Bauer, G.~Plotkin and D.~Scott.
