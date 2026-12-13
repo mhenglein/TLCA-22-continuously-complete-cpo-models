@@ -501,6 +501,38 @@
       "reviews": [
         "reviews/finite.md"
       ]
+    },
+    {
+      "id": "A015",
+      "title": "Editable LaTeX and matching papers",
+      "status": "completed",
+      "path": "research/approaches/A015.md",
+      "owner": "",
+      "next_step": "Retain editable LaTeX, PDF, bounded build and verified links for each later paper.",
+      "depends_on": [
+        "C005",
+        "C006",
+        "C003",
+        "C004",
+        "C007",
+        "C008",
+        "C009",
+        "C010"
+      ],
+      "evidence": [
+        "research/claims/TLCA22.tex",
+        "research/claims/C007.tex",
+        "research/claims/C008.tex",
+        "research/claims/C009.tex",
+        "research/claims/C010.tex",
+        "research/claims/tlca22.sty",
+        "research/render_paper.py",
+        "results/publication_check.py",
+        "results/publication.md"
+      ],
+      "reviews": [
+        "reviews/publication.md"
+      ]
     }
   ]
 }

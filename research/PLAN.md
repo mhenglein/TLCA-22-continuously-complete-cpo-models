@@ -38,6 +38,12 @@ The [initial independent replay](../results/standalone.md) checked 24 declaratio
 
 [A012](approaches/A012.md) changes one label relation. Test the output pairs available from each input pair. Recover order using binary cuts and arbitrary points by induction on individual tokens. Replace the old symmetry argument on closed inputs with one-way transport. [C009](claims/C009.md) proves the rigid example and the contrasting obstruction for the bare order. See [reviews](../reviews/rigid.md) and [verification](../results/rigid.md).
 
+## Publication requirement
+
+For every current and future paper, publish real editable LaTeX, all local build dependencies and its matching compiled PDF in this public repository. Link the source and PDF directly in the README. Keep the established layout, credit prior authors, distinguish hypotheses from proved results and state the exact Lean coverage. Label unfinished work and its remaining gap. Verify a clean bounded build, inspect every page, review changes and check links and file contents on public main. The task stays open until the GitHub readback succeeds. No submissions outside the project.
+
+[A015](approaches/A015.md) covers the five papers current at step 1. Step 2 and later papers inherit this requirement.
+
 ## Finite ranges after C009
 
 Use this order. The investigations build on the example and do not change Honsell's question. Keep the later targets provisional until independently checked.

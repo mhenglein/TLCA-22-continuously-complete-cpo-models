@@ -1,0 +1,377 @@
+% Compile with Tectonic or XeLaTeX. See the project README for the font setup.
+\documentclass{article}
+\usepackage{tlca22}
+\paper{All conversion classes inside one semantic class}
+      {1038fd6b8954b49bea2ee06ab0ed46c66622b3ec}
+      {7}{13 DEC 2026}
+
+\begin{document}
+
+\sheet{One value, all distinctions}
+
+Take K = λxy.x and I = λx.x. The closed term T below has the same value on K and I in every
+continuously complete CPO λ-model. Yet T K and T I cannot be converted to one another even with
+β and η. In fact the same prefix works for \textbf{every} pair of closed terms, and there is a
+version for open terms too.
+
+\textbf{Theorem.} Let n be any natural number. Let M and R range over terms with free variables
+among x₀,…,xₙ₋₁. Fix any environment ρ in any such model. Write val for evaluation there. The
+following hold.
+
+\begin{formula}
+B₀ = T                 Bₙ₊₁ = Bₙ xₙ                 b = val(Bₙ)
+b ≤ val(M)             val(Bₙ M) = b
+Bₙ M =βη Bₙ R          if and only if          M =βη R.
+\end{formula}
+
+For example, (T x₀ x₁) x₀ and (T x₀ x₁) x₁ agree even when the two inputs have different values.
+The variables are distinct normal forms. So [M] ↦ [Bₙ M] is injective on βη classes. Each image
+class has a representative Bₙ M in one common semantic class. We make no assertion about its
+other representatives. The value b is least among term values at ρ.
+
+At n = 0, take M = K and R = I. The extra closed equation excludes \textbf{λβη}, even for
+extensional candidates. It also excludes \textbf{λβ} since β-conversion implies βη-conversion.
+We allow nonextensional models. No construction from an intersection of theories is needed.
+
+\textbf{The counter.} Write L = λxy.y and S = λxyz.x z (y z). Application associates left. Put
+
+\begin{formula}
+Z = λsz.z                         U = λpsz.s p
+E = λenm.n (λp.m (e e p) L) K     C = E E
+A = λabx.b x (b K (b S ((a a b x) (a a b x))))
+W = λn.A A (C n n)                J = λjwn.w n (j j w (U n))
+T = J J W Z                       d(0) = Z,   d(i+1) = U d(i).
+\end{formula}
+
+C Z m returns K and C (U n) m reduces to m (C n) L. Thus C (U Z) Z returns L, while C (U Z) (U
+Z) reduces to C Z Z and returns K. By induction C d(i) d(j) tests i ≤ j. W d(i) passes its next
+argument through, so the loop keeps counting. Pages 2 and 3 explain why this forces a least term
+value. Page 4 explains why no syntactic distinction is lost.
+
+\textbf{Credit.} \href{https://tlca.di.unito.it/opltlca/problem22.pdf}{Honsell’s question} was
+answered negatively by \href{https://hexagonmath.org/pdf/2612.01328v1}{Xuyang Peng, Theorem 1.3
+and Proposition 5.3}. We learned the small points, finite tests and loop strategy from that
+work. This development proves its lemmas from scratch. We make no priority claim.
+
+\begin{references}
+\lean{Model}{89}{Context theorem} ·
+\lean{Result}{19}{Closed exclusions} ·
+\lean{Witness}{14}{Terms}
+\end{references}
+
+\sheet{From a small point to a whole context}
+
+\textbf{Model laws.} D is a partial order with suprema of all nonempty directed subsets, of any
+size. Directed means that two members have an upper bound in the subset. Continuous maps are
+monotone and preserve those suprema. Application is continuous. Fixing either argument gives a
+continuous map. Conversely every mixed pair from a directed family is below some pair in it, so
+separate continuity suffices. Each continuous self-map f has some representative r, meaning r t
+= f(t) for all t. The identity therefore gives an inhabitant. Neither a designated bottom nor a
+continuous choice is required.
+
+Variables read the environment and terms apply compositionally. Applying an abstraction
+evaluates its body with the argument bound. Equal body functions give equal abstraction values
+even across environments (ξ). Thus a closed term has the same value in every environment, by
+induction on terms with agreeing free variables. The exact closed theory test compares agreement
+in every environment with conversion for every closed pair. We write terms for their values when
+clear.
+
+A row is the function t ↦ x t determined by a point x. Put I′ = S K K and N(x) = S (K I′) x.
+Unfolding S shows that N(x) is an abstraction value with the row of x. Hence it fixes every
+abstraction value by ξ. We use the following facts, proved for full models on pages 5 to 7.
+
+\begin{formula}
+If x t ≤ y t for every t, then N(x) ≤ N(y).
+Among small points there is a greatest one, a.
+A point p is small when p ≤ K, p ≤ S and p p = p.
+\end{formula}
+
+\textbf{Projection.} If p is small below u and v then p ≤ u v. Hence p ≤ I′ and p ≤ K p, so p t
+≤ t and p t ≤ p. From p ≤ S p p we get p t ≤ (p t)(p t). Conversely (p t)(p t) ≤ p (p t) ≤ p t.
+Thus p t is small. Every small point below both p and t lies below p t, so p t is the greatest
+such point. In particular p t = p whenever p ≤ t.
+
+\textbf{Lower bound.} A small point p lies below any term whose free variables have values above
+p. Induct on the term. The first two cases follow from the variable and application clauses. For
+an abstraction with value x, apply the hypothesis to its body with t bound and small point p t.
+This gives p t ≤ x t for all t. Hence p ≤ N(p) ≤ N(x) = x. The first inequality follows from the
+formula for N.
+
+\textbf{Conclusion.} Page 3 proves T ≤ a. The lower bound gives equality. Repeated projection
+now makes Bₙ the greatest small point below all n inputs. The lower bound puts it below every
+value in the context. Applying it to any such value therefore returns it. This proves both
+semantic assertions. The argument compares term values at a fixed environment. The least point
+of the whole carrier is a separate issue, treated on page 7.
+
+\begin{references}
+\lean{Weak}{16}{Interpretation} ·
+\lean{Core}{58}{Projection} ·
+\lean{Weak}{76}{Term induction} ·
+\lean{Context}{83}{Inputs}
+\end{references}
+
+\sheet[11.1]{The counter needs only two outputs per test}
+
+\textbf{Restricted theorem.} Fix an environment and keep the variable, application, β and ξ
+laws. Assume application is monotone and preserves existing nonempty directed suprema in each
+argument. Keep the order implication for N on page 2. Suppose K and L have a meet, and functions
+returning p on a closed set and q elsewhere are represented whenever p ≤ q. Finally assume
+either increasing sequences have suprema or N(y) ≤ y for every y. Then the theorem on page 1
+holds at this environment. The second case requires no supremum existence law.
+
+A common lower bound b of K,L satisfies b x y ≤ x,y. Thus r = A A b x lies below K, S and r r by
+unfolding A. From r ≤ r r ≤ K r we get r r ≤ (K r) r = r. Thus r is small. If b dominates all
+small points, A A b K dominates them too by page 2 and idempotence. This supplies a greatest
+small point a. The meet suffices since all small points lie below K,L. Full models supply a
+directly and need no meet.
+
+A closed set is lower and contains existing directed suprema of its members. Define V(n) by
+
+\begin{formula}
+C t t ≤ K,    C t d(i) ≤ L for i < n,    and
+C u t ≤ L for every u such that C u d(j) ≤ L for all j.
+\end{formula}
+
+These sets are closed by continuity, since the last clause intersects tests at fixed u. They
+decrease and contain d(n) at stage n. On the intersection put u = t. Then C t t ≤ K,L, so W t x
+is small by the guard calculation above.
+
+\textbf{Two outputs.} We need only hₙ returning a on V(n) and I′ elsewhere, with a ≤ I′. Form a
+normalized code vₙ with normalized output rows such that
+
+\begin{formula}
+vₙ t x = hₙ t (W t x).
+\end{formula}
+
+Indeed write f ∘ g = S (K f) g. Normalize the row t ↦ N(hₙ t ∘ W t) itself with N. S combines
+two rows pointwise, so the following construction works.
+
+\begin{formula}
+Q = S (K I′)       vₙ = N(Q ∘ (S (S ∘ (K ∘ hₙ)) W))
+\end{formula}
+
+Since each hₙ t changes at most once from a to I′, vₙ t x increases and stays below W t x. On
+the intersection a fixes every small output r since r = r r ≤ a r ≤ r. Elsewhere equality holds
+eventually. W and W t are abstraction values. Apply the order implication for N twice. For each
+t the sequence vₙ t increases to W t and reaches it. Then the vₙ increase with upper bound W.
+For any other upper bound y, W ≤ N(y) by comparing rows. If N(y) ≤ y we are done. Otherwise the
+first limit law supplies z = sup vₙ. Continuity gives N(z) = z, so W ≤ N(z) = z ≤ y.
+
+Fix n and write q(i) = J J vₙ d(i). Then q(i) = vₙ d(i) q(i+1). If d(i) is outside V(n) this
+gives q(i+1). Inside, it gives a value below a. Since d(n) is inside, backward induction gives
+q(0) ≤ a. Pass to the existing supremum W by continuity to get T ≤ a. Page 2 finishes the
+argument.
+
+\begin{references}
+\lean{Evaluate}{110}{Meet} ·
+\lean{Clock}{85}{Tests} ·
+\lean{Clock}{35}{Limits} ·
+\lean{Context}{117}{Restricted theorem}
+\end{references}
+
+\sheet{Cancelling an arbitrary argument}
+
+\textbf{Claim.} If H has an infinite weak-head β path, H M =βη H R iff M =βη R. Head reduction
+contracts the first redex on the function spine and stops at a lambda. From J J W d(i) unfold J
+and W. With b = C d(i) d(i) and x = J J W d(i+1), unfolding A gives b x applied to one more
+argument. The comparison strips the two counters to zero and gives K, leaving x. Each block is
+finite and nonempty. Appending arguments lifts the path to Bₙ. Head steps are deterministic by
+inspection of the spine, so no Bₙ reaches a lambda.
+
+\textbf{Parallel steps.} Variables stay fixed. Close ⇒ under λ and application. From b ⇒ c and d
+⇒ e also allow (λx.b) d ⇒ c[e/x]. From r ⇒ s allow X(r) = λz.r z ⇒ s with z fresh. Work up to
+renaming. Variables cost 0, application adds costs, λ keeps cost and η adds one. The β rule with
+premise costs n,m costs 1 + n + k m, for k free occurrences of x in c.
+
+\textbf{Cost lemma.} If t ⇒ u costs n and σ(i) ⇒ τ(i) costs w(i), then tσ ⇒ uτ costs n plus the
+sum of w(i) over free occurrences in u. Induct on the step. Variables use the premise,
+application adds and a fresh binder contributes zero, including at η. At β the sum for c[e/x] is
+the sum for c excluding x plus k copies of the sum for e. Taking the β premises above gives
+b[d/x] ⇒ c[e/x] at cost n + k m. Freshness also persists by induction, so a shifted term reduces
+to a shifted reduct.
+
+\textbf{Diamond.} Any two parallel reducts join in one parallel step each. Induct on size. Two
+congruences join componentwise. Two root contractions of the same kind use induction and
+substitution. For η against congruence on X(r), the body reduct is either s z with r ⇒ s or,
+when r = λx.b, a reduct of b with x renamed to z. In the first case join on r and contract η on
+the expanded side. In the second, the result under λz is itself a reduct of r.
+
+For β against congruence on (λx.b) d, join the argument steps. If the lambda survives by
+congruence, join on b and substitute the joined argument. If it contracts by η it is X(r). In
+the first body case above the β side is s applied to its argument, so join on r. The second case
+repeats the β overlap with smaller function r. Pasting diamonds gives confluence. Having a
+common reduct is therefore an equivalence and congruence containing β and η.
+
+\textbf{Head reflection.} Suppose t steps at the head to s and t ⇒ u costs n. Either u steps at
+the head to v with s ⇒ v, or s ⇒ u at cost below n. Induct along the spine. At a redex a
+retained lambda matches the step by substitution. A contracted β saves one by the cost lemma. A
+contracted η in function position saves one since X(r) d steps to r d.
+
+If u reaches a lambda in k steps, t does too. Induct lexicographically on (k,n). A variable head
+persists, hence t is a lambda or steps. In the first simulation case determinism drops k by one.
+In the second, n decreases. By contraposition no finite parallel reduct of H reaches a lambda.
+Thus every step on H M keeps the outer application and reduces its two parts separately. Read
+the last argument of a common reduct to join M and R. Parallel steps imply conversion by
+induction. The converse is congruence. K and I are distinct normal forms.
+
+\begin{references}
+\lean{Parallel}{40}{Cost lemma} ·
+\lean{Diamond}{94}{Diamond} ·
+\lean{Head}{133}{Reflection} ·
+\lean{Head}{229}{Cancellation} ·
+\lean{Witness}{186}{Trace}
+\end{references}
+
+\sheet{Ordered codes and compact witnesses}
+
+\textbf{Order appendix.} We supply the two facts used on page 2. In the full case, each
+continuous self-map f has a representative x. Put G(f) = N(x), independent of x by ξ. This
+represents f. For a closed set H, switching from continuous f on H to continuous g outside is
+continuous if f ≤ g on H. At a directed supremum outside H the family eventually stays outside.
+At one inside, all members are inside. In particular all binary tests of page 3 are represented.
+
+\textbf{Ordered codes.} Suppose f ≤ g and they differ at r. Put p = f(r) and q = g(r). Then p <
+q. Represent the map taking z to f(z L) if z K ≤ p and to g(z L) otherwise. It is continuous by
+the branch test. Call the representative h. Use the pair constructor P = λt y z. z t y, so (P t
+y) K = t and (P t y) L = y. Put u(t) = S (K h) (P t). This is an abstraction value and
+
+\begin{formula}
+u(p) y = h (P p y) = f(y)         u(q) y = h (P q y) = g(y).
+\end{formula}
+
+Indeed p ≤ p and q is not below p. By ξ, u(p) = G(f) and u(q) = G(g). Monotonicity of
+application gives u(p) ≤ u(q).
+
+\textbf{Limits.} For a directed family of functions with continuous pointwise supremum f, let z
+be the supremum of their G-values. Continuity in the function argument of application gives z t
+= f(t) at each t. As N fixes each code, its continuity gives N(z) = z, hence G(f) = z. Arbitrary
+directed subsets are allowed. In Lean the subtype of any such subset belongs to the carrier’s
+universe. A larger index type can be replaced by its range.
+
+In particular N is ordered as required on page 2 since N(x) = G(t ↦ x t). For small p this gives
+p ≤ G(f) iff p t ≤ f(t) for every t, using p ≤ N(p) in the reverse direction.
+
+\textbf{Separation.} Call k compact if k below a directed supremum implies k below some member.
+If x fails to bound a small p, we find a compact small k ≤ p that x also fails to bound. For a
+finite list E let t pass if for each u in E either t ≤ u or t u ≤ x. This is closed as a finite
+intersection of unions of two closed sets. Let f return p x on passing inputs and p otherwise.
+We claim p G(f) ≤ x. If it escapes, start there and replace the current small point t by t u
+whenever u fails. This decreases it, keeps it outside the lower cone of x and makes it pass u.
+Earlier tests persist. The final point t passes and is below G(f), giving t = t t ≤ f(t) ≤ x.
+
+These functions increase with lists ordered by inclusion of tests. Concatenation gives a common
+upper index. Any failed test appears in a singleton list. Their pointwise supremum is the test
+against all u, again continuous. So the same bound holds for that function g. If p t ≤ g(t)
+always, then p ≤ G(g), giving p = p p ≤ p G(g) ≤ x. Choose t violating the inequality. It passes
+all tests, since p t ≤ p. Thus p t is not below p x. Then k = p t also passes by downward
+closure. If k ≤ x then smallness gives k ≤ p x, a contradiction. If k lies below a directed
+supremum but below no member u, then k u ≤ x for each member. Writing y for the supremum, k = k
+k ≤ k y ≤ x by continuity, impossible.
+
+\begin{references}
+\lean{Model}{12}{Fullness} ·
+\lean{Model}{43}{Ordered codes} ·
+\lean{Machine}{29}{Directed limits} ·
+\lean{Separation}{38}{Separation}
+\end{references}
+
+\sheet{A diagonal for common upper bounds}
+
+\textbf{A fixed point with lower bounds.} For continuous f put v = G(t ↦ f(t t)) and z = v v.
+Then z = f(z). If a is small and a t ≤ f(t) for all t, then a ≤ z. Indeed a t is small below t,
+hence below t t and therefore below a (t t) ≤ f(t t). This gives a ≤ v, then a ≤ z. This
+diagonal preserves all such constraints at once.
+
+Take any family P of small points, possibly empty. Let B be its set of upper bounds. It contains
+K and L, since both are closed. Suppose the complement of B is Scott closed. For each t outside
+B suppose the points a t, for a in P, have a least upper bound m(t) in D. We show B contains a
+small point.
+
+\textbf{Replacing a common upper bound.} Let c,d in B have common upper bound w. We first find a
+common lower bound in B. Write H for the closed set of t with t t ≤ c. Define
+
+\begin{formula}
+g(t) = d on H and w elsewhere.                 y = G(g)
+n(t) = t t on H and c elsewhere.
+f(t) = n(t) if t ≤ y and g(t) otherwise.      z = G(f)
+\end{formula}
+
+Both g and n are continuous. On t ≤ y inside H we have t t ≤ y t = d. Outside H we have c ≤ w.
+Thus n ≤ g on the lower cone of y, the set of points t ≤ y. Hence f is continuous and f ≤ g,
+giving z ≤ y. For a in P we have a t ≤ f(t), since a t lies below a and t t. So z belongs to B.
+If z were outside H, z z = n(z) = c, impossible. Thus z z ≤ c and z z ≤ y z = d. Also z z
+belongs to B, as every a in P is idempotent.
+
+\textbf{Ruling out disconnection.} Call t in B linked to K if they have a common lower bound in
+B. The property passes upwards. It also passes downwards within B, by applying the preceding
+paragraph to the lower witness and the smaller point. K is linked to itself with witness K.
+Assume for contradiction that L is unlinked. Map each linked point to L, each unlinked point of
+B to K, and every t outside B to m(t). This map dominates a t for every a in P. It is monotone
+by the definition of m and constancy on comparable points in B. At a directed supremum outside
+B, preservation follows by testing any upper bound against each continuous row a. At a supremum
+in B the family eventually enters B, where the output is constant along comparisons. The
+fixed-point argument on this page gives a fixed point in B. It cannot be linked, since it would
+then equal the unlinked L. It cannot be unlinked, since it would equal K.
+
+Take b in B below K and L. Thus b x y lies below both x and y. Apply the fixed-point argument to
+t ↦ b K (b S (t t)). For a in P this output dominates a t by smallness of a t and the bounds a ≤
+b,K,S. The fixed point z lies below K, S and z z. Then z ≤ z z ≤ K z gives z z ≤ (z z) z ≤ (K z)
+z = z, as required. Lean uses K (S K K) for L only in this auxiliary construction. It is closed
+and has the same two-argument law. The actual counter uses L itself.
+
+\begin{references}
+\lean{Cone}{11}{Diagonal} ·
+\lean{Cone}{81}{Extension} ·
+\lean{Cone}{28}{Two representatives}
+\end{references}
+
+\sheet{Finding the greatest small point}
+
+\textbf{A sequence suffices.} For a sequence s(i) of small points, set r(t) to s(i) at the first
+i with ¬(t ≤ s(i)), or s(0) if none fails. Put f(t) = r(t) t. For t ≤ y, if ¬(t ≤ r(y)) the
+first failures coincide. Otherwise f(t) is small below r(y) and y. Thus f is monotone. At a
+directed supremum with a failure, the first failure eventually stabilizes since the failed lower
+cone is closed. Without a failure, f agrees throughout with application by s(0). This proves
+continuity. The diagonal fixed point is small. It passes every test since f(t) ≤ r(t). For every
+small lower bound a, the inequality a t ≤ r(t) t puts a below this point. This gives the infimum
+among small points. This uses classical choice, but no well-order of the carrier.
+
+\textbf{Compact ceilings.} Let p be compact and small. Any small b ≤ p is compact. Given b ≤ sup
+d(i), use the functions returning p d(i) on t ≤ b and p elsewhere. Their limit dominates p t
+since t ≤ b implies p t ≤ p (sup d(i)). Compactness and continuity of G put p below one code. At
+b this gives b ≤ p b ≤ p d(i) ≤ d(i).
+
+For p = s(0) ≥ s(1) ≥ … with small infimum m, use the functions returning m on t ≤ s(i) and p
+elsewhere. They increase to the test on the intersection. There p t ≤ m since p t is small below
+every s(i). Again p lies below one code. At s(i) this gives s(i) ≤ m. Hence m ≤ s(j) ≤ s(i) ≤ m
+for j ≥ i, so the sequence is constant from i on.
+
+\textbf{Least bounds.} Under the hypotheses of page 6 take a small b in B. Extend the constant b
+on B by m(t) outside, as on page 6. Call this map f. Then G(f) belongs to B, so r = b G(f) is
+small in B. If some y in B fails to bound r, separation on page 5 gives a compact small k ≤ r
+with ¬(k ≤ y). Now k = k k ≤ G(f) k = f(k). Outside B we would have f(k) ≤ y, since a k ≤ a ≤ y
+for every a in P. Thus k is in B. If no small member z is least in B, choose a v in B with ¬(z ≤
+v) and replace z by z v. It stays small in B and strictly decreases. Starting with z₀ = k gives
+zₙ₊₁ = zₙ vₙ strictly below zₙ, contradicting stopping. Empty P gives bottom.
+
+\textbf{Joins.} Take P = \{p,q\} with p,q compact and small. The complement of B is closed by
+compactness. Suppose there is no small ambient join. Some t outside B must give another failed
+pair p t,q t, or the preceding argument gives the join. Both coordinates stay compact and
+decrease weakly. One decreases strictly since t is outside B. Choose such a successor pair at
+every step. This yields two descending sequences starting at p and q. Beyond the larger
+stabilization index neither can decrease, a contradiction. The resulting join is compact by
+directedness.
+
+The compact small points include bottom because directed sets are nonempty, and are directed by
+the join result. Their supremum a is small by continuity of self-application and dominates every
+small point by separation. Indeed, if any small point escaped, some compact small point would
+escape too. This supplies the last fact required on page 2 and completes the proof.
+
+\begin{references}
+\lean{Tests}{150}{Stopping} ·
+\lean{Joins}{14}{Least bound} ·
+\lean{Joins}{112}{Joins} ·
+\lean{Maximum}{22}{Maximum}
+\end{references}
+
+\end{document}

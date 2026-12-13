@@ -58,6 +58,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Prove the n-coherent bound and the two-copy witness, then test sharpness at seven.
 
+- [A015: Editable LaTeX and matching papers](../research/approaches/A015.md) (completed)
+  - Owner: unassigned
+  - Next: Retain editable LaTeX, PDF, bounded build and verified links for each later paper.
+
 ## Claims
 
 - [C001: Peng’s uniform closed equation excludes both theories](../research/claims/C001.md) (established)

@@ -4,6 +4,26 @@
 
 [Paper](research/claims/TLCA22.pdf) · [Main theorem](standalone/Model.lean#L89) · [Both exclusions](standalone/Result.lean#L19) · [Verification](results/context.md) · [Reviews](reviews/context.md)
 
+## Papers and editable sources
+
+| Paper | LaTeX | PDF |
+| --- | --- | --- |
+| TLCA 22. All conversion classes inside one semantic class | [TLCA22.tex](research/claims/TLCA22.tex) | [TLCA22.pdf](research/claims/TLCA22.pdf) |
+| C007. A λ-model with every binary test | [C007.tex](research/claims/C007.tex) | [C007.pdf](research/claims/C007.pdf) |
+| C008. An extensional λ-model with a missing continuous symmetry | [C008.tex](research/claims/C008.tex) | [C008.pdf](research/claims/C008.pdf) |
+| C009. A rigid extensional λ-model with a missing continuous map | [C009.tex](research/claims/C009.tex) | [C009.pdf](research/claims/C009.pdf) |
+| C010. Three outputs suffice through six | [C010.tex](research/claims/C010.tex) | [C010.pdf](research/claims/C010.pdf) |
+
+Each LaTeX file contains the full text and inline references. All five use [tlca22.sty](research/claims/tlca22.sty). The [research plan](research/PLAN.md) separates the checked results from the open questions. In particular C010 leaves open a first failure at seven outputs.
+
+Build with Python 3.11+, Tectonic 0.17.0, Poppler and the DejaVu Sans, Serif and Sans Mono TTFs. From the repository root, set the path to your DejaVu directory. On Debian with `fonts-dejavu-core` use
+
+```sh
+python3 research/render_paper.py /usr/share/fonts/truetype/dejavu
+```
+
+Append a paper name such as `C010` to compile just that paper. With the TeX bundle cached, append `--cached` to work offline. [Build and verification record](results/publication.md)
+
 ## What happens with two variables
 
 Put B = T x₀ x₁. Then B x₀ and B x₁ have the same value in every environment, even if x₀ and x₁ have different values. They are distinct terms modulo βη.

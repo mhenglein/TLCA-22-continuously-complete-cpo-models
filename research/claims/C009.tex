@@ -1,0 +1,229 @@
+% Compile with Tectonic or XeLaTeX. See the project README for the font setup.
+\documentclass{article}
+\usepackage{tlca22}
+\paper{A rigid extensional λ-model with a missing continuous map}
+      {d978561004ad5c0cc7d5b5e02d28211c6f0c62a4}
+      {4}{13 DEC 2026}
+
+\begin{document}
+
+\sheet{Three points that cannot be exchanged}
+
+\textbf{Theorem.} There is a nontrivial extensional λ-model on a pointed directed-complete
+partial order in which every bijection preserving application is the identity. It satisfies the
+weaker hypotheses of \claim{C006.md}{C006}. Every Scott-continuous self-map whose range has an
+upper bound has a unique representative. The smallest missing range has size three.
+
+A directed set here is nonempty and contains an upper bound for each pair of its members.
+Continuity means monotonicity and preservation of all directed suprema.
+\href{https://tlca.di.unito.it/opltlca/problem22.pdf}{Honsell’s full condition} requires a
+representative for every continuous self-map.
+
+\textbf{Example.} A point p represents f when p · x = f(x) for every x. The model has three
+distinguished points a, b, c. Write 0 for bottom. Each column below gives the value on one input
+or class of inputs.
+
+\begin{formula}
+input              a      b      c      all others
+F, missing         a      c      0          0
+P, represented     a      0      c          0
+\end{formula}
+
+Both maps are continuous. They have the same range and agree on the values of all closed
+λ-terms. The difference is visible on a pair of inputs. A row can send (b,c) to (a,b), but no
+row sends (a,b) to (a,c). These tests will distinguish the points even if we forget the order.
+
+\textbf{Construction.} Use finite tokens. A label A, B or C has empty demand and itself as
+output. A rule u → t has finite input list u and output token t. Write d and o for demand and
+output. For a relation Q let Q[u,v] mean that every member of u is Q-related to every member of
+v, vacuously if either list is empty.
+
+On labels let H be equality. The two reflexive symmetric relations R and S have the following
+off-diagonal pairs, in both directions.
+
+\begin{formula}
+R     AB                 S     AB, BC
+\end{formula}
+
+For each Q among R and S use the first law below. H means coherence. Use the second law for H.
+On two labels these laws hold by definition. Otherwise recursion decreases the sum of token
+sizes.
+
+\begin{formula}
+Q(s,t)  iff  Q[d(s),d(t)] implies Q(o(s),o(t))
+H(s,t)  iff  R(s,t) and S(s,t) and
+\leavevmode{}             (H[d(s),d(t)] implies H(o(s),o(t)))
+\end{formula}
+
+This changes just the second label relation of \claim{C008.md}{C008}. In particular S need not
+be transitive. The next page verifies the model laws.
+
+\begin{references}
+\lean{EtaWeb}{24}{Label tests} ·
+\lean{EtaWeb}{119}{Coherence} ·
+\lean{Rigid}{86}{Rigidity} ·
+\lean{RigidClosed}{162}{Separation}
+\end{references}
+
+\sheet{Which functions have representatives?}
+
+\textbf{Points.} Write s ⊢ t for the least preorder closed under this rule. If o(s) ⊢ o(t) and
+each i in d(s) has some j in d(t) with j ⊢ i, then s ⊢ t. Both premises follow back from s ⊢ t
+by induction, composing witnesses at transitivity. Thus a label and its empty-demand rule entail
+one another.
+
+Weakening either argument along ⊢ preserves R, S and H. For R and S induct on entailment. In the
+rule case transfer the new cross test to the old demand using the input witnesses and induction.
+Apply the first law, then weaken the output by induction. The H case uses the same proof and the
+two earlier results. Symmetry handles the other argument.
+
+Labels are valid. A rule is valid if its output is valid and its demand is legal, meaning
+pairwise coherent and valid. A point is a pairwise coherent set of valid tokens closed under
+valid consequences of individual members. Inclusion gives the order, intersection gives meets,
+and the empty point is least. Nonempty directed unions give suprema since any two tokens occur
+together at a stage. For legal u the valid consequences of its members form the least point D(u)
+containing u, by weakening. Each point is the directed union of these finite approximations,
+using concatenation and singletons.
+
+\textbf{Rows.} Put t in p · x if u → t belongs to p for some u contained in x. Output weakening
+gives closure and H gives coherence of any two outputs. This is jointly continuous since a rule
+and its finite demand occur together at a stage. Lift R and S to points by testing all cross
+pairs. Each row preserves both by the first law. Conversely, for a continuous f preserving both,
+form its graph
+
+\begin{formula}
+G(f) = \{valid t with o(t) in f(D(d(t)))\}.
+\end{formula}
+
+Entailment enlarges D(d(t)) and weakens outputs, so G(f) is closed. Related demands generate
+related points by weakening. Coherent demands generate points bounded by the point of their
+concatenation. Applying f gives the two tests and coherence for graph tokens. For G(f) · x ⊆
+f(x) use monotonicity. Conversely a token t of f(x) appears in f(D(u)) for a finite list u in x
+by continuity. Then u → t fires. Also G(row p) = p. For the forward inclusion any rule firing at
+D(d(t)) with output o(t) entails t. Conversely expand t to d(t) → o(t). The graph is monotone,
+so row order reflects point order. In particular equal rows give equal points.
+
+\textbf{Terms.} Interpret variables by lookup, application as above and abstraction by G of the
+body in the extended environment. Terms preserve related environments and vary continuously with
+continuous parameters, by induction. At a binder use the two graph tests across environments.
+For continuity a graph token tests the body at one fixed demand point. The first inverse gives
+β, extensionality gives ξ, and the second inverse gives η. This supplies ordered abstraction,
+selector meets and all increasing sequence limits.
+
+\begin{references}
+\lean{EtaWeb}{185}{Points} ·
+\lean{EtaGraph}{58}{Joint continuity} ·
+\lean{EtaGraph}{104}{Graphs} ·
+\lean{EtaGraph}{162}{Criterion} ·
+\lean{EtaModel}{59}{Interpretation} ·
+\lean{EtaModel}{154}{Soundness}
+\end{references}
+
+\sheet{Recovering every point from application}
+
+Let f be a bijection with f(p · x) = f(p) · f(x). We assume no order or relation preservation.
+
+\textbf{Step 1. Identify the left zeros.} The points a, b, c are generated by the respective
+labels. A point containing A equals a. Indeed every token coherent with A follows from A, by
+induction on its output since the cross test with an empty demand always holds. Likewise for B
+and C. Each label point applied to any input returns itself by the empty-demand rule and
+maximality. The empty point also satisfies z · x = z for all x.
+
+Conversely if z has this property, then with any token it contains its output. Expand the token
+and apply z to the point generated by its demand. Repeating reaches a label. Hence the four
+listed points are exactly the left zeros. Surjectivity ensures f maps left zeros to left zeros.
+
+\textbf{Step 2. Distinguish them.} For distinct label points i,j and any label points k,l, some
+row takes (i,j) to (k,l) exactly when every test passed by (i,j) is also passed by (k,l).
+Necessity follows from page 2. For sufficiency take the point generated by the two rules [I] → K
+and [J] → L, using the corresponding capital letters. The test implications hold by hypothesis.
+The demand labels are incoherent, so H imposes no further condition. At i the output contains K
+and so equals k by maximality. At j it likewise equals l.
+
+Thus a row can interchange any two labels. No monotone row can exchange 0 with another point.
+Transporting witnesses by f shows that labels map to labels, leaving 0 fixed. On distinct
+unordered label pairs the possible transitions form a strict chain with loops.
+
+\begin{formula}
+ac   →   bc   →   ab        (also ac → ab)
+\end{formula}
+
+Indeed their test sets are empty, \{S\}, \{R,S\}. The induced permutation preserves this chain,
+hence fixes every pair. Their intersections fix a, b and c separately.
+
+\textbf{Step 3. Recover the order.} Bounded outputs are pairwise related for both tests, so
+every continuous map with bounded range has a representative. Consequently
+
+\begin{formula}
+x ≤ y   iff   for every p,  p · y = 0 implies p · x = 0.
+\end{formula}
+
+Monotonicity gives one direction. For the converse use the map returning 0 below y and a
+elsewhere. It is continuous since a directed supremum is below y exactly when every member is.
+Its range is bounded by a, so some p represents this cut. If x is not below y, that p returns a
+on x and 0 on y. The displayed test is invariant under f and its inverse, since both preserve
+application and fix 0. Thus f is an order isomorphism.
+
+\begin{references}
+\lean{RigidPairs}{48}{Left zeros} ·
+\lean{RigidPairs}{85}{Pair test} ·
+\lean{RigidPairs}{142}{Labels} ·
+\lean{Rigid}{36}{Order}
+\end{references}
+
+\sheet{From finite rules to arbitrary points}
+
+\textbf{Step 4. Fix membership.} Induct on token size to show that t belongs to f(p) exactly
+when it belongs to p, for every point p. For A this tests a ≤ p. The other labels work in the
+same way. A rule u → t with illegal u is absent everywhere. Otherwise
+
+\begin{formula}
+(u → t) belongs to p   iff   t belongs to p · D(u).
+\end{formula}
+
+One direction fires the rule. Conversely a rule firing there with output t entails u → t by
+input variance. Each token of u is smaller than the rule. By induction and surjectivity f
+permutes the points containing u. As an order isomorphism it fixes their least member D(u). Now
+use f(p) · D(u) = f(p · D(u)) and induction on t. This proves f(p) = p even for infinite points.
+
+\textbf{The missing map.} Both maps on page 1 are continuous. A label can enter a directed union
+only at some stage and its point is maximal. F breaks R on a,b. Define P directly by the table.
+It needs no swap. Since P(x) ≤ x, it preserves both cross tests. The criterion gives a
+representative for P. The three outputs 0, a and c are distinct since the empty point has no
+label and different labels are incoherent. Every continuous map with at most two values is
+bounded because its value at 0 is least in its range. This proves minimality and supplies every
+binary cut of C006. Such a cut takes comparable values, with the lower one on a downward closed
+set stable under directed suprema. Thus the model still satisfies the extra closed equation of
+C006 and its theory strictly contains λβη.
+
+\textbf{Closed inputs.} Change every leaf of a token to a fixed label L. Any two changed tokens
+are coherent by induction on outputs, so changed tokens are valid. Entailment survives by
+mapping input witnesses and outputs. Say x sends to y if y contains the changed copy of every
+token in x. In particular D(u) sends to D(u′) for the changed list u′, since a witness to
+entailment in u changes to a witness in u′.
+
+Terms preserve this property of environments. At application change the firing rule and all its
+supplied inputs. At abstraction use the graph definition. Test the original body at D(d(t)) and
+the second body at its changed demand point. The extended environments still satisfy the
+property, so induction transports the output. Apply this to the assignment constantly equal to 0
+and use independence of closed terms from assignments. Thus for each choice of L every closed
+value v sends to v. If v contained even one label, taking L to be A, B and C in turn would force
+all three into v, contradicting coherence. Both maps therefore return 0 there.
+
+\textbf{Order alone.} For any nontrivial λ-model whose order is pointwise on rows, s(p) = λx y.
+p y x is monotone and involutive by testing on two arguments. In fact s(p) · x · y = p · y · x.
+This exchanges the two distinct selectors λx y. x and λx y. y. Thus the bare order always has a
+nonidentity automorphism. In the extensional case C006’s ordered normalization gives pointwise
+order, since every point equals its normalization.
+
+\begin{references}
+\lean{Rigid}{63}{Membership} ·
+\lean{EtaExample}{99}{Values} ·
+\lean{EtaExample}{137}{Minimum} ·
+\lean{RigidClosed}{80}{Transport} ·
+\lean{RigidClosed}{143}{Comparison} ·
+\lean{EtaModel}{169}{Strictness} ·
+\lean{RigidOrder}{8}{Order alone}
+\end{references}
+
+\end{document}

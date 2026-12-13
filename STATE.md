@@ -8,6 +8,10 @@
 
 No open mathematical obligation for this scope. The weaker result below has explicit extra hypotheses. We draw no conclusion about general chain-only variants, arbitrary applicative structures without λ-model laws or the separate omega-rule theorem.
 
+## Editable papers and current work
+
+[Five LaTeX sources and PDFs](README.md) are on public main. [A015](research/approaches/A015.md) is complete. [Verification](results/publication.md) covers clean builds, comparisons and public file readback. The [plan](research/PLAN.md) requires the same publication standard for later papers. [Step 2](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/issues/35) owns the quantitative result. The target is a bound and a finite witness. No sharp model is claimed here.
+
 ## Finite ranges, step 1 of 5
 
 [C010](research/claims/C010.md) proves the three-to-six implication with bounded representation, meets and comparison of normalized rows. The [rigid model](research/claims/C009.md) admits only the identity as a surjective application endomorphism. Every nonconstant application homomorphism from it is injective. See [prior work on simplicity](sources/finite.md).
