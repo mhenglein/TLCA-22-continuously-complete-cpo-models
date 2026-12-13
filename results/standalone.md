@@ -1,10 +1,10 @@
 # Standalone proof verification
 
-13 December 2026 · [source and checker, 85d51c3](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/tree/85d51c3e67d01abb54cb7796d01cb7b4464e27f8/standalone) · [24 roots](../standalone/Audit.lean) · [local transcript](standalone.txt)
+13 December 2026 · [initial clean run, 85d51c3](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/tree/85d51c3e67d01abb54cb7796d01cb7b4464e27f8/standalone) · [24 roots](../standalone/Audit.lean) · [local transcript](standalone.txt)
 
 ## Reproduce
 
-Install Python 3.11 or later and the official Lean 4.36.0 release with its command-line tools on PATH. With elan the included toolchain file selects the release in the isolated build. From a source checkout run
+Install Python 3.11 or later and the official Lean 4.36.0 release. Put lean or its elan shim on PATH. With elan the included toolchain file selects the release in the isolated build. From a source checkout run
 
 ```sh
 python3 standalone/check.py
@@ -29,6 +29,10 @@ A clean clone at `85d51c3e67d01abb54cb7796d01cb7b4464e27f8` started and ended cl
 The verifier also rejected three altered reports in a local negative test. One omitted a required root, one added an undeclared axiom, and one removed an expected axiom.
 
 The [model](../standalone/Model.lean#L16) separates interpretation from the [order](../standalone/Order.lean) and [application](../standalone/Machine.lean). The carrier has an arbitrary universe. Families of the carrier's universe suffice because subsets have that size. The proof also reindexes other families by their ranges. Membership in the exact theory quantifies over all closed pairs and all environments. No restriction to term-generated environments is used. The review covers the mathematical reading separately from kernel acceptance.
+
+## Linux replay correction
+
+The [first Linux run](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/actions/runs/49053019727) compiled the proof, then could not launch leanexport. The local shell exposed the whole release directory. The runner put only elan's launchers on PATH. The [current checker](../standalone/check.py) obtains the release directory from `lean --print-prefix` and uses that installation's leanexport, leanchecker and nanoda_bin directly. No Lean source, axiom expectation or kernel policy changed. [Issue 6](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/issues/6) records the repeat check and final revision.
 
 ## Dependencies and shared ideas
 

@@ -61,6 +61,8 @@ def verify(root):
     if not re.match(r"Lean \(version 4\.36\.0[,)]", version):
         raise ValueError(version)
     print(version, flush=True)
+    # Elan exposes the lean shim but not every tool in the selected release.
+    binaries = Path(read("lean", "--print-prefix")) / "bin"
     policy = json.loads((root / "nanoda.json").read_text())
     if (set(policy["permitted_axioms"]) != CLASSICAL or
             policy["unpermitted_axiom_hard_error"] is not True):
@@ -86,13 +88,13 @@ def verify(root):
 
     proof = root / "proof.ndjson"
     with proof.open("wb") as stream:
-        run("leanexport", "Result", "--", *ROOTS, stdout=stream)
+        run(binaries / "leanexport", "Result", "--", *ROOTS, stdout=stream)
     with proof.open("rb") as stream:
         print("Export SHA256", hashlib.file_digest(stream, "sha256").hexdigest(), flush=True)
-    lean = read("leanchecker", "--from-export", proof)
+    lean = read(binaries / "leanchecker", "--from-export", proof)
     print(lean, flush=True)
     with proof.open("rb") as stream:
-        second = read("nanoda_bin", "nanoda.json", stdin=stream)
+        second = read(binaries / "nanoda_bin", "nanoda.json", stdin=stream)
     print(second, flush=True)
     if ("Lean default kernel accepts the solution" not in lean or
             not re.search(r"Checked [1-9][0-9]* declarations with no errors", second)):
