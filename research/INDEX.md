@@ -60,7 +60,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A014: A quantitative representation test by truncated cubes](../research/approaches/A014.md) (completed)
   - Owner: unassigned
-  - Next: C012 attains the bound at seven. Generalize to every n ≥ 2 and distinguish the minimum from the existence of some missing cube.
+  - Next: C013 resolves uniform sharpness. Classify least missing sizes under the C011 hypotheses. Separate arbitrary and surjective endomorphisms.
 
 - [A015: Editable LaTeX and matching papers](../research/approaches/A015.md) (completed)
   - Owner: unassigned
@@ -68,15 +68,15 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A016: A rigid extensional model with first failure at seven](../research/approaches/A016.md) (completed)
   - Owner: unassigned
-  - Next: C012 attains the bound at seven. Generalize to every n ≥ 2 and distinguish the minimum from the existence of some missing cube.
+  - Next: C013 resolves uniform sharpness. Classify least missing sizes under the C011 hypotheses. Separate arbitrary and surjective endomorphisms.
 
 - [A017: Publish from LaTeX and retain stable claim records](../research/approaches/A017.md) (completed)
   - Owner: unassigned
   - Next: Keep the PDF as the reading copy and check future LaTeX and PDF pairs on public main.
 
-- [A018: Sharp finite range bounds for every arity](../research/approaches/A018.md) (active)
-  - Owner: Codex TLCA-22
-  - Next: Verify the n-ary ground stage, limit construction and rigidity under C011.
+- [A018: Sharp finite range bounds for every arity](../research/approaches/A018.md) (completed)
+  - Owner: unassigned
+  - Next: Classify least missing sizes under the C011 hypotheses. Separate arbitrary and surjective endomorphisms.
 
 ## Claims
 
@@ -118,15 +118,19 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C010: Three outputs suffice through six](../research/claims/C010.md) (established)
   - Owner: unassigned
-  - Next: C012 attains the bound at seven. Generalize to every n ≥ 2 and distinguish the minimum from the existence of some missing cube.
+  - Next: C013 resolves uniform sharpness. Classify least missing sizes under the C011 hypotheses. Separate arbitrary and surjective endomorphisms.
 
 - [C011: Testing full representation with finite cubes](../research/claims/C011.md) (established)
   - Owner: unassigned
-  - Next: C012 attains the bound at seven. Generalize to every n ≥ 2 and distinguish the minimum from the existence of some missing cube.
+  - Next: C013 resolves uniform sharpness. Classify least missing sizes under the C011 hypotheses. Separate arbitrary and surjective endomorphisms.
 
 - [C012: A rigid model with first failure at seven](../research/claims/C012.md) (established)
   - Owner: unassigned
-  - Next: Test the indexed version at arbitrary arity. Separate surjectivity from endomorphism rigidity.
+  - Next: C013 resolves uniform sharpness. Classify least missing sizes under the C011 hypotheses. Separate arbitrary and surjective endomorphisms.
+
+- [C013: Sharp finite tests for continuous representation](../research/claims/C013.md) (established)
+  - Owner: unassigned
+  - Next: Classify least missing sizes under the C011 hypotheses. Separate arbitrary and surjective endomorphisms.
 
 ## Experiments
 

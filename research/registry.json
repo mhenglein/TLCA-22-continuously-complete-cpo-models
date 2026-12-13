@@ -479,7 +479,7 @@
       "status": "established",
       "path": "research/claims/C010.md",
       "owner": "",
-      "next_step": "C012 attains the bound at seven. Generalize to every n ≥ 2 and distinguish the minimum from the existence of some missing cube.",
+      "next_step": "C013 resolves uniform sharpness. Classify least missing sizes under the C011 hypotheses. Separate arbitrary and surjective endomorphisms.",
       "depends_on": [
         "A013",
         "C009"
@@ -508,7 +508,7 @@
       "status": "completed",
       "path": "research/approaches/A014.md",
       "owner": "",
-      "next_step": "C012 attains the bound at seven. Generalize to every n ≥ 2 and distinguish the minimum from the existence of some missing cube.",
+      "next_step": "C013 resolves uniform sharpness. Classify least missing sizes under the C011 hypotheses. Separate arbitrary and surjective endomorphisms.",
       "depends_on": [
         "C010",
         "C009"
@@ -567,7 +567,7 @@
       "status": "established",
       "path": "research/claims/C011.md",
       "owner": "",
-      "next_step": "C012 attains the bound at seven. Generalize to every n ≥ 2 and distinguish the minimum from the existence of some missing cube.",
+      "next_step": "C013 resolves uniform sharpness. Classify least missing sizes under the C011 hypotheses. Separate arbitrary and surjective endomorphisms.",
       "depends_on": [
         "A014",
         "C009",
@@ -601,7 +601,7 @@
       "status": "completed",
       "path": "research/approaches/A016.md",
       "owner": "",
-      "next_step": "C012 attains the bound at seven. Generalize to every n ≥ 2 and distinguish the minimum from the existence of some missing cube.",
+      "next_step": "C013 resolves uniform sharpness. Classify least missing sizes under the C011 hypotheses. Separate arbitrary and surjective endomorphisms.",
       "depends_on": [
         "C010",
         "C011"
@@ -664,7 +664,7 @@
       "status": "established",
       "path": "research/claims/C012.md",
       "owner": "",
-      "next_step": "Test the indexed version at arbitrary arity. Separate surjectivity from endomorphism rigidity.",
+      "next_step": "C013 resolves uniform sharpness. Classify least missing sizes under the C011 hypotheses. Separate arbitrary and surjective endomorphisms.",
       "depends_on": [
         "A016",
         "C010",
@@ -707,16 +707,99 @@
     {
       "id": "A018",
       "title": "Sharp finite range bounds for every arity",
-      "status": "active",
+      "status": "completed",
       "path": "research/approaches/A018.md",
-      "owner": "Codex TLCA-22",
-      "next_step": "Verify the n-ary ground stage, limit construction and rigidity under C011.",
+      "owner": "",
+      "next_step": "Classify least missing sizes under the C011 hypotheses. Separate arbitrary and surjective endomorphisms.",
       "depends_on": [
         "C011",
         "C012"
       ],
-      "evidence": [],
-      "reviews": []
+      "evidence": [
+        "standalone/UniformStage.lean",
+        "standalone/UniformGround.lean",
+        "standalone/UniformLower.lean",
+        "standalone/UniformArrow.lean",
+        "standalone/UniformFinite.lean",
+        "standalone/UniformTower.lean",
+        "standalone/UniformSection.lean",
+        "standalone/UniformLimit.lean",
+        "standalone/UniformApply.lean",
+        "standalone/UniformRel.lean",
+        "standalone/UniformCode.lean",
+        "standalone/UniformBind.lean",
+        "standalone/UniformSound.lean",
+        "standalone/UniformLift.lean",
+        "standalone/UniformZero.lean",
+        "standalone/UniformRigid.lean",
+        "standalone/UniformResult.lean",
+        "standalone/UniformFace.lean",
+        "standalone/UniformSupport.lean",
+        "standalone/UniformExchange.lean",
+        "standalone/UniformMoves.lean",
+        "standalone/UniformLabels.lean",
+        "standalone/UniformBase.lean",
+        "standalone/Uniform.lean",
+        "sources/uniform.md",
+        "research/claims/C013.tex",
+        "research/claims/C013.pdf",
+        "results/uniform.md",
+        "results/uniform.txt",
+        "results/uniform_control.py",
+        "results/uniform_control.txt"
+      ],
+      "reviews": [
+        "reviews/uniform.md"
+      ]
+    },
+    {
+      "id": "C013",
+      "title": "Sharp finite tests for continuous representation",
+      "status": "established",
+      "path": "research/claims/C013.md",
+      "owner": "",
+      "next_step": "Classify least missing sizes under the C011 hypotheses. Separate arbitrary and surjective endomorphisms.",
+      "depends_on": [
+        "A018",
+        "C011",
+        "C012"
+      ],
+      "evidence": [
+        "standalone/UniformStage.lean",
+        "standalone/UniformGround.lean",
+        "standalone/UniformLower.lean",
+        "standalone/UniformArrow.lean",
+        "standalone/UniformFinite.lean",
+        "standalone/UniformTower.lean",
+        "standalone/UniformSection.lean",
+        "standalone/UniformLimit.lean",
+        "standalone/UniformApply.lean",
+        "standalone/UniformRel.lean",
+        "standalone/UniformCode.lean",
+        "standalone/UniformBind.lean",
+        "standalone/UniformSound.lean",
+        "standalone/UniformLift.lean",
+        "standalone/UniformZero.lean",
+        "standalone/UniformRigid.lean",
+        "standalone/UniformResult.lean",
+        "standalone/UniformFace.lean",
+        "standalone/UniformSupport.lean",
+        "standalone/UniformExchange.lean",
+        "standalone/UniformMoves.lean",
+        "standalone/UniformLabels.lean",
+        "standalone/UniformBase.lean",
+        "standalone/Uniform.lean",
+        "sources/uniform.md",
+        "research/claims/C013.tex",
+        "research/claims/C013.pdf",
+        "results/uniform.md",
+        "results/uniform.txt",
+        "results/uniform_control.py",
+        "results/uniform_control.txt"
+      ],
+      "reviews": [
+        "reviews/uniform.md"
+      ]
     }
   ]
 }

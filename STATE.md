@@ -14,7 +14,9 @@ No open mathematical obligation for this scope. The weaker result below has expl
 
 ## Uniform sharpness, step 4 of 5
 
-[A018](research/approaches/A018.md) tests the proposed construction for each n ≥ 2. [Issue 50](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/issues/50) owns the integration. The proof obligation is a single construction with the sharp count, all interpretation laws, agreement on closed inputs and surjective rigidity. The known examples at two and three do not prove the uniform result.
+[C013](research/claims/C013.pdf) constructs a rigid extensional model for each n ≥ 2. Its first missing size is 2^n − 1. It represents all continuous maps with a bounded range. The missing map and a represented map below identity have the same range and agree on every closed input. Every smaller coherence level fails. The examples prove attainability. To classify the minima one must still show that every minimum has this form or exhibit a different one.
+
+[Sharp theorem](standalone/Uniform.lean#L46) · [Precise scope](research/claims/C013.md) · [LaTeX](research/claims/C013.tex) · [Replay](results/uniform.md) · [Reviews](reviews/uniform.md) · [Sources](sources/uniform.md) · [A018](research/approaches/A018.md) · [Integration](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/issues/50). The clean proof check covers 468 exact axiom sets and two kernels.
 
 ## Seven outputs, step 3 of 5
 
@@ -22,11 +24,11 @@ No open mathematical obligation for this scope. The weaker result below has expl
 
 [Claim and declarations](research/claims/C012.md) · [LaTeX](research/claims/C012.tex) · [Fresh replay](results/seven.md) · [Reviews](reviews/seven.md) · [Sources](sources/seven.md) · [A016](research/approaches/A016.md). The clean standalone check covers 294 exact axiom sets. Both kernels accepted the export. See [issue 43](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/issues/43) for the public readback.
 
-The next question is uniform sharpness at n ≥ 2. A witness of some cube size does not determine the minimum. Proper injective application endomorphisms remain a separate issue.
+C013 extends this result to n ≥ 2. A witness of some cube size does not determine the minimum. Proper injective application endomorphisms remain a separate issue.
 
 ## Reading and verification
 
-[Seven papers](README.md#papers) have editable LaTeX and matching PDFs. Markdown claim pages index the results and evidence. [First six papers](results/tidy.md) · [Conversion audit](results/publication.md) · [Seventh and C011 update](results/seven.md).
+[Eight papers](README.md#papers) have editable LaTeX and matching PDFs. Markdown claim pages index the results and evidence. [First six papers](results/tidy.md) · [Conversion audit](results/publication.md) · [Seventh and C011 update](results/seven.md) · [Uniform construction](results/uniform.md).
 
 ## Finite representation, step 2 of 5
 
