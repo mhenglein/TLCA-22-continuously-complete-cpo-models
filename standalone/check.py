@@ -14,10 +14,30 @@ ORDER = """Order Core Clock Syntax Substitution Parallel Diamond Head Witness
 Weak Evaluate Context Web Cliques Graph Example
 EtaWeb EtaGraph EtaModel EtaExample EtaSwap RigidPairs Rigid RigidOrder RigidClosed
 RigidHom FiniteRange Glue FiniteControls
+CubeCount CubeObstruction StepCodes CubeSplit WitnessCube Quantitative CubeControls
 Machine Cone Tests Separation Joins Maximum Model Result""".split()
 BASE = {"propext", "Quot.sound"}
 CLASSICAL = BASE | {"Classical.choice"}
 GROUPS = [
+    (set(), """WitnessCube.compose WitnessCube.Face.existsJoin
+        WitnessCube.fewer"""),
+    (BASE, """WitnessCube.Cube.ext WitnessCube.transferCont
+        WitnessCube.missingAt WitnessCube.pairJoin
+        WitnessCube.finiteCompact WitnessCube.pointScott"""),
+    ({"Classical.choice"}, """WitnessCube.Face.embedJoin WitnessCube.Face.inc"""),
+    (CLASSICAL, """WitnessCube.finiteObstruction WitnessCube.minimize
+        WitnessCube.binary WitnessCube.Step.fires
+        WitnessCube.Step.le WitnessCube.Step.compact
+        WitnessCube.dominates WitnessCube.ofUpper
+        WitnessCube.rowBound WitnessCube.boundedMaps
+        WitnessCube.enumerate WitnessCube.Face.projectCont
+        WitnessCube.Face.split WitnessCube.Face.embedCont
+        WitnessCube.transferSize WitnessCube.triggers
+        WitnessCube.fromList WitnessCube.finiteWitness
+        WitnessCube.boundedWitness WitnessCube.quantitative
+        WitnessCube.quantitativeModel WitnessCube.finiteComplete
+        WitnessCube.cubeCriterion WitnessCube.pairCoherent
+        WitnessCube.sharpTwo"""),
     (CLASSICAL, """FiniteRange.count FiniteRange.above FiniteRange.attained
         FiniteRange.post FiniteRange.cut FiniteRange.removeCont
         FiniteRange.removeSmaller FiniteRange.selectCont FiniteRange.selectSize
@@ -125,7 +145,7 @@ def verify(root):
     proof = root / "proof.ndjson"
     with proof.open("wb") as stream:
         run(binaries / "leanexport", "Result", "Example", "EtaSwap", "RigidOrder", "RigidClosed",
-            "RigidHom", "FiniteControls", "--", *ROOTS, stdout=stream)
+            "RigidHom", "FiniteControls", "CubeControls", "--", *ROOTS, stdout=stream)
     with proof.open("rb") as stream:
         print("Export SHA256", hashlib.file_digest(stream, "sha256").hexdigest(), flush=True)
     lean = read(binaries / "leanchecker", "--from-export", proof)

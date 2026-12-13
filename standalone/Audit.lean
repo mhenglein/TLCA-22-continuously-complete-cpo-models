@@ -5,6 +5,7 @@ import RigidOrder
 import RigidClosed
 import RigidHom
 import FiniteControls
+import CubeControls
 
 #print axioms Independent.noBeta
 #print axioms Independent.noBetaEta
@@ -159,3 +160,39 @@ import FiniteControls
 #print axioms Independent.Eta.Rigid.bottom_idempotent
 #print axioms Independent.Eta.Rigid.bottom_constant_hom
 #print axioms Independent.Eta.Rigid.bottom_constant_not_injective
+#print axioms Independent.WitnessCube.finiteObstruction
+#print axioms Independent.WitnessCube.minimize
+#print axioms Independent.WitnessCube.binary
+#print axioms Independent.WitnessCube.Step.fires
+#print axioms Independent.WitnessCube.Step.le
+#print axioms Independent.WitnessCube.Step.compact
+#print axioms Independent.WitnessCube.dominates
+#print axioms Independent.WitnessCube.ofUpper
+#print axioms Independent.WitnessCube.rowBound
+#print axioms Independent.WitnessCube.boundedMaps
+#print axioms Independent.WitnessCube.Cube.ext
+#print axioms Independent.WitnessCube.enumerate
+#print axioms Independent.WitnessCube.compose
+#print axioms Independent.WitnessCube.Face.projectCont
+#print axioms Independent.WitnessCube.Face.existsJoin
+#print axioms Independent.WitnessCube.Face.embedJoin
+#print axioms Independent.WitnessCube.Face.inc
+#print axioms Independent.WitnessCube.Face.split
+#print axioms Independent.WitnessCube.Face.embedCont
+#print axioms Independent.WitnessCube.transferCont
+#print axioms Independent.WitnessCube.transferSize
+#print axioms Independent.WitnessCube.triggers
+#print axioms Independent.WitnessCube.fromList
+#print axioms Independent.WitnessCube.finiteWitness
+#print axioms Independent.WitnessCube.fewer
+#print axioms Independent.WitnessCube.missingAt
+#print axioms Independent.WitnessCube.boundedWitness
+#print axioms Independent.WitnessCube.quantitative
+#print axioms Independent.WitnessCube.quantitativeModel
+#print axioms Independent.WitnessCube.finiteComplete
+#print axioms Independent.WitnessCube.cubeCriterion
+#print axioms Independent.WitnessCube.pairJoin
+#print axioms Independent.WitnessCube.pairCoherent
+#print axioms Independent.WitnessCube.finiteCompact
+#print axioms Independent.WitnessCube.pointScott
+#print axioms Independent.WitnessCube.sharpTwo

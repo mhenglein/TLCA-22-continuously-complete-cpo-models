@@ -12,6 +12,10 @@ No open mathematical obligation for this scope. The weaker result below has expl
 
 [Five LaTeX sources and PDFs](README.md) are on public main. [A015](research/approaches/A015.md) is complete. [Verification](results/publication.md) covers clean builds, comparisons and public file readback. The [plan](research/PLAN.md) requires the same publication standard for later papers. [Step 2](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/issues/35) owns the quantitative result. The target is a bound and a finite witness. No sharp model is claimed here.
 
+## Finite representation, step 2 of 5
+
+[A014](research/approaches/A014.md) is active. The integrator owns the proof and records in [issue 35](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/issues/35). Separate workers supplied [enumeration](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/issues/36) and [finite obstruction](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/issues/37) proofs. [Issue 40](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/issues/40) concerns prior work. Clean replay and independent readings remain pending.
+
 ## Finite ranges, step 1 of 5
 
 [C010](research/claims/C010.md) proves the three-to-six implication with bounded representation, meets and comparison of normalized rows. The [rigid model](research/claims/C009.md) admits only the identity as a surjective application endomorphism. Every nonconstant application homomorphism from it is injective. See [prior work on simplicity](sources/finite.md).

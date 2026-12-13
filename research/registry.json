@@ -503,6 +503,20 @@
       ]
     },
     {
+      "id": "A014",
+      "title": "A quantitative representation test by truncated cubes",
+      "status": "active",
+      "path": "research/approaches/A014.md",
+      "owner": "Codex TLCA-22",
+      "next_step": "Verify compact step reconstruction, minimal triggers, both splittings, exact size, the bound and the coherent control.",
+      "depends_on": [
+        "C010",
+        "C009"
+      ],
+      "evidence": [],
+      "reviews": []
+    },
+    {
       "id": "A015",
       "title": "Editable LaTeX and matching papers",
       "status": "completed",
