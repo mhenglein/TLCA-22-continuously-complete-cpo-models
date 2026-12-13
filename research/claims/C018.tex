@@ -454,8 +454,9 @@ In the second case every family has $\mu(\A)=2^k-1$ where $k$
 is the size of its smallest nonface.
 \end{theorem}
 \begin{proof}
-If $T$ is a smallest nonface, every assignment restricts to the
-uniform family of rank $k=|T|$. Conversely $U\mapsto U\cup(V\setminus T)$
+If $T$ is a smallest nonface and $k=|T|$, then $\A_k(V)\subseteq\A$.
+Restrict each assignment to these inputs, keeping $V$ as the label
+set. Conversely $U\mapsto U\cup(V\setminus T)$
 is an assignment with exactly $2^k-1$ outputs, because $U$ cannot
 contain $T$ while every proper subset of $T$ is a face.
 Thus (2) implies (1) by \cref{th:main}.
@@ -488,11 +489,12 @@ and conversely such a size refutes the implication.
 
 \begin{remark}\label{rem:six}
 At a fixed failing rank one may choose the fewest labels for a
-counterexample. Restriction to a smaller ground set of size at
-least $k$ preserves uniformity. A smaller set of fewer than $k$
-labels is contained in its own output as a face. Thus the argument
-of \cref{prop:decide} gives all singletons and all sets missing
-one label among the outputs. In the inclusion order a value is
+counterexample. For any minimizing assignment the minimal
+uncovered set $T$ of \cref{prop:decide} has at least $k$ labels,
+since every smaller set is a face. Its restricted family is
+$\A_k(T)$, and properness follows from noncoverage. Thus $T=V$
+by minimality. The same proposition gives all singletons and all
+sets missing one label among the outputs. In the inclusion order a value is
 then exactly the set of singleton labels it dominates. At rank
 six this is a reduced table in the sense of~\cite{counts}.
 By the bounds there and the one-extra-label case~\cite{pairs},
