@@ -1,0 +1,13 @@
+labels 8 minimum from integer bounds 57
+labels 9 minimum from integer bounds 57
+labels 10 minimum from integer bounds 57
+labels 11 minimum from integer bounds 57
+labels 12 minimum from integer bounds 58
+labels 13 minimum from integer bounds 59
+labels 14 minimum from integer bounds 60
+labels 15 minimum from integer bounds 62
+labels 16 minimum from integer bounds 63
+table 8 entries 159 supports 159 marked 0 Z P N 77 71 116
+eight-label local charge 9 exceeds 8
+table 9 entries 326 supports 296 marked 3 Z P N 138 116 222
+two incomparable values with one support, all three restrictions give 25

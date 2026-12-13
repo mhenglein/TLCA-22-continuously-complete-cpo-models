@@ -1,6 +1,8 @@
 \documentclass[11pt,a4paper]{article}
 \usepackage{tlca22}
 \newcommand{\proofrev}{eb043d9b0ec18b60e46e90c9df704720463ff8ea}
+\newcommand{\chargerev}{1f0ab49841791358a52c3635a82ebe1fddc80434}
+\newcommand{\chargeproof}[3]{\href{\repository/blob/\chargerev/standalone/Endpoint#1.lean\#L#2}{#3}}
 \newcommand{\supp}{\operatorname{supp}}
 \title{Finite ranges of continuous maps\\in ordered combinatory algebras}
 \author{TLCA 22 verification project}
@@ -13,15 +15,17 @@
 Consider a Scott domain with separately continuous application,
 combinators and order reflection for application rows. If every
 continuous self-map with at most $31$ values is represented by a
-row, then so is every such map with at most $53$ values.
+row, then so is every such map with at most $56$ values.
 A missing map would give a finite table. We restrict the table to
 inputs containing one chosen label, reduce it again, and count
 the values that survive. When several inputs give the same value,
 an input of least size gives the strongest bound on its support.
-Using this restriction twice accounts for all overlaps. Lean checks this bound.
-A further argument on paper counts which labels occur in a pair
-giving each value. After identifying equal supports, the argument extends
-the conclusion through $56$. The next known example fails at $63$.
+This first count gives the bound $53$. To reach $56$ we distinguish
+the labels in a support from the endpoints of the pairs giving
+that value. A pair with largest possible support supplies a local
+table on just five labels. We give two proofs of the last step.
+The direct proof uses integer weights and is checked in Lean.
+The next known example fails at $63$.
 \end{abstract}
 
 \section{The interval of representation}
@@ -42,7 +46,9 @@ points $K,S,L$ satisfying
 \]
 and the order reflection property
 $(\forall x,\ px\le qx)\Rightarrow p\le q$.
-Then $R_{31}$ implies $R_{53}$.
+Then $R_{31}$ implies $R_{56}$. A first failure below $63$ and
+above $56$ requires a reduced table on $8$ to $15$ labels
+in the sense of \cref{sec:table}.
 \end{theorem}
 
 Here a Scott domain has a least element, all nonempty directed
@@ -58,8 +64,7 @@ Earlier results give $R_3\Rightarrow R_6$ and the successive jumps
 from seven to fourteen and from fifteen to thirty~\cite{six,gaps}.
 Rigid extensional examples attain every first failure $2^r-1$
 for $r\ge2$~\cite{uniform}. Together with \cref{th:main} this makes
-$3,7,15,31$ the only possible first failures through $53$ under $R_2$.
-The proof in \cref{sec:more} also excludes $54$, $55$ and $56$.
+$3,7,15,31$ the only possible first failures through $56$ under $R_2$.
 The next example fails at $63$. We leave open whether any of
 the six intermediate sizes $57,\ldots,62$ can occur.
 
@@ -250,7 +255,7 @@ For $m\ge19$ we have $N>23$ from \eqref{eq:long}, so
 $2m+1+N\ge63$.
 \end{proof}
 
-\begin{proof}[Proof of \cref{th:main}]
+\begin{proof}[First bound, through $53$]
 If $R_{53}$ failed, \cref{lem:input} would give a table with
 $m\ge8$ and $|X|\le53$. This contradicts \cref{prop:layers}.
 \end{proof}
@@ -266,12 +271,13 @@ and the size bound gives the other.
 
 \section{A refinement using the endpoints of pairs}\label{sec:more}
 
-The preceding section completes the proof of \cref{th:main}
-checked in Lean. The following refinement is proved on paper.
+The preceding count proves $R_{31}\Rightarrow R_{53}$. To
+obtain \cref{th:main} we keep track of which labels actually
+occur in the pairs that produce a given value.
 
 \begin{theorem}\label{th:extra}
 Under the same hypotheses, $R_{31}$ implies $R_{55}$.
-A first failure between $56$ and $62$ would require a reduced
+A first failure at any of $56,\ldots,62$ would require a reduced
 table on $8$ to $15$ labels.
 \end{theorem}
 
@@ -442,10 +448,64 @@ table gives $N\ge38,36,34$, respectively. In all three cases
 $2m+1+N\ge57$, a contradiction.
 \end{proof}
 
+\subsection{A direct proof with integer weights}\label{sec:direct}
+
+\begin{proof}[Direct proof of \cref{th:main}]
+We can retain the original order and all the original entries.
+In \cref{lem:groups} it suffices to take $I$ to be the endpoints
+giving one fixed pair value $w$ of support $B$. Indeed the proof
+uses only the chosen pairs. If instead each value of maximal
+support misses at least two labels of its support as endpoints,
+the estimates for $e(w)$ in the proof of
+\cref{th:extra} apply to each value separately. Thus the same
+rank-five estimates and the last table of \cref{th:extra} apply,
+including the bound of $15$ labels. Only $m=9,10,11$ need
+further work to exclude $56$ entries.
+
+Mark the endpoints of every pair whose support has size $m-4$,
+and let $s$ be the number of marked labels. Fix such a label $i$,
+a partner $j$ and the support $B$ of their value. In the restriction
+above $i$, take $j$ and the four labels of $V\setminus B$.
+An entry above all five local singleton values would dominate
+$a_x$ for every $x\in B$ via $v(\{i,j\})$ and every $a_x$ outside
+$B$ via $v(\{i,x\})$. This contradicts properness of its support.
+The new table has rank five and cannot lose any of its five
+labels in reduction. Its supports are exact by \eqref{eq:cap}.
+It gives $25$ values as in \cref{sec:project}, even if distinct
+original entries have equal supports. We again obtain
+$(m-2)N\ge24m+s+P+Z$.
+
+For each pair value count two units per marked endpoint and
+three per unmarked endpoint. There are at least $15m-5s$ units
+because each label is incident to at least five values. If
+$d(w)=1$, every endpoint is marked and $e(w)\le m-6$. Otherwise
+there are at most $3(m-5)$ units for $w$. Since $m\ge9$, this
+is at most $4(m-6)\le 2(m-6)d(w)$. Thus
+\[
+ 15m\le 2(m-6)Z+5s\le 2(m-6)(Z+s).
+\]
+For $m=9,10,11$ this gives $Z+s\ge23,19,17$, respectively.
+With $P\ge25,24,22$ we still obtain $N\ge38,36,34$. Each
+case gives at least $57$ entries, as required.
+\end{proof}
+
+\begin{example}\label{ex:eight}
+The restriction $m\ge9$ in this last calculation matters. Take
+eight labels and a three-element block $B$. For $|U|<6$ set
+$v(U)=U\cup B$ when $|U\cap B|\ge2$ and $v(U)=U$ otherwise.
+Order the values by inclusion and add all sets missing just one
+label. The rule is monotone and adds at most one label. Thus
+all supports are proper and the table is reduced. No label is
+marked. The three endpoints of the value $B$ contribute nine
+units, whereas $2(m-6)d(B)=8$. The earlier bound for eight
+labels needs no such estimate.
+\end{example}
+
 \section{Formal verification}
 
-The proof of \cref{th:main} at \href{\repository/tree/\proofrev/standalone}{revision
-\texttt{eb043d9}} uses Lean 4.36.0 and its standard library. With
+The proof of \cref{th:main} at
+\href{\repository/tree/\chargerev/standalone}{revision \texttt{1f0ab49}}
+uses Lean 4.36.0 and its standard library. With
 that release and Python 3.11 or later, run
 \begin{verbatim}
 python3 standalone/check.py
@@ -464,7 +524,9 @@ contain two distinct labels to count in the
 \lean{LayerLocal}{46}{interior families}. Monotonicity in both
 directions identifies lists with the same underlying set.
 
-The \lean{TournamentTable}{83}{earlier reduction} gives
+The \href{\repository/tree/\proofrev/standalone}{proof through $53$}
+uses the following declarations. The
+\lean{TournamentTable}{83}{earlier reduction} gives
 \cref{lem:input}. Lean verifies the
 \lean{LayerLocal}{52}{restriction and reduction},
 \lean{LayerLocal}{11}{local arithmetic} and
@@ -478,10 +540,27 @@ The \lean{TournamentTable}{83}{earlier reduction} gives
 \lean{LayerBound}{83}{exclusion of first failures}.
 The \href{\repository/blob/main/results/layer_control.py}{finite
 checks} for \cref{ex:overlap} and the feasible numerical tuples
-are independent of the proof. The refinements in \cref{sec:more}, including
-\cref{cor:projection}, are proved only on paper. A separate
-\href{\repository/blob/main/results/endpoint_control.py}{arithmetic
-check} includes examples with zero, one or two missing endpoints.
+are independent of the proof.
+
+For \cref{sec:more}, the formal proof uses the
+\chargeproof{Trace}{15}{trace count} and the
+\chargeproof{Group}{57}{missing endpoint argument} to prove a
+\chargeproof{Count}{16}{group bound} for a single pair value.
+At rank five this gives the required lower bounds $15$ and $25$,
+without needing the full dependence on $|B|$. The
+\chargeproof{Weights}{87}{weight inequalities} give the
+\chargeproof{Five}{117}{two local estimates}. Lean follows
+\cref{sec:direct} with the \chargeproof{Local}{14}{five-label restriction},
+\chargeproof{Charge}{24}{integer weights} and
+\chargeproof{Charge}{65}{incidence counts}. See the
+\chargeproof{Bound}{59}{bound on labels},
+\chargeproof{Bound}{68}{representation through $56$} and
+\chargeproof{Bound}{76}{exclusion of first failures}.
+The alternative projection and fractional calculation in
+\cref{sec:project} are arguments on paper. Separate
+\href{\repository/blob/main/results/endpoint_control.py}{numerical checks}
+and \href{\repository/blob/main/results/charge_control.py}{table examples}
+include \cref{ex:eight} and two incomparable values with the same support.
 
 \begin{thebibliography}{9}
 \bibitem{bps} A.~Bauer, G.~Plotkin and D.~Scott.
