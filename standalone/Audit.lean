@@ -14,6 +14,8 @@ import TournamentTable
 import LayerBound
 import EndpointBound
 import FamilyResult
+import TraceBound
+import TraceBoundAdaptive
 
 #print axioms Independent.noBeta
 #print axioms Independent.noBetaEta
@@ -812,3 +814,9 @@ import FamilyResult
 #print axioms Independent.Family.nontrivial
 #print axioms Independent.Family.classification
 #print axioms Independent.Family.modelClassification
+#print axioms TraceBound.valid
+#print axioms TraceBound.obstruction
+#print axioms TraceBound.split
+#print axioms TraceBound.count
+#print axioms TraceBound.treeCount
+#print axioms Adaptive.oneExtra
