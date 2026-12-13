@@ -53,9 +53,9 @@ a $y\in S$ with $x\to y$.
 For every $S$, at least one of $S$ and $V\setminus S$ is good.
 \end{lemma}
 \begin{proof}
-Otherwise some $x\notin S$ loses to every member of $S$, and some
-$y\in S$ loses to every member of $V\setminus S$. Their match would
-have no winner.
+Otherwise some $x\notin S$ beats no member of $S$, and some
+$y\in S$ beats no member of $V\setminus S$. Neither could win
+their match, contradicting the choice of a winner.
 \end{proof}
 
 \begin{lemma}\label{lem:recover}
@@ -82,7 +82,8 @@ fix $b\in V$ and take $H(S)=S\setminus\{b\}$.
 \begin{example}
 On three labels orient $1\to2\to3\to1$. Send sets of size at most
 one to $\varnothing$, pairs to their singleton winners, and $V$ to
-itself. Each singleton has an outside vertex that loses to it. The good sets are the three pairs and $V$. Their
+itself. Each singleton has an outside vertex that loses to it. The
+good sets are the three pairs and $V$. Their
 images are $\{1\},\{2\},\{3\}$ and $V$.
 \end{example}
 
@@ -127,7 +128,8 @@ These order and combinator hypotheses describe a follow-up to the
 question} on closed theories.
 
 \begin{proposition}\label{prop:window}
-Suppose $k\ge3$ and $R_{2^{k-1}-1}$. If a continuous self-map with
+Under these domain and application hypotheses, suppose $k\ge3$
+and $R_{2^{k-1}-1}$. If a continuous self-map with
 at most $N<2^k-1$ values is missing, the finite reduction
 in~\cite[\S\S2--3]{gaps} gives a label set of size $m$ satisfying
 \[
@@ -162,15 +164,19 @@ If $m=k+1$, apply \cref{cor:one}. Either case requires at least
 $2^k-1$ different entries, contrary to the bound on $X$.
 
 Minimality gives an entry of $X$ with support $V\setminus\{i\}$
-for each $i$. These entries separate the labels, so $C(\{i\})=\{i\}$
-and $C(\varnothing)=\varnothing$. These three kinds of support are
+for each $i$. This entry dominates every $a_j$ with $j\ne i$ but
+misses $a_i$. Thus the labels are pairwise incomparable. Since
+$w_{\{i\}}=a_i$, each singleton has itself as support. If $a_i\le w_{\varnothing}$, then $a_i\le w_{\varnothing}\le a_j$
+for every $j$, contradicting incomparability. Thus the empty input
+has empty support. These three kinds of support are
 distinct for $m\ge3$. They give $2m+1$ entries in all.
 \end{proof}
 
 \section{Limits of the argument}
 
 For $m=k+2$, the analogous dual map need only be nonempty on
-triples and larger sets. Choose one winner per triple and let $H(S)$
+triples and larger sets. Choose one winner for every three-element
+subset and let $H(S)$
 contain exactly the winners of triples in $S$. It is monotone and
 contractive. Call $S$ good if each outside $x$ wins on a triple with
 two members of $S$. Both lemmas can now fail, even on five labels.

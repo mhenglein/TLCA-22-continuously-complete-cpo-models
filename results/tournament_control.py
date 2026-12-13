@@ -75,6 +75,19 @@ def larger_edges():
     print("triple winners, neither 4 nor 1235 good, total outputs", len(set(h.values())))
 
 
+    # Retaining only triple winners can increase the image. Compare the
+    # least-label rule with two exceptions, then add 5 on the upper cone
+    # of 1245. Verify both maps by all inclusions, without a search.
+    g, _ = test(lambda t: 4 if t == {1, 4, 5} else 5 if t == {3, 4, 5} else min(t))
+    h = {s: w | {5} if {1, 2, 4, 5} <= s else w for s, w in g.items()}
+    assert all(h[s] <= s and bool(h[s]) == (len(s) > 2) for s in subs)
+    assert all(h[a] <= h[b] for a in subs for b in subs if a <= b)
+    assert all(g[s] == frozenset().union(*(h[t] for t in subs if len(t) == 3 and t <= s))
+               for s in subs)
+    assert (len(set(h.values())), len(set(g.values()))) == (9, 10)
+    print("retaining only triple winners increases the number of outputs from 9 to 10")
+
+
 if __name__ == "__main__":
     for n in range(1, 6):
         controls(n)

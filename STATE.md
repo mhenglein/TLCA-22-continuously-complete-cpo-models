@@ -10,11 +10,15 @@ No open mathematical obligation for this scope. The weaker result below has expl
 
 ## Current papers and checks
 
-[Ten papers](README.md#papers) share the [publication standard](AGENTS.md) and a [downloadable source package](research/claims/TLCA22-sources.zip). [A020](research/approaches/A020.md) records the academic edition. [Build checks](results/journal.md) · [Internal comparisons](reviews/journal.md) · [Integration and public readback](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/issues/65).
+[Eleven papers](README.md#papers) share the [publication standard](AGENTS.md) and a [downloadable source package](research/claims/TLCA22-sources.zip). [A021](research/approaches/A021.md) adds the [complementary pairs paper](research/claims/C016.pdf). [New checks](results/tournament.md) · [585 exact axiom checks and kernel replay](results/tournament.txt) · [Independent reviews](reviews/tournament.md) · [Integration](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/issues/71).
+
+[A020](research/approaches/A020.md) records the first ten articles. [Build checks](results/journal.md) · [Internal comparisons](reviews/journal.md) · [Integration and public readback](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/issues/65).
 
 ## Minimum sizes, step 5 of 5
 
-[C014](research/claims/C014.pdf) excludes first failures at 8–14 and 16–30 in the C011 Scott setting. With two-output representation the first possible sizes through 31 are exactly 3, 7, 15 and 31. [A019](research/approaches/A019.md) remains open. The first gap is 32–62. Try [counting supports on sets of size below six](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/issues/58), starting at seven labels. A counterexample to this finite bound still needs a model construction. [Classification](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/issues/57).
+[C014](research/claims/C014.pdf) excludes first failures at 8–14 and 16–30 in the C011 Scott setting. With two-output representation the first possible sizes through 31 are exactly 3, 7, 15 and 31. [A019](research/approaches/A019.md) remains open. The first gap is 32–62. Try [counting supports on sets of size below six](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/issues/58), starting at eight labels. A counterexample to this finite bound still needs a model construction. [Classification](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/issues/57).
+
+[C016](research/claims/C016.md) settles the finite count on k+1 labels for every k ≥ 2. With representation through 31, a missing map with at most 62 values requires a reduced table on [8 to 30 labels](standalone/TournamentTable.lean#L97). Three [examples](results/tournament_control.txt) rule out shortcuts involving triples. They leave the bound open.
 
 [C015](research/claims/C015.pdf) shows that any nontrivial total algebra with K and S admits pairwise disjoint proper application embeddings. This rules out strengthening surjective rigidity to all nonconstant endomorphisms. The embeddings omit bottom when the ordered assumptions hold. No conclusion follows for all strict embeddings or embeddings whose combinators work on the whole target.
 

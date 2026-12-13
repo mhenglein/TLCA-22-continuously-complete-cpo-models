@@ -5,3 +5,4 @@
 5 labels, 59049 pair tables, good sets [(16, 25389), (18, 13554), (19, 13698), (20, 5472), (21, 936)]
 triple winners, collision 123 and 345 at 3, total outputs 12
 triple winners, neither 4 nor 1235 good, total outputs 8
+retaining only triple winners increases the number of outputs from 9 to 10

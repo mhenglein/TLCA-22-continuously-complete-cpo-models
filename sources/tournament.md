@@ -1,0 +1,11 @@
+# Finite choice and the image of a monotone map
+
+13 December 2026 · [C016](../research/claims/C016.pdf) · [Previous search on the spectrum](spectrum.md)
+
+The question arose from the finite reduction in [C014, §§2–5](../research/claims/C014.pdf). It concerns the number of distinct outputs on the entire Boolean lattice. Choosing a winner for each pair uses familiar terminology.
+
+- Kenneth S. Berenhaut, Brendan P. Lidral-Porter, Theodore H. Schoen and Kyle P. Webb, [Symmetry in Domination for Hypergraphs with Choice](https://www.mdpi.com/2073-8994/9/3/46), *Symmetry* 9(3), 46, 22 March 2017, [DOI](https://doi.org/10.3390/sym9030046). The opening of §1, Example 1 and Fig. 1 use a chosen vertex on each edge and identify the pair case with tournaments. Example 2 uses triples. The authors count how often a vertex wins in another vertex's presence. We use their vocabulary. Our outputs may include more than the winners. The article was readable in the web index. A direct automated DOI follow reached the publisher but returned HTTP 403. [Crossref metadata](https://api.crossref.org/works/10.3390/sym9030046) confirmed the citation.
+- Noga Alon, Graham Brightwell, H. A. Kierstead, A. V. Kostochka and Peter Winkler, [Dominating sets in k-majority tournaments](https://web.math.princeton.edu/~nalon/PDFS/abkkw.pdf), *J. Combin. Theory B* 96 (2006), 374–387, [DOI](https://doi.org/10.1016/j.jctb.2005.09.003). See the conventions on p. 375. Our good sets are dominating sets after reversing all arrows. C016 uses all tournaments and needs many distinct images, regardless of the size of a smallest dominating set.
+- Sebastian Ben Daniel, [Sharp Bounds for Selector Advice and Oblivious Equilibrium Search](https://arxiv.org/abs/2611.24913), v1 on 18 November 2026, [v2](https://arxiv.org/pdf/2611.24913v2) on 19 November 2026. See §4.3, Theorem 4.5, p. 12. The author bounds the description length of small dominating sets. This is a different quantity.
+
+The check covered tournament domination, choice on hypergraphs, monotone extensive and contractive maps on Boolean lattices, recent preprints and public repository searches. These readings establish context. They do not establish priority. C016 gives a direct proof and does not assume the result of another tournament theorem. The [original source question](../research/problem.md) has different quantifiers.

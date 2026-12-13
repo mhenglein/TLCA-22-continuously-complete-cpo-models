@@ -10,13 +10,13 @@
 
 **Finite ranges.** A model first fails at size m if it represents every continuous self-map with fewer than m values and misses one with m values. For the [Scott domains and combinators specified here](research/claims/C014.md), assuming representation through two, the only first failures through 31 are **3, 7, 15 and 31**. The proof rules out [8–14](standalone/SpectrumGap.lean#L34) and [16–30](standalone/SpectrumThirty.lean#L113). The [examples](standalone/Uniform.lean#L46) attain every size 2^n − 1 for n ≥ 2, with all bounded maps represented and agreement on closed inputs.
 
-**Open question.** Can any other first size occur? [32–62 is the first unresolved interval](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/issues/57). Finding one missing map of a cube size does not establish minimality.
+**Open question.** Can any other first size occur? [32–62 is the first unresolved interval](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/issues/57). A first failure there requires [a table with 8 to 30 labels](standalone/TournamentTable.lean#L97). This counts labels in an obstruction, separately from outputs of the missing map.
 
 **Rigidity.** Every surjective application endomorphism of these examples is the identity. Yet [every nontrivial combinatory algebra contains disjoint proper copies](research/claims/C015.pdf) if only application must be preserved.
 
 ## Papers
 
-[Download all LaTeX sources](research/claims/TLCA22-sources.zip) · [Build instructions](research/claims/BUILD.md) · [Edition checks](results/journal.md)
+[Download all LaTeX sources](research/claims/TLCA22-sources.zip) · [Build instructions](research/claims/BUILD.md) · [Current checks](results/tournament.md) · [Ten-paper edition](results/journal.md)
 
 | Checked result | Reading copy | Source | Proof guide |
 | --- | --- | --- | --- |
@@ -30,18 +30,19 @@
 | Sharp finite tests for every arity | [PDF](research/claims/C013.pdf) | [LaTeX](research/claims/C013.tex) | [C013](research/claims/C013.md) |
 | Gaps in the finite representation spectrum | [PDF](research/claims/C014.pdf) | [LaTeX](research/claims/C014.tex) | [C014](research/claims/C014.md) |
 | Disjoint copies in combinatory algebras | [PDF](research/claims/C015.pdf) | [LaTeX](research/claims/C015.tex) | [C015](research/claims/C015.md) |
+| Counting outputs by complementary pairs | [PDF](research/claims/C016.pdf) | [LaTeX](research/claims/C016.tex) | [C016](research/claims/C016.md) |
 
 ## Reproduce
 
-Use Python 3.11 or later. With Lean 4.36.0, the first command builds in a fresh directory, checks 574 exact axiom sets and replays the proofs in Lean and Nanoda. The second command rebuilds the papers and ZIP with Tectonic 0.17.0.
+Use Python 3.11 or later. With Lean 4.36.0, the first command builds in a fresh directory, checks 585 exact axiom sets and replays the proofs in Lean and Nanoda. The second command rebuilds the papers and ZIP with Tectonic 0.17.0.
 
 ```sh
 python3 standalone/check.py
 python3 research/render_paper.py
 ```
 
-[Proof transcript](results/spectrum.txt) · [Checks and limits](results/spectrum.md) · [Style](research/claims/tlca22.sty) · [Earlier edition](results/tidy.md) · [Uniform construction](results/uniform.md)
+[Proof transcript](results/tournament.txt) · [Checks and limits](results/tournament.md) · [Previous spectrum checks](results/spectrum.md) · [Style](research/claims/tlca22.sty) · [Earlier edition](results/tidy.md) · [Uniform construction](results/uniform.md)
 
-The project used AI for research, writing and independent internal readings. See the [mathematical reviews](reviews/spectrum.md) and [manuscript comparisons](reviews/journal.md). They are internal checks.
+The project used AI for research, writing and independent internal readings. See the [new proof review](reviews/tournament.md), [spectrum reviews](reviews/spectrum.md) and [manuscript comparisons](reviews/journal.md). They are internal checks.
 
 [Current state](STATE.md) · [Plan](research/PLAN.md) · [Claims and evidence](research/INDEX.md) · [Earlier order proof](research/claims/C002.md) · [Contributing](CONTRIBUTING.md)

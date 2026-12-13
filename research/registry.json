@@ -807,7 +807,7 @@
       "status": "active",
       "path": "research/approaches/A019.md",
       "owner": "Codex TLCA-22",
-      "next_step": "Decide whether a first failure in 32–62 is possible. Start with six inputs and seven labels in the support count.",
+      "next_step": "Decide whether a first failure in 32–62 is possible. Test overlapping output sets at rank six on 8 to 30 labels.",
       "depends_on": [
         "C010",
         "C011",
@@ -910,16 +910,49 @@
     {
       "id": "A021",
       "title": "Counting by complementary pairs",
-      "status": "active",
+      "status": "completed",
       "path": "research/approaches/A021.md",
-      "owner": "Codex TLCA-22",
-      "next_step": "Prove the dual winner bound with one extra label. Test whether it extends to larger sets.",
+      "owner": "",
+      "next_step": "Use the lower bound on the label count in the rank-six investigation. Treat the failed extensions as controls.",
       "depends_on": [
         "A019",
         "C014"
       ],
-      "evidence": [],
-      "reviews": []
+      "evidence": [
+        "research/claims/C016.md",
+        "results/tournament_control.py",
+        "results/tournament_control.txt",
+        "results/tournament.md"
+      ],
+      "reviews": [
+        "reviews/tournament.md"
+      ]
+    },
+    {
+      "id": "C016",
+      "title": "Counting the outputs of a monotone map by complementary pairs",
+      "status": "established",
+      "path": "research/claims/C016.md",
+      "owner": "",
+      "next_step": "Test more than one extra label. The first unclassified interval is still 32–62.",
+      "depends_on": [
+        "A021",
+        "C014"
+      ],
+      "evidence": [
+        "standalone/Tournament.lean",
+        "standalone/TournamentTable.lean",
+        "research/claims/C016.tex",
+        "research/claims/C016.pdf",
+        "sources/tournament.md",
+        "results/tournament.md",
+        "results/tournament.txt",
+        "results/tournament_control.py",
+        "results/tournament_control.txt"
+      ],
+      "reviews": [
+        "reviews/tournament.md"
+      ]
     }
   ]
 }

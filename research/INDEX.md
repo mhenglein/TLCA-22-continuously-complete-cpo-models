@@ -80,15 +80,15 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A019: Which smallest missing ranges are possible?](../research/approaches/A019.md) (active)
   - Owner: Codex TLCA-22
-  - Next: Decide whether a first failure in 32–62 is possible. Start with six inputs and seven labels in the support count.
+  - Next: Decide whether a first failure in 32–62 is possible. Test overlapping output sets at rank six on 8 to 30 labels.
 
 - [A020: Academic edition of the TLCA 22 papers](../research/approaches/A020.md) (completed)
   - Owner: unassigned
   - Next: Apply the same standard and tests when a proof or paper changes.
 
-- [A021: Counting by complementary pairs](../research/approaches/A021.md) (active)
-  - Owner: Codex TLCA-22
-  - Next: Prove the dual winner bound with one extra label. Test whether it extends to larger sets.
+- [A021: Counting by complementary pairs](../research/approaches/A021.md) (completed)
+  - Owner: unassigned
+  - Next: Use the lower bound on the label count in the rank-six investigation. Treat the failed extensions as controls.
 
 ## Claims
 
@@ -151,6 +151,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C015: Disjoint copies in combinatory algebras](../research/claims/C015.md) (established)
   - Owner: unassigned
   - Next: Determine what happens for strict embeddings or strong embeddings.
+
+- [C016: Counting the outputs of a monotone map by complementary pairs](../research/claims/C016.md) (established)
+  - Owner: unassigned
+  - Next: Test more than one extra label. The first unclassified interval is still 32–62.
 
 ## Experiments
 
