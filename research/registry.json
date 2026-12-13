@@ -479,7 +479,7 @@
       "status": "established",
       "path": "research/claims/C010.md",
       "owner": "",
-      "next_step": "C014 classifies first failures through 31. Test 32–62 under the C011 assumptions. See C015 for proper embeddings.",
+      "next_step": "C017 classifies first failures through 53 in Lean and 56 on paper. Test 57–62 under the C011 assumptions. See C015 for proper embeddings.",
       "depends_on": [
         "A013",
         "C009"
@@ -567,7 +567,7 @@
       "status": "established",
       "path": "research/claims/C011.md",
       "owner": "",
-      "next_step": "C014 classifies first failures through 31. Test 32–62 under the C011 assumptions. See C015 for proper embeddings.",
+      "next_step": "C017 classifies first failures through 53 in Lean and 56 on paper. Test 57–62 under the C011 assumptions. See C015 for proper embeddings.",
       "depends_on": [
         "A014",
         "C009",
@@ -664,7 +664,7 @@
       "status": "established",
       "path": "research/claims/C012.md",
       "owner": "",
-      "next_step": "C014 classifies first failures through 31. Test 32–62 under the C011 assumptions. See C015 for proper embeddings.",
+      "next_step": "C017 classifies first failures through 53 in Lean and 56 on paper. Test 57–62 under the C011 assumptions. See C015 for proper embeddings.",
       "depends_on": [
         "A016",
         "C010",
@@ -758,7 +758,7 @@
       "status": "established",
       "path": "research/claims/C013.md",
       "owner": "",
-      "next_step": "C014 classifies first failures through 31. Test 32–62 under the C011 assumptions. See C015 for proper embeddings.",
+      "next_step": "C017 classifies first failures through 53 in Lean and 56 on paper. Test 57–62 under the C011 assumptions. See C015 for proper embeddings.",
       "depends_on": [
         "A018",
         "C011",
@@ -807,7 +807,7 @@
       "status": "active",
       "path": "research/approaches/A019.md",
       "owner": "Codex TLCA-22",
-      "next_step": "Decide whether a first failure in 32–62 is possible. Test overlapping output sets at rank six on 8 to 30 labels.",
+      "next_step": "Decide whether a first failure in 57–62 is possible. Test the support patterns at rank six on 8 to 15 labels.",
       "depends_on": [
         "C010",
         "C011",
@@ -913,7 +913,7 @@
       "status": "completed",
       "path": "research/approaches/A021.md",
       "owner": "",
-      "next_step": "Use the lower bound on the label count in the rank-six investigation. Treat the failed extensions as controls.",
+      "next_step": "C017 uses this count to exclude 32–53. Check the remaining tables on 8 to 15 labels.",
       "depends_on": [
         "A019",
         "C014"
@@ -934,7 +934,7 @@
       "status": "established",
       "path": "research/claims/C016.md",
       "owner": "",
-      "next_step": "Test more than one extra label. The first unclassified interval is still 32–62.",
+      "next_step": "Try the general count with more than one extra label. C017 leaves 57–62 as the first unclassified interval.",
       "depends_on": [
         "A021",
         "C014"
@@ -957,10 +957,10 @@
     {
       "id": "A022",
       "title": "Counting overlapping sets of outputs",
-      "status": "active",
+      "status": "completed",
       "path": "research/approaches/A022.md",
-      "owner": "Codex TLCA-22",
-      "next_step": "Check the proposed jump through 53 and the residual label count. Test the limit of the three inequalities.",
+      "owner": "",
+      "next_step": "Use the necessary conditions on pair supports to test 57–62. A numerical tuple alone cannot establish realization.",
       "depends_on": [
         "A019",
         "C014",
@@ -971,9 +971,43 @@
         "standalone/LayerCounts.lean",
         "standalone/LayerBound.lean",
         "results/layer_control.py",
-        "results/layer_control.txt"
+        "results/layer_control.txt",
+        "research/claims/C017.md",
+        "results/layers.md"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/layers.md"
+      ]
+    },
+    {
+      "id": "C017",
+      "title": "Finite ranges of continuous maps in ordered combinatory algebras",
+      "status": "established",
+      "path": "research/claims/C017.md",
+      "owner": "",
+      "next_step": "Formalize the paper extension from 53 to 56 and test first failures at 57–62. Some table on 8 to 15 labels would be necessary.",
+      "depends_on": [
+        "A022",
+        "C014",
+        "C016"
+      ],
+      "evidence": [
+        "standalone/LayerLocal.lean",
+        "standalone/LayerCounts.lean",
+        "standalone/LayerBound.lean",
+        "research/claims/C017.tex",
+        "research/claims/C017.pdf",
+        "sources/layers.md",
+        "results/layers.md",
+        "results/layers.txt",
+        "results/layer_control.py",
+        "results/layer_control.txt",
+        "results/endpoint_control.py",
+        "results/endpoint_control.txt"
+      ],
+      "reviews": [
+        "reviews/layers.md"
+      ]
     }
   ]
 }

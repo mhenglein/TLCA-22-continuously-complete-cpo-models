@@ -80,7 +80,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A019: Which smallest missing ranges are possible?](../research/approaches/A019.md) (active)
   - Owner: Codex TLCA-22
-  - Next: Decide whether a first failure in 32–62 is possible. Test overlapping output sets at rank six on 8 to 30 labels.
+  - Next: Decide whether a first failure in 57–62 is possible. Test the support patterns at rank six on 8 to 15 labels.
 
 - [A020: Academic edition of the TLCA 22 papers](../research/approaches/A020.md) (completed)
   - Owner: unassigned
@@ -88,11 +88,11 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A021: Counting by complementary pairs](../research/approaches/A021.md) (completed)
   - Owner: unassigned
-  - Next: Use the lower bound on the label count in the rank-six investigation. Treat the failed extensions as controls.
+  - Next: C017 uses this count to exclude 32–53. Check the remaining tables on 8 to 15 labels.
 
-- [A022: Counting overlapping sets of outputs](../research/approaches/A022.md) (active)
-  - Owner: Codex TLCA-22
-  - Next: Check the proposed jump through 53 and the residual label count. Test the limit of the three inequalities.
+- [A022: Counting overlapping sets of outputs](../research/approaches/A022.md) (completed)
+  - Owner: unassigned
+  - Next: Use the necessary conditions on pair supports to test 57–62. A numerical tuple alone cannot establish realization.
 
 ## Claims
 
@@ -134,19 +134,19 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C010: Three outputs suffice through six](../research/claims/C010.md) (established)
   - Owner: unassigned
-  - Next: C014 classifies first failures through 31. Test 32–62 under the C011 assumptions. See C015 for proper embeddings.
+  - Next: C017 classifies first failures through 53 in Lean and 56 on paper. Test 57–62 under the C011 assumptions. See C015 for proper embeddings.
 
 - [C011: Testing full representation with finite cubes](../research/claims/C011.md) (established)
   - Owner: unassigned
-  - Next: C014 classifies first failures through 31. Test 32–62 under the C011 assumptions. See C015 for proper embeddings.
+  - Next: C017 classifies first failures through 53 in Lean and 56 on paper. Test 57–62 under the C011 assumptions. See C015 for proper embeddings.
 
 - [C012: A rigid model with first failure at seven](../research/claims/C012.md) (established)
   - Owner: unassigned
-  - Next: C014 classifies first failures through 31. Test 32–62 under the C011 assumptions. See C015 for proper embeddings.
+  - Next: C017 classifies first failures through 53 in Lean and 56 on paper. Test 57–62 under the C011 assumptions. See C015 for proper embeddings.
 
 - [C013: Sharp finite tests for continuous representation](../research/claims/C013.md) (established)
   - Owner: unassigned
-  - Next: C014 classifies first failures through 31. Test 32–62 under the C011 assumptions. See C015 for proper embeddings.
+  - Next: C017 classifies first failures through 53 in Lean and 56 on paper. Test 57–62 under the C011 assumptions. See C015 for proper embeddings.
 
 - [C014: Gaps in the finite representation spectrum](../research/claims/C014.md) (established)
   - Owner: unassigned
@@ -158,7 +158,11 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C016: Counting the outputs of a monotone map by complementary pairs](../research/claims/C016.md) (established)
   - Owner: unassigned
-  - Next: Test more than one extra label. The first unclassified interval is still 32–62.
+  - Next: Try the general count with more than one extra label. C017 leaves 57–62 as the first unclassified interval.
+
+- [C017: Finite ranges of continuous maps in ordered combinatory algebras](../research/claims/C017.md) (established)
+  - Owner: unassigned
+  - Next: Formalize the paper extension from 53 to 56 and test first failures at 57–62. Some table on 8 to 15 labels would be necessary.
 
 ## Experiments
 
