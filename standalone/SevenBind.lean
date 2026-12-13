@@ -3,7 +3,7 @@ import Substitution
 
 /-! Interpretation for the ternary binder rules in `SevenStage`.
 
-The representative supplied by `Criterion` is not chosen continuously.  This
+No continuity is assumed for the representative supplied by `Criterion`.  This
 file records the useful replacement: `reflects` makes every choice of a row
 representative monotone in the represented map, and the same pointwise test
 proves its continuity.  The extra pair-bound invariant is what allows `lift`
@@ -253,7 +253,7 @@ theorem eta (ρ : Nat → D) (p : D) :
     rw [Core.n_app]
     exact rr
 
-theorem closed (r : Rules D) (_z : D) (_hz : r.Z _z) (t : Tm)
+theorem closed (r : Rules D) (t : Tm)
     (ht : Tm.Closed t) (ρ : Nat → D) : r.Z ((interp r).val t ρ) := by
   have go : ∀ (n : Nat) (t : Tm) (ρ : Nat → D), Tm.Scoped n t →
       (∀ i, i < n → r.Z (ρ i)) → r.Z ((interp r).val t ρ) := by
