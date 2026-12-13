@@ -17,7 +17,6 @@ inductive Term where
   | s
   | var (i : Nat)
   | app (p q : Term)
-  deriving Repr
 
 def eval (op : D → D → D) (K S : D) (ρ : Nat → D) : Term → D
   | .k => K
@@ -54,7 +53,7 @@ theorem abs_spec (L : Laws op K S) (i : Nat) (p : Term) (ρ : Nat → D) (x : D)
       simp only [abs, eval]
       rw [L.s, ihp, ihq]
 
-infixl:70 " ◇ " => Term.app
+local infixl:70 " ◇ " => Term.app
 
 def v (i : Nat) : Term := .var i
 
@@ -160,5 +159,22 @@ theorem e_avoids_constant (L : Laws op K S) (nontrivial : ∃ p q : D, p ≠ q)
   obtain ⟨zq, eq⟩ := e_row_surjective L s x q
   apply hpq
   exact (ep.symm.trans (h zp)).trans (eq.symm.trans (h zq)).symm
+
+/-- No member of the family is a K-combinator for the whole carrier. -/
+theorem notK (L : Laws op K S) (nontrivial : ∃ p q : D, p ≠ q)
+    (s x : D) : ¬ ∀ a b, op (op (e op K S s x) a) b = a := by
+  intro h
+  obtain ⟨a,ha⟩ := e_row_surjective L s x (e op K S s x)
+  exact e_avoids_constant L nontrivial s x a (fun b => by
+    have k := h a b
+    rwa [ha] at k)
+
+theorem proper (L : Laws op K S) (nontrivial : ∃ p q : D, p ≠ q) (s : D) :
+    ¬ Function.Surjective (e op K S s) := by
+  intro onto
+  obtain ⟨x,hx⟩ := onto K
+  apply notK L nontrivial s x
+  rw [hx]
+  exact L.k
 
 end Independent.Tagged

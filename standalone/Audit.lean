@@ -9,6 +9,7 @@ import CubeControls
 import Seven
 import Uniform
 import SpectrumThirty
+import TaggedOrder
 
 #print axioms Independent.noBeta
 #print axioms Independent.noBetaEta
@@ -552,3 +553,40 @@ import SpectrumThirty
 #print axioms Independent.Spectrum.throughThirty
 #print axioms Independent.Spectrum.gapThirty
 #print axioms Independent.Spectrum.sharpThirty
+#print axioms Independent.Tagged.eval
+#print axioms Independent.Tagged.update
+#print axioms Independent.Tagged.abs
+#print axioms Independent.Tagged.abs_spec
+#print axioms Independent.Tagged.v
+#print axioms Independent.Tagged.bBody
+#print axioms Independent.Tagged.bTerm
+#print axioms Independent.Tagged.aBody
+#print axioms Independent.Tagged.aTerm
+#print axioms Independent.Tagged.B
+#print axioms Independent.Tagged.A
+#print axioms Independent.Tagged.B_law
+#print axioms Independent.Tagged.A_law
+#print axioms Independent.Tagged.I
+#print axioms Independent.Tagged.I_law
+#print axioms Independent.Tagged.e
+#print axioms Independent.Tagged.e_app
+#print axioms Independent.Tagged.e_tag
+#print axioms Independent.Tagged.e_payload
+#print axioms Independent.Tagged.e_row_surjective
+#print axioms Independent.Tagged.e_surjective
+#print axioms Independent.Tagged.e_inj
+#print axioms Independent.Tagged.e_injective
+#print axioms Independent.Tagged.e_at_injective
+#print axioms Independent.Tagged.e_disjoint
+#print axioms Independent.Tagged.e_avoids_constant
+#print axioms Independent.Tagged.notK
+#print axioms Independent.Tagged.proper
+#print axioms Independent.Tagged.laws
+#print axioms Independent.Tagged.copies
+#print axioms Independent.Tagged.continuous
+#print axioms Independent.Tagged.recovers
+#print axioms Independent.Tagged.productOrder
+#print axioms Independent.Tagged.avoidsBottom
+#print axioms Independent.Tagged.ProperCopies
+#print axioms Independent.Tagged.ordered
+#print axioms Independent.Tagged.rigidExamples

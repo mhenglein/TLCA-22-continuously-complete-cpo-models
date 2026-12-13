@@ -24,6 +24,7 @@ UniformSound UniformLift UniformZero UniformRigid UniformResult UniformFace
 UniformSupport UniformExchange UniformMoves UniformLabels UniformBase Uniform
 SpectrumConflict SpectrumTable SpectrumEdges SpectrumPairs SpectrumGap
 SpectrumSums SpectrumIncidence SpectrumSix SpectrumLink SpectrumThirty
+Tagged TaggedOrder
 Machine Cone Tests Separation Joins Maximum Model Result""".split()
 BASE = {"propext", "Quot.sound"}
 CLASSICAL = BASE | {"Classical.choice"}
@@ -46,14 +47,22 @@ GROUPS = [
         Spectrum.Reduced.localTen Spectrum.Reduced.disjoint
         Spectrum.Reduced.incidences Spectrum.Reduced.thirtyOne
         Spectrum.Conflict.five Spectrum.throughThirty Spectrum.gapThirty
-        Spectrum.sharpThirty"""),
+        Spectrum.sharpThirty Tagged.rigidExamples"""),
     (set(), """Spectrum.Local Spectrum.Reduced.outside Spectrum.Reduced.Middle
         Spectrum.First Spectrum.tot Spectrum.Reduced.PairAt
-        Spectrum.Reduced.PairOut Spectrum.Reduced.Inside"""),
+        Spectrum.Reduced.PairOut Spectrum.Reduced.Inside Tagged.eval
+        Tagged.update Tagged.abs Tagged.v Tagged.bBody Tagged.bTerm Tagged.aBody
+        Tagged.aTerm Tagged.B Tagged.A Tagged.I Tagged.e Tagged.laws
+        Tagged.copies Tagged.continuous Tagged.ProperCopies"""),
     (BASE, """Spectrum.injectiveList Spectrum.sumPlus Spectrum.swap Spectrum.parity
         Spectrum.Reduced.flip Spectrum.estimate"""),
     ({"propext"}, """Spectrum.sumLe Spectrum.sumEq Spectrum.sumFixed Spectrum.sumLo
-        Spectrum.sumHi"""),
+        Spectrum.sumHi Tagged.abs_spec Tagged.B_law Tagged.A_law Tagged.I_law
+        Tagged.e_app Tagged.e_tag Tagged.e_payload Tagged.e_row_surjective
+        Tagged.e_surjective Tagged.e_inj Tagged.e_injective
+        Tagged.e_at_injective Tagged.e_disjoint Tagged.e_avoids_constant
+        Tagged.notK Tagged.proper Tagged.recovers Tagged.productOrder
+        Tagged.avoidsBottom Tagged.ordered"""),
     (set(), """Uniform.Proper Uniform.Strong Uniform.powTwo Uniform.boundedJoin
         Uniform.localBound Uniform.Proper.map Uniform.above Uniform.chain
         Uniform.Rules.body_cont Uniform.Rules.body_keep Uniform.renameVal
@@ -279,7 +288,7 @@ def verify(root):
     proof = root / "proof.ndjson"
     with proof.open("wb") as stream:
         run(binaries / "leanexport", "Result", "Example", "EtaSwap", "RigidOrder", "RigidClosed",
-            "RigidHom", "FiniteControls", "CubeControls", "Seven", "Uniform", "SpectrumThirty", "--", *ROOTS, stdout=stream)
+            "RigidHom", "FiniteControls", "CubeControls", "Seven", "Uniform", "SpectrumThirty", "TaggedOrder", "--", *ROOTS, stdout=stream)
     with proof.open("rb") as stream:
         print("Export SHA256", hashlib.file_digest(stream, "sha256").hexdigest(), flush=True)
     lean = read(binaries / "leanchecker", "--from-export", proof)
