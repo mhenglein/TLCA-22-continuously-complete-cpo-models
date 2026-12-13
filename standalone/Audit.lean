@@ -99,6 +99,9 @@ import EtaSwap
 #print axioms Independent.Eta.fixes
 #print axioms Independent.Eta.movesB
 #print axioms Independent.Eta.unnamed
+#print axioms Independent.Eta.keepBelow
+#print axioms Independent.Eta.keepRow
+#print axioms Independent.Eta.sameObservations
 #print axioms Independent.Eta.binary
 #print axioms Independent.Eta.collapse
 #print axioms Independent.Eta.both

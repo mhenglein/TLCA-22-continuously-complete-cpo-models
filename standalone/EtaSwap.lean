@@ -222,4 +222,44 @@ theorem unnamed (ρ : Env) : ¬ ∃ t, Tm.Closed t ∧ interp.val t ρ = letter 
   apply movesB
   rw [← e,fixes h]
 
+/-- Insert the unrepresented symmetry before the missing three-valued map.
+The result just retains the principal point of A or C if present. -/
+def keep (x : Point) : Point := three (flip x)
+
+theorem keepBelow (x : Point) : keep x ≤ x := by
+  rintro t (k|k)
+  · have a : x.has (atom A) := by
+      have h : x.has (perm (atom A)) := k.1
+      simpa only [perm,swap] using h
+    exact baseLe (single A) (fun i hi => (List.mem_singleton.mp hi).symm ▸ a) k.2
+  · have c : x.has (atom C) := by
+      have h : x.has (perm (atom B)) := k.1
+      simpa only [perm,swap] using h
+    exact baseLe (single C) (fun i hi => (List.mem_singleton.mp hi).symm ▸ c) k.2
+
+theorem keepRow : Realized keep :=
+  (criterion keep).mpr ⟨threeCont.comp flipCont,
+    fun _ x y r _ _ p q => r (keepBelow x p) (keepBelow y q)⟩
+
+/-- Even the range and the restriction to all closed inputs together
+fail to detect whether a continuous self-map is represented. -/
+theorem sameObservations :
+    Realized keep ∧ ¬ Realized three ∧ Cont keep ∧ Cont three ∧
+    (∀ y, (∃ x, keep x = y) ↔ (∃ x, three x = y)) ∧
+    (∀ t, Tm.Closed t → ∀ ρ, keep (interp.val t ρ) = three (interp.val t ρ)) ∧
+    keep (letter B) ≠ three (letter B) := by
+  refine ⟨keepRow,missing.2,threeCont.comp flipCont,threeCont,?_,?_,?_⟩
+  · intro y
+    constructor
+    · rintro ⟨x,rfl⟩
+      exact ⟨flip x,rfl⟩
+    · rintro ⟨x,rfl⟩
+      exact ⟨flip x,by rw [keep,flipTwice]⟩
+  · intro t h ρ
+    rw [keep,fixes h]
+  · intro e
+    have l := keepBelow (letter B)
+    rw [e,values.2.2] at l
+    cases one (hit B) (l (hit C))
+
 end Independent.Eta

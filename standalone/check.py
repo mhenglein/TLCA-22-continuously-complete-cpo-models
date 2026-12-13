@@ -34,7 +34,7 @@ GROUPS = [
         Eta.constant Eta.ab Eta.ac Eta.values Eta.missing
         Eta.twoValues Eta.selectors Eta.exchange Eta.permCo Eta.permGood
         Eta.permEnt Eta.flipLetter Eta.automorphism Eta.equivariant Eta.fixes
-        Eta.movesB Eta.unnamed"""),
+        Eta.movesB Eta.unnamed Eta.keepBelow Eta.keepRow Eta.sameObservations"""),
     ({"propext"}, """Tm.T_closed Tm.baseScoped Core.rowLimit Interpretation.lower
         Interpretation.ofMeet Interpretation.greatestOfBridge"""),
     (set(), "singleton free underBinder etaFree Eta.peel"),
