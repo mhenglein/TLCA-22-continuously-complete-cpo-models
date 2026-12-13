@@ -43,7 +43,10 @@ def encode(m, k, budget, reduced=False, peak=None):
                         clauses.append([-pool.id(('bit', s ^ b, x)), pool.id(('bit', s, x))])
     if reduced:
         for b in bits:
-            clauses.append([used[sum(bits)-b]])
+            # A budget flag can be true even when nobody chose the output.
+            # Require an actual occurrence, not just a reserved slot.
+            coatom = sum(bits) - b
+            clauses.append([row[coatom] for row in rows.values() if coatom in row])
     if peak is not None:
         clauses.append([rows[3][(1 << peak)-1]])
     clauses.extend(CardEnc.atmost(list(used.values()), budget, vpool=pool,
