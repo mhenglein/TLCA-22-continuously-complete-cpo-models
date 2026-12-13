@@ -800,6 +800,21 @@
       "reviews": [
         "reviews/uniform.md"
       ]
+    },
+    {
+      "id": "A019",
+      "title": "Which smallest missing ranges are possible?",
+      "status": "active",
+      "path": "research/approaches/A019.md",
+      "owner": "Codex TLCA-22",
+      "next_step": "Test the minimum-size obstruction, including 8 through 14. Check the limits of surjective rigidity.",
+      "depends_on": [
+        "C010",
+        "C011",
+        "C013"
+      ],
+      "evidence": [],
+      "reviews": []
     }
   ]
 }

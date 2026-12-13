@@ -52,4 +52,4 @@ Use this order. The investigations build on the example and do not change Honsel
 2. [A014](approaches/A014.md). [C011](claims/C011.md) proves the 2^n − 1 bound for n-coherent Scott domains and a missing map using two copies of a truncated cube. Its proof does not show minimality of the missing range.
 3. [A016](approaches/A016.md). [C012](claims/C012.pdf) attains seven on a rigid extensional 3-coherent model, retaining bounded ranges and agreement on closed inputs.
 4. [A018](approaches/A018.md). [C013](claims/C013.pdf) attains the sharp threshold at every n ≥ 2. The examples also have exact coherence, the closed-input comparison and surjective rigidity.
-5. Investigate the possible smallest missing range sizes. Separate existence of some missing cube from minimality. Test sizes 8 to 14 and possible stronger rigidity.
+5. [A019](approaches/A019.md). Investigate the possible smallest missing range sizes. Separate existence of some missing cube from minimality. Test sizes 8 to 14 and possible stronger rigidity.

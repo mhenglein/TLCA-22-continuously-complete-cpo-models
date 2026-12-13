@@ -78,6 +78,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Classify least missing sizes under the C011 hypotheses. Separate arbitrary and surjective endomorphisms.
 
+- [A019: Which smallest missing ranges are possible?](../research/approaches/A019.md) (active)
+  - Owner: Codex TLCA-22
+  - Next: Test the minimum-size obstruction, including 8 through 14. Check the limits of surjective rigidity.
+
 ## Claims
 
 - [C001: Peng’s uniform closed equation excludes both theories](../research/claims/C001.md) (established)
