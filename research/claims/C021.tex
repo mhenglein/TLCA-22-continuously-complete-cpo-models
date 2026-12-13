@@ -194,7 +194,7 @@ and let $w_i$ be the sum of $1/|D|$ over this selection. Then
 A position $(i,D)$ with $i\in D$ that we do not select contributes
 $1/|D|$ to the difference $N-\sum_i w_i$.
 
-Let $e$ count the pair values at $i$ and $r$ be the minimum number
+Let $e=e_i$ count the pair values at $i$ and $r$ be the minimum number
 of them covering $V$. We have $5\le r\le e$ since four partners
 and $i$ form a short input. Also $r\le1+m-|D|$ for each pair
 value $D$ at $i$, by adding a partner for each label outside $D$.
@@ -208,9 +208,9 @@ by~\cite[Lemma~2.3, proof]{free}. Indeed two largest outside
 values would remove the same label from the original value,
 by the cap on their joint triple. The complement of their common
 part would then be free. From the further outputs take one
-pair, two more through triples and one more through quadruples.
-The pair $D_\varnothing$ can always be included among the
-first three. Thus
+pair, two more through triples and one further value through size four.
+Include $D_\varnothing$ in the first three. A fourth value
+attained earlier also meets the size-four bound. Thus
 \[
  w_i\ge A=\frac{3}{d+2}+\frac{3}{d+1}+\frac{12}{d+3}+\frac{11}{d+4}.
 \]
@@ -251,13 +251,38 @@ for distinct outputs on nonempty local inputs up to the indicated size.
 \ge7&r&15&24\\\bottomrule
 \end{array}
 \]
-For $r=5$ the supports are exact. At $r=6$ the grouping argument
-there gives $3+13$ and $3+23$, or the alternative estimates
-give $6+12$ and $6+21$. For the first alternative the three
-labels in the largest support give three singleton outputs.
-The three singleton traces outside it each give three outputs
-through size two, the three doubleton traces each give one,
-and the original pair supplies one more.
+For $r=5$ the supports are exact. We detail the counts for
+$r=6$. The local support of an output is the set of retained
+partners whose singleton values lie below it. At local input size
+$t$ it contains the input and has size at most $t+1$ by the
+argument of \eqref{eq:cap}. Singletons have exact supports.
+If every pair has exact support, the fifteen pair values are
+distinct. The twenty triples require at least five more values,
+since a support of size at most four contains at most four
+triples. This suffices for both columns.
+
+Otherwise some pair has a support $P$ of size three, with
+three labels outside it. Group outputs by the intersection
+of their local supports with these outside labels.
+For any proper subset $T$ of the outside labels, adjoining
+the pair to $T$ forces support $P\cup T$. Hence the value
+on $T$ and those on adjoining either endpoint have outside
+trace $T$. They give at least three values, allowing also
+the third member of $P$ as a partner if necessary.
+Indeed, if there are only two, the larger contains $T$ and
+both endpoints in its support. This exhausts the cap.
+Adjoining the remaining member to that input therefore gives
+support $P\cup T$. Adjoining it just to $T$ now gives the
+required third value in the group. A single value is impossible
+by the cap on $T$. The pair extension is a fourth value, since
+the previous three have smaller supports.
+
+The empty trace gives the three singletons in $P$ and the
+original pair. Through size two the singleton traces give
+three values each and the doubleton traces one each, making
+$4+3\cdot3+3=16$. Through size three the counts are four and
+three respectively, with one more from the full outside trace,
+making $4+3\cdot4+3\cdot3+1=26$.
 
 If $r\le6$, select all $e$ pair values, then ten more through
 triples and ten further through quadruples. Take additional
@@ -308,10 +333,13 @@ m &\Delta &(m-2)(A-B_0)&(m-2)(F-B_0)&(m-2)(H-B_0)\\\midrule
 \end{array}
 \]
 Thus neither of the first two cases can occur. The last case
-could occur only once, at $m=10$. Its seven distinct pair values
-of size at most four would each occur also at another endpoint
-in \eqref{eq:base}, costing at least $8(1/4-1/5)=2/5$ each.
-This exceeds the allowance. Every label therefore satisfies
+could occur only once, at $m=10$. For each of seven distinct pair
+values $D$ there, choose $j_D$ with $C(\{i,j_D\})=D$.
+Each $j_D\ne i$ is in the case of \eqref{eq:base}. The
+positions $(j_D,D)$ are distinct, and none belongs to the
+count at $i$. Since $|D|\le4$, each adds at least
+$8(1/4-1/5)=2/5$ in the sum in \eqref{eq:base}. This exceeds
+the allowance. Every label therefore satisfies
 \eqref{eq:base}.
 
 Call the distinct global pair values blocks, and set $s=m-5$.
@@ -337,9 +365,14 @@ positions. Counting the positions gives
 \[
               sq=6m+l+a+u_0,\qquad l+a+u_0\le1 .
 \]
-For the inequality, summing the endpoint increases and unused
-positions on a block gives exactly $(s-|D|)/s$ plus $1/s$ per
-unused position before scaling. Each extra endpoint also
+For the inequality, if $p$ of the $v=|D|$ positions are
+unused, the contributions beyond $B_0$ from that block before
+scaling are at least
+\[
+        (v-p)(1/v-1/s)+p/v=(s-v+p)/s .
+\]
+The first term uses only the sum in \eqref{eq:base} at selected
+endpoints, the second only the unused positions in \eqref{eq:sum}. Each extra endpoint also
 costs $1/s$ in \eqref{eq:base}. Two units would therefore exceed
 $\Delta$. Since $s$ divides $6m$, all three terms vanish.
 
@@ -362,10 +395,72 @@ At $m=10$, the weight $B_0=543/140$ would on its own permit
 $N=39$. One missing position in a five-element block would cost
 $8/5$ of the scaled allowance $12/7$. The position count would
 then require $5q=61$. With no missing positions or other
-deficits the impossible intersection count is $30\le25$.
+deficits the resulting impossible intersection count is $30\le25$.
 At a budget of 61 the allowance grows to $68/7$ and the same
 argument no longer forces regularity.
 \end{example}
+
+\section{The nine-label case at the next budget}\label{sec:nine}
+
+\begin{proposition}\label{prop:nine}
+After minimization at a budget of 61 outputs, nine labels are
+impossible.
+\end{proposition}
+\begin{proof}
+Here $m=9$ and the scaled allowance above $B_0$ is $9/2$.
+The increases for $A,F,H$ are $137/60,91/20,5/2$ respectively.
+A largest pair would require two endpoints paying the first
+increase. The second already exceeds the allowance. The last
+could occur only once, and its seven pair values would each cost
+at least $7(1/3-1/4)$ at another endpoint. Hence all labels
+satisfy \eqref{eq:base}.
+
+Retain the notation of \cref{sec:global}, with $s=4$. Each
+minimum block of size $v<4$ costs at least $(4-v)7/4$.
+If a two-element block occurs, it is unique. Any three-element
+block would then have no two smaller blocks and would cost at
+least $7/4$ as well, exceeding the allowance. Otherwise at most
+two three-element blocks can occur. Thus every block smaller
+than four has only endpoint or unused positions.
+
+Let $t$ count selected block positions at nonendpoints. They
+can occur only if two distinct three-element blocks are
+contained in a common four-element block. Their union specifies
+that block and the nonendpoint must belong to their intersection.
+Consequently $t\le2$. The endpoint increases and unused positions
+cost at least $(l+a+u_0)7/4$, since a selected position at
+a nonendpoint can occur only on a block of size four. Thus
+\[
+ l+a+u_0\le2,\qquad 4q=54+l+a+u_0+t .
+\]
+Reduction modulo four gives $l+a+u_0+t=2$ and $q=14$.
+
+Call a block full if it has size four and every member is an
+endpoint. Their number $g$ is at least $14-(l+u_0+t)=12+a$. Two intersecting full blocks have at least two
+common members by the triple bound. We show that each full
+block $B$ has at most one disjoint full block.
+
+Suppose there were two. In the five labels outside $B$ they
+omit different labels $x,y$. A full block meeting $B$ and
+containing $x$ would have at least two members in $B$ and two
+in the outside block containing $x$. Its second outside member
+would then give a singleton intersection with the block missing
+$x$, which is impossible. The same holds for $y$. Hence the
+eight pairs from $B$ to $\{x,y\}$ must all give nonfull blocks.
+There are at most two such blocks, each with at most three
+endpoints, so they can account for at most four of these pairs.
+
+Each full block now meets at least $g-2$ other full blocks.
+Counting endpoints at its four members yields
+\[
+           20+2a\le2(g-2)\le\sum_{i\in B}(e_i-1)\le20+a .
+\]
+Thus $a=0$, $g=12$ and all positions counted by the sum are
+already required by full blocks. Every label is in a full block,
+since it is an endpoint of at least six blocks and at most two
+are nonfull. This leaves no endpoint for either nonfull block,
+a contradiction.
+\end{proof}
 
 \section{Formal scope and remaining cases}
 The \href{\repository/tree/\proofrev/standalone}{formal sources}
@@ -383,7 +478,8 @@ identity and one-unit bound as hypotheses.
 The \lean{SharedOutputs}{101}{intersection comparison} takes
 the two bounds on the intersection sum. These are conditional
 steps. The table arguments establishing their premises, the
-weights and \cref{th:count,cor:representation} are ordinary proofs.
+weights, \cref{prop:nine} and the two results in Section~1
+are ordinary proofs.
 The full Lean implication currently reaches
 \lean{EndpointBound}{68}{$R_{31}\Rightarrow R_{56}$}.
 
@@ -396,6 +492,7 @@ classical choice and quotient soundness.
 The remaining sizes before 63 are 61 and 62. The table in
 \cref{sec:global} leaves nine to twelve labels for 61 and
 nine to fourteen for 62, after minimization at the given budget.
+\Cref{prop:nine} reduces the first interval to ten through twelve.
 One needs to control intersections even when some members of
 a block are not endpoints. At general rank the two lemmas in
 \cref{sec:local} leave open how to count labels with many
