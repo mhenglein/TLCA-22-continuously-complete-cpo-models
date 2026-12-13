@@ -16,9 +16,22 @@ For any finite context, apply T to its variables in order to make B. **Every B M
 
 ## How much representation is enough?
 
-**The weaker assumptions work even in an extensional model.** Each point is determined by its action on all inputs. Every continuous map with a common upper bound for its outputs is represented. This covers every two-valued continuous map. Three outputs are enough for failure.
+**A rigid extensional model can still miss a continuous map.** In [C009](research/claims/C009.md), any bijection f satisfying f(p · x) = f(p) · f(x) fixes every point. The model is extensional. Every continuous self-map with an upper bound on its range has a unique representative. This covers every continuous map with at most two outputs.
 
-In this model two continuous maps have the same three outputs and agree on every closed term value. Only one has a representative. They disagree on b, a point that no closed term names. A reversible swap J fixes every closed term value and preserves application, yet J has no representative either. The closed theory strictly contains λβη.
+Here is the smallest possible failure in this model. Write 0 for bottom.
+
+| Map | a | b | c | Other inputs |
+| --- | --- | --- | --- | --- |
+| F, missing | a | c | 0 | 0 |
+| P, represented | a | 0 | c | 0 |
+
+Both maps are continuous and agree on every closed term value. No closed term names a, b or c. The proof recovers the three points by asking which pairs of inputs a row can send to which pairs of outputs. If we keep only the order, exchanging the first two arguments gives a nontrivial symmetry.
+
+[Four-page proof](research/claims/C009.pdf) · [Rigidity](standalone/Rigid.lean#L86) · [Separation](standalone/RigidClosed.lean#L162) · [Comparison](standalone/RigidClosed.lean#L143) · [Order alone](standalone/RigidOrder.lean#L8) · [Review](reviews/rigid.md) · [Sources](sources/rigid.md)
+
+### An extensional example with a symmetry
+
+The earlier [C008 model](research/claims/C008.md) also separates the two assumptions. A reversible swap J fixes every closed value and preserves application, yet J has no representative. Changing one label relation removes that symmetry in C009. Both models have closed theories strictly containing λβη.
 
 [Four-page proof](research/claims/C008.pdf) · [Text](research/claims/C008.md) · [Inverse laws](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/blob/0c6d5c12847dc8023d4f69dfdfed39eb26890ef1/standalone/EtaGraph.lean#L128) · [Extensional model](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/blob/0c6d5c12847dc8023d4f69dfdfed39eb26890ef1/standalone/EtaExample.lean#L144) · [Comparison](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/blob/0c6d5c12847dc8023d4f69dfdfed39eb26890ef1/standalone/EtaSwap.lean#L246) · [Review](reviews/eta.md) · [Sources](sources/eta.md)
 
@@ -38,7 +51,7 @@ With Python 3.11+ and Lean 4.36.0, the [standalone directory](standalone) is suf
 python3 standalone/check.py
 ```
 
-The checker builds from Lean’s standard library, checks 105 exact axiom sets and replays one export in Lean and Nanoda. [Clean transcript](results/eta.txt) · [Extensional model verification](results/eta.md) · [Earlier example](results/cliques.md) · [Context proof](results/context.md) · [Earlier check](results/standalone.md)
+The checker builds from Lean’s standard library, checks 128 exact axiom sets and replays one export in Lean and Nanoda. [Clean transcript](results/rigid.txt) · [Rigid model verification](results/rigid.md) · [Extensional model verification](results/eta.md) · [Earlier example](results/cliques.md) · [Context proof](results/context.md) · [Earlier check](results/standalone.md)
 
 ## Scope and attribution
 

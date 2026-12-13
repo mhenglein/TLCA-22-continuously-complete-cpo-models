@@ -374,7 +374,7 @@
       "status": "established",
       "path": "research/claims/C008.md",
       "owner": "",
-      "next_step": "Test separately whether such a three-valued failure can occur without any nonidentity order and application automorphism.",
+      "next_step": "Keep the fork involution as a control for the rigid chain in C009.",
       "depends_on": [
         "A010",
         "A011",
@@ -399,15 +399,55 @@
     {
       "id": "A012",
       "title": "Rigidity from tests on pairs",
-      "status": "active",
+      "status": "completed",
       "path": "research/approaches/A012.md",
-      "owner": "Codex TLCA-22",
-      "next_step": "Recover all points from the action on labels.",
+      "owner": "",
+      "next_step": "Retain both shapes and the order-only counterexample as controls.",
       "depends_on": [
         "C008"
       ],
-      "evidence": [],
-      "reviews": []
+      "evidence": [
+        "standalone/RigidPairs.lean",
+        "standalone/Rigid.lean",
+        "standalone/RigidClosed.lean",
+        "standalone/RigidOrder.lean",
+        "results/rigid.md"
+      ],
+      "reviews": [
+        "reviews/rigid.md"
+      ]
+    },
+    {
+      "id": "C009",
+      "title": "A rigid extensional λ-model with a missing continuous map",
+      "status": "established",
+      "path": "research/claims/C009.md",
+      "owner": "",
+      "next_step": "A different question is whether every continuous map with up to three outputs can be represented while some four-output map fails.",
+      "depends_on": [
+        "A012",
+        "C006",
+        "C008"
+      ],
+      "evidence": [
+        "standalone/EtaWeb.lean",
+        "standalone/EtaGraph.lean",
+        "standalone/EtaModel.lean",
+        "standalone/EtaExample.lean",
+        "standalone/RigidPairs.lean",
+        "standalone/Rigid.lean",
+        "standalone/RigidClosed.lean",
+        "standalone/RigidOrder.lean",
+        "standalone/Audit.lean",
+        "standalone/check.py",
+        "research/claims/C009.pdf",
+        "results/rigid.md",
+        "results/rigid.txt",
+        "sources/rigid.md"
+      ],
+      "reviews": [
+        "reviews/rigid.md"
+      ]
     }
   ]
 }

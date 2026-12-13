@@ -8,9 +8,11 @@
 
 No open mathematical obligation for this scope. The weaker result below has explicit extra hypotheses. We draw no conclusion about general chain-only variants, arbitrary applicative structures without λ-model laws or the separate omega-rule theorem.
 
-## Active follow-up
+## Rigid extensional separation
 
-[A012](research/approaches/A012.md) investigates rigid extensional separation. [#26](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/issues/26) owns the Eta and Rigid proofs, C009 and integration records. [#27](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/issues/27) checks prior work read-only.
+13 December 2026. [C009](research/claims/C009.md) gives an extensional pointed dcpo model satisfying C006. Every bijection preserving application fixes every point. Every continuous map with an upper bound on its range has a representative. A missing continuous map and a represented one have the same three-element range and agree on every closed term value. The underlying order still admits argument exchange.
+
+[Paper](research/claims/C009.pdf) · [Review](reviews/rigid.md) · [Verification](results/rigid.md) · [Issue 26](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/issues/26). The [proof revision](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/tree/d978561004ad5c0cc7d5b5e02d28211c6f0c62a4/standalone) passed all 128 axiom checks and both kernel replays, including the earlier examples. C008 uses the fork and C009 the chain in the shared construction. No continuing file ownership.
 
 ## Extensional separation
 

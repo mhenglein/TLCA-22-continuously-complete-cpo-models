@@ -33,3 +33,7 @@ The [initial independent replay](../results/standalone.md) checked 24 declaratio
 ## Require extensionality on the entire carrier
 
 [A010](approaches/A010.md) gives an inverse on all saturated points. [A011](approaches/A011.md) makes the construction symmetric under an exchange of two relations. Recheck C006, uniqueness, βη soundness and the minimum range. Test representability against an order and application automorphism, including every closed denotation. [C008](claims/C008.md) proves the separation and the comparison with a represented map having the same range. See the [independent readings](../reviews/eta.md) and [fresh replay](../results/eta.md).
+
+## Remove all nonidentity application automorphisms
+
+[A012](approaches/A012.md) changes one label relation. Test the output pairs available from each input pair. Recover order using binary cuts and arbitrary points by induction on individual tokens. Replace the old symmetry argument on closed inputs with one-way transport. [C009](claims/C009.md) proves the rigid example and the contrasting obstruction for the bare order. See [reviews](../reviews/rigid.md) and [verification](../results/rigid.md).

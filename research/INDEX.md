@@ -50,9 +50,9 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Keep the same-range and closed-input comparison in the audit.
 
-- [A012: Rigidity from tests on pairs](../research/approaches/A012.md) (active)
-  - Owner: Codex TLCA-22
-  - Next: Recover all points from the action on labels.
+- [A012: Rigidity from tests on pairs](../research/approaches/A012.md) (completed)
+  - Owner: unassigned
+  - Next: Retain both shapes and the order-only counterexample as controls.
 
 ## Claims
 
@@ -86,7 +86,11 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C008: An extensional λ-model with a missing continuous symmetry](../research/claims/C008.md) (established)
   - Owner: unassigned
-  - Next: Test separately whether such a three-valued failure can occur without any nonidentity order and application automorphism.
+  - Next: Keep the fork involution as a control for the rigid chain in C009.
+
+- [C009: A rigid extensional λ-model with a missing continuous map](../research/claims/C009.md) (established)
+  - Owner: unassigned
+  - Next: A different question is whether every continuous map with up to three outputs can be represented while some four-output map fails.
 
 ## Experiments
 
