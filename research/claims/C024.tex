@@ -1,0 +1,430 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{tlca22}
+\newcommand{\proofrev}{812ed30f57bcf0f12a00f7b59651cee2766d0c11}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Pow}{\mathcal P}
+\newcommand{\sel}{\sigma}
+\newcommand{\Lab}{\mathcal F}
+\title{Upward families and the number of outputs\\of a monotone contraction}
+\author{TLCA 22 verification project}
+\date{14 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A monotone map on subsets of a finite set may discard at most two
+elements of each input. Can one choose a quarter of the inputs,
+closed under taking supersets, with all outputs distinct? On twelve
+labels we give a map with 1468 outputs for which the maximum is
+971 instead of 1024. Nevertheless every upward family maps onto
+at least a quarter as many outputs. The distinction persists under
+products, with an exponentially decreasing ratio between the two
+bounds. It also survives a normalization used in counting finite
+ranges of continuous maps. We prove the twelve-label maximum
+both directly and in Lean.
+\end{abstract}
+
+\section{Two ways of counting}
+
+Let $V$ have $m$ elements. A \emph{monotone contraction} is an
+inclusion-preserving map $H\colon\Pow(V)\to\Pow(V)$ with
+$H(X)\subseteq X$. Its loss is $\max_X|X\setminus H(X)|$.
+A family $\mathcal U$ is \emph{upward} if it contains every
+superset of each member. Write $H[\mathcal U]$ for its image.
+
+\begin{question}\label{q:count}
+If the loss is at most $d$, must $|\im H|\ge 2^{m-d}$?
+\end{question}
+
+One could try to find a large upward family on which $H$ is
+injective, as in the proof for one erasure~\cite{pairs}.
+Call such a family a \emph{selector}, and let $\sel(H)$ denote
+its maximum size. Another possibility is to count the outputs
+available to each upward family separately~\cite{matching}.
+These tests differ even for two erasures.
+
+\begin{theorem}\label{th:base}
+There is a monotone contraction $H$ of loss two on twelve labels
+such that
+\[
+  \sel(H)=971<1024,\qquad |\im H|=1468,\qquad
+  4|H[\mathcal U]|\ge|\mathcal U|
+  \quad\text{for every upward }\mathcal U.
+\]
+\end{theorem}
+
+The construction varies a map on four labels according to eight
+more labels that it always keeps. A selector in a given slice
+must still work in every higher slice. Three different ways of
+enlarging the outputs impose incompatible requirements. A matching
+may choose different representatives in different slices.
+
+\begin{proposition}\label{prop:chain}
+For any finite $V$ and integer $d\ge0$, the following implications hold:
+\begin{align*}
+  \sel(H)\ge 2^{m-d}
+  &\ \Longrightarrow\
+     2^d|H[\mathcal U]|\ge|\mathcal U|
+          \quad\text{for every upward }\mathcal U\\
+  &\ \Longrightarrow\ |\im H|\ge 2^{m-d}.
+\end{align*}
+The middle condition is equivalent to assigning every $X$ an
+output $H(E(X))$, with $X\subseteq E(X)$, so that no output is
+assigned more than $2^d$ times.
+\end{proposition}
+\begin{proof}
+Under the uniform measure two upward families have intersection
+of measure at least the product of their measures. Indeed, condition
+on a last bit and induct on $m$, starting with the one-point cube.
+For conditional densities $a_0\le a_1$ and $b_0\le b_1$, the
+average of the conditional products exceeds or equals the product
+of the averages by $(a_1-a_0)(b_1-b_0)/4$. Intersect a selector
+with $\mathcal U$ and use injectivity there. For the second
+implication take $\mathcal U=\Pow(V)$.
+
+For the equivalence join each $X$ to $2^d$ copies of each output
+attained on a superset. The neighbourhood of a family $\mathcal T$
+has size $2^d|H[\mathord\uparrow\mathcal T]|$, where
+$\mathord\uparrow\mathcal T$ is its upward closure. The middle
+condition gives at least $|\mathcal T|$ neighbours, so Hall's
+theorem~\cite{hall} applies. Conversely inputs in an upward family
+can use only copies of its outputs.
+\end{proof}
+
+\section{The twelve labels}
+
+Write $V=D\sqcup F$ with $D=\mathbb Z/4\mathbb Z$ and $F$ a
+set of eight auxiliary labels. Partition $F$ into three groups
+$G,A,B$ of sizes $2,3,3$, respectively. For $f\subseteq F$ write
+$s(f)$ for the set of groups contained in $f$, called the
+\emph{state}. Write $GA$ for $\{G,A\}$ and likewise for other
+states. For $X\subseteq D$ put
+\[
+       H(f\cup X)=f\cup h_{s(f)}(X).
+\]
+The following rules generate $h_s(X)$ by taking the union of
+all contributions. Put $T_i=D\setminus\{i\}$ and
+$P_i=D\setminus\{i,i+1\}$. All subscripts on $D$ are cyclic.
+\begin{enumerate}
+\item For $T_i\subseteq X$ contribute $i+1$. If $G\in s$,
+      also contribute $i-1$.
+\item For $P_i\subseteq X$ contribute $i+2$ if $i$ is even
+      and $A\in s$, or if $i$ is odd and $B\in s$.
+\end{enumerate}
+The first rule gives the two maps of~\cite{cycle} in states
+$\varnothing$ and $G$. Every contribution belongs to the input and
+persists on supersets. Triples retain at least one label and $D$
+retains all four, so the loss is at most two. An ordinary pair
+with no auxiliary labels loses both. An input consisting only of
+auxiliary labels is fixed.
+
+\begin{example}\label{ex:pair}
+Take $P_0=\{2,3\}$ and $T_1=\{0,2,3\}$. In state $\varnothing$
+their outputs are $\varnothing$ and $\{2\}$. In state $A$
+both give $\{2\}$. In state $GA$ the triple gives $\{0,2\}$.
+The collision at the intermediate state already forbids $P_0$
+in a selector at the bottom state.
+\end{example}
+
+\subsection{Upper bounds in the slices}
+
+For a selector $\mathcal W$ write
+$\mathcal W_f=\{X\subseteq D:f\cup X\in\mathcal W\}$.
+Each $\mathcal W_f$ is upward, and $\mathcal W_f\subseteq
+\mathcal W_{f'}$ for $f\subseteq f'$. By completing whole
+groups, every state $t\supseteq s(f)$ occurs above $f$.
+Consequently \emph{every} $h_t$ for such $t$ is injective on
+$\mathcal W_f$. In \cref{tab:counts} the column $b_s$ bounds
+$|\mathcal W_f|$ and $n_s$ counts choices of $f$. Each absent
+group of size $j$ contributes a factor $2^j-1$ to $n_s$.
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{@{}lrrrl@{}}
+\toprule
+$s$ & $n_s$ & $|\im h_s|$ & $b_s$ & Members attaining $b_s$ (masks)\\
+\midrule
+$\varnothing$ &147&6&3& $11,13,15$\\
+$G$ &49&4&4& $9,11,13,15$\\
+$A$ &21&6&5& $9,11,13,14,15$\\
+$GA$ &7&7&6& $9,11,12,13,14,15$\\
+$B$ &21&6&5& $5,7,11,13,15$\\
+$GB$ &7&7&6& $5,7,9,11,13,15$\\
+$AB$ &3&10&10& $3,5,6,7,9,11,12,13,14,15$\\
+$GAB$ &1&10&10& $3,5,6,7,9,11,12,13,14,15$\\
+\bottomrule
+\end{tabular}
+\caption{Slice counts. A set $X$ has mask $\sum_{i\in X}2^i$.}
+\label{tab:counts}
+\end{table}
+
+At state $\varnothing$ no pair $P_i$ is possible. It would bring
+$T_{i+1}$ with it, and the two agree in state $A$ or $B$ by
+\cref{ex:pair} and rotation. An opposite pair $\{i,i+2\}$
+brings the two triples containing it, which agree in state $G$.
+This excludes smaller sets too. In state $G$ the four triples
+give just two values. Thus only two triples and $D$ can be
+selected at state $\varnothing$. State $G$ itself has only
+four outputs including $\varnothing$.
+
+In state $A$ the pairs $P_0,P_2$ collide with their respective
+triples $T_1,T_3$. All other inputs of size at most two give
+$\varnothing$. The triples $T_1,T_3$ collide in state $GA$,
+so at most three triples are possible. Including $D$ gives
+$1+3+1=5$. In state $GA$ at most one of $P_0,P_2$ may be
+chosen since together they force both colliding triples.
+This increases the bound to six. Rotation exchanges $A$ and $B$.
+Finally, in each of $AB,GAB$ there are just ten outputs:
+$\varnothing$, the four singleton outputs on $P_i$, four
+distinct triple outputs of size two or three, and $D$.
+These calculations also give the image column. In state $A$,
+for instance, the four triple outputs are distinct, the nonempty
+pair outputs repeat two of them, and $\varnothing,D$ supply the
+remaining two. In $GA$ the two nonempty pair outputs are new.
+
+The last column consists of upward families nested under inclusion
+of states. The two rules give pairwise distinct outputs within each
+displayed row. For instance, at $GA$ the masks in that column give
+$0,11,4,5,14,15$ in order. Thus the bounds are simultaneous.
+Since different $f$ give disjoint outputs,
+\[
+     \sel(H)=\sum_s n_s b_s=971,
+     \qquad |\im H|=\sum_s n_s|\im h_s|=1468.
+\]
+
+\subsection{Matching without a common selector}
+
+Keep $f$ fixed and enlarge $X$ within $D$. In each nonempty
+state except $A$ adjoin $\{0,1\}$. In state $A$ adjoin
+$\{1,2\}$. The four supersets of the chosen pair have distinct
+outputs under the applicable rules. For example, in state $A$
+the four masks $6,7,14,15$ give $0,1,6,15$. Each superset has
+four preimages under enlargement.
+
+In state $\varnothing$ use the following map on masks, listed
+in order from $0$ to $15$:
+\[
+    7,7,7,7,\quad 13,13,14,15,\quad 11,11,11,11,\quad 13,13,14,15.
+\]
+Each entry contains its input, and the four triples and $D$ have
+distinct outputs. No entry occurs more than four times. In every
+state the enlarged input, including auxiliary labels, has size
+at least three. This proves the matching assertion and completes
+\cref{th:base}.
+
+\section{Products and small inputs}
+
+For maps on disjoint sets use their coordinatewise product. Call
+$X$ \emph{good} for $H$ if $i\in H(X\cup\{i\})$ for every
+$i\notin X$. The following version allows a full reset on small
+inputs and a single winner on the first nonempty layer.
+
+\begin{theorem}\label{th:products}
+For each $r\ge2$ there is a monotone contraction $J$ on $12r$
+labels, losing at most $2r$, such that
+\begin{align*}
+  \sel(J)&=971^r, & |\im J|&=1468^r,\\
+  4^r|J[\mathcal U]|&\ge|\mathcal U| &&\text{for every upward }\mathcal U.
+\end{align*}
+It vanishes through size $2r$ and gives a singleton on every
+$(2r+1)$-set. All labels occur as these winners, and every label
+also loses on some such set containing it. It fixes the full
+set and all one-label complements. Its smallest good set has
+size $3r$.
+\end{theorem}
+
+\begin{proof}
+Take $H^r$, the product of $r$ copies of \cref{th:base}. Reset
+the output to $\varnothing$ through size $2r$. At size $2r+1$
+choose one member of the old output, which is nonempty by the
+loss bound. On inputs consisting entirely of auxiliary labels
+choose their second smallest member in a fixed order. Elsewhere
+on that layer choose the least member of the old output.
+All other values stay unchanged. This defines $J$ and preserves
+monotonicity and the loss bound. The full set and the one-label
+complements are fixed by the two rules in each block.
+
+For a singleton output choose an ordinary pair in every block
+except one. In that block an unaccompanied triple gives any
+desired ordinary label. An ordinary pair with just one auxiliary
+label gives precisely that auxiliary label. The input size is
+$2r+1$, so the singleton survives. Another triple containing a
+given ordinary label can lose it. Every auxiliary label can be
+first or last in an all-auxiliary input of size $2r+1$ since
+there are $8r$ such labels. Thus it too can lose.
+
+The product already has all singletons and the empty output.
+In one block each output has a preimage of size at least two,
+each nonempty output one of size at least three, and each output
+of size at least two one of size at least four. Indeed, a nonempty
+state uses at least two auxiliary labels and every ordinary output
+there is attained on at least a pair. For the empty ordinary
+output use an opposite pair. In the empty state use an ordinary
+pair, triple or the full four-set as required. Hence any product
+output of size at least two has a preimage of size at least
+$2r+2$. This proves equality of the images.
+
+A selector projects in each block to an upward family. Any two
+different members of this projection can both be extended by
+all other blocks, by upward closure. Those extensions have size
+at least $12(r-1)>2r+1$, where $J=H^r$. So each projection is
+a selector for $H$, proving the upper bound by multiplication.
+Conversely, take the product of the selectors from \cref{tab:counts}.
+Each input has size at least $3r>2r+1$, so injectivity persists.
+The same size estimate applies to the enlarged inputs of the
+matching. The product matching has capacity $4^r$ per output.
+
+Finally, a good input for $J$ is good for $H^r$ since $J$ only
+discards outputs. Each projection must therefore be good for $H$.
+In a block containing at most two labels the state is empty.
+With at most one ordinary label, an outside ordinary label cannot
+survive adjunction. With two ordinary labels, the two missing
+ones would each have to be the successor of the other. Thus at
+least three labels per block are needed. Taking just an ordinary
+triple in each block works, since adjoining the missing ordinary
+label completes $D$ and adjoining an auxiliary label keeps it.
+\end{proof}
+
+\begin{corollary}\label{cor:ratio}
+The ratio $\sel(J)/2^{12r-2r}$ equals $(971/1024)^r$. In
+particular a selector lower bound $2^{m-d-o(m)}$ valid for all
+these maps is impossible.
+\end{corollary}
+
+\section{Consequences for finite assignments}
+
+\subsection{Fixed and adaptive questions}
+
+An output family \emph{shatters} $S$ if its intersections with
+$S$ realize all subsets of $S$. A complete adaptive tree asks
+one output membership question at each internal node, choosing
+the next question from previous answers. Each path to a leaf must
+occur. We count depth in questions, with all leaves at the same
+depth~\cite{queries}.
+
+\begin{proposition}\label{prop:queries}
+For the output family of \cref{th:products}, the largest shattered
+size is $9r$ and the maximum adaptive depth is $10r$.
+\end{proposition}
+\begin{proof}
+Consider one block. All eight auxiliary labels and any one
+ordinary label are shattered. Fix the auxiliary labels as desired
+and take the ordinary input empty or full. Suppose ten labels were
+shattered. If three ordinary labels are asked, answer no on all
+seven asked auxiliary labels. This leaves the empty state with
+only six outputs. If four ordinary labels are asked, answering
+no on the six asked auxiliary labels allows at most the empty
+state and $G$, with at most ten outcomes in all. Neither case
+allows all ordinary patterns.
+
+For two ordinary labels all auxiliary bits are asked. State $G$
+requires the two to be adjacent, since opposite labels occur
+together. By rotating the ordinary labels and swapping $A,B$ as
+needed, take the pair to be $0,1$. In state $B$ every output
+containing $0$ also contains $1$. This misses a pattern.
+Shattered sizes add on disjoint products by projection and
+independent choice.
+
+For an adaptive tree ask the eight auxiliary questions first.
+Use $0,1$ next except in state $B$, where $1,2$ work. In each
+case the two rules realize all four patterns. The 1468 outputs
+are fewer than $2^{11}$, so the maximum depth is ten. Depths add
+on products. Concatenation gives the lower bound. For the upper
+bound, at any query in a block choose a feasible answer that
+reduces its remaining maximum depth by at least one. If both
+answers retained that depth, placing the query above the two
+trees would increase it. Along a complete tree both answers are
+feasible, and the family left by any path is still a product.
+This strategy bounds the depth by the sum. Apply the equality
+of images proved in \cref{th:products}.
+\end{proof}
+
+\subsection{The remaining inequality}
+
+For $m\ge k\ge2$ consider an inclusion-preserving assignment
+$S\subseteq C(S)\subsetneq V$ on \emph{all} sets of size below
+$k$, including the empty set. Extend it by $V$ on larger sets.
+Then $H(X)=V\setminus C(V\setminus X)$ is a monotone contraction
+losing at most $d=m-k$ labels. Indeed, any $d+1$ lost labels
+would form a set with empty output by monotonicity and
+contractivity, contradicting properness at its complement.
+Conversely complementing an arbitrary such contraction gives a
+proper assignment on the short inputs. Its full image before
+restriction contains $V$. Thus \cref{q:count} at these parameters
+is equivalent to at least $2^k-1$ distinct short outputs.
+The reverse argument needs only that the short outputs omit $V$.
+
+For $J$ the original extension convention holds exactly. The
+associated assignment of rank $10r$ fixes the empty set and
+singletons, attains every one-label complement, and has
+$1468^r-1$ proper values. A free set $W$, meaning
+$i\notin C(W\setminus\{i\})$ for all $i\in W$, is the complement
+of a good set. Its maximum size is $9r$. Thus the obstruction
+persists without a free $(10r-1)$-set~\cite{free}.
+
+The assignment question arose in an extension of TLCA~22.
+Take a pointed bounded-complete algebraic dcpo with separately
+Scott-continuous application, $Kxy=x$, $Sxyz=xz(yz)$,
+$Lxy=y$, and $(\forall x,\ px\le qx)\Rightarrow p\le q$.
+Assume every Scott-continuous self-map with at most two values
+is a row $x\mapsto px$. By~\cite[Theorem~4.2]{family}, the
+all-rank count is equivalent to every least finite range size
+missing from the rows, when one exists, having the form $2^k-1$.
+The present examples satisfy the count. They rule out a uniform
+selector proof and leave the matching question open. The
+rank-seven lower bound remains 108~\cite{omissions}, with 127
+conjectured. Honsell's original question concerns closed equations
+under full continuous representation~\cite{honsell}.
+
+\section{Formal verification}
+
+Lean 4.36.0 with its standard library checks the twelve-label
+calculation. The
+\lean{UpwardSelector}{21}{four ordinary output rules} use masks
+as in \cref{tab:counts}, with $G,A,B$ encoded by bits $1,2,4$.
+The \lean{UpwardSelector}{32}{row checks} cover both kinds of
+monotonicity and loss. The
+\lean{UpwardSelector}{40}{extension check} realizes every larger
+state. A \lean{UpwardSelector}{76}{selector} is an arbitrary
+Boolean predicate with upward closure and slice injectivity.
+A \lean{UpwardSelector}{63}{finite certificate} and a
+\lean{UpwardSelector}{84}{separation lemma} prove the
+\lean{UpwardSelector}{146}{upper bound}. The
+\lean{UpwardSelector}{191}{explicit selector} attains the
+\lean{UpwardSelector}{218}{stated size}. Lean also checks the
+\lean{UpwardSelector}{228}{local matching} and the
+\lean{UpwardSelector}{238}{sum of image sizes}. The general
+implications, products, normalization and query results are
+paper proofs.
+
+Run \texttt{python3 standalone/check.py} with Python 3.11 or
+later to audit exact axiom sets and replay in Lean and Nanoda.
+The permitted axioms are propositional extensionality, classical
+choice and quotient soundness. Independently,
+\href{\repository/blob/290eb57b36040420017d32ca021e4f644bab89f3/results/selector_control.py}{\texttt{python3 results/selector\_control.py}}
+enumerates the 168 upward families of the four-label cube,
+checks simultaneous attainment and tests all 4096 whole inputs.
+The project uses AI for writing, proofs and internal review.
+
+\begin{thebibliography}{9}
+\bibitem{hall} P.~Hall.
+\href{https://doi.org/10.1112/jlms/s1-10.37.26}{On representatives of subsets}.
+\emph{J. London Math. Soc.} 10 (1935), 26--30.
+\bibitem{honsell} F.~Honsell.
+\href{https://tlca.di.unito.it/opltlca/problem22.pdf}{TLCA problem 22}.
+\bibitem{pairs} TLCA 22 verification project.
+\claim{C016.pdf}{Counting the outputs of a monotone map by complementary pairs}.
+\bibitem{family} TLCA 22 verification project.
+\claim{C018.pdf}{A finite characterization of first failures of continuous representation}.
+\bibitem{queries} TLCA 22 verification project.
+\claim{C019.pdf}{Counting monotone set assignments by incidences and adaptive queries}.
+\bibitem{free} TLCA 22 verification project.
+\claim{C020.pdf}{Free sets and local covers in monotone set assignments}.
+\bibitem{omissions} TLCA 22 verification project.
+\claim{C023.pdf}{Counting omitted labels twice in monotone set assignments}.
+\bibitem{cycle} TLCA 22 verification project.
+\href{\repository/blob/af5c8ae9c5d60beb90c52ea81bbda56d06dde70d/research/approaches/A019.md}{The four-cycle comparison}, A019.
+\bibitem{matching} TLCA 22 verification project.
+\href{\repository/blob/af5c8ae9c5d60beb90c52ea81bbda56d06dde70d/research/approaches/A030.md}{Upper families and matching}, A030.
+\end{thebibliography}
+\end{document}
