@@ -2085,7 +2085,10 @@
         "results/omission_rank_carriers.txt",
         "notes/2026-12-14-omission-matroid.md",
         "results/omission_rank_matroid.py",
-        "results/omission_rank_matroid.txt"
+        "results/omission_rank_matroid.txt",
+        "notes/2026-12-14-omission-sparse.md",
+        "results/omission_rank_sparse.py",
+        "results/omission_rank_sparse.txt"
       ],
       "reviews": []
     },
