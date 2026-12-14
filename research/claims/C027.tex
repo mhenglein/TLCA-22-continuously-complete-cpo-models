@@ -13,7 +13,8 @@ to a proper set containing it. We prove that it takes at least
 110 values. The previous bound was 109. The new observation
 works at arbitrary rank. If a list indexed by subsets accounts
 for all relevant outputs, a single missing label improves many
-of the counts at once. We also apply the payment for an omitted
+of the counts at once. An exchange gives two independent
+omissions under a further list condition. We also apply the payment for an omitted
 pair inside a smaller assignment with unequal weights. The proof
 avoids a separate extremal argument on nine labels. For the
 ordered combinatory algebras considered here, representation
@@ -131,8 +132,8 @@ Choose a minimum cover by inclusion-maximal incident values
 $B_a=C(\{i,x_a\})$, $a\in I$. Write
 $D_J=C(\{i\}\cup\{x_a:a\in J\})$.
 The values for $2\le|J|\le k-3$ are distinct and nonincident.
-Either another nonincident value occurs through $i$ on an
-input of size at most $k-2$ and at least two, or for some
+Either an input through $i$ of size two to $k-2$ gives
+a nonincident value distinct from every listed $D_J$, or for some
 $a\in I$ every such listed $D_J$ with $a\notin J$ misses
 at least $k-|J|$ labels.
 \end{proposition}
@@ -163,6 +164,51 @@ values now miss at least five labels each, and the ten triple
 values at least four each. Previously the basic estimate was
 four and three respectively.
 \end{example}
+
+We can sometimes charge two different omissions independently.
+The next refinement is useful beyond the numerical bound below.
+It strengthens the second omission on the restricted list
+in~\cite[Lemma~3.2]{colours} when the following hypotheses hold.
+
+\begin{lemma}\label{lem:exchange}
+Assume $k\ge6$ and take $a=z$ and $h$ from the proof of
+\cref{lem:common}. Suppose $W=(Y-a)+h$ is nonfree and
+\[
+ C(P+h+i)\text{ is listed for every }P\subseteq Y-a
+                       \text{ of size }k-4.
+\]
+Then there are $b\in Y-a$ and $g\notin Y+h$ such that
+$g\notin D_J$ whenever $b\notin J$, even if $a\in J$.
+\end{lemma}
+\begin{proof}
+The witness to nonfreeness of $W$ cannot be $h$, which is
+absent from $C((Y-a)+i)$. Thus some $b\in Y-a$ belongs to
+$C(W-b)$. Write $R=Y\setminus\{a,b\}$ and
+$X=C(R+h+i)$. Then $X$ contains $W$.
+
+For $J$ of size $k-3$ avoiding $b$, we show $D_J\subseteq X$.
+If $a\notin J$, then $J=R$ and $D_J\subseteq C(R+i)$ by
+the trace argument in \cref{lem:common}. Otherwise put
+$P=J-a$. Write $C(P+h+i)=D_L$ by hypothesis. The trace
+gives $P\subseteq L$. Since $h\in D_L$, the first omission
+gives $a\in L$. Hence $J\subseteq L$ and
+$D_J\subseteq D_L\subseteq X$. Every smaller listed index
+avoiding $b$ extends to one of these $J$, so its value
+is also contained in $X$. In particular $a\in X$. Properness now
+gives $g$ outside $X\supseteq Y+h$.
+\end{proof}
+
+In \cref{prop:small} with $k\ge6$ and no extra value, the lemma applies.
+Indeed $|P|=k-4\ge2$, so no incident value covers $P$.
+The input with $h$ and $i$ has size $k-2$, hence the absence
+of extras gives the list condition. Thus each listed $D_J$
+misses at least
+\[
+          k-1-|J|+|\{a,b\}\setminus J|
+\]
+labels. At rank seven, fourteen of the fifteen pairs omit
+at least one of $a,b$. This improves the ten in the example
+without changing the lower estimate used below.
 
 A pair $X$ is \emph{exclusive} when $X\subseteq C(Z)$ for
 a pair $Z$ implies $X=Z$. A pair value of size $m-k+2$ is
@@ -437,34 +483,54 @@ $h\ge7,\ s\ge7$ & $7Z+17\alpha$\\
 Here $\delta=\gamma-\alpha$. We spell out the weight
 changes from the selections of~\cite[\S4.4]{twice}.
 
-For a maximum pair use the six incident values of
-\cite[\S3]{shared}, three missing at least five labels,
-and 23 more positions. By \cref{lem:one} only one position
-can lose $\alpha/2$ on a maximum pair. In every subsequent
-row all incident values cost at least $U$. At $r=7$ they
-must be exact pairs and we use the six-cover count of
-\cite[\S3]{shared}.
+For the first line take the six incident positions of
+\cite[\S3]{shared} and twelve further positions through
+triples, then eleven more through four-sets. At least three of
+the six miss five or more indices, giving $3U$. For the moment
+charge every maximum incident position $\gamma$. The remaining
+three of the six then give at least $3\gamma$, and every one
+of the other 23 costs at least $\alpha$. Restore the discount
+on exclusive maximum pairs. Each such position now costs
+$u_4=\gamma-\alpha/2$. By \cref{lem:one} at most one of
+all the positions selected at this label needs the discount.
+
+In every subsequent line there is no maximum pair at the
+label, so every incident position costs at least $U$.
+For $r=7$ this forces the six pairs to be their own values.
+The cumulative counts of~\cite[\S3]{shared} through input
+sizes two, three and four are $6,16,26$. Thus the six incident
+positions give $6U$ and twenty more give $20\alpha$.
 
 For five colours, vary one representative per chosen colour
 as in~\cite[Lemma~2.2]{shared}. The five incident positions
 give $2U+3Z$. For a set of two or three colours, if the output
 is unique it misses at least five minus the number chosen,
 plus the number of two distinguished colours omitted.
-Among the ten pairs nine give at least four omissions in
-this test, as does one of the ten triples. A nonunique
-family costs at least $2\alpha$. The other ten sets give
-at least $\alpha$ each.
+Nine pairs pass the test for at least four omissions, the
+only exception being the distinguished pair. One triple
+passes it, the triple avoiding both distinguished colours.
+These ten families each give at least $\min\{\gamma,2\alpha\}$,
+since two distinct outputs cost at least $2\alpha$.
+The other ten give at least $\alpha$ each. Different colour
+sets give disjoint families.
 
 With six colours the rank-six tournament argument
 of~\cite[\S\S2--4]{colours} supplies twenty further values.
 Either there are at least two more, or in the sink case one
 extra leaves five fixed pairs with a further omission and
-no extra leaves six. This proves the fourth line.
-For at least seven colours and cover size at most six,
-use seven incident and twenty other values. For cover
-size at least seven use the cumulative counts $7,15,24$
-of~\cite[\S3]{shared}. Seven incident positions cost at
-least $Z$ by the cover bound.
+no extra leaves six. Each of these fixed pairs now gives at
+least $\gamma$ in place of $\alpha$, since it misses at least
+four indices. The three possible gains over $6U+20\alpha$
+are therefore $2\alpha$, $\alpha+5\delta$ and $6\delta$.
+
+With at least seven colours and $s=5$ or $6$, keep seven
+incident values. The cumulative counts $5,15,25$ or $6,16,26$
+through the retained representatives supply twenty other
+values. None can be an unchosen incident value, since each
+contains two distinct maximal retained values. For $s\ge7$
+use the cumulative counts $7,15,24$ of~\cite[\S3]{shared}.
+Seven incident positions each cost at least $Z$ by the
+cover bound, leaving seventeen at cost at least $\alpha$.
 
 Let $L$ be the least of the first two entries for $r=7$,
 and of all except the second otherwise. Each selected position
@@ -528,7 +594,13 @@ the \lean{PrivateFree}{21}{free-set test}. It checks the
 \lean{Repricing}{41}{two-partner implication} given coverage of
 the complement. The \lean{Repricing}{69}{common omission}
 assumes the trace, inclusion and list conditions, allowing
-a different index for each actual input.
+a different index for each actual input. The
+\href{\repository/blob/561cd419957e22ee2fb271215bc9489167691940/standalone/Repricing.lean\#L202}{exchange}
+starts with the first witness, exact traces, nonfreeness
+after replacement and the two required kinds of listed input.
+The \href{\repository/blob/561cd419957e22ee2fb271215bc9489167691940/results/repricing_control.py}{exchange tests}
+at ranks six to nine include a failure without the mixed inputs
+on the list.
 
 The \lean{Repricing}{111}{inner payment checks} and
 \lean{Repricing}{148}{outer alternatives} use the
@@ -537,9 +609,11 @@ The \lean{Repricing}{174}{finite comparison} and
 \lean{Repricing}{176}{conditional conclusion} include the
 label restriction. The \lean{Repricing}{190}{boundary test}
 shows that dropping the extra gain from \eqref{eq:free}
-fails at fifteen labels. The cover, list and tournament
-selections, the sum over positions and the full conclusions
-of \cref{th:result,cor:domain} are paper arguments.
+fails at fifteen labels. Lean checks the arithmetic on the specified list. The
+proof that the cases exhaust the assignments, the cover
+and tournament selections, the sum over positions and the
+full conclusions of \cref{th:result,cor:domain} are paper
+arguments.
 
 With Python 3.11 or later,
 \href{\repository/blob/07a125a86fbd9b199db978ce8267a17483df5745/results/repricing_control.py}{\texttt{python3 results/repricing\_control.py}}
