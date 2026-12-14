@@ -210,6 +210,29 @@ def identity_extension():
           "unions including four omissions confined to new labels.")
 
 
+def delete_letters():
+    # Six positions with two allowed letters each, two core labels
+    # and a reserved letter. Include targets meeting none or all of a word.
+    v = (1 << 15)-1
+    cases = 0
+    seen = set()
+    for word in product(*[(1 << i, 2 << i) for i in range(0, 12, 2)]):
+        selected = sum(word)
+        for target in inputs(v, 4):
+            if not target:
+                continue
+            n = target.bit_count()
+            common = selected & target
+            rest = selected ^ common
+            w = rest ^ sum(list(bits(rest))[:n-common.bit_count()])
+            assert w.bit_count() == 6-n and not w & target and not w & ~selected
+            seen.add((n, common.bit_count()))
+            cases += 1
+    assert seen == {(n, j) for n in range(1, 4) for j in range(n+1)}
+    print("Word deletions:", cases, "word-target pairs, all", len(seen),
+          "size and intersection cases.")
+
+
 def estimates():
     def ball(m, r):
         return sum(comb(m, j) for j in range(r+1))
@@ -246,4 +269,5 @@ if __name__ == "__main__":
     every_singleton()
     identity_extension()
     six()
+    delete_letters()
     estimates()

@@ -5,5 +5,6 @@ Affine lines, rank 8, 357 labels: 357 forced coatoms, 2499 predecessors, 399 ord
 Identity extension: 247 short inputs, all 8 predecessor unions including four omissions confined to new labels.
 Rank 4 rows 42 values 24 omissions per label 12 largest free size 3
 Rank 8 rows 3302 values 624 omissions per label 300 largest free size 6
+Word deletions: 36800 word-target pairs, all 9 size and intersection cases.
 Exact binomial and exponent controls: 20 parameter pairs.
 Extra pool controls: maximum remainder for t = 4, 5, 12.
