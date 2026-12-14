@@ -171,8 +171,11 @@ It strengthens the second omission on the restricted list
 in~\cite[Lemma~3.2]{colours} when the following hypotheses hold.
 
 \begin{lemma}\label{lem:exchange}
-Assume $k\ge6$ and take $a=z$ and $h$ from the proof of
-\cref{lem:common}. Suppose $W=(Y-a)+h$ is nonfree and
+Assume $k\ge6$ and the hypotheses of \cref{lem:common},
+including that $C(J+i)$ is listed for all $J\in\mathcal J$.
+Take $a=z$ and $h$ as in its proof. Thus $h\notin C((Y-a)+i)$
+and $h\in D_L$ implies $a\in L$ for listed indices $L$.
+Suppose $W=(Y-a)+h$ is nonfree and
 \[
  C(P+h+i)\text{ is listed for every }P\subseteq Y-a
                        \text{ of size }k-4.
@@ -596,7 +599,7 @@ the complement. The \lean{Repricing}{69}{common omission}
 assumes the trace, inclusion and list conditions, allowing
 a different index for each actual input. The
 \href{\repository/blob/561cd419957e22ee2fb271215bc9489167691940/standalone/Repricing.lean\#L202}{exchange}
-starts with the first witness, exact traces, nonfreeness
+starts with the \href{\repository/blob/561cd419957e22ee2fb271215bc9489167691940/standalone/Repricing.lean\#L69}{first witness}, exact traces, nonfreeness
 after replacement and the two required kinds of listed input.
 The \href{\repository/blob/561cd419957e22ee2fb271215bc9489167691940/results/repricing_control.py}{exchange tests}
 at ranks six to nine include a failure without the mixed inputs
