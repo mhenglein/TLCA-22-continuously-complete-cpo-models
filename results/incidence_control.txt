@@ -1,0 +1,16 @@
+Exact comparisons 1183 scale 363896953291872000
+least excess 158/33 at 14 largest
+least excess 2891/1287 at 16 six colours
+least excess 32/33 at 14 seven extra
+least excess 73/88 at 15 seven fixed
+least excess 4/33 at 14 six-cover
+least excess 14/33 at 14 7 free
+least excess 17/33 at 15 8 largest
+least excess 321/715 at 16 9 largest
+least excess 30/91 at 18 10 no extra
+least excess 449/360 at 19 11 large cover
+least excess 223/51 at 20 large
+No shift -2109/5005 16 9 largest
+Labels still within 109 [13, 14, 15, 16, 17, 18, 19]
+Exclusive. Used positions 4 7 charges 5/6 7/6
+Another pair covers the omissions. Used positions 6 charge 1
