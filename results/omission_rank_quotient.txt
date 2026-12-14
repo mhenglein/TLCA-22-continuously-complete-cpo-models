@@ -1,0 +1,13 @@
+m 2 d 0 tables 1 pairs 3 possible 0
+m 3 d 0 tables 1 pairs 21 possible 0
+m 3 d 1 tables 36 pairs 162 possible 108
+m 4 d 1 tournaments 64 pairs 1824 possible 240
+six labels, nonempty rows 26 volume with empty 34
+forced triples {1: [35], 2: [50], 4: [7, 52], 8: [11, 13, 44, 56], 16: [49], 32: [37]}
+forced at upper endpoints {1: [], 2: [], 4: [7, 52], 8: [11, 13, 44, 56], 16: [], 32: []}
+bridge [(35, 1), (43, 41), (45, 41)] facets [8, 32, 32, 8]
+after rerouting 19 [(1, 32), (21, 22), (22, 55), (30, 31), (42, 59), (46, 47), (62, 63)]
+image size with empty 27 target 16
+compression m 4 d 1 instances 2048 feasible 864 one replacement 768 positive finite cuts 192
+compression m 4 d 2 instances 2592 feasible 2040 one replacement 972 positive finite cuts 288
+six-label rerouting removes one row, compression at i=1 j=2 traces 15 minimum split blocks 6 optimal proper count 21

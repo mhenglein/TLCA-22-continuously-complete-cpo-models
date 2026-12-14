@@ -2088,7 +2088,10 @@
         "results/omission_rank_matroid.txt",
         "notes/2026-12-14-omission-sparse.md",
         "results/omission_rank_sparse.py",
-        "results/omission_rank_sparse.txt"
+        "results/omission_rank_sparse.txt",
+        "notes/2026-12-14-omission-quotient.md",
+        "results/omission_rank_quotient.py",
+        "results/omission_rank_quotient.txt"
       ],
       "reviews": []
     },
