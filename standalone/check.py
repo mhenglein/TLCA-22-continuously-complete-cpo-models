@@ -32,6 +32,8 @@ FamilyComplex FamilyExtract FamilyStage FamilyArrow FamilyFinite FamilyTower
 FamilySection FamilyLimit FamilyApply FamilyRel FamilyCode FamilyBind
 FamilyLift FamilyGround FamilyResult OmissionRank OmissionWinners
 OmissionTwoBase OmissionTwoGuard OmissionTwoPairs OmissionTwoGood OmissionTwo OmissionTwoModels
+OmissionTwoTree OmissionTwoTreeGuard OmissionTwoTreeOne
+OmissionTwoTreeRoots OmissionTwoTreeAll OmissionTwoTreeAssignment
 TraceBound OmissionGraph TraceBoundAdaptive TraceBoundCover
 PrivateFree PrivateBound LocalRank SharedOutputs PartnerBound FibreBound OmissionCost IncidenceCost Repricing OneExtra CommonCore BoundaryLift EntropyLoss
 UpwardSelector IntervalCode
@@ -39,6 +41,28 @@ Machine Cone Tests Separation Joins Maximum Model Result""".split()
 BASE = {"propext", "Quot.sound"}
 CLASSICAL = BASE | {"Classical.choice"}
 GROUPS = [
+    (set(), """OmissionTwo.Tree OmissionTwo.Tree.lift OmissionTwo.Tree.weaken OmissionTwo.Tree.mono
+        OmissionTwo.Trees OmissionTwo.Stops.swap OmissionTwo.EveryPair OmissionTwo.EveryPair.drop
+        OmissionTwo.Hit OmissionTwo.hit_up OmissionTwo.Marked OmissionTwo.hit_marked OmissionTwo.triple
+        OmissionTwo.tri_sub OmissionTwo.Unique OmissionTwo.Unique.drop OmissionTwo.With
+        OmissionTwo.Dead OmissionTwo.Viable OmissionTwo.Rooted OmissionTwo.Trio
+        OmissionTwo.Tree.witness"""),
+    (CLASSICAL, """OmissionTwo.Tree.place OmissionTwo.Tree.absent OmissionTwo.Tree.split OmissionTwo.Tree.count
+        OmissionTwo.Tree.fill OmissionTwo.Stops.full OmissionTwo.Stops.missing OmissionTwo.tree_guarded
+        OmissionTwo.visible_tree OmissionTwo.tree_restricted OmissionTwo.EveryPair.project
+        OmissionTwo.EveryPair.lift OmissionTwo.projected_missing OmissionTwo.one_guard
+        OmissionTwo.marked_guard OmissionTwo.either_hit OmissionTwo.Dead.viable OmissionTwo.must_win
+        OmissionTwo.still_bad OmissionTwo.disjoint_roots OmissionTwo.rooted_step OmissionTwo.Trio.eq
+        OmissionTwo.picked OmissionTwo.thin_unique OmissionTwo.Valid.thin_valid OmissionTwo.no_partner
+        OmissionTwo.one_viable OmissionTwo.trees_step OmissionTwo.trees_all OmissionTwo.forced
+        OmissionTwo.available OmissionTwo.dead_roots OmissionTwo.third_root OmissionTwo.negative
+        OmissionTwo.member OmissionTwo.branches OmissionTwo.Enough OmissionTwo.old_row
+        OmissionTwo.enough_of_root OmissionTwo.one_label OmissionTwo.among_three"""),
+    (BASE, """OmissionTwo.Anchors.swap OmissionTwo.tri12 OmissionTwo.tri23 OmissionTwo.Dead.outside
+        OmissionTwo.ask_all OmissionTwo.Unique.zero"""),
+    ({"propext"}, """OmissionTwo.triple_size"""),
+    ({"Classical.choice"}, """OmissionTwo.Pick OmissionTwo.Pick.unique OmissionTwo.thin OmissionTwo.Valid.thin_sub"""),
+    ({"propext", "Classical.choice"}, """OmissionTwo.With.keep"""),
     (set(), """OmissionTwo.On OmissionTwo.incl OmissionTwo.one OmissionTwo.pair OmissionTwo.add
         OmissionTwo.cut OmissionTwo.pos OmissionTwo.Zero OmissionTwo.Eligible OmissionTwo.Up
         OmissionTwo.Valid OmissionTwo.pair_sub OmissionTwo.add_sub OmissionTwo.into_add

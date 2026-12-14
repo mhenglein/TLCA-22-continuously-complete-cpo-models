@@ -17,6 +17,7 @@ import FamilyResult
 import OmissionRank
 import OmissionWinners
 import OmissionTwoModels
+import OmissionTwoTreeAssignment
 import TraceBound
 import OmissionGraph
 import TraceBoundAdaptive
@@ -1299,3 +1300,79 @@ import IntervalCode
 #print axioms Independent.OmissionTwo.assignment
 #print axioms Independent.OmissionTwo.large
 #print axioms Independent.OmissionTwo.obstruction
+
+#print axioms Independent.OmissionTwo.Tree
+#print axioms Independent.OmissionTwo.Tree.lift
+#print axioms Independent.OmissionTwo.Tree.weaken
+#print axioms Independent.OmissionTwo.Tree.mono
+#print axioms Independent.OmissionTwo.Tree.place
+#print axioms Independent.OmissionTwo.Tree.absent
+#print axioms Independent.OmissionTwo.Tree.split
+#print axioms Independent.OmissionTwo.Tree.count
+#print axioms Independent.OmissionTwo.Tree.fill
+#print axioms Independent.OmissionTwo.Trees
+#print axioms Independent.OmissionTwo.Anchors.swap
+#print axioms Independent.OmissionTwo.Stops.swap
+#print axioms Independent.OmissionTwo.Stops.full
+#print axioms Independent.OmissionTwo.Stops.missing
+#print axioms Independent.OmissionTwo.tree_guarded
+#print axioms Independent.OmissionTwo.visible_tree
+#print axioms Independent.OmissionTwo.tree_restricted
+#print axioms Independent.OmissionTwo.EveryPair
+#print axioms Independent.OmissionTwo.EveryPair.drop
+#print axioms Independent.OmissionTwo.Hit
+#print axioms Independent.OmissionTwo.hit_up
+#print axioms Independent.OmissionTwo.Marked
+#print axioms Independent.OmissionTwo.EveryPair.project
+#print axioms Independent.OmissionTwo.EveryPair.lift
+#print axioms Independent.OmissionTwo.projected_missing
+#print axioms Independent.OmissionTwo.one_guard
+#print axioms Independent.OmissionTwo.marked_guard
+#print axioms Independent.OmissionTwo.hit_marked
+#print axioms Independent.OmissionTwo.either_hit
+#print axioms Independent.OmissionTwo.triple
+#print axioms Independent.OmissionTwo.tri12
+#print axioms Independent.OmissionTwo.tri23
+#print axioms Independent.OmissionTwo.tri_sub
+#print axioms Independent.OmissionTwo.Unique
+#print axioms Independent.OmissionTwo.Unique.drop
+#print axioms Independent.OmissionTwo.With
+#print axioms Independent.OmissionTwo.Dead
+#print axioms Independent.OmissionTwo.Viable
+#print axioms Independent.OmissionTwo.Dead.outside
+#print axioms Independent.OmissionTwo.ask_all
+#print axioms Independent.OmissionTwo.Dead.viable
+#print axioms Independent.OmissionTwo.Unique.zero
+#print axioms Independent.OmissionTwo.must_win
+#print axioms Independent.OmissionTwo.still_bad
+#print axioms Independent.OmissionTwo.disjoint_roots
+#print axioms Independent.OmissionTwo.Rooted
+#print axioms Independent.OmissionTwo.rooted_step
+#print axioms Independent.OmissionTwo.Trio
+#print axioms Independent.OmissionTwo.triple_size
+#print axioms Independent.OmissionTwo.Trio.eq
+#print axioms Independent.OmissionTwo.Pick
+#print axioms Independent.OmissionTwo.Pick.unique
+#print axioms Independent.OmissionTwo.picked
+#print axioms Independent.OmissionTwo.thin
+#print axioms Independent.OmissionTwo.Valid.thin_sub
+#print axioms Independent.OmissionTwo.thin_unique
+#print axioms Independent.OmissionTwo.Valid.thin_valid
+#print axioms Independent.OmissionTwo.With.keep
+#print axioms Independent.OmissionTwo.no_partner
+#print axioms Independent.OmissionTwo.one_viable
+#print axioms Independent.OmissionTwo.trees_step
+#print axioms Independent.OmissionTwo.trees_all
+#print axioms Independent.OmissionTwo.forced
+#print axioms Independent.OmissionTwo.available
+#print axioms Independent.OmissionTwo.dead_roots
+#print axioms Independent.OmissionTwo.third_root
+#print axioms Independent.OmissionTwo.Tree.witness
+#print axioms Independent.OmissionTwo.negative
+#print axioms Independent.OmissionTwo.member
+#print axioms Independent.OmissionTwo.branches
+#print axioms Independent.OmissionTwo.Enough
+#print axioms Independent.OmissionTwo.old_row
+#print axioms Independent.OmissionTwo.enough_of_root
+#print axioms Independent.OmissionTwo.one_label
+#print axioms Independent.OmissionTwo.among_three
