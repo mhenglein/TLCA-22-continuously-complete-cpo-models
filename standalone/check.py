@@ -31,7 +31,7 @@ EndpointFive EndpointLocal EndpointCharge EndpointBound
 FamilyComplex FamilyExtract FamilyStage FamilyArrow FamilyFinite FamilyTower
 FamilySection FamilyLimit FamilyApply FamilyRel FamilyCode FamilyBind
 FamilyLift FamilyGround FamilyResult TraceBound TraceBoundAdaptive TraceBoundCover
-PrivateFree PrivateBound LocalRank SharedOutputs PartnerBound FibreBound OmissionCost IncidenceCost Repricing OneExtra CommonCore
+PrivateFree PrivateBound LocalRank SharedOutputs PartnerBound FibreBound OmissionCost IncidenceCost Repricing OneExtra CommonCore BoundaryLift
 UpwardSelector IntervalCode
 Machine Cone Tests Separation Joins Maximum Model Result""".split()
 BASE = {"propext", "Quot.sound"}
@@ -440,6 +440,35 @@ ROOTS.update({
     "CommonCore.traces": BASE,
     "CommonCore.unlisted": CLASSICAL,
     "CommonCore.bridge": CLASSICAL,
+    "BoundaryLift.Row": set(),
+    "BoundaryLift.Sub": set(),
+    "BoundaryLift.count": CLASSICAL,
+    "BoundaryLift.mono": CLASSICAL,
+    "BoundaryLift.union": CLASSICAL,
+    "BoundaryLift.disjoint": CLASSICAL,
+    "BoundaryLift.Site": set(),
+    "BoundaryLift.Valid": CLASSICAL,
+    "BoundaryLift.Data": CLASSICAL,
+    "BoundaryLift.near": CLASSICAL,
+    "BoundaryLift.insertAt": set(),
+    "BoundaryLift.out": CLASSICAL,
+    "BoundaryLift.extensive": CLASSICAL,
+    "BoundaryLift.fixed": CLASSICAL,
+    "BoundaryLift.shrink": CLASSICAL,
+    "BoundaryLift.unique": CLASSICAL,
+    "BoundaryLift.trigger": CLASSICAL,
+    "BoundaryLift.far": CLASSICAL,
+    "BoundaryLift.localRule": CLASSICAL,
+    "BoundaryLift.increasing": CLASSICAL,
+    "BoundaryLift.single": CLASSICAL,
+    "BoundaryLift.double": CLASSICAL,
+    "BoundaryLift.proper": CLASSICAL,
+    "BoundaryLift.forced": CLASSICAL,
+    "BoundaryLift.retain": CLASSICAL,
+    "BoundaryLift.erase": set(),
+    "BoundaryLift.dropOne": CLASSICAL,
+    "BoundaryLift.Free": set(),
+    "BoundaryLift.transfer": CLASSICAL,
     "UpwardSelector.sub": {"propext"},
     "UpwardSelector.base": set(),
     "UpwardSelector.states": set(),
@@ -574,7 +603,7 @@ def verify(root):
             "TaggedOrder", "TournamentTable", "LayerBound", "EndpointBound", "FamilyResult",
             "TraceBound", "TraceBoundAdaptive", "TraceBoundCover", "PrivateFree",
             "PrivateBound", "LocalRank", "SharedOutputs", "PartnerBound",
-            "FibreBound", "OmissionCost", "IncidenceCost", "Repricing", "OneExtra", "CommonCore",
+            "FibreBound", "OmissionCost", "IncidenceCost", "Repricing", "OneExtra", "CommonCore", "BoundaryLift",
             "UpwardSelector", "IntervalCode", "--", *ROOTS, stdout=stream)
     with proof.open("rb") as stream:
         print("Export SHA256", hashlib.file_digest(stream, "sha256").hexdigest(), flush=True)

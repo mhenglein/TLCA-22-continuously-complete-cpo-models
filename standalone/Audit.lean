@@ -28,6 +28,7 @@ import IncidenceCost
 import Repricing
 import OneExtra
 import CommonCore
+import BoundaryLift
 import UpwardSelector
 import IntervalCode
 
@@ -973,6 +974,35 @@ import IntervalCode
 #print axioms CommonCore.traces
 #print axioms CommonCore.unlisted
 #print axioms CommonCore.bridge
+#print axioms BoundaryLift.Row
+#print axioms BoundaryLift.Sub
+#print axioms BoundaryLift.count
+#print axioms BoundaryLift.mono
+#print axioms BoundaryLift.union
+#print axioms BoundaryLift.disjoint
+#print axioms BoundaryLift.Site
+#print axioms BoundaryLift.Valid
+#print axioms BoundaryLift.Data
+#print axioms BoundaryLift.near
+#print axioms BoundaryLift.insertAt
+#print axioms BoundaryLift.out
+#print axioms BoundaryLift.extensive
+#print axioms BoundaryLift.fixed
+#print axioms BoundaryLift.shrink
+#print axioms BoundaryLift.unique
+#print axioms BoundaryLift.trigger
+#print axioms BoundaryLift.far
+#print axioms BoundaryLift.localRule
+#print axioms BoundaryLift.increasing
+#print axioms BoundaryLift.single
+#print axioms BoundaryLift.double
+#print axioms BoundaryLift.proper
+#print axioms BoundaryLift.forced
+#print axioms BoundaryLift.retain
+#print axioms BoundaryLift.erase
+#print axioms BoundaryLift.dropOne
+#print axioms BoundaryLift.Free
+#print axioms BoundaryLift.transfer
 #print axioms UpwardSelector.sub
 #print axioms UpwardSelector.base
 #print axioms UpwardSelector.states
