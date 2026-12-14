@@ -24,3 +24,4 @@ Previous 8 free -41/44 15
 Previous 9 maximum -5/8 17
 Ranks 6 to 9: forced containment, two failures and outside-pair controls pass
 Sharp profiles on abstract lists 34
+Boundary s=1, lambda=2: ranks 6 to 9 pass

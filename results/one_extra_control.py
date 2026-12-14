@@ -45,6 +45,13 @@ def compare():
     best = {}
     rows = []
     for m in range(9, 34):
+        estimates = dict(costs(m))
+        # C028 and Lean can charge the six-cover row at seven too.
+        # Check explicitly that this weaker common row is in our count.
+        u = endpoint(m, m-6)
+        p, c, d = F(1, m-3), F(1, m-4), F(1, m-5)
+        common = 8*u+15*c+35*p+min(2*p, 10*(d-p))
+        assert estimates['six-cover count'] == common <= estimates['seven-cover count']
         for case, w in costs(m):
             row = (m*w+2*m+1-110, m, case)
             assert row[0] > 0
@@ -161,3 +168,7 @@ if __name__ == "__main__":
                 test_profile(k, width, loss)
                 checked += 1
     print("Sharp profiles on abstract lists", checked)
+    for k in range(6, 10):
+        # Here t would be zero. Only the unconditional half bound is used.
+        test_profile(k, k-3, 2)
+    print("Boundary s=1, lambda=2: ranks 6 to 9 pass")
