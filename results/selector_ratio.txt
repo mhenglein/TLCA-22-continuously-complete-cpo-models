@@ -1,0 +1,10 @@
+State 0 full and maximum ratio 8/3
+State 1 full and maximum ratio 4
+State 2 full and maximum ratio 8/3
+State 3 full and maximum ratio 16/7
+State 4 full and maximum ratio 8/3
+State 5 full and maximum ratio 16/7
+State 6 full and maximum ratio 8/5
+State 7 full and maximum ratio 8/5
+H inputs 1024 outputs 304 ratio 64/19 verified flow 77824
+reset inputs 1008 outputs 301 ratio 144/43 verified flow 176128
