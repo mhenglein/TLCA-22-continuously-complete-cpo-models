@@ -944,6 +944,7 @@ import IntervalCode
 #print axioms OneExtra.margins
 #print axioms OneExtra.count
 #print axioms OneExtra.control
+#print axioms OneExtra.nonemptyHalf
 #print axioms UpwardSelector.sub
 #print axioms UpwardSelector.base
 #print axioms UpwardSelector.states

@@ -1,5 +1,5 @@
 import Repricing
-
+import Tournament
 /-! A missing label propagates a single unlisted value. We check the
 set-theoretic step and the final numerical comparison separately.
 The choice of representatives and the global budget are paper arguments. -/
@@ -146,5 +146,62 @@ theorem control :
     w ∈ rows 15 ∧ 88*cost = (110*88+7)*scale ∧ cost ≤ 111*scale ∧
       31*scale+15*(w-p) ≤ 110*scale := by
   decide
+
+open Independent.Spectrum.Tournament
+
+/-- A pair-hitting contraction has at least half the Boolean cube of
+values even on nonempty inputs. The observations may be functions of
+arbitrary actual values. Only the actual values need a finite cover. -/
+theorem nonemptyHalf {A B : Type} {a : A} {l : List A}
+    (nd : (a :: l).Nodup) (value : (A → Prop) → B) (observe : B → A → Prop)
+    (sub : ∀ s x, observe (value s) x → x ∈ a :: l ∧ s x)
+    (mono : ∀ s t : A → Prop, (∀ i, s i → t i) → ∀ x,
+      observe (value s) x → observe (value t) x)
+    (hit : ∀ x, x ∈ a :: l → ∀ y, y ∈ a :: l → x ≠ y →
+      ∃ i, observe (value (pair x y)) i)
+    {xs : List B} (cover : ∀ s, (∃ x ∈ a :: l, s x) → value s ∈ xs) :
+    2^l.length ≤ xs.length := by
+  classical
+  by_cases none : (fun _ : A => False) ∈ xs.map observe
+  · have all (s : A → Prop) : observe (value s) ∈ xs.map observe := by
+      by_cases some : ∃ x ∈ a :: l, s x
+      · exact List.mem_map.mpr ⟨_,cover s some,rfl⟩
+      have eq : observe (value s) = fun _ => False := by
+        funext x
+        apply propext
+        exact ⟨fun h => some ⟨x,sub s x h⟩,False.elim⟩
+      rw [eq]
+      exact none
+    simpa using half nd (fun s x h => (sub s x h).2) mono hit all
+  -- Every singleton must retain its member. Force a to be present
+  -- before evaluation, and discard that coordinate afterwards.
+  have keep (x : A) (hx : x ∈ a :: l) (s : A → Prop) (sx : s x) :
+      observe (value s) x := by
+    let q (i : A) := i = x
+    have single : observe (value q) x := by
+      apply Classical.byContradiction
+      intro no
+      apply none
+      apply List.mem_map.mpr
+      refine ⟨_,cover q ⟨x,hx,rfl⟩,?_⟩
+      funext i
+      apply propext
+      exact ⟨fun h => no ((show i = x from (sub q i h).2) ▸ h),False.elim⟩
+    exact mono q s (by rintro i (e : i = x); exact e.symm ▸ sx) x single
+  let add (s : A → Prop) (i : A) := i = a ∨ s i
+  let drop (b : B) (i : A) := i ≠ a ∧ observe b i
+  let H (s : A → Prop) := drop (value (add s))
+  have contract (s : A → Prop) (i : A) (hi : H s i) : s i :=
+    ((sub _ i hi.2).2).resolve_left hi.1
+  have inc (s t : A → Prop) (st : ∀ i, s i → t i) (x : A) (hx : H s x) : H t x :=
+    ⟨hx.1,mono (add s) (add t) (fun i => Or.imp_right (st i)) x hx.2⟩
+  have wins (x : A) (hx : x ∈ a :: l) (y : A) (hy : y ∈ a :: l) (ne : x ≠ y) :
+      ∃ i, H (pair x y) i := by
+    by_cases xa : x = a
+    · exact ⟨y,fun ya => ne (xa.trans ya.symm),keep y hy _ (.inr (.inr rfl))⟩
+    · exact ⟨x,xa,keep x hx _ (.inr (.inl rfl))⟩
+  have all (s : A → Prop) : H s ∈ xs.map drop :=
+    List.mem_map.mpr ⟨_,cover (add s) ⟨a,List.mem_cons_self,.inl rfl⟩,rfl⟩
+  simpa using half nd contract inc wins all
 
 end OneExtra

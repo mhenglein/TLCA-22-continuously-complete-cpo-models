@@ -412,6 +412,7 @@ ROOTS.update({
     "OneExtra.margins": set(),
     "OneExtra.count": CLASSICAL,
     "OneExtra.control": CLASSICAL,
+    "OneExtra.nonemptyHalf": CLASSICAL,
     "UpwardSelector.sub": {"propext"},
     "UpwardSelector.base": set(),
     "UpwardSelector.states": set(),
