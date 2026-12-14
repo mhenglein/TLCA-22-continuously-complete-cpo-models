@@ -393,12 +393,15 @@ no free $(k-1)$-set and every coatom among their values.
 Only the encoding direction needs proof. After the reduction
 to $G(T)=T$, discard the identity case, which satisfies the
 bound. We may take $d\ge7$. Otherwise take a product with
-$7-d$ copies of the two-label contraction returning both
-labels on the full input and the empty set elsewhere.
-Each factor adds two labels, increases the loss budget by one
-and doubles the image size. It fixes its top. The target
-$2^{s-d}$ also doubles, so the result for the product implies
-the original inequality.
+$7-d$ copies of the contraction $Q$ on two fresh labels
+returning both labels on the full input and the empty set
+elsewhere. On disjoint sets take
+$(G\times Q)(A\cup B)=G(A)\cup Q(B)$, with $A\subseteq T$
+and $B$ on the new labels. The largest loss increases by one,
+since losses add and the two inputs vary independently.
+The product fixes its top and has $2|\im G|$ values.
+Replacing $(s,d)$ by $(s+2,d+1)$ also doubles the target
+$2^{s-d}$, so the product bound implies the original one.
 
 Use $X=T$, $R=J$ and $a=d$ as in the previous proof.
 Orient the pairs of $J$ so each vertex has at least three
@@ -419,8 +422,14 @@ additional insertions.
 \item Add each core label beaten by some member of $J\cap S$.
 \item If $|J\cap S|\le1$, add $M$.
 \end{enumerate}
-At size $k-1$ include all insertions made at the immediate
-subsets. This preserves monotonicity. The empty set, singletons
+Write $E(S)$ for these insertions at size $k-2$. The revised
+assignment agrees with $C$ below that size and satisfies
+\[
+ C'(S)=C(S)\cup\bigcup_{\substack{D\subseteq S\\ |D|=k-2}} E(D)
+       \qquad (k-2\le |S|\le k-1).
+\]
+Thus the largest inputs inherit every insertion at their
+immediate subsets. This preserves monotonicity. The empty set, singletons
 and pairs are unchanged. At every encoded input, even before
 any deletion, $P$ is already present in the output and the
 input has neither $z$ nor a hole. The list also stays fixed.
@@ -438,13 +447,15 @@ add the whole core. Each input partner in $P$ saves one place
 in $P$ and supplies only one hole.
 
 If the rule for $M$ is used, the input has at most two core
-labels. With at most one, at most one partner from $P$ is
-present. Some core label is still missing, since a sole core
-label has at least three predecessors and a partner supplies
-at most one of them. With no core label the same conclusion
-is immediate. With two, the insertion of $M$ must come
-from deleting a core label, so there is no input partner in
-$P$. A common predecessor of the two is still missing.
+labels. With at most one core label, at most one partner from $P$
+is present, since the rule requires a subset avoiding $P$
+of codimension at most one. With no core label, at least
+$d-1$ are still missing. With one, at least two of its
+three or more predecessors are missing, since a partner
+supplies only one core label. With two, the insertion of
+$M$ must come from deleting a core label, so there is no
+input partner in $P$. At least one common predecessor is
+missing. In every case the output is proper.
 
 Finally take $|W|=k-1$. A partner in $P$ is forced when
 deleted. In its absence, if $W$ contains $z$ or a hole and
@@ -464,7 +475,8 @@ let each partner beat the next two. Orient the other pairs
 arbitrarily. This is consistent since $d\ge7$.
 On inputs of size $k-2$ that omit $i$ and meet $P$, insert
 only the partners beaten by a present partner in place of
-all of $P$. Inherit the revised insertions as before.
+all of $P$. Inputs of size $k-2$ without partners still
+receive all of $P$. Inherit the revised insertions as before.
 This only shrinks the inserted sets, leaving properness,
 monotonicity and the count intact. Indeed all inputs used
 for the count and the list contain $i$, and the original
