@@ -1,0 +1,7 @@
+k labels inputs outputs candidates candidate-size high-size tested-posets
+4 16 697 31 12 7 12 56
+5 25 15276 56 20 14 21 100
+k=6 Q=119 ordinary=63 exceptions=118 intervals=60 positive=18 candidate_intervals={28: 18} target=32
+k=7 Q=263 ordinary=127 exceptions=262 intervals=364 positive=27 candidate_intervals={49: 9, 56: 18} target=64
+k=8 Q=551 ordinary=255 exceptions=550 intervals=600 positive=36 candidate_intervals={98: 18, 112: 18} target=128
+boundary control 18 1296 1296 singleton addresses 396576 insertion classes 16777216 codes per class

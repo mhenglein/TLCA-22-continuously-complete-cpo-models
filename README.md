@@ -2,6 +2,8 @@
 
 **[Honsell’s question](https://tlca.di.unito.it/opltlca/problem22.pdf)** asks whether a CPO λ-model representing every Scott-continuous self-map can have exactly λβ or exactly λβη as its theory on closed terms.
 
+[A theorem on nested sets](notes/2026-12-14-omission-matroid.md) forces a matroid basis among their labels. [Sparse examples](notes/2026-12-14-omission-sparse.md) show why the resulting tests alone cannot prove the sharp count. The general model spectrum remains open.
+
 **Both answers are no.** [Xuyang Peng, Theorem 1.3 and Proposition 5.3](https://hexagonmath.org/pdf/2612.01328v1) settled the question. See the [scope check](research/claims/C001.md) and [prior sources](sources/README.md).
 
 [Free witnesses](notes/2026-12-14-omission-free.md) give a sharp bound of k. A separate [weighted argument](notes/2026-12-14-omission-cones.md) handles some families of empty sets. Both proofs are on paper. The general bound remains open.
