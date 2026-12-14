@@ -31,7 +31,8 @@ EndpointFive EndpointLocal EndpointCharge EndpointBound
 FamilyComplex FamilyExtract FamilyStage FamilyArrow FamilyFinite FamilyTower
 FamilySection FamilyLimit FamilyApply FamilyRel FamilyCode FamilyBind
 FamilyLift FamilyGround FamilyResult TraceBound TraceBoundAdaptive TraceBoundCover
-PrivateFree PrivateBound LocalRank SharedOutputs PartnerBound FibreBound OmissionCost IncidenceCost UpwardSelector IntervalCode
+PrivateFree PrivateBound LocalRank SharedOutputs PartnerBound FibreBound OmissionCost IncidenceCost Repricing
+UpwardSelector IntervalCode
 Machine Cone Tests Separation Joins Maximum Model Result""".split()
 BASE = {"propext", "Quot.sound"}
 CLASSICAL = BASE | {"Classical.choice"}
@@ -383,6 +384,23 @@ ROOTS.update({
     "IncidenceCost.checked": BASE,
     "IncidenceCost.count": BASE,
     "IncidenceCost.control": CLASSICAL,
+    "Repricing.outside": CLASSICAL,
+    "Repricing.two": CLASSICAL,
+    "Repricing.Index": set(),
+    "Repricing.common": CLASSICAL,
+    "Repricing.low": set(),
+    "Repricing.cap": set(),
+    "Repricing.partner": set(),
+    "Repricing.validInner": set(),
+    "Repricing.inside": set(),
+    "Repricing.liftCosts": set(),
+    "Repricing.covers": set(),
+    "Repricing.localCosts": set(),
+    "Repricing.threshold": set(),
+    "Repricing.safe": set(),
+    "Repricing.margins": set(),
+    "Repricing.count": CLASSICAL,
+    "Repricing.control": CLASSICAL,
     "UpwardSelector.sub": {"propext"},
     "UpwardSelector.base": set(),
     "UpwardSelector.states": set(),
@@ -517,7 +535,8 @@ def verify(root):
             "TaggedOrder", "TournamentTable", "LayerBound", "EndpointBound", "FamilyResult",
             "TraceBound", "TraceBoundAdaptive", "TraceBoundCover", "PrivateFree",
             "PrivateBound", "LocalRank", "SharedOutputs", "PartnerBound",
-            "FibreBound", "OmissionCost", "IncidenceCost", "UpwardSelector", "IntervalCode", "--", *ROOTS, stdout=stream)
+            "FibreBound", "OmissionCost", "IncidenceCost", "Repricing",
+            "UpwardSelector", "IntervalCode", "--", *ROOTS, stdout=stream)
     with proof.open("rb") as stream:
         print("Export SHA256", hashlib.file_digest(stream, "sha256").hexdigest(), flush=True)
     lean = read(binaries / "leanchecker", "--from-export", proof)

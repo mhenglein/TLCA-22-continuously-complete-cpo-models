@@ -25,6 +25,7 @@ import PartnerBound
 import FibreBound
 import OmissionCost
 import IncidenceCost
+import Repricing
 import UpwardSelector
 import IntervalCode
 
@@ -914,6 +915,23 @@ import IntervalCode
 #print axioms IncidenceCost.checked
 #print axioms IncidenceCost.count
 #print axioms IncidenceCost.control
+#print axioms Repricing.outside
+#print axioms Repricing.two
+#print axioms Repricing.Index
+#print axioms Repricing.common
+#print axioms Repricing.low
+#print axioms Repricing.cap
+#print axioms Repricing.partner
+#print axioms Repricing.validInner
+#print axioms Repricing.inside
+#print axioms Repricing.liftCosts
+#print axioms Repricing.covers
+#print axioms Repricing.localCosts
+#print axioms Repricing.threshold
+#print axioms Repricing.safe
+#print axioms Repricing.margins
+#print axioms Repricing.count
+#print axioms Repricing.control
 #print axioms UpwardSelector.sub
 #print axioms UpwardSelector.base
 #print axioms UpwardSelector.states
