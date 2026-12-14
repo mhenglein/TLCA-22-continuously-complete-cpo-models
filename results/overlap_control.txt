@@ -1,0 +1,4 @@
+rank 2: labels=9, inputs=512, outputs=11, minimal intervals=11, packing=5, forced depth=2
+rank 3: labels=154, short omissions=11936, traces=64, candidate pairs=2310, common pairs=4200, forced depth=2
+code lengths 1–4: 1880 comparable pairs lift
+rank 256: B(16)=119961988082115443804950126914190513667101 < 2^137
