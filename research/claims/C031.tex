@@ -17,6 +17,9 @@ times the maximum expected deletion count over a short interval
 of input densities. The proof reveals the input in random order
 and compares the probability of losing one label at two densities.
 The coefficient for uniform entropy cannot be less than two.
+For ordered deletion on an unknown block we also determine
+how the best guaranteed entropy depends on the number of
+input laws one can prepare in advance.
 The conjectured lower bound $2^{m-d}$ for the number of distinct
 values remains open.
 \end{abstract}
@@ -62,6 +65,15 @@ probability. We pay for the cost by estimating the chance of
 deletion on a sparser input. Random order lets us use a common
 input density for all labels.
 
+There is a further obstruction even if we may choose the
+best input law from a fixed list after seeing the map. For
+each block of $2d$ labels delete the first $d$ selected labels
+there and preserve all labels outside. Every such map has
+exactly $2^{m-d}$ outputs. As $d\to\infty$ with $d=o(m)$,
+a list of $N$ laws can guarantee at most $m-2d+o(d)$ bits
+if $\log N=o(d\log(m/d))$, even allowing correlated inputs.
+\Cref{th:list} gives the sharp tradeoff for larger lists.
+
 \subsection{The counting problem}
 The target $|\im H|\ge 2^{m-d}$ has an equivalent formulation.
 For $k=m-d>0$, let $C$ be an increasing assignment
@@ -97,8 +109,9 @@ exists, always equals $2^n-1$ for some $n\ge2$. Those
 hypotheses specify a pointed algebraic bounded-complete dcpo,
 separately Scott-continuous application, $Kxy=x$, $Sxyz=xz(yz)$,
 $Lxy=y$, and $(\forall x,\ px\le qx)\Rightarrow p\le q$.
-Every continuous self-map with at most two outputs must have
-the form $x\mapsto px$. The spectrum assertion is equivalent
+Assume also $R_2$, meaning that every continuous self-map
+with at most two outputs has the form $x\mapsto px$.
+The spectrum assertion is equivalent
 to the universal assignment bound~\cite[Theorem~4.2]{family}.
 Honsell's original question~\cite{honsell} concerns closed
 equations under full representation.
@@ -326,7 +339,7 @@ For a concrete map take $H(A)=\varnothing$ for $|A|\le d$
 and $H(A)=A$ otherwise. Here $Z=\varnothing$ works.
 \end{example}
 
-\section{Why uniform inputs cannot give coefficient one}
+\section{Why uniform inputs cannot give coefficient one}\label{sec:ordered}
 \begin{proof}[Proof of the lower limitation in \cref{th:main}]
 On ordered labels $1,\ldots,4d$, with $d\ge1$, delete the first
 $d$ selected labels of each input, or the whole input if smaller.
@@ -381,6 +394,150 @@ The last example rules out even coefficient two for the
 expected-loss estimate. Whether $\Ent(X\mid Y)\le2d$ for
 the maximum loss remains open here. Even that estimate would
 leave the original image bound unresolved.
+
+\section{Choosing an input law from a list}\label{sec:list}
+
+Could one prepare several different input laws and then use the
+best one for a given map? Even exact equality for a single
+universal law is impossible in general. The projections onto
+arbitrary $m-d$ labels would require every such marginal to be
+uniform. For $m\ge 3d$, this includes uniformity on any block
+of $2d$ labels. Within that block delete the first $d$ selected
+labels and leave the rest of the ground set alone. The first
+possible surviving bit in the block has probability $2^{-(d+1)}$
+of being one, whereas uniformity on the image would require
+probability $1/2$.
+
+The following result quantifies this obstruction, allowing any
+dependence among input bits. Order $V=\{1,\ldots,m\}$. For
+$B\subseteq V$ of size $2d$ write $H_B$ for the map just
+described. It deletes all selected labels in $B$ if there are
+fewer than $d$. Every $H_B$ is a monotone contraction with
+maximum loss $d$. Its image consists of the $2^{m-d}$ subsets
+avoiding the first $d$ positions in $B$, by the same argument
+as for the ordered example in Section~\ref{sec:ordered}.
+
+For a positive integer $N$ define
+\[
+  F(m,d,N)=
+   \sup_{\nu_1,\ldots,\nu_N}
+      \min_{|B|=2d}\ \max_{1\le j\le N}
+            \Ent(H_B(X^{(j)})),\qquad X^{(j)}\sim\nu_j .
+\]
+The laws are on all subsets of $V$. The list is fixed before
+the block is known. Only the choice of index can use the block.
+
+\begin{theorem}\label{th:list}
+Let $d\to\infty$, $d=o(m)$ and $0\le\gamma\le1$. If
+$\log_2 N=(\gamma+o(1))d\log_2(m/d)$, then
+\[
+                    F(m,d,N)=m-(2-\gamma)d+o(d).
+\]
+The lower bound uses only product laws.
+\end{theorem}
+
+\begin{proof}
+Write $B(m,s)$ for the number of $s$-subsets of $V$.
+For the lower bound choose the largest $s\le d$ for which
+$B(m,s)\le N$. Then $s=(\gamma+o(1))d$. Indeed for
+$1\le s\le d$ the bounds $(m/s)^s\le B(m,s)\le(em/s)^s$
+give $\log_2 B(m,s)=s\log_2(m/d)+O(d)$ uniformly, since
+$s\ln(d/s)\le d/e$. The estimate also holds at $s=0$.
+Apply it at $s$ and, when $s<d$, at $s+1$.
+
+Use one law for each $s$-set, fixing its bits to one and
+making all other bits independent and fair. Repeat entries
+if necessary. Given $B$, use the law for its first $s$ labels.
+On the remaining $2d-s$ positions of $B$ stop at the
+$(d-s)$th one or at the end, whichever comes first. Stop at
+zero if $s=d$. As in Section~\ref{sec:ordered} the expected stopping time
+is at most $2(d-s)$. Conditional on its value, the bits after
+the stop remain fair and independent, since the decision to
+stop uses only the bits up to that position. They all survive.
+The $m-2d$ outside bits also remain independent and fair.
+The output entropy is therefore at least
+\[
+                    m-2d+(2d-s)-2(d-s)=m-2d+s.
+\]
+
+For the upper bound fix an arbitrary list. Laws with input
+entropy below $m-2d$ already have output entropy below this
+number for every block. For each remaining law let $X$ have
+that law and define
+\[
+ e_i=1-\Ent(X_i\mid X_1,\ldots,X_{i-1}).
+\]
+These quantities lie in $[0,1]$ and sum to at most $2d$.
+Fix $0<\varepsilon<1/8$. For this law call $i$ heavy if
+$e_i\ge\varepsilon$ and light otherwise. Each law has at
+most $2d/\varepsilon$ heavy labels.
+
+When $\gamma=1$ the image size gives the upper bound.
+Otherwise choose $\varepsilon$ also less than $1-\gamma$,
+and let $h=\lceil(\gamma+\varepsilon)d\rceil\le d$.
+We can choose a single block $B$ with at most $h$ heavy
+labels for every remaining law. Indeed for a uniform random
+block and one law, the probability that at least $h$ labels
+are heavy is at most
+\[
+                4^d(2d/(\varepsilon m))^h .
+\]
+Expose the block in random order. For any $h$ specified
+positions the probability of drawing only heavy labels there
+is at most the $h$th power of the initial fraction, by
+sampling without replacement. There are at most $4^d$
+choices of those positions. Multiplication by $N$ gives a
+bound tending to zero, since its base-two logarithm is at
+most $(-\varepsilon+o(1))d\log_2(m/d)+O_\varepsilon(d)$.
+Use this block in the original order from now on.
+
+Fix one of the laws and consider the first $r=2d-h$ positions
+of $B$. Suppose $j\le h$ are heavy, and let $L$ be the set
+of its $r-j$ light positions. Write $Z$ for the number of
+ones on $L$. At most $(Z+j-d)_+$ ones survive on this
+prefix, where $x_+=\max(x,0)$. Since $j+|L|/2\le d$,
+the number of surviving ones there is bounded by
+$|Z-|L|/2|$.
+
+To control $Z$, generate the entire input in its natural
+order using independent uniform random variables $U_i$ on
+$[0,1]$. Set $X_i=1$ if $U_i$ lies below the conditional
+probability $P_i$ of a one given the preceding bits. Compare
+with the fair bit $1_{\{U_i<1/2\}}$. Its chance of disagreeing
+with $X_i$ is $\mathbb E|P_i-1/2|$. For binary entropy $b$,
+\[
+ 1-b(p)\ge 2(p-1/2)^2/\ln2,
+\]
+by the second derivative bound $b''(p)\le-4/\ln2$.
+Since $e_i=1-\mathbb E b(P_i)$, the chance of disagreement
+on a light position is at most $\sqrt{\varepsilon\ln2/2}$.
+The sum of the fair bits on $L$ has variance $|L|/4$. Hence
+\[
+ \mathbb E\left|Z-\tfrac12|L|\right|
+       \le \tfrac12\sqrt{2d}+2d\sqrt{\varepsilon\ln2/2}.
+\]
+This estimate applies separately to each law with the same
+block and the same bound.
+
+Let $w$ be the expected number of surviving ones in the
+prefix. Subadditivity and concavity of binary entropy give
+output entropy at most $r b(w/r)$ on that prefix. Since
+$r\ge d$, the ratio $w/r$ is at most
+$1/\sqrt{2d}+\sqrt{2\varepsilon\ln2}$. The other positions
+cost at most $m-2d+h$ bits. Taking the limit superior of
+$(F(m,d,N)-m+2d)/d$ gives at most
+$\gamma+\varepsilon+2b(\sqrt{2\varepsilon\ln2})$.
+Let $\varepsilon$ tend to zero.
+\end{proof}
+
+In particular $\log N=o(d\log(m/d))$ cannot remove a
+linear gap in the exponent for these examples. To get within
+$o(d)$ of $m-d$ requires $\log N\ge(1-o(1))d\log(m/d)$.
+Conversely, the list indexed by all $d$-sets reaches $m-d$
+exactly. The result leaves open a choice of product law tailored
+to an arbitrary monotone contraction. It concerns the ability
+of a list to certify a count, and every map used here has the
+conjectured image size.
 
 \section{Verification and limits}
 
@@ -439,7 +596,11 @@ check the two-copy inequality on all three-label maps of the
 specified kind, and compare the conditional entropy with $d$
 and $2d$ through four labels using integer powers. They reject
 reusing a suffix in both copies, using a fair marginal at a
-biased density and dropping monotonicity. These finite tests
+biased density and dropping monotonicity.
+The \href{\repository/blob/f5127305e7106a21e8d34115df0a546eac13c445/results/entropy_control.py}{block tests}
+check 618 choices of block and law, with 171,744 inputs,
+and the light prefix inequality in 246,584 cases.
+The list theorem is a paper argument. These finite tests
 do not give bounds at other sizes. The project uses AI for
 research, writing and internal review.
 
