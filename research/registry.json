@@ -2064,7 +2064,10 @@
         "results/omission_rank_layers.txt",
         "notes/2026-12-14-omission-small.md",
         "results/omission_rank_small.py",
-        "results/omission_rank_small.txt"
+        "results/omission_rank_small.txt",
+        "notes/2026-12-14-omission-three.md",
+        "results/omission_rank_three.py",
+        "results/omission_rank_three.txt"
       ],
       "reviews": []
     },
