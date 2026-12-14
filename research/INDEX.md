@@ -80,7 +80,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A019: Which smallest missing ranges are possible?](../research/approaches/A019.md) (active)
   - Owner: Codex TLCA-22
-  - Next: Prove the uniform count or realize a first failing minimum via C018. Try the small excess test in C030. C028 leaves 111–126.
+  - Next: Prove the uniform count or realize a first failing minimum via C018. Test a product law chosen after seeing the map. The gap is 111–126.
 
 - [A020: Academic edition of the TLCA 22 papers](../research/approaches/A020.md) (completed)
   - Owner: unassigned
@@ -156,7 +156,11 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A038: How many values can omit a label at once?](../research/approaches/A038.md) (completed)
   - Owner: unassigned
-  - Next: Test the entropy method on monotone contractions with few extra labels. A linear loss beyond d is insufficient.
+  - Next: C031 gives a linear loss beyond d. A sublinear loss on the restricted class would suffice by C030.
+
+- [A039: Estimating the number of outputs by random reveal and entropy](../research/approaches/A039.md) (completed)
+  - Owner: unassigned
+  - Next: Test product laws tailored to individual maps. An entropy obstruction alone cannot refute the count.
 
 ## Claims
 
@@ -279,6 +283,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C030: Counting omissions in monotone set assignments](../research/claims/C030.md) (established)
   - Owner: unassigned
   - Next: Prove the one-label estimate of Theorem 1.2 or realize a first failing minimum. The gap is 111–126.
+
+- [C031: Entropy loss under monotone deletion](../research/claims/C031.md) (established)
+  - Owner: unassigned
+  - Next: Determine whether a uniform input can lose more than twice the maximum number deleted. The sharp image count is separate.
 
 ## Experiments
 

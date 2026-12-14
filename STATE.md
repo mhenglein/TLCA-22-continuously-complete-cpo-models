@@ -10,7 +10,9 @@ No open mathematical obligation for this scope. The weaker result below has expl
 
 ## Current papers and checks
 
-[Twenty-five papers](README.md#papers) share the [publication standard](AGENTS.md) and a [standalone source package](research/claims/TLCA22-sources.zip).
+[Twenty-six papers](README.md#papers) share the [publication standard](AGENTS.md) and a [standalone source package](research/claims/TLCA22-sources.zip).
+
+[A039](research/approaches/A039.md) and [C031](research/claims/C031.pdf) bound the entropy lost by monotone deletion at every rank. [Theorem 5.1](research/claims/C031.pdf#page=6) gives a sharp asymptotic bound for choosing an input law from a list on ordered blocks. The full count and the interval 111–126 remain open. Lean proves the spectrum bound through 56. [Evidence](results/entropy.md) · [1,051 exact axiom checks and two kernels](results/entropy.txt) · [Readers](reviews/entropy.md) · [Integration](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/issues/180).
 
 [A038](research/approaches/A038.md) and [C030](research/claims/C030.pdf#page=2) reduce the spectrum to one omission count when the excess of labels over rank grows arbitrarily slowly. [Evidence](results/avoidance.md) · [1,025 exact axiom checks and two kernels](results/avoidance.txt) · [Readers](reviews/avoidance.md) · [Integration](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/issues/174).
 

@@ -807,7 +807,7 @@
       "status": "active",
       "path": "research/approaches/A019.md",
       "owner": "Codex TLCA-22",
-      "next_step": "Prove the uniform count or realize a first failing minimum via C018. Try the small excess test in C030. C028 leaves 111–126.",
+      "next_step": "Prove the uniform count or realize a first failing minimum via C018. Test a product law chosen after seeing the map. The gap is 111–126.",
       "depends_on": [
         "C010",
         "C011",
@@ -1877,7 +1877,7 @@
       "status": "completed",
       "path": "research/approaches/A038.md",
       "owner": "",
-      "next_step": "Test the entropy method on monotone contractions with few extra labels. A linear loss beyond d is insufficient.",
+      "next_step": "C031 gives a linear loss beyond d. A sublinear loss on the restricted class would suffice by C030.",
       "depends_on": [
         "A019",
         "A030",
@@ -1929,6 +1929,61 @@
       ],
       "reviews": [
         "reviews/avoidance.md"
+      ]
+    },
+    {
+      "id": "A039",
+      "title": "Estimating the number of outputs by random reveal and entropy",
+      "status": "completed",
+      "path": "research/approaches/A039.md",
+      "owner": "",
+      "next_step": "Test product laws tailored to individual maps. An entropy obstruction alone cannot refute the count.",
+      "depends_on": [
+        "A019",
+        "A030",
+        "A038",
+        "C018",
+        "C030"
+      ],
+      "evidence": [
+        "research/claims/C031.tex",
+        "research/claims/C031.pdf",
+        "standalone/EntropyLoss.lean",
+        "results/entropy_control.py",
+        "results/entropy_control.txt",
+        "results/entropy.txt",
+        "results/entropy.md",
+        "sources/tables.md"
+      ],
+      "reviews": [
+        "reviews/entropy.md"
+      ]
+    },
+    {
+      "id": "C031",
+      "title": "Entropy loss under monotone deletion",
+      "status": "established",
+      "path": "research/claims/C031.md",
+      "owner": "",
+      "next_step": "Determine whether a uniform input can lose more than twice the maximum number deleted. The sharp image count is separate.",
+      "depends_on": [
+        "A039",
+        "C017",
+        "C018",
+        "C030"
+      ],
+      "evidence": [
+        "research/claims/C031.tex",
+        "research/claims/C031.pdf",
+        "standalone/EntropyLoss.lean",
+        "results/entropy_control.py",
+        "results/entropy_control.txt",
+        "results/entropy.txt",
+        "results/entropy.md",
+        "sources/tables.md"
+      ],
+      "reviews": [
+        "reviews/entropy.md"
       ]
     }
   ]
