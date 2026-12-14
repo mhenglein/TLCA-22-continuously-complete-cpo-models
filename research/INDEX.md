@@ -164,7 +164,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A040: What does deleting labels actually remove?](../research/approaches/A040.md) (active)
   - Owner: Codex TLCA-22
-  - Next: Test whether a distribution on chains of surviving labels gives the absolute count. Relative proportions fail even near the target.
+  - Next: Prove the absolute count for activation rules. Test Shannon entropy and optimized paths after the stationary collision obstruction.
 
 ## Claims
 

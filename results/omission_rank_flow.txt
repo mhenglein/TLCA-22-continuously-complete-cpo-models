@@ -1,0 +1,23 @@
+1 0        1 tables     1 orbits     1 closed classes     1 equalities
+2 0        1 tables     1 orbits     1 closed classes     1 equalities
+2 1        2 tables     1 orbits     1 closed classes     1 equalities
+3 0        1 tables     1 orbits     1 closed classes     1 equalities
+3 1        8 tables     2 orbits     2 closed classes     1 equalities
+3 2        3 tables     1 orbits     1 closed classes     1 equalities
+4 0        1 tables     1 orbits     1 closed classes     1 equalities
+4 1       64 tables     4 orbits     4 closed classes     2 equalities
+4 2       81 tables     6 orbits     7 closed classes     5 equalities
+4 3        4 tables     1 orbits     1 closed classes     1 equalities
+5 0        1 tables     1 orbits     1 closed classes     1 equalities
+5 1     1024 tables    12 orbits    12 closed classes     4 equalities
+5 2    59049 tables   513 orbits   528 closed classes   201 equalities
+5 3     1024 tables    13 orbits    15 closed classes     9 equalities
+5 4        5 tables     1 orbits     1 closed classes     1 equalities
+Two pairs. No nested charge. Diagonal 5/2, collision 3, target 4.
+Six-label hit test fails. {1: 5, 2: 10, 4: 12, 8: 3, 16: 30, 32: 48} collision 19409/729 target 32.
+Unique stationary class on five labels. {3: 2, 5: 2, 9: 1, 10: 4, 12: 1, 24: 2}
+Fair-input weights over 96. [0, 0, 0, 2, 0, 2, 0, 4, 0, 1, 4, 7, 1, 4, 5, 10, 0, 0, 0, 2, 0, 2, 0, 4, 2, 3, 6, 9, 3, 6, 7, 12]
+Interval weights over 1000. [0, 63, 118, 181, 118, 181, 236, 118, 0, 108, 118, 108, 118, 180, 118, 135, 53, 116, 171, 161, 171, 53, 233, 115, 173, 173, 118, 108, 173, 120, 115, 125]
+Exact product test > 2^(1/250) after normalizing and taking the 96th root.
+Nine disjoint intervals, bit 16 forced in five.
+t=384000. Dummy capacity and exponent gap verified. No large map enumerated.

@@ -1965,7 +1965,7 @@
       "status": "active",
       "path": "research/approaches/A040.md",
       "owner": "Codex TLCA-22",
-      "next_step": "Test whether a distribution on chains of surviving labels gives the absolute count. Relative proportions fail even near the target.",
+      "next_step": "Prove the absolute count for activation rules. Test Shannon entropy and optimized paths after the stationary collision obstruction.",
       "depends_on": [
         "A019",
         "A038",
@@ -1977,7 +1977,12 @@
       "evidence": [
         "notes/2026-12-14-omission-split.md",
         "results/omission_rank_control.py",
-        "results/omission_rank_control.txt"
+        "results/omission_rank_control.txt",
+        "standalone/OmissionRank.lean",
+        "notes/2026-12-14-omission-flow.md",
+        "notes/2026-12-14-omission-interior.md",
+        "results/omission_rank_flow.py",
+        "results/omission_rank_flow.txt"
       ],
       "reviews": []
     },
