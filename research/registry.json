@@ -2025,7 +2025,13 @@
         "results/omission_rank_core.txt",
         "notes/2026-12-14-omission-two.md",
         "results/omission_rank_two.py",
-        "results/omission_rank_two.txt"
+        "results/omission_rank_two.txt",
+        "standalone/OmissionTwo.lean",
+        "standalone/OmissionTwoBase.lean",
+        "standalone/OmissionTwoGood.lean",
+        "standalone/OmissionTwoGuard.lean",
+        "standalone/OmissionTwoModels.lean",
+        "standalone/OmissionTwoPairs.lean"
       ],
       "reviews": []
     },

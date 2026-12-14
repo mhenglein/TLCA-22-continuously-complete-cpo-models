@@ -30,13 +30,42 @@ EndpointTrace EndpointGroup EndpointCount EndpointWeights
 EndpointFive EndpointLocal EndpointCharge EndpointBound
 FamilyComplex FamilyExtract FamilyStage FamilyArrow FamilyFinite FamilyTower
 FamilySection FamilyLimit FamilyApply FamilyRel FamilyCode FamilyBind
-FamilyLift FamilyGround FamilyResult OmissionRank OmissionWinners TraceBound OmissionGraph TraceBoundAdaptive TraceBoundCover
+FamilyLift FamilyGround FamilyResult OmissionRank OmissionWinners
+OmissionTwoBase OmissionTwoGuard OmissionTwoPairs OmissionTwoGood OmissionTwo OmissionTwoModels
+TraceBound OmissionGraph TraceBoundAdaptive TraceBoundCover
 PrivateFree PrivateBound LocalRank SharedOutputs PartnerBound FibreBound OmissionCost IncidenceCost Repricing OneExtra CommonCore BoundaryLift EntropyLoss
 UpwardSelector IntervalCode
 Machine Cone Tests Separation Joins Maximum Model Result""".split()
 BASE = {"propext", "Quot.sound"}
 CLASSICAL = BASE | {"Classical.choice"}
 GROUPS = [
+    (set(), """OmissionTwo.On OmissionTwo.incl OmissionTwo.one OmissionTwo.pair OmissionTwo.add
+        OmissionTwo.cut OmissionTwo.pos OmissionTwo.Zero OmissionTwo.Eligible OmissionTwo.Up
+        OmissionTwo.Valid OmissionTwo.pair_sub OmissionTwo.add_sub OmissionTwo.into_add
+        OmissionTwo.eligible_up OmissionTwo.Valid.restrict OmissionTwo.Valid.lost
+        OmissionTwo.Valid.miss_pair OmissionTwo.Valid.empty_one OmissionTwo.Many OmissionTwo.Plain
+        OmissionTwo.Many.weaken OmissionTwo.Many.start OmissionTwo.Basic OmissionTwo.Pairs
+        OmissionTwo.Anchors OmissionTwo.Ready OmissionTwo.Demand OmissionTwo.demand_up
+        OmissionTwo.win_fires OmissionTwo.Stops OmissionTwo.reset OmissionTwo.Incident
+        OmissionTwo.TwoIn OmissionTwo.Visible OmissionTwo.twoIn_up OmissionTwo.twoIn_pair
+        OmissionTwo.other OmissionTwo.Largest OmissionTwo.Alternative OmissionTwo.pad
+        OmissionTwo.padded"""),
+    (BASE, """OmissionTwo.pair_flip OmissionTwo.partition OmissionTwo.Many.fromPos OmissionTwo.Stops.vanish
+        OmissionTwo.same OmissionTwo.from_alternative"""),
+    (CLASSICAL, """OmissionTwo.Valid.project OmissionTwo.Valid.back OmissionTwo.Valid.lift OmissionTwo.Many.two
+        OmissionTwo.Many.split OmissionTwo.outside OmissionTwo.demand_pairs OmissionTwo.reanchor
+        OmissionTwo.swap_in OmissionTwo.two_away OmissionTwo.Stops.reset_valid OmissionTwo.Stops.finish
+        OmissionTwo.guarded OmissionTwo.Beat.asym OmissionTwo.play OmissionTwo.visible_bound
+        OmissionTwo.inactive_edge OmissionTwo.Bad.unique OmissionTwo.no_deletion OmissionTwo.restricted
+        OmissionTwo.other_other OmissionTwo.Good.larger OmissionTwo.Safe.unique OmissionTwo.victim
+        OmissionTwo.good_side OmissionTwo.two_lost OmissionTwo.repair OmissionTwo.safe_side
+        OmissionTwo.power OmissionTwo.half OmissionTwo.next OmissionTwo.complete OmissionTwo.all_sizes
+        OmissionTwo.dichotomy OmissionTwo.bound OmissionTwo.valid_pad OmissionTwo.assignment
+        OmissionTwo.large OmissionTwo.obstruction"""),
+    ({"propext"}, """OmissionTwo.On.down OmissionTwo.On.with"""),
+    ({"Classical.choice"}, """OmissionTwo.Beat OmissionTwo.Beat.kept OmissionTwo.Beat.force OmissionTwo.Active
+        OmissionTwo.Bad OmissionTwo.HasBad OmissionTwo.Removable OmissionTwo.Good OmissionTwo.Safe
+        OmissionTwo.Safe.on OmissionTwo.across"""),
     (set(), "OmissionRank.Short OmissionRank.Proposed"),
     (BASE, """OmissionRank.skeleton OmissionRank.Bound OmissionRank.AllRanks
         OmissionRank.Uncovered OmissionRank.minimum_le OmissionRank.gap"""),
