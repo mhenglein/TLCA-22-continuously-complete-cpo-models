@@ -2022,7 +2022,10 @@
         "results/omission_rank_closure.txt",
         "notes/2026-12-14-omission-core.md",
         "results/omission_rank_core.py",
-        "results/omission_rank_core.txt"
+        "results/omission_rank_core.txt",
+        "notes/2026-12-14-omission-two.md",
+        "results/omission_rank_two.py",
+        "results/omission_rank_two.txt"
       ],
       "reviews": []
     },

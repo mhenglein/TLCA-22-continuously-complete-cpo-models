@@ -1,0 +1,7 @@
+Six labels, replaced [19, 28] with their complements. Distinct 32 of 42 outputs.
+Labels 2 (U reaches target, total reaches twice) [((False, True), 8), ((True, False), 1)]
+Guarded families 45 minimal tests 9
+Labels 3 (U reaches target, total reaches twice) [((False, True), 100), ((True, False), 73), ((True, True), 42)]
+Guarded families 3015 minimal tests 403
+Labels 4 (U reaches target, total reaches twice) [((False, True), 7284), ((True, False), 78786), ((True, True), 58394)]
+Guarded families 6435045 minimal tests 396493
