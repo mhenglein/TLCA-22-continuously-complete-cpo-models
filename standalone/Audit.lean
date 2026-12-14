@@ -25,6 +25,7 @@ import PartnerBound
 import FibreBound
 import OmissionCost
 import UpwardSelector
+import IntervalCode
 
 #print axioms Independent.noBeta
 #print axioms Independent.noBetaEta
@@ -923,3 +924,34 @@ import UpwardSelector
 #print axioms UpwardSelector.routing
 #print axioms UpwardSelector.imageSize
 #print axioms UpwardSelector.images
+
+#print axioms IntervalCode.pick
+#print axioms IntervalCode.mem_pick
+#print axioms IntervalCode.cut
+#print axioms IntervalCode.tiny
+#print axioms IntervalCode.hit
+#print axioms IntervalCode.apart
+#print axioms IntervalCode.opposite
+#print axioms IntervalCode.project
+#print axioms IntervalCode.limit
+#print axioms IntervalCode.balanced
+#print axioms IntervalCode.count
+#print axioms IntervalCode.Label
+#print axioms IntervalCode.keep
+#print axioms IntervalCode.contraction
+#print axioms IntervalCode.monotone
+#print axioms IntervalCode.many
+#print axioms IntervalCode.survivor
+#print axioms IntervalCode.point
+#print axioms IntervalCode.disjoint
+#print axioms IntervalCode.arrow
+#print axioms IntervalCode.split
+#print axioms IntervalCode.marked
+#print axioms IntervalCode.avoided
+#print axioms IntervalCode.direction
+#print axioms IntervalCode.packing
+#print axioms IntervalCode.bare
+#print axioms IntervalCode.noSurvivor
+#print axioms IntervalCode.letter
+#print axioms IntervalCode.traces
+#print axioms IntervalCode.example256

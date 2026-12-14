@@ -31,7 +31,7 @@ EndpointFive EndpointLocal EndpointCharge EndpointBound
 FamilyComplex FamilyExtract FamilyStage FamilyArrow FamilyFinite FamilyTower
 FamilySection FamilyLimit FamilyApply FamilyRel FamilyCode FamilyBind
 FamilyLift FamilyGround FamilyResult TraceBound TraceBoundAdaptive TraceBoundCover
-PrivateFree PrivateBound LocalRank SharedOutputs PartnerBound FibreBound OmissionCost UpwardSelector
+PrivateFree PrivateBound LocalRank SharedOutputs PartnerBound FibreBound OmissionCost UpwardSelector IntervalCode
 Machine Cone Tests Separation Joins Maximum Model Result""".split()
 BASE = {"propext", "Quot.sound"}
 CLASSICAL = BASE | {"Classical.choice"}
@@ -394,6 +394,36 @@ ROOTS.update({
     "UpwardSelector.routing": {"propext"},
     "UpwardSelector.imageSize": {"propext"},
     "UpwardSelector.images": {"propext"},
+    "IntervalCode.pick": CLASSICAL,
+    "IntervalCode.mem_pick": CLASSICAL,
+    "IntervalCode.cut": CLASSICAL,
+    "IntervalCode.tiny": BASE,
+    "IntervalCode.hit": set(),
+    "IntervalCode.apart": set(),
+    "IntervalCode.opposite": BASE,
+    "IntervalCode.project": CLASSICAL,
+    "IntervalCode.limit": set(),
+    "IntervalCode.balanced": CLASSICAL,
+    "IntervalCode.count": CLASSICAL,
+    "IntervalCode.Label": set(),
+    "IntervalCode.keep": set(),
+    "IntervalCode.contraction": set(),
+    "IntervalCode.monotone": set(),
+    "IntervalCode.many": BASE,
+    "IntervalCode.survivor": CLASSICAL,
+    "IntervalCode.point": set(),
+    "IntervalCode.disjoint": set(),
+    "IntervalCode.arrow": set(),
+    "IntervalCode.split": CLASSICAL,
+    "IntervalCode.marked": set(),
+    "IntervalCode.avoided": set(),
+    "IntervalCode.direction": set(),
+    "IntervalCode.packing": CLASSICAL,
+    "IntervalCode.bare": BASE,
+    "IntervalCode.noSurvivor": CLASSICAL,
+    "IntervalCode.letter": CLASSICAL,
+    "IntervalCode.traces": CLASSICAL,
+    "IntervalCode.example256": CLASSICAL,
 })
 
 
@@ -465,7 +495,7 @@ def verify(root):
             "TaggedOrder", "TournamentTable", "LayerBound", "EndpointBound", "FamilyResult",
             "TraceBound", "TraceBoundAdaptive", "TraceBoundCover", "PrivateFree",
             "PrivateBound", "LocalRank", "SharedOutputs", "PartnerBound",
-            "FibreBound", "OmissionCost", "UpwardSelector", "--", *ROOTS, stdout=stream)
+            "FibreBound", "OmissionCost", "UpwardSelector", "IntervalCode", "--", *ROOTS, stdout=stream)
     with proof.open("rb") as stream:
         print("Export SHA256", hashlib.file_digest(stream, "sha256").hexdigest(), flush=True)
     lean = read(binaries / "leanchecker", "--from-export", proof)
