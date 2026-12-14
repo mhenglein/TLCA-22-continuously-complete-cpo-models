@@ -1,0 +1,23 @@
+m,d 2 0 laws, point tests, nonempty stars 1 4 3
+m,d 2 1 laws, point tests, nonempty stars 2 8 4
+m,d 3 0 laws, point tests, nonempty stars 1 8 7
+m,d 3 1 laws, point tests, nonempty stars 8 64 66
+m,d 3 2 laws, point tests, nonempty stars 3 24 12
+m,d 4 0 laws, point tests, nonempty stars 1 16 15
+m,d 4 1 laws, point tests, nonempty stars 64 1024 1672
+m,d 4 2 laws, point tests, nonempty stars 84 1344 1608
+m,d 4 3 laws, point tests, nonempty stars 4 64 32
+five pairs, incidences per seed [6, 6, 6, 6, 6, 6, 6, 6, 6, 6] rows and target 75 36
+b, multiplicities [(53, 2), (108, 17), (115, 11), (118, 20), (120, 6), (125, 12), (135, 10), (161, 2), (173, 8), (180, 4), (181, 4)]
+16th-root moment <= 100652172 / 100663296 < 2^(-1/6400)
+m,d,k,r 2496001 1344001 1152000 576000 strict Shannon deficit > 280 bits
+packing {31: 31, 15: 13, 23: 20, 27: 19, 7: 4, 11: 1, 25: 16, 10: 0}
+generating m,d 2 0 states, orders, masks 1 2 6
+generating m,d 2 1 states, orders, masks 2 2 2
+generating m,d 3 0 states, orders, masks 1 6 42
+generating m,d 3 1 states, orders, masks 12 18 54
+generating m,d 3 2 states, orders, masks 3 3 3
+generating m,d 4 0 states, orders, masks 1 24 360
+generating m,d 4 1 states, orders, masks 152 504 3528
+generating m,d 4 2 states, orders, masks 150 204 612
+generating m,d 4 3 states, orders, masks 4 4 4
