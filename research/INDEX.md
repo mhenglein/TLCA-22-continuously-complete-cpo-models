@@ -80,7 +80,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A019: Which smallest missing ranges are possible?](../research/approaches/A019.md) (active)
   - Owner: Codex TLCA-22
-  - Next: Prove the uniform count or realize a first failing minimum via C018. C023 leaves 108–126. Test fractional covers after C025 and matching after C024.
+  - Next: Prove the uniform image bound or realize a first failing minimum via C018. C023 leaves 108–126. Test matching and the stronger cover condition in A033.
 
 - [A020: Academic edition of the TLCA 22 papers](../research/approaches/A020.md) (completed)
   - Owner: unassigned
@@ -133,6 +133,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [A032: Can intervals force the image bound?](../research/approaches/A032.md) (completed)
   - Owner: unassigned
   - Next: Test the fractional point-cover bound on winner maps. Preserve the distinction between a cover and the image.
+
+- [A033: Colouring all subsets to test the interval bound](../research/approaches/A033.md) (completed)
+  - Owner: unassigned
+  - Next: Use all simultaneous list restrictions at rank four. Distinguish integral covers from actual output counts.
 
 ## Claims
 

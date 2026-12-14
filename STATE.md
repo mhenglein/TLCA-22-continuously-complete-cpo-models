@@ -12,6 +12,8 @@ No open mathematical obligation for this scope. The weaker result below has expl
 
 [Twenty papers](README.md#papers) share the [publication standard](AGENTS.md) and a [standalone source package](research/claims/TLCA22-sources.zip).
 
+[A033](research/approaches/A033.md) gives a finite test for integral interval covers and the bound through rank three. At rank four it covers up to six labels. [Colour tests](results/palettes_control.txt) · [Six-label check](results/palettes_six.txt) · [Review](reviews/palettes.md) · [Integration](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/issues/144). This supporting result uses ordinary mathematics and a finite check. It leaves the actual-output question unchanged.
+
 [A032](research/approaches/A032.md) and [C025](research/claims/C025.pdf) show that even arbitrary disjoint intervals can fall exponentially short. This does not settle fractional covers or output counts. [Evidence](results/overlap.md) · [918 axiom checks and two kernels](results/overlap.txt) · [Readers](reviews/overlap.md) · [Integration](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/issues/141).
 
 [A031](research/approaches/A031.md) rules out the [upward selector strategy](research/claims/C024.pdf) even with two erasures. It preserves matching in the examples. [Evidence](results/selector.md) · [888 axiom checks and two kernels](results/selector.txt) · [Readers](reviews/selector.md) · [Integration](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/issues/134).

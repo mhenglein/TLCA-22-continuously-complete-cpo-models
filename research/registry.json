@@ -807,7 +807,7 @@
       "status": "active",
       "path": "research/approaches/A019.md",
       "owner": "Codex TLCA-22",
-      "next_step": "Prove the uniform count or realize a first failing minimum via C018. C023 leaves 108–126. Test fractional covers after C025 and matching after C024.",
+      "next_step": "Prove the uniform image bound or realize a first failing minimum via C018. C023 leaves 108–126. Test matching and the stronger cover condition in A033.",
       "depends_on": [
         "C010",
         "C011",
@@ -1578,6 +1578,33 @@
       ],
       "reviews": [
         "reviews/overlap.md"
+      ]
+    },
+    {
+      "id": "A033",
+      "title": "Colouring all subsets to test the interval bound",
+      "status": "completed",
+      "path": "research/approaches/A033.md",
+      "owner": "",
+      "next_step": "Use all simultaneous list restrictions at rank four. Distinguish integral covers from actual output counts.",
+      "depends_on": [
+        "A019",
+        "A030",
+        "A032",
+        "C016",
+        "C018",
+        "C024",
+        "C025"
+      ],
+      "evidence": [
+        "results/palettes_control.py",
+        "results/palettes_control.txt",
+        "results/palettes_six.py",
+        "results/palettes_six.txt",
+        "sources/tables.md"
+      ],
+      "reviews": [
+        "reviews/palettes.md"
       ]
     }
   ]
