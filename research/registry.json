@@ -2013,7 +2013,10 @@
         "results/omission_rank_matching.txt",
         "notes/2026-12-14-omission-major.md",
         "results/omission_rank_major.py",
-        "results/omission_rank_major.txt"
+        "results/omission_rank_major.txt",
+        "notes/2026-12-14-omission-information.md",
+        "results/omission_rank_information.py",
+        "results/omission_rank_information.txt"
       ],
       "reviews": []
     },

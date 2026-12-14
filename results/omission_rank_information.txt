@@ -1,0 +1,28 @@
+Fair tail 0 2 2
+Fair tail 1 7/4 9/5
+Fair tail 2 21/16 38/25
+Fair tail 3 57/64 59/50
+Minimum three wins, all eight cases below 1.83
+Triangle [50, 50, 50] slack 68739/1310720
+Triangle [67, 67, 67] slack 53365789/163840000000
+Triangle [67, 67, 67, 51] slack 23982932613/8192000000000
+Triangle [67, 67, 67, 51, 51] slack 830575735143/1310720000000000
+Profile (1,) remaining minimum 4 cases 1
+Profile (2,) remaining minimum 4 cases 2
+Profile (1, 1) remaining minimum 4 cases 2
+Profile (1, 2) remaining minimum 4 cases 5
+Profile (1, 3) remaining minimum 4 cases 18
+Profile (2, 3) remaining minimum 4 cases 146
+Profile (2, 2) remaining minimum 3 cases 20
+Profile (2, 3) remaining minimum 3 cases 144
+Profile (1, 1, 3) remaining minimum 3 cases 10
+Profile (1, 2, 3) remaining minimum 3 cases 63
+Profile (1, 3, 3) remaining minimum 3 cases 476
+Profile (1, 1, 2) remaining minimum 3 cases 4
+Profile (1, 2, 2) remaining minimum 3 cases 16
+Profile (2, 2, 2) remaining minimum 3 cases 90
+Profile (1, 1, 2, 2) remaining minimum 3 cases 4
+Profile (1, 2, 2, 2) remaining minimum 3 cases 14
+Profile (2, 2, 2, 2) remaining minimum 3 cases 88
+Profile (2, 2, 2, 2, 2) remaining minimum 3 cases 24
+All patterns 1127 fair slack 2019811/83886080 biased slack 391352007/262144000000
