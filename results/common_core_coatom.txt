@@ -1,0 +1,12 @@
+d 7 s 8 k 17 partner patterns 127 distinct coatom witnesses 31 predecessors 496 old rule obstructs 7
+d 7 s 9 k 18 partner patterns 127 distinct coatom witnesses 32 predecessors 544 old rule obstructs 7
+d 7 s 17 k 26 partner patterns 127 distinct coatom witnesses 40 predecessors 1000 old rule obstructs 7
+d 8 s 9 k 19 partner patterns 255 distinct coatom witnesses 35 predecessors 630 old rule obstructs 8
+d 8 s 10 k 20 partner patterns 255 distinct coatom witnesses 36 predecessors 684 old rule obstructs 8
+d 8 s 19 k 29 partner patterns 255 distinct coatom witnesses 45 predecessors 1260 old rule obstructs 8
+d 9 s 10 k 21 partner patterns 511 distinct coatom witnesses 39 predecessors 780 old rule obstructs 9
+d 9 s 11 k 22 partner patterns 511 distinct coatom witnesses 40 predecessors 840 old rule obstructs 9
+d 9 s 21 k 32 partner patterns 511 distinct coatom witnesses 50 predecessors 1550 old rule obstructs 9
+d 12 s 13 k 27 partner patterns 4095 distinct coatom witnesses 51 predecessors 1326 old rule obstructs 12
+d 12 s 14 k 28 partner patterns 4095 distinct coatom witnesses 52 predecessors 1404 old rule obstructs 12
+d 12 s 27 k 41 partner patterns 4095 distinct coatom witnesses 65 predecessors 2600 old rule obstructs 12
