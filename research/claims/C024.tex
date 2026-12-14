@@ -158,29 +158,25 @@ $GAB$ &1&10&10& $3,5,6,7,9,11,12,13,14,15$\\
 \label{tab:counts}
 \end{table}
 
-At state $\varnothing$ no pair $P_i$ is possible. It would bring
-$T_{i+1}$ with it, and the two agree in state $A$ or $B$ by
-\cref{ex:pair} and rotation. An opposite pair $\{i,i+2\}$
-brings the two triples containing it, which agree in state $G$.
-This excludes smaller sets too. In state $G$ the four triples
-give just two values. Thus only two triples and $D$ can be
-selected at state $\varnothing$. State $G$ itself has only
-four outputs including $\varnothing$.
+In state $\varnothing$, selecting $P_i$ forces $T_{i+1}$.
+These agree in $A$ or $B$ by \cref{ex:pair} and rotation.
+An opposite pair forces two triples that agree in $G$.
+Every smaller set forces a pair. Only $D$ and at most two
+triples remain, since $G$ maps the triples to two values.
+State $G$ itself has four outputs including $\varnothing$.
 
-In state $A$ the pairs $P_0,P_2$ collide with their respective
-triples $T_1,T_3$. All other inputs of size at most two give
-$\varnothing$. The triples $T_1,T_3$ collide in state $GA$,
-so at most three triples are possible. Including $D$ gives
-$1+3+1=5$. In state $GA$ at most one of $P_0,P_2$ may be
-chosen since together they force both colliding triples.
-This increases the bound to six. Rotation exchanges $A$ and $B$.
-Finally, in each of $AB,GAB$ there are just ten outputs:
-$\varnothing$, the four singleton outputs on $P_i$, four
-distinct triple outputs of size two or three, and $D$.
-These calculations also give the image column. In state $A$,
-for instance, the four triple outputs are distinct, the nonempty
-pair outputs repeat two of them, and $\varnothing,D$ supply the
-remaining two. In $GA$ the two nonempty pair outputs are new.
+In state $A$ the pairs $P_0,P_2$ collide with $T_1,T_3$
+respectively. All other inputs of size at most two give
+$\varnothing$. The four triples have distinct outputs, but
+$T_1,T_3$ agree in $GA$. Thus we have six outputs in $A$
+and a selector bound of $1+3+1=5$ including $D$.
+In $GA$ the triples give three outputs. The two singleton
+outputs require $P_0,P_2$ respectively. Selecting both would
+force both colliding triples, giving a bound of six out of seven.
+Rotation exchanges $A$ and $B$. In $AB$ and $GAB$ there are
+ten outputs each, namely $\varnothing$, the four singletons
+from $P_i$, four distinct triple outputs of size two or three,
+and $D$.
 
 The last column consists of upward families nested under inclusion
 of states. The two rules give pairwise distinct outputs within each
@@ -363,11 +359,11 @@ Then $H(X)=V\setminus C(V\setminus X)$ is a monotone contraction
 losing at most $d=m-k$ labels. Indeed, any $d+1$ lost labels
 would form a set with empty output by monotonicity and
 contractivity, contradicting properness at its complement.
-Conversely complementing an arbitrary such contraction gives a
-proper assignment on the short inputs. Its full image before
-restriction contains $V$. Thus \cref{q:count} at these parameters
+Conversely, for any such contraction set $C(S)=V\setminus
+H(V\setminus S)$ for every $S\subseteq V$. Then $C(V)=V$
+and the loss bound gives $C(S)\ne V$ for $|S|<k$. Thus \cref{q:count} at these parameters
 is equivalent to at least $2^k-1$ distinct short outputs.
-The reverse argument needs only that the short outputs omit $V$.
+Here the reverse implication counts $C(V)$ separately.
 
 For $J$ the original extension convention holds exactly. The
 associated assignment of rank $10r$ fixes the empty set and
