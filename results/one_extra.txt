@@ -912,6 +912,7 @@ Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246c
 'OneExtra.margins' does not depend on any axioms
 'OneExtra.count' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OneExtra.control' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneExtra.nonemptyHalf' depends on axioms: [propext, Classical.choice, Quot.sound]
 'UpwardSelector.sub' depends on axioms: [propext]
 'UpwardSelector.base' does not depend on any axioms
 'UpwardSelector.states' does not depend on any axioms
@@ -975,7 +976,7 @@ Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246c
 'IntervalCode.letter' depends on axioms: [propext, Classical.choice, Quot.sound]
 'IntervalCode.traces' depends on axioms: [propext, Classical.choice, Quot.sound]
 'IntervalCode.example256' depends on axioms: [propext, Classical.choice, Quot.sound]
-Export SHA256 524d7d7da82a5a3e3c8214d6e8b1315236c4c6f25b0dbcd3ada982bd7a5feb30
+Export SHA256 15e9ea38aaf05d734f2c430aabcad14f1f134a508c183374cd4db0493a860baf
 Lean default kernel accepts the solution
 axiom propext {a b : Prop} : Iff a b → Eq a b
 
@@ -983,5 +984,5 @@ axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b �
 
 axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
 
-Checked 6552 declarations with no errors
-PASS: 968 exact axiom checks, Lean kernel and Nanoda
+Checked 6553 declarations with no errors
+PASS: 969 exact axiom checks, Lean kernel and Nanoda
