@@ -7,7 +7,7 @@
 \newcommand{\smallpoints}{\mathcal S}
 \title{All conversion classes inside one semantic class}
 \author{TLCA 22 verification project}
-\date{13 December 2026}
+\date{13 December 2026, revised 14 December 2026}
 
 \begin{document}
 \maketitle
@@ -33,6 +33,8 @@ questions negatively. The small points, finite tests and loop strategy
 used here come from that work. We reprove the required facts from the
 model laws, make the statement uniform in the context and separate
 its order-theoretic and syntactic parts. We claim no priority.
+For the separate question of representing maps with a limited
+number of values, see \cref{sec:ranges}.
 
 \begin{definition}\label{def:model}
 A \emph{full model} in this paper has a partially ordered carrier $D$
@@ -669,6 +671,52 @@ and has the required two-argument law. The actual counter uses $L$.
 The final steps are \lean{Tests}{150}{stopping},
 \lean{Joins}{14}{least bounds}, \lean{Joins}{112}{compact joins}
 and \lean{Maximum}{22}{the maximum}.
+
+\section{A different question about finite ranges}\label{sec:ranges}
+
+What is the least number of values taken by a continuous self-map
+that has no representative? In a full model every Scott-continuous self-map has one.
+The \claim{C018.pdf}{finite-range problem} instead starts from a
+pointed algebraic directed-complete partial order with all bounded
+joins, separately Scott-continuous application and combinators
+$Kxy=x$, $Sxyz=xz(yz)$ and $Lxy=y$. Assume row order reflection,
+meaning that $px\le qx$ for every $x$ implies $p\le q$. Write
+$R_j$ for representation of every Scott-continuous self-map
+with at most $j$ values and assume $R_2$.
+
+A first failure at $j$ means that $R_{j-1}$ holds but $R_j$ fails.
+Through 110 the possible first failures are exactly
+\[
+                 3,\quad 7,\quad 15,\quad 31,\quad 63 .
+\]
+The \claim{C013.pdf}{examples} attain every $2^k-1$ for $k\ge2$.
+Lean proves the exclusion of sizes
+\href{\repository/blob/7442cde9607cb93ce860ef79ea91f19eb8eef3bc/standalone/EndpointBound.lean\#L76}{32 through 56}.
+The stronger jumps
+\claim{C022.pdf}{$R_{31}\Rightarrow R_{62}$} and
+\claim{C028.pdf}{$R_{63}\Rightarrow R_{110}$} are paper proofs.
+Sizes 111 through 126 remain open.
+
+A related counting question starts with a set of $m=k+d$ labels,
+$k\ge1$. Suppose $H$ preserves inclusion and deletes at most $d$
+labels from each subset, without adding any. Does its image have
+at least $2^k$ members? See the
+\claim{C030.pdf}{reduction by omissions} and the
+\claim{C031.pdf}{entropy estimate}. The
+\href{\repository/blob/7442cde9607cb93ce860ef79ea91f19eb8eef3bc/standalone/OmissionTwo.lean\#L70}{Lean proof for $d=2$}
+works for every $k$. A separate
+\href{\repository/blob/7442cde9607cb93ce860ef79ea91f19eb8eef3bc/notes/2026-12-14-omission-local.md}{paper argument}
+studies the outputs on sets of size at least $d+1$. Fix a
+$(d+1)$-set $U$. Suppose that for each $(d+1)$-set $T$ within
+three swaps of $U$, including $U$ itself,
+\[
+            H(T)\subseteq U\quad\Longrightarrow\quad |H(T)|\ge d-1 .
+\]
+Among all outputs from inputs of size at least $d+1$ there is an
+inclusion-minimal one contained in $U$ and in at least $2^{k-1}$
+distinct outputs from these inputs. One may first reset
+the smaller inputs to the empty set. The unrestricted count and
+the general classification of first failures remain open.
 
 \begin{thebibliography}{9}
 \bibitem{cs} A.~Carraro and A.~Salibra.
