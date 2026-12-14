@@ -1,0 +1,7 @@
+Triangle products: 28761 short inputs in 12 products.
+Two sites, rank 6, 21 labels: 27896 inputs, 369 values, 99 ordinary, [('fixed', 232), ('near0', 762), ('near1', 68), ('near2', 2), ('old', 26832)]
+Rejected variants: filled-input test gives full value, equal extra holes miss target, intersecting sites give ambiguous neighbourhood.
+Affine lines, rank 8, 357 labels: 357 forced coatoms, 2499 predecessors, 399 ordinary values retained. Selected inputs only.
+Identity extension: 247 short inputs, all 8 predecessor unions including four omissions confined to new labels.
+Exact binomial and exponent controls: 20 parameter pairs.
+Extra pool controls: maximum remainder for t = 4, 5, 12.
