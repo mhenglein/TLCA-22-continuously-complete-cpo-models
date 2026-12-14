@@ -10,7 +10,9 @@ No open mathematical obligation for this scope. The weaker result below has expl
 
 ## Current papers and checks
 
-[Eighteen papers](README.md#papers) share the [publication standard](AGENTS.md) and a [standalone source package](research/claims/TLCA22-sources.zip). [A030](research/approaches/A030.md) raises the [rank-seven lower bound to 108](research/claims/C023.pdf) on paper. [Evidence](results/omissions.md) · [855 axiom checks and two kernels](results/omissions.txt) · [Readers](reviews/omissions.md) · [Integration](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/issues/123).
+[Nineteen papers](README.md#papers) share the [publication standard](AGENTS.md) and a [standalone source package](research/claims/TLCA22-sources.zip). [A031](research/approaches/A031.md) rules out the [upward selector strategy](research/claims/C024.pdf) even with two erasures. It preserves matching in the examples. [Evidence](results/selector.md) · [888 axiom checks and two kernels](results/selector.txt) · [Readers](reviews/selector.md) · [Integration](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/issues/134).
+
+[A030](research/approaches/A030.md) raises the [rank-seven lower bound to 108](research/claims/C023.pdf) on paper. [Evidence](results/omissions.md) · [855 axiom checks and two kernels](results/omissions.txt) · [Readers](reviews/omissions.md) · [Integration](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/issues/123).
 
 [A029](research/approaches/A029.md) proves the [rank-six and rank-seven bounds](research/claims/C022.pdf) on paper. [Evidence](results/partner.md) · [833 axiom checks and two kernels](results/partner.txt) · [Readers](reviews/partner.md) · [Integration](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/issues/118).
 

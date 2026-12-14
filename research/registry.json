@@ -807,7 +807,7 @@
       "status": "active",
       "path": "research/approaches/A019.md",
       "owner": "Codex TLCA-22",
-      "next_step": "Prove the uniform count or realize a first failing minimum via C018. C023 leaves 108–126 at rank seven. Test the two matching conditions in A030.",
+      "next_step": "Prove the uniform count or realize a first failing minimum via C018. C023 leaves 108–126. Test the matching ratio directly after C024.",
       "depends_on": [
         "C010",
         "C011",
@@ -1400,7 +1400,7 @@
       "status": "completed",
       "path": "research/approaches/A030.md",
       "owner": "",
-      "next_step": "Test the matching conditions beyond the class with consistent winners across blocks.",
+      "next_step": "A031 refutes the selector strategy. Test matching without one common family across larger slices.",
       "depends_on": [
         "A019",
         "A029",
@@ -1457,6 +1457,68 @@
       ],
       "reviews": [
         "reviews/omissions.md"
+      ]
+    },
+    {
+      "id": "A031",
+      "title": "Do upward selectors prove the all-rank count?",
+      "status": "completed",
+      "path": "research/approaches/A031.md",
+      "owner": "",
+      "next_step": "Use the multiplicative matching ratio directly. No subexponential relaxation of the selector strategy suffices.",
+      "depends_on": [
+        "A019",
+        "A030",
+        "C016",
+        "C018",
+        "C019",
+        "C020"
+      ],
+      "evidence": [
+        "research/claims/C024.tex",
+        "research/claims/C024.pdf",
+        "standalone/UpwardSelector.lean",
+        "results/selector_control.py",
+        "results/selector_control.txt",
+        "results/selector.md",
+        "results/selector.txt",
+        "sources/tables.md",
+        "results/selector_ratio.py",
+        "results/selector_ratio.txt"
+      ],
+      "reviews": [
+        "reviews/selector.md"
+      ]
+    },
+    {
+      "id": "C024",
+      "title": "Upward families and the number of outputs of a monotone contraction",
+      "status": "established",
+      "path": "research/claims/C024.md",
+      "owner": "",
+      "next_step": "Test the upper-input matching conjecture on overlapping slices. The 971-input maximum disproves only the selector bound.",
+      "depends_on": [
+        "A031",
+        "C016",
+        "C018",
+        "C019",
+        "C020",
+        "C023"
+      ],
+      "evidence": [
+        "research/claims/C024.tex",
+        "research/claims/C024.pdf",
+        "standalone/UpwardSelector.lean",
+        "results/selector_control.py",
+        "results/selector_control.txt",
+        "results/selector.md",
+        "results/selector.txt",
+        "sources/tables.md",
+        "results/selector_ratio.py",
+        "results/selector_ratio.txt"
+      ],
+      "reviews": [
+        "reviews/selector.md"
       ]
     }
   ]

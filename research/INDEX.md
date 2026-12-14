@@ -80,7 +80,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A019: Which smallest missing ranges are possible?](../research/approaches/A019.md) (active)
   - Owner: Codex TLCA-22
-  - Next: Prove the uniform count or realize a first failing minimum via C018. C023 leaves 108–126 at rank seven. Test the two matching conditions in A030.
+  - Next: Prove the uniform count or realize a first failing minimum via C018. C023 leaves 108–126. Test the matching ratio directly after C024.
 
 - [A020: Academic edition of the TLCA 22 papers](../research/approaches/A020.md) (completed)
   - Owner: unassigned
@@ -124,7 +124,11 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A030: Chains and a second count of omitted labels](../research/approaches/A030.md) (completed)
   - Owner: unassigned
-  - Next: Test the matching conditions beyond the class with consistent winners across blocks.
+  - Next: A031 refutes the selector strategy. Test matching without one common family across larger slices.
+
+- [A031: Do upward selectors prove the all-rank count?](../research/approaches/A031.md) (completed)
+  - Owner: unassigned
+  - Next: Use the multiplicative matching ratio directly. No subexponential relaxation of the selector strategy suffices.
 
 ## Claims
 
@@ -219,6 +223,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C023: Counting omitted labels twice in monotone set assignments](../research/claims/C023.md) (established)
   - Owner: unassigned
   - Next: Reach 127 at rank seven or find a smaller minimum. For 108 the least label count must be 13–19.
+
+- [C024: Upward families and the number of outputs of a monotone contraction](../research/claims/C024.md) (established)
+  - Owner: unassigned
+  - Next: Test the upper-input matching conjecture on overlapping slices. The 971-input maximum disproves only the selector bound.
 
 ## Experiments
 
