@@ -1,0 +1,658 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{tlca22}
+\newcommand{\proofrev}{99f1bebbc1ed735040ae27159652c1428a1f7e2d}
+\title{Omitted colours and the sixth finite representation bound}
+\author{TLCA 22 verification project}
+\date{14 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A monotone assignment sends each set of fewer than $k$ labels
+to a proper subset of the label set containing the input.
+We prove that for $k=6$ the minimum number of outputs is 63,
+independently of the number of labels. At a fixed label we
+colour its partners by the value of their pair. With $k$ colours,
+a tournament on the colours either gives many distinct outputs
+or isolates a family in which varying the partners forces
+additional omissions. We also obtain at least 102 outputs at
+rank seven. For Scott domains with separately continuous
+application, combinators and reflection of the pointwise order,
+the only possible first failures of representation through 101,
+assuming representation through two, are $3,7,15,31,63$.
+\end{abstract}
+
+\section{The question and the results}\label{sec:results}
+
+Let $m\ge k\ge2$ be integers and let $V$ have $m$ elements.
+An assignment of rank $k$ is a map $C$ on all subsets of $V$
+of size less than $k$, including the empty set, such that
+\[
+ S\subseteq C(S)\subsetneq V,\qquad
+ S\subseteq T\ \Longrightarrow\ C(S)\subseteq C(T).
+\]
+We allow equality with the input. The output can be too large
+to be an input. Write $n$ for the number of distinct outputs.
+
+\begin{theorem}\label{th:main}
+Every rank-six assignment has at least $63$ outputs, and
+every rank-seven assignment has at least $102$ outputs.
+The first bound is sharp for every $m\ge6$.
+\end{theorem}
+
+Adjoining the same $m-k$ elements to every input gives
+$2^k-1$ outputs. Whether this is always minimal is open.
+The earlier result at rank six was $n\ge61$~\cite{shared}.
+Its proof allows appreciable savings if a single output serves
+several inputs. We distinguish the labels on such inputs from
+the other members of that output. In the critical case a pair
+of omitted input colours determines a choice of winner.
+If a tournament has a vertex losing every game, we can
+change which partner of each colour we use. With too few
+distinct outputs, most small inputs have values independent
+of these choices. They must miss all labels that could be
+missing on suitable larger inputs. This increases the weight
+we can count at each label.
+
+\subsection{Application to representation}
+Let $D$ be a pointed algebraic directed-complete partial order
+with joins of bounded subsets. Directed sets are nonempty and
+every pair of their members has an upper bound in the set.
+Each point is the directed supremum of the compact points
+below it. A compact point below a directed supremum lies below
+a member. A Scott-continuous map is monotone and preserves
+directed suprema.
+
+Suppose application is separately Scott-continuous and
+there are elements satisfying
+\[
+ Kxy=x,\qquad Sxyz=xz(yz),\qquad Lxy=y .
+\]
+Assume row order reflection,
+$(\forall x,\ px\le qx)\Rightarrow p\le q$.
+Write $R_j$ if every Scott-continuous self-map taking at most
+$j$ values is $x\mapsto px$ for some $p\in D$.
+
+\begin{corollary}\label{cor:model}
+Under these hypotheses $R_{31}\Rightarrow R_{62}$ and
+$R_{63}\Rightarrow R_{101}$. Among such algebras satisfying
+$R_2$, the possible first missing sizes through $101$ are
+exactly $3,7,15,31,63$.
+\end{corollary}
+\begin{proof}
+We use the finite characterization in~\cite[\S\S1,4]{families}.
+If the first finite failure is $b$, there is a downward closed
+family of proper subsets of a finite set, containing all
+singletons, whose minimum number of assignment outputs is $b$.
+Let $k$ be the size of a smallest set outside this family.
+The family contains all sets of size below $k$. Conversely,
+adjoining all labels outside one such missing set to each input
+gives at most $2^k-1$ outputs, all proper. Thus $b\le2^k-1$.
+
+If $b>31$ then $k\ge6$, so restriction to the rank-six inputs
+and \cref{th:main} give $b\ge63$. If $b>63$, restrict to the
+rank-seven inputs to get $b\ge102$. A missing map of any
+finite size ensures a least such size, so the implications
+follow. The earlier gaps~\cite{six,gaps} and examples at every
+$2^k-1$~\cite{examples} give the list.
+\end{proof}
+
+The domain and order assumptions here concern the finite
+question. Honsell's question~\cite{honsell} concerns closed
+equations under representation of all continuous self-maps.
+
+\section{A tournament on partner colours}\label{sec:tournament}
+
+Write $S+i$ and $S-i$ for adjoining and deleting $i$.
+For every assignment,
+\begin{equation}\label{eq:cap}
+                      |C(S)|\le m-k+|S|.
+\end{equation}
+Otherwise we could add all labels outside $C(S)$ to $S$
+and still have an input, with full output by monotonicity.
+Fix $i\in V$. Colour each partner $x\ne i$ by its pair
+value $C(\{i,x\})$. Let $B_a$ be the value for colour $a$.
+It contains every partner of that colour. The $B_a$ cover $V$.
+No $k-2$ of them do, since an input of $i$ and one partner of
+each of these colours is allowed.
+
+Assume in this section that $k\ge6$ and there are exactly $k$
+colours, forming the set $I$. Fix one partner per colour.
+For $J\subseteq I$ of size at most $k-2$ let $D_J$ be the
+output on $i$ and the chosen partners of colours in $J$.
+For $U\subseteq I$ let
+\[
+ H(U)=
+ \begin{cases}
+  \{\text{colours of labels outside }D_{I\setminus U}\},
+        & |U|\ge2,\\
+  \varnothing,& |U|\le1 .
+ \end{cases}
+\]
+This map is monotone, $H(U)\subseteq U$, and $H(U)$ is
+nonempty on pairs. For each pair choose one of its members
+in the image as the winner. Write $a\to b$ if $a$ beats $b$.
+A \emph{sink} loses every game.
+
+Call $U$ good if each outside colour beats some member of $U$.
+Two facts from~\cite[Lemmas~1.3 and~1.4]{tournament} are useful.
+At least one side of a complementary pair is good. Otherwise
+one could choose two opponents on different sides neither
+of whom beats the other. Also distinct good sets give distinct
+$H$-values. Indeed if $H(U)=H(W)$ and $a\in U\setminus W$,
+goodness of $W$ gives $a\to b$ with $b\in W$. Then $b\notin U$,
+since otherwise $a\in H(U)\subseteq W$ by equality.
+In turn $b\to c$ for some $c\in U\setminus W$. Now $a\ne c$,
+and the winner of their game lies in $H(U)$ but outside $W$.
+
+\begin{lemma}\label{lem:gain}
+If there is no sink, there are at least
+\[
+      \sum_{j=2}^{k-3}\binom{k-1}{j}+k-4
+\]
+distinct values $D_J$ with $2\le|J|\le k-3$, different
+from all $B_a$. At least $\binom{k}{2}-3$ occur with $|J|=2$.
+\end{lemma}
+\begin{proof}
+Take $J$ with good complement $U$. The preceding argument
+separates these outputs. If $D_J=B_a$ then $a\in J$, since
+otherwise $B_a$ contains two other $B$'s and $k-2$ suffice
+to cover $V$. Choose $b\in J-\{a\}$. For every $u\in U$ the
+input indexed by $I\setminus\{b,u\}$ includes the representative
+of $a$. Its output contains $B_a$, hence $B_b$. So $b$ cannot
+beat $u$, contradicting goodness.
+
+A bad set with complement of size two omits a colour with
+just one win and the opponent it beats. There are at most
+three such colours, since four play six games among themselves.
+For $3\le|J|\le k-3$ take one good complement per complementary
+pair. Half the sum of $\binom{k}{j}$ on this interval is the
+sum of $\binom{k-1}{j}$ on it, by Pascal's identity and symmetry.
+Finally $\binom{k}{2}-3=\binom{k-1}{2}+k-4$.
+\end{proof}
+
+\begin{example}
+With six colours take a directed triangle whose members lose
+to all three other colours. Orient the remaining games arbitrarily.
+The three bad four-sets omit the endpoints of an edge of the
+triangle. A three-set is good exactly when it contains at least
+two vertices of the triangle. Thus there are twelve good four-sets
+and ten good triples. This tests the count for tournaments.
+It makes no assertion about which assignments realize a tournament.
+\end{example}
+
+\section{When the tournament has a sink}\label{sec:sink}
+Suppose $c$ is a sink and put $P=I-\{c\}$. For each $a\in P$
+choose a partner $x_a$ of colour $a$ missing from $D_{P-\{a\}}$,
+possible since $a\to c$. Then
+\begin{equation}\label{eq:support}
+ a\in P,\ J\subseteq P
+ \quad\Longrightarrow\quad
+ \begin{cases}
+ B_a\subseteq D_J,&a\in J,\\
+ x_a\notin D_J,&a\notin J
+ \end{cases}
+ \qquad (|J|\le k-2).
+\end{equation}
+In particular the $B_a$ for $a\in P$ are incomparable.
+Indeed $x_a$ lies in $B_a$ and in no other $B_b$ with $b\in P$.
+No incomparability with $B_c$ is required.
+The values $D_J$ for $J\subseteq P$, $2\le|J|\le k-3$,
+are all distinct and different from all incident values.
+Indeed $B_c$ cannot contain two other $B$'s.
+
+Call these $D_J$ and the $k$ incident values the list.
+An \emph{extra} is any distinct output outside this list on
+an input containing $i$ of size two through $k-2$.
+We now vary the representatives in $P$, keeping the original
+list fixed. Call a set $J$ fixed if every such choice on $J$
+gives $D_J$.
+
+\begin{lemma}\label{lem:fixed}
+If there is no extra, every $J\subseteq P$ of size two through
+$k-3$ is fixed. If there is at most one extra, all but at most
+one $J$ of size two through $k-4$ are fixed.
+\end{lemma}
+\begin{proof}
+The output for any choice on $J$ contains the corresponding
+$B_a$ for $a\in J$, so cannot be incident. With no extra,
+every choice on $k-3$ colours must give the original value
+by \eqref{eq:support}. By extension to these sets any smaller
+choice omits $x_b$ for every $b\in P\setminus J$. Thus its
+index in the list is exactly $J$.
+
+Now allow one extra $E$. For $2\le|J|\le k-4$, suppose a
+choice also covers $B_b$ for some $b\in P\setminus J$.
+Extend this choice to $P\setminus\{b,u\}$ for each
+$u\in P\setminus(J+\!b)$. There are at least two such $u$.
+Each extension covers $k-2$ of the $B$'s in $P$, so must give
+$E$. Two different extensions together show that $E$ contains
+all $B_a$ for $a\in P$. Adjoining the representative of $c$
+to either extended input would give full output on $k-1$
+labels. Hence no additional $B_b$ is covered. Each changed
+choice must therefore produce $E$, and $J$ is recovered from
+$E$ as the indices in $P$ whose $B_a$ it contains.
+\end{proof}
+
+A $(k-1)$-set $X$ is free if $x\notin C(X-x)$ for all $x\in X$.
+Assume there is no such set.
+
+\begin{lemma}\label{lem:twice}
+For some $a\in P$ and $y$ outside $X=\{x_b:b\in P\}$,
+every fixed $J\subseteq P-\{a\}$ of size two through $k-3$
+has $y\notin D_J$. With no extra, there is also $b\ne a$
+in $P$ and $z\notin X+y$ missed by all $D_J$ on
+$P\setminus\{a,b\}$ of sizes one through $k-3$.
+\end{lemma}
+\begin{proof}
+Since $X$ is not free, some $x_a$ belongs to $C(X-x_a)$.
+Take $y$ missing from $C((X-x_a)+i)$. This output contains
+$X$, and the fixed rows in the assertion can all be evaluated
+on these partners. They therefore miss $y$. The same holds
+for the singleton rows $B_j$ with $j\in P-\{a\}$.
+The colour of $y$ may be $a$ or $c$.
+
+With no extra, replace $x_a$ in $X$ by $y$. This set is not
+free either. The offending label cannot be $y$, which is absent
+on the other $k-2$ labels. Thus for some $b\ne a$ in $P$,
+putting $T=X\setminus\{x_a,x_b\}$, we have
+$x_b\in C(T+y)$. We claim that $C(T+y+i)$ also contains $x_a$.
+Take two members of $T$ and adjoin $y$ and $i$. The output
+contains two incomparable incident values indexed by $P$.
+It cannot be either of them, and no third incident value
+contains them both. The input has size four, at most $k-2$. Its value
+is therefore a listed $D_J$. It contains $y$, so $a\in J$
+by the first part and \cref{lem:fixed}. Hence it contains
+$x_a$. By monotonicity $C(T+y+i)$ contains $X+y$.
+Any label $z$ missed by this last output has the required
+property, again by evaluating the fixed rows on the indicated
+partners.
+\end{proof}
+
+\section{Counting at rank six}\label{sec:six}
+
+Suppose there is a rank-six assignment with $n\le62$ and
+minimize $m$ at this budget. We use the normalization and the
+first weight table in~\cite[\S\S3--4]{shared}. They give
+$9\le m\le14$, fixed empty set and singletons, every coatom
+as an output, and no free five-set. A coatom is a set missing
+just one label. The reduction uses the rank-five bound.
+A free five-set would give $32$ different traces omitting
+one common label, and the rank-five bound would give another
+$31$ values containing it~\cite[\S2]{free}.
+
+Let $N$ count distinct outputs on inputs of sizes two through
+four. These outputs have sizes two through $m-2$ by
+\eqref{eq:cap}, so $2m+1+N\le n$. At each label $i$ select
+distinct such outputs $D$ containing $i$ and put
+$w_i=\sum_D1/|D|$ over the selection. We have
+\begin{equation}\label{eq:charge}
+                  2m+1+\sum_i w_i\le 2m+1+N\le62,
+\end{equation}
+since $D$ can be counted at most once per member.
+
+\subsection{The bounds}
+A row in \cref{tab:charges} gives a lower bound for $w_i$.
+An entry $b$ in column $j$ contributes $b/(m-j)$.
+We can use an output with a smaller size than indicated.
+Write $e$ for the number of colours at $i$ and $r$ for the
+size of a smallest cover of $V$ by the $B_a$. Then
+\[
+              5\le r\le e,\qquad |B_a|\le m+1-r.
+\]
+Indeed, starting with $B_a$ we can add one pair value for
+each label outside it.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{lrrrrrr}
+\toprule
+Case & 7&6&5&4&3&2\\\midrule
+A largest pair &0&0&3&3&12&11\\
+Five colours &0&3&5&7&7&3\\
+Six colours, two more &0&0&6&0&10&12\\
+Six colours, one more &0&0&6&5&5&11\\
+Six colours, none more &0&3&3&9&1&10\\
+At least seven colours, $r\le6$ &0&0&7&1&9&10\\
+$r=7$ &0&7&0&0&11&7\\
+$r\ge8$ &8&0&0&0&8&8\\
+\bottomrule
+\end{tabular}
+\caption{Contributions at one label, by the number of omitted labels.
+Use the first applicable case.}\label{tab:charges}
+\end{table}
+
+For a pair with output of size $m-4$ or for $e=5$ use the first
+two estimates in~\cite[\S3]{shared}. They are the first two
+rows after collecting equal denominators. Henceforth every
+pair at $i$ has output size at most $m-5$.
+
+\paragraph{Six colours.}
+The initial count consists of six incident values, ten more
+through size three and another ten through size four.
+Without a sink, \cref{lem:gain} gives two further outputs.
+With a sink use the list in \cref{sec:sink}. If two or more
+extras occur, use the same bound. With one extra, at least
+five of the six two-colour sets avoiding $a$ in
+\cref{lem:twice} are fixed. Each misses three original partners
+and $y$. With no extra, six two-colour sets miss $y$ and
+three of those also miss $z$. The three incident values
+indexed by $P\setminus\{a,b\}$ omit four original partners
+and both $y,z$.
+This gives the next three rows. In the last one we have
+discarded any saving on the three-colour sets.
+
+\subsection{At least seven colours}
+
+Choose a minimum cover by inclusion-maximal incident values.
+We can enlarge each member to such a value without decreasing
+the number required. Choose one partner for each retained colour.
+The local table takes a set of at most four of these partners
+to the output after adjoining $i$. Its support at a value $D$
+is the set of retained indices $a$ with $B_a\subseteq D$.
+This is a reduced rank-five table in the sense of~\cite{counts}.
+In fact each retained $B_a$ has a private label, meaning a
+member in none of the other retained values. The global
+coatom missing just that label witnesses all other retained
+values and misses $B_a$. No output contains them all.
+Every unchosen incident value is distinct from all local
+values on nonempty inputs, by maximality of the retained values.
+
+\paragraph{Covers with $r\le6$.}
+Besides all $e$ incident values, select ten more through size
+three and ten further through size four, as in~\cite[\S3]{shared}.
+To obtain the sixth row from just seven incident values and
+these twenty, we need a gain of
+\begin{equation}\label{eq:gain}
+                     \frac1{m-4}-\frac1{m-3}.
+\end{equation}
+An extra value gives at least $1/(m-2)$, which suffices.
+So does one incident value of size at most $m-6$.
+We may assume $e=7$, all seven sizes are $m-5$, and the
+twenty are the only other values on inputs through size four
+containing $i$ and at least one partner.
+
+If $r=6$, choose one private label from each retained value.
+Each retained value misses the other five, hence consists of
+the common part outside the six labels and its own label.
+Any seventh distinct set of size $m-5$ must contain two of
+the six. Together with the four remaining retained values it
+gives a five-cover, a contradiction.
+
+For $r=5$, let $P$ denote the five retained colours.
+Choose $x_a$ missing on the input with $i$ and all retained
+representatives except the one of colour $a$. This label is
+private to $B_a$ among the five. Its partner colour could be
+one of the two unchosen colours. Write $X=\{x_a:a\in P\}$.
+For two or three retained colours $J$, the row $D_J$ contains
+exactly the corresponding members of $X$, by monotonicity.
+These are the twenty values above. If any two-colour row has
+size below $m-3$, we have \eqref{eq:gain}. Otherwise each
+contains $V\setminus X$, and so do the three-colour rows.
+
+Neither unchosen incident value can contain two members of
+$X$. Otherwise take $i$, a partner yielding that value, and
+representatives of two retained colours different from the
+indices of those two members. The output contains at least
+four members of $X$. It strictly contains an incident value
+since the incident values all have the same size. This gives
+an extra output. Thus at most two members of $X$ have unchosen
+colours. Among any four members of $X$ there are two with
+distinct retained colours. Adjoining them to $i$ gives a
+nonincident value, hence one containing $V\setminus X$.
+Adjoining all four to $i$ must therefore miss the fifth.
+This makes $X$ free, a contradiction.
+
+\paragraph{Covers with $r\ge7$.}
+Let $q$ count distinct local pair values and $p$ distinct local
+pair or triple values. If a local pair support of size $r-3$
+has at least $r-4$ endpoints among all pairs with that support,
+the grouping proof in~\cite[Lemma~5.2]{counts} gives
+$r+q\ge(r-3)+13$ and $r+p\ge(r-3)+23$.
+Otherwise the same paper gives $r+q\ge16$ and $r+p\ge24$.
+For $r\ge8$ take eight incident values, each of size at most
+$m-7$, then eight further through size three and eight further
+through four. This proves the last row.
+
+For $r=7$ we need $q\ge10$ and $p\ge18$, immediate in the
+grouped case. In the other case write $Z$ for the sum over
+local pair values of five minus their support size.
+The incidence estimates of~\cite[\S5.1]{counts} give
+\[
+                   28\le3q,\qquad 70+Z\le5p.
+\]
+A local pair value with support size four has only two
+endpoints, so comes from one pair. With smaller support it
+has at most three endpoints and comes from at most three
+pairs. In either case the endpoint count is at most one
+plus its contribution to $Z$. There are at most $Z-q$ values
+with smaller support. Counting endpoint positions gives the first inequality below.
+Counting the $\binom72$ unordered input pairs gives the second.
+\[
+               28\le q+Z,\qquad 21\le q+2(Z-q).
+\]
+For instance, eleven values from two endpoints each and
+two values from three endpoints each would allow 28 endpoint
+positions but cover at most $11+2\cdot3=17$ pairs.
+Thus $q\ge10$ and $p\ge18$, since $p\le17$ would force
+$Z\le15$, $q\ge13$ and $q\le9$.
+
+With $q\ge11$ this proves the seventh row. If $q=10$ and
+$p\ge19$, take one further value through size four in place
+of the eleventh local pair value and one more through size
+four. The inequality $2/(m-2)\ge1/(m-3)$ suffices.
+It remains to gain $1/(m-3)-1/(m-2)$ at $q=10$, $p=18$.
+One retained value smaller than $m-6$ suffices. Otherwise
+each retained value consists of the common part and one
+private label, by the same argument as for a six-cover.
+Some local pair value has support of size at most three,
+since ten values on four-element supports would account for only ten pairs.
+It contains the common part, so every private label it
+contains belongs to a retained value fully contained in it.
+Thus its size is at most $m-7+3=m-4$, giving the required gain.
+
+\subsection{The final comparison}
+
+\begin{proof}[Proof of \cref{th:main} at rank six]
+Let $L$ be the least weight given by the eight rows.
+Direct substitution gives
+\[
+\begin{array}{crrrrrr}
+\toprule
+m&9&10&11&12&13&14\\
+\midrule
+L&683/140&1723/420&1787/504&139/45&301/110&59/24\\
+2m+1+mL-62&127/140&1/42&1/504&1/15&63/110&17/12\\
+\bottomrule
+\end{array}
+\]
+All six differences are positive, contradicting
+\eqref{eq:charge}. The fixed-set example in
+\cref{sec:results} attains 63.
+\end{proof}
+
+\begin{example}
+For eleven labels the sixth row gives
+\[
+                 \frac76+\frac17+\frac98+\frac{10}9
+                 =\frac{1787}{504}.
+\]
+If the $1/7$ were replaced by $1/8$, the difference in
+the last line of the table would decrease by $11/56$,
+losing the contradiction. This is why one must check the
+two unchosen colours even though there are already seven
+different incident values.
+\end{example}
+
+\section{Using all the shorter layers}\label{sec:seven}
+
+The same counting principle works without a case split at
+other ranks. Given $k\ge4$ and $i$, retain one partner from
+each member of a minimum cover of size $r$. Then $k-1\le r<m$.
+For a set $J$ of fewer than $k-1$ retained indices, let $D_J$
+again be the output after adjoining $i$ to their representatives.
+The sets
+\[
+                 \{a:B_a\subseteq D_J\}
+\]
+of retained indices form an assignment of rank $k-1$.
+They contain $J$ and are monotone. They are proper because
+the $B_a$ cover $V$. Singletons are fixed by minimality of
+the cover. The empty input is fixed since its output lies in
+every singleton output.
+
+\begin{proposition}\label{prop:layers}
+Suppose the projected assignment has at least $b_t$ distinct
+outputs on nonempty inputs through size $t$, for
+$1\le t\le k-3$, with $b_1=r$. Among the original outputs
+at $i$ on inputs of sizes two through $k-2$ one can count
+weight at least
+\[
+      \frac{r}{m+1-r}+
+      \sum_{t=2}^{k-3}\frac{b_t-b_{t-1}}{m-k+1+t}.
+\]
+\end{proposition}
+\begin{proof}
+Take all the corresponding distinct $D_J$ and group them by
+the least nonzero size of $J$ giving that value. The first
+group has $r$ members of size at most $m+1-r$, by completing
+a cover one label at a time. For the rest use \eqref{eq:cap}.
+With actual cumulative counts the displayed expression is a
+lower bound. Each coefficient of a cumulative count after
+collecting terms is nonnegative, since the reciprocal sizes
+decrease. The cumulative counts dominate the $b_t$ because
+different projections require different outputs. This also
+justifies using real lower bounds without rounding.
+\end{proof}
+
+\begin{proof}[Proof of \cref{th:main} at rank seven]
+If $n\le101$, take the fewest labels at this budget.
+The bounds through rank six now give $9\le m\le33$ by
+\cite[Theorem~5.1 and Corollary~5.3]{free}.
+The hypotheses there hold because seven would be the first
+failing rank. Again singletons and the empty set are fixed,
+and all coatoms occur. The analogue of \eqref{eq:charge}
+uses inputs of sizes two through five and upper bound $101$.
+
+At each $i$ the projection above has rank six on $r$ labels.
+It is a reduced table if we include the coatoms as possible
+entries, whether or not attained. They witness all the
+required omissions, since the singleton outputs are exact.
+Set
+\[
+                     q=\frac{5r}{r-4},\qquad
+                     p=\frac{14r+q}{r-3}.
+\]
+We claim $b_2=r+q$ and $b_3=r+p$. We repeat the incidence
+argument of~\cite[Proposition~4.1]{counts}, whose statement
+assumes at least eight labels, to include $r=6,7$.
+At each of the $r$ labels there are at least five distinct
+incident pair values. They cover all labels and four cannot
+do so. The pair cap $r-4$ gives at least $q$ distinct pair
+values globally. Also at least fourteen pair or triple values
+contain each label. Indeed above that label retain a minimum
+cover as before. This gives a reduced rank-five table on at
+least five labels. Its singletons and pairs already give
+at least fourteen values by~\cite[Lemma~3.1, proof]{counts}.
+Summing the incidences, the cap is $r-3$ with a saving of
+one on each pair value. This gives at least $p$ pair or triple
+values. The $r$ singleton values are separate by extensivity.
+
+We can take $b_4=62-r$. Indeed replace each
+output on a five-set by a coatom containing that output.
+The map stays monotone since these inputs are maximal.
+The rank-six result gives $63$ outputs, of which at most
+$r+1$ need the empty input or the top layer.
+By \cref{prop:layers} we may therefore use
+\[
+  w(m,r)=\frac r{m+1-r}+\frac q{m-4}
+          +\frac{p-q}{m-3}+\frac{62-2r-p}{m-2}.
+\]
+For clarity, the following finite comparison gives the
+minimum of $2m+1+\lceil m w(m,r)\rceil$ over $6\le r<m$
+on each indicated interval of $m$. It uses only the displayed
+fractions. To reproduce it, for each $m$ substitute the
+integers $6,\ldots,m-1$ for $r$ and round up only at the end.
+\[
+\begin{array}{c@{\quad}rrrrrr}
+\toprule
+m &9&10&11&12&13,14&15\text{--}33\\
+\midrule
+\text{minimum}&109&105&104&103&102&103\\
+\bottomrule
+\end{array}
+\]
+Choosing the least weight at each $m$ accounts for different
+cover sizes at different labels. The resulting lower bound
+contradicts $n\le101$.
+\end{proof}
+
+\section{Formal verification and limits}
+
+The \href{\repository/tree/\proofrev/standalone}{formal sources}
+use Lean 4.36.0 and its standard library.
+The \lean{FamilyResult}{66}{finite characterization} gives
+extraction and realization in the model setting.
+The \lean{Tournament}{23}{complementary choice} and
+\lean{Tournament}{41}{recovery} concern a tournament and
+a map retaining its winners. The new
+\lean{PartnerBound}{15}{four-vertex lemma} rules out four
+vertices with at most one win each. The
+\lean{PartnerBound}{31}{seven-label calculation} uses the
+four stated numerical premises. The
+\lean{PartnerBound}{37}{controls} show why the pair count
+matters and test the case $q=10$, $p=18$.
+
+The \lean{PartnerBound}{49}{eight rows} use denominator
+$360360$, with \lean{PartnerBound}{54}{exact division} for
+all relevant sizes. Lean checks the
+\lean{PartnerBound}{60}{strict margins} and the
+\lean{PartnerBound}{69}{conditional bound} given one of the
+row costs per label and an upper bound on their sum.
+Run \texttt{python3 standalone/check.py} with the pinned tools
+and Python 3.11 or later. The audit checks the axiom set at
+each root and replays the export in Lean and Nanoda.
+The permitted axioms are propositional extensionality,
+classical choice and quotient soundness.
+
+The selection of rows and the rank-seven calculation are
+proved on paper, as are \cref{th:main,cor:model} in full.
+The complete Lean implication still reaches
+\lean{EndpointBound}{68}{$R_{31}\Rightarrow R_{56}$}.
+Run \texttt{python3 results/partner\_control.py} to check the
+\href{\repository/blob/main/results/partner_control.py}{arithmetic and examples}.
+The tests include an assignment where $B_c$ is properly
+contained in the five other incident values.
+
+At rank seven the target is $127$. The argument in
+\cref{sec:seven} leaves room for repeated values even when
+their supporting pairs meet. At general rank the colour
+argument in \cref{sec:tournament,sec:sink} treats exactly
+$k$ incident values. With more colours the contraction need
+not have nonempty outputs on pairs. A uniform bound would
+settle the finite classification~\cite[Theorem~4.2]{families}.
+A small numerical profile alone gives neither an assignment
+nor a model.
+
+\begin{thebibliography}{9}
+\bibitem{honsell} F.~Honsell.
+\href{https://tlca.di.unito.it/opltlca/problem22.pdf}{TLCA problem 22},
+submitted 2007, list updated 2014.
+\bibitem{six} TLCA 22 verification project.
+\claim{C010.pdf}{Three outputs suffice through six}.
+\bibitem{examples} TLCA 22 verification project.
+\claim{C013.pdf}{Sharp finite tests for continuous representation}.
+\bibitem{gaps} TLCA 22 verification project.
+\claim{C014.pdf}{Gaps in the finite representation spectrum}.
+\bibitem{tournament} TLCA 22 verification project.
+\claim{C016.pdf}{Counting the outputs of a monotone map by complementary pairs}.
+\bibitem{counts} TLCA 22 verification project.
+\claim{C017.pdf}{Finite ranges of continuous maps in ordered combinatory algebras}.
+\bibitem{families} TLCA 22 verification project.
+\claim{C018.pdf}{A finite characterization of first failures of continuous representation}.
+\bibitem{free} TLCA 22 verification project.
+\claim{C020.pdf}{Free sets and local covers in monotone set assignments}.
+\bibitem{shared} TLCA 22 verification project.
+\claim{C021.pdf}{Counting shared outputs of monotone set assignments}.
+\end{thebibliography}
+\end{document}

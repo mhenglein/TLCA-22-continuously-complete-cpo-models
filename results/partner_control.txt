@@ -1,0 +1,19 @@
+rank six 9 row 6 weight 683/140 margin 127/140
+rank six 10 row 6 weight 1723/420 margin 1/42
+rank six 11 row 6 weight 1787/504 margin 1/504
+rank six 12 row 7 weight 139/45 margin 1/15
+rank six 13 row 7 weight 301/110 margin 63/110
+rank six 14 row 7 weight 59/24 margin 17/12
+seven retained, first numerical profile (p,q,Z) (18, 10, 18)
+rank seven (m,r) cases 375
+labels 9 to 9 minimum 1517/14 at (9, 6) ceiling 109
+labels 10 to 10 minimum 2939/28 at (10, 6) ceiling 105
+labels 11 to 11 minimum 25981/252 at (11, 6) ceiling 104
+labels 12 to 12 minimum 7153/70 at (12, 6) ceiling 103
+labels 13 to 14 minimum 80501/792 at (14, 7) ceiling 102
+labels 15 to 33 minimum 53863/528 at (15, 7) ceiling 103
+tournaments 32768 sink 6144 no sink 26624 both counts sharp 320
+nine-label example 382 inputs 1467 inclusions 101 outputs, no free five-set
+representative choices 4 orientations 32 with sink 0
+nested example 2380 inputs 10322 inclusions 26 local outputs, forced sink, no extras
+nested choices of the two successive omissions 48
