@@ -1,0 +1,11 @@
+s=2  avoiding rules=0  nodes=1
+s=3  avoiding rules=0  nodes=5
+s=4  avoiding rules=0  nodes=84407
+s=5  winners=252  extensions=210  avoided mates=5  degree(0')=8
+     witnesses=72  outputs=154  minimum Q occurrences=75
+s=6  winners=924  extensions=792  avoided mates=6  degree(0')=10
+     witnesses=160  outputs=347  minimum Q occurrences=167
+s=7  winners=3432  extensions=3003  avoided mates=7  degree(0')=12
+     witnesses=352  outputs=765  minimum Q occurrences=366
+s=8  winners=12870  extensions=11440  avoided mates=8  degree(0')=14
+s=9  winners=48620  extensions=43758  avoided mates=9  degree(0')=16

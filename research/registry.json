@@ -2094,7 +2094,10 @@
         "results/omission_rank_quotient.txt",
         "notes/2026-12-14-omission-tags.md",
         "results/omission_rank_tags.py",
-        "results/omission_rank_tags.txt"
+        "results/omission_rank_tags.txt",
+        "notes/2026-12-14-omission-paired.md",
+        "results/omission_rank_paired.py",
+        "results/omission_rank_paired.txt"
       ],
       "reviews": []
     },
