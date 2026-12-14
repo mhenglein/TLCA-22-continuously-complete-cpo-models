@@ -2046,7 +2046,10 @@
         "standalone/OmissionTwoTreeRoots.lean",
         "notes/2026-12-14-omission-good.md",
         "results/omission_rank_good.py",
-        "results/omission_rank_good.txt"
+        "results/omission_rank_good.txt",
+        "notes/2026-12-14-omission-order.md",
+        "results/omission_rank_order.py",
+        "results/omission_rank_order.txt"
       ],
       "reviews": []
     },
