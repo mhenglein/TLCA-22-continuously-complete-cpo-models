@@ -26,6 +26,7 @@ import FibreBound
 import OmissionCost
 import IncidenceCost
 import Repricing
+import OneExtra
 import UpwardSelector
 import IntervalCode
 
@@ -933,6 +934,16 @@ import IntervalCode
 #print axioms Repricing.count
 #print axioms Repricing.control
 #print axioms Repricing.exchange
+#print axioms OneExtra.propagate
+#print axioms OneExtra.outsidePair
+#print axioms OneExtra.innerRows
+#print axioms OneExtra.projected
+#print axioms OneExtra.rows
+#print axioms OneExtra.floorAt
+#print axioms OneExtra.enough
+#print axioms OneExtra.margins
+#print axioms OneExtra.count
+#print axioms OneExtra.control
 #print axioms UpwardSelector.sub
 #print axioms UpwardSelector.base
 #print axioms UpwardSelector.states

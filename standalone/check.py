@@ -31,7 +31,7 @@ EndpointFive EndpointLocal EndpointCharge EndpointBound
 FamilyComplex FamilyExtract FamilyStage FamilyArrow FamilyFinite FamilyTower
 FamilySection FamilyLimit FamilyApply FamilyRel FamilyCode FamilyBind
 FamilyLift FamilyGround FamilyResult TraceBound TraceBoundAdaptive TraceBoundCover
-PrivateFree PrivateBound LocalRank SharedOutputs PartnerBound FibreBound OmissionCost IncidenceCost Repricing
+PrivateFree PrivateBound LocalRank SharedOutputs PartnerBound FibreBound OmissionCost IncidenceCost Repricing OneExtra
 UpwardSelector IntervalCode
 Machine Cone Tests Separation Joins Maximum Model Result""".split()
 BASE = {"propext", "Quot.sound"}
@@ -402,6 +402,16 @@ ROOTS.update({
     "Repricing.count": CLASSICAL,
     "Repricing.control": CLASSICAL,
     "Repricing.exchange": CLASSICAL,
+    "OneExtra.propagate": BASE,
+    "OneExtra.outsidePair": BASE,
+    "OneExtra.innerRows": set(),
+    "OneExtra.projected": set(),
+    "OneExtra.rows": set(),
+    "OneExtra.floorAt": set(),
+    "OneExtra.enough": set(),
+    "OneExtra.margins": set(),
+    "OneExtra.count": CLASSICAL,
+    "OneExtra.control": CLASSICAL,
     "UpwardSelector.sub": {"propext"},
     "UpwardSelector.base": set(),
     "UpwardSelector.states": set(),
@@ -536,7 +546,7 @@ def verify(root):
             "TaggedOrder", "TournamentTable", "LayerBound", "EndpointBound", "FamilyResult",
             "TraceBound", "TraceBoundAdaptive", "TraceBoundCover", "PrivateFree",
             "PrivateBound", "LocalRank", "SharedOutputs", "PartnerBound",
-            "FibreBound", "OmissionCost", "IncidenceCost", "Repricing",
+            "FibreBound", "OmissionCost", "IncidenceCost", "Repricing", "OneExtra",
             "UpwardSelector", "IntervalCode", "--", *ROOTS, stdout=stream)
     with proof.open("rb") as stream:
         print("Export SHA256", hashlib.file_digest(stream, "sha256").hexdigest(), flush=True)
