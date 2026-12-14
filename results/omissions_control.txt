@@ -1,0 +1,14 @@
+Nine labels. Costs 2067 2203 2050 2060 2161 2049 2170 2720 slack 39 maximum through the ninth with one cross block 4
+Exact comparisons 1183
+least excess 607/132 at 13 largest
+least excess 164806/45045 at 16 six colours
+least excess 71/132 at 14 seven, two extra
+least excess 1165/1716 at 15 seven, fixed
+least excess 109/990 at 14 six-cover
+least excess 9/44 at 14 7 free
+least excess 15/143 at 15 8 largest
+least excess 718/5005 at 16 9 largest
+least excess 571/1456 at 18 10 no extra
+least excess 43507/19040 at 19 11 no extra
+least excess 26/9 at 20 at least twelve
+Overlapping parts verified. Three triangles have 105 middle values.

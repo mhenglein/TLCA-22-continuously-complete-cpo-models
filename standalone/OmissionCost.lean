@@ -26,7 +26,7 @@ def six (m r : Nat) : List Nat :=
   let largest := 3*d + 3*c + 12*b + 11*a
   if r = 7 then [largest, 6*d + 10*b + 10*a] else
   [largest,
-   2*d + 3*e + b + 6*c + 3*min d (2*b) + 3*a + 6*min b (2*a) + min c (2*a),
+   2*d + 3*e + b + 6*min c (2*b) + 3*min d (2*b) + 3*a + 6*min b (2*a) + min c (2*a),
    6*d + 10*b + 12*a,
    6*d + 5*c + 5*b + 11*a,
    6*d + 6*c + 4*b + 10*a,
