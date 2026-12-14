@@ -172,6 +172,8 @@ Averaging also over a fair X and subtracting the probability of any loss outside
 
 The fraction of all inputs that are fixed and contain a designated label is at least α^d/2 − (d/p)^3/(2s²). Inside S restrict X to contain it. Outside S use positive correlation with the extra requirement on Z. These are counts of distinct outputs. For q ≥ (ln 2)2^d one has α≥1/2−O(2^(−d/4)), giving the estimates at equality. For q ≥ (ln 2+ε)2^d the lower bound on α exceeds 1/2 by a fixed margin eventually. The two boundary tails in C030 have only 2^o(k) values when d=o(k). This proves all the assertions.
 
+[A stronger count](2026-12-14-omission-matching.md) reaches 0.62·2^d by recovering inputs even if they lose selected labels. It also gives a separate conditional result with 256d² witnesses, using a smaller-size premise.
+
 ## Prescribing a label can fail even with maximum matchings
 
 Take q ≤ 2^(d−2√d), still subject to the theorem's bound on the number of labels. The block construction can ensure

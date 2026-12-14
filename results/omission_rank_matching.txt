@@ -1,0 +1,3 @@
+PASS exact inequalities. Upper cost 38109/55000 < 0.693 < ln 2
+Nested projections with conditional counts. Checks 53568.
+Three labels. Maps 216, tests 13824, eligible inputs 73624, possible rows 85895.
