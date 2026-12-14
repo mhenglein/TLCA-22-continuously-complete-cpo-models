@@ -1,0 +1,4 @@
+4 labels. 81 choices, 1 visited nodes, 0 exceptional.
+5 labels. 59049 choices, 96 visited nodes, 0 exceptional.
+6 labels. 3486784401 choices, 714414 visited nodes, 360 exceptional.
+One orbit on six labels. The displayed 19 intervals are pairwise disjoint.
