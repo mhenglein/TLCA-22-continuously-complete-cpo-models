@@ -2082,7 +2082,10 @@
         "results/omission_rank_spectral.txt",
         "notes/2026-12-14-omission-carriers.md",
         "results/omission_rank_carriers.py",
-        "results/omission_rank_carriers.txt"
+        "results/omission_rank_carriers.txt",
+        "notes/2026-12-14-omission-matroid.md",
+        "results/omission_rank_matroid.py",
+        "results/omission_rank_matroid.txt"
       ],
       "reviews": []
     },
