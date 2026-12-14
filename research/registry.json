@@ -479,7 +479,7 @@
       "status": "established",
       "path": "research/claims/C010.md",
       "owner": "",
-      "next_step": "C017 reaches 56 in Lean. C026 classifies through 108 on paper. Test 109–126. See C015 for proper embeddings.",
+      "next_step": "C017 reaches 56 in Lean. C027 classifies through 109 on paper. Test 110–126. See C015 for proper embeddings.",
       "depends_on": [
         "A013",
         "C009"
@@ -567,7 +567,7 @@
       "status": "established",
       "path": "research/claims/C011.md",
       "owner": "",
-      "next_step": "C017 reaches 56 in Lean. C026 classifies through 108 on paper. Test 109–126. See C015 for proper embeddings.",
+      "next_step": "C017 reaches 56 in Lean. C027 classifies through 109 on paper. Test 110–126. See C015 for proper embeddings.",
       "depends_on": [
         "A014",
         "C009",
@@ -664,7 +664,7 @@
       "status": "established",
       "path": "research/claims/C012.md",
       "owner": "",
-      "next_step": "C017 reaches 56 in Lean. C026 classifies through 108 on paper. Test 109–126. See C015 for proper embeddings.",
+      "next_step": "C017 reaches 56 in Lean. C027 classifies through 109 on paper. Test 110–126. See C015 for proper embeddings.",
       "depends_on": [
         "A016",
         "C010",
@@ -758,7 +758,7 @@
       "status": "established",
       "path": "research/claims/C013.md",
       "owner": "",
-      "next_step": "C017 reaches 56 in Lean. C026 classifies through 108 on paper. Test 109–126. See C015 for proper embeddings.",
+      "next_step": "C017 reaches 56 in Lean. C027 classifies through 109 on paper. Test 110–126. See C015 for proper embeddings.",
       "depends_on": [
         "A018",
         "C011",
@@ -807,7 +807,7 @@
       "status": "active",
       "path": "research/approaches/A019.md",
       "owner": "Codex TLCA-22",
-      "next_step": "Prove the uniform image bound or realize a first failing minimum via C018. C026 leaves 109–126. Test matching and the stronger cover condition in A033.",
+      "next_step": "Prove the uniform image bound or realize a first failing minimum via C018. C027 leaves 110–126. Test matching and the stronger cover condition in A033.",
       "depends_on": [
         "C010",
         "C011",
@@ -985,7 +985,7 @@
       "status": "established",
       "path": "research/claims/C017.md",
       "owner": "",
-      "next_step": "Use C018 at the first failing rank. The ordinary argument now reaches 108 in C026.",
+      "next_step": "Use C018 at the first failing rank. The ordinary argument now reaches 109 in C027.",
       "depends_on": [
         "A022",
         "C014",
@@ -1146,7 +1146,7 @@
       "status": "established",
       "path": "research/claims/C019.md",
       "owner": "",
-      "next_step": "Resolve the uniform inequality. Paper proofs reach 108, the full Lean bound is 56.",
+      "next_step": "Resolve the uniform inequality. Paper proofs reach 109, the full Lean bound is 56.",
       "depends_on": [
         "A025",
         "C013",
@@ -1309,7 +1309,7 @@
       "status": "established",
       "path": "research/claims/C021.md",
       "owner": "",
-      "next_step": "C022 closes 61–62. C026 excludes 64–108. Test larger ranks.",
+      "next_step": "C022 closes 61–62. C027 excludes 64–109. Test larger ranks.",
       "depends_on": [
         "A028",
         "C013",
@@ -1368,7 +1368,7 @@
       "status": "established",
       "path": "research/claims/C022.md",
       "owner": "",
-      "next_step": "C026 gives 109 at rank seven. Test compatibility of counts at different labels.",
+      "next_step": "C027 gives 110 at rank seven. Test compatibility of counts at different labels.",
       "depends_on": [
         "A029",
         "C010",
@@ -1434,7 +1434,7 @@
       "status": "established",
       "path": "research/claims/C023.md",
       "owner": "",
-      "next_step": "Reach 127 at rank seven or find a smaller minimum. C026 improves 108 to 109 and tests the label count at 109.",
+      "next_step": "Reach 127 at rank seven or find a smaller minimum. C027 reaches 110 and tests the label count at 110.",
       "depends_on": [
         "A030",
         "C013",
@@ -1645,7 +1645,7 @@
       "status": "established",
       "path": "research/claims/C026.md",
       "owner": "",
-      "next_step": "Prove the count at every rank or find a first failure. A smallest rank-seven example attaining 109 must have 13 to 19 labels.",
+      "next_step": "Prove the count at every rank or find a first failure. C027 rules out 109 at rank seven.",
       "depends_on": [
         "A034",
         "C013",
@@ -1668,6 +1668,70 @@
       ],
       "reviews": [
         "reviews/incidence.md"
+      ]
+    },
+    {
+      "id": "A035",
+      "title": "How many outputs must miss the same label?",
+      "status": "completed",
+      "path": "research/approaches/A035.md",
+      "owner": "",
+      "next_step": "Test several omissions at once in a projection with a free set. Compare costs at different labels.",
+      "depends_on": [
+        "A019",
+        "A034",
+        "C018",
+        "C020",
+        "C021",
+        "C022",
+        "C023",
+        "C026"
+      ],
+      "evidence": [
+        "research/claims/C027.tex",
+        "research/claims/C027.pdf",
+        "standalone/Repricing.lean",
+        "results/repricing_control.py",
+        "results/repricing_control.txt",
+        "results/repricing.txt",
+        "results/repricing.md",
+        "sources/tables.md"
+      ],
+      "reviews": [
+        "reviews/repricing.md"
+      ]
+    },
+    {
+      "id": "C027",
+      "title": "Common omissions in covers of monotone set assignments",
+      "status": "established",
+      "path": "research/claims/C027.md",
+      "owner": "",
+      "next_step": "Prove the general image inequality or find a first failure. If 110 occurs at rank seven, the smallest example has 13–18 labels.",
+      "depends_on": [
+        "A035",
+        "C013",
+        "C016",
+        "C017",
+        "C018",
+        "C020",
+        "C021",
+        "C022",
+        "C023",
+        "C026"
+      ],
+      "evidence": [
+        "research/claims/C027.tex",
+        "research/claims/C027.pdf",
+        "standalone/Repricing.lean",
+        "results/repricing_control.py",
+        "results/repricing_control.txt",
+        "results/repricing.txt",
+        "results/repricing.md",
+        "sources/tables.md"
+      ],
+      "reviews": [
+        "reviews/repricing.md"
       ]
     }
   ]
