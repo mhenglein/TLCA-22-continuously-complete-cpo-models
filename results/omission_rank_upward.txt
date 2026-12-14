@@ -1,0 +1,4 @@
+Six labels, duplicate inputs [19, 28] selector size 36
+Labels 2 common 8 other 1 upward tests 54
+Labels 3 common 111 other 104 upward tests 4300
+Labels 4 common 14466 other 129998 upward tests 24269952

@@ -2031,7 +2031,10 @@
         "standalone/OmissionTwoGood.lean",
         "standalone/OmissionTwoGuard.lean",
         "standalone/OmissionTwoModels.lean",
-        "standalone/OmissionTwoPairs.lean"
+        "standalone/OmissionTwoPairs.lean",
+        "notes/2026-12-14-omission-upward.md",
+        "results/omission_rank_upward.py",
+        "results/omission_rank_upward.txt"
       ],
       "reviews": []
     },
