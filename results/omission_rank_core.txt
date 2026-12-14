@@ -1,0 +1,4 @@
+Clique bound checked on 33868 labelled graphs (0 to 6 vertices)
+Triple cutoff 26 and good quadruple cutoff 34
+Cutoff 28+6r checked for r=1..6, geometric bound from r=7
+Residual size 7..34, exterior cutoff at l=2 is 601

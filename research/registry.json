@@ -2019,7 +2019,10 @@
         "results/omission_rank_information.txt",
         "notes/2026-12-14-omission-closure.md",
         "results/omission_rank_closure.py",
-        "results/omission_rank_closure.txt"
+        "results/omission_rank_closure.txt",
+        "notes/2026-12-14-omission-core.md",
+        "results/omission_rank_core.py",
+        "results/omission_rank_core.txt"
       ],
       "reviews": []
     },
