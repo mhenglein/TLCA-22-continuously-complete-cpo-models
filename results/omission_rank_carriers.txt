@@ -1,0 +1,5 @@
+pairs k=4 inputs=93 rows=27 frequency=15
+pairs k=5 inputs=386 rows=46 frequency=25
+pairs k=6 inputs=1586 rows=81 frequency=43
+classes labels=152 patterns=93 rows=93 frequencies={9: 96, 12: 56} center_tests=488
+six names states=11100 counterexamples=0
