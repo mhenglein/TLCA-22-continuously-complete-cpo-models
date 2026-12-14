@@ -4,6 +4,8 @@
 
 [A theorem on nested sets](notes/2026-12-14-omission-matroid.md) forces a matroid basis among their labels. [Sparse examples](notes/2026-12-14-omission-sparse.md) show why the resulting tests alone cannot prove the sharp count. The general model spectrum remains open.
 
+[Every fractional point cover on the tag examples](notes/2026-12-14-omission-tags.md) has weight at least 2ᵏ. A [second argument](notes/2026-12-14-omission-quotient.md) gives the cost of removing a label. The general spectrum is open.
+
 **Both answers are no.** [Xuyang Peng, Theorem 1.3 and Proposition 5.3](https://hexagonmath.org/pdf/2612.01328v1) settled the question. See the [scope check](research/claims/C001.md) and [prior sources](sources/README.md).
 
 [Free witnesses](notes/2026-12-14-omission-free.md) give a sharp bound of k. A separate [weighted argument](notes/2026-12-14-omission-cones.md) handles some families of empty sets. Both proofs are on paper. The general bound remains open.
