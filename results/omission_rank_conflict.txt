@@ -1,0 +1,4 @@
+Six-vertex tournaments by size of last component [(1, 6144), (3, 320), (4, 720), (5, 3264), (6, 22320)]
+Last component size >= 4, minimum successful colourings 8
+Two disjoint pairs [12, 18] guarded 15/16, full 32
+Seven labels after reset, image 47 occurrences [0, 26, 26, 26, 26, 23, 15]

@@ -1989,7 +1989,10 @@
         "results/omission_rank_graph.txt",
         "notes/2026-12-14-omission-density.md",
         "results/omission_rank_density.py",
-        "results/omission_rank_density.txt"
+        "results/omission_rank_density.txt",
+        "notes/2026-12-14-omission-conflict.md",
+        "results/omission_rank_conflict.py",
+        "results/omission_rank_conflict.txt"
       ],
       "reviews": []
     },
