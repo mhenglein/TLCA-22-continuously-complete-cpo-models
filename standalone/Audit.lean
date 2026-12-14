@@ -24,6 +24,7 @@ import SharedOutputs
 import PartnerBound
 import FibreBound
 import OmissionCost
+import UpwardSelector
 
 #print axioms Independent.noBeta
 #print axioms Independent.noBetaEta
@@ -889,3 +890,36 @@ import OmissionCost
 #print axioms OmissionCost.gap
 #print axioms OmissionCost.count
 #print axioms OmissionCost.control
+#print axioms UpwardSelector.sub
+#print axioms UpwardSelector.base
+#print axioms UpwardSelector.states
+#print axioms UpwardSelector.flags
+#print axioms UpwardSelector.state
+#print axioms UpwardSelector.extend
+#print axioms UpwardSelector.row
+#print axioms UpwardSelector.weight
+#print axioms UpwardSelector.rows
+#print axioms UpwardSelector.lifting
+#print axioms UpwardSelector.colour
+#print axioms UpwardSelector.clashes
+#print axioms UpwardSelector.forced
+#print axioms UpwardSelector.certificate
+#print axioms UpwardSelector.colours
+#print axioms UpwardSelector.limit
+#print axioms UpwardSelector.budget
+#print axioms UpwardSelector.Selector
+#print axioms UpwardSelector.separate
+#print axioms UpwardSelector.count
+#print axioms UpwardSelector.size
+#print axioms UpwardSelector.slice
+#print axioms UpwardSelector.upper
+#print axioms UpwardSelector.picks
+#print axioms UpwardSelector.witness
+#print axioms UpwardSelector.localControl
+#print axioms UpwardSelector.nested
+#print axioms UpwardSelector.attained
+#print axioms UpwardSelector.sharp
+#print axioms UpwardSelector.enlarge
+#print axioms UpwardSelector.routing
+#print axioms UpwardSelector.imageSize
+#print axioms UpwardSelector.images

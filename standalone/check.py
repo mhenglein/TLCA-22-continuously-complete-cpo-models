@@ -31,7 +31,7 @@ EndpointFive EndpointLocal EndpointCharge EndpointBound
 FamilyComplex FamilyExtract FamilyStage FamilyArrow FamilyFinite FamilyTower
 FamilySection FamilyLimit FamilyApply FamilyRel FamilyCode FamilyBind
 FamilyLift FamilyGround FamilyResult TraceBound TraceBoundAdaptive TraceBoundCover
-PrivateFree PrivateBound LocalRank SharedOutputs PartnerBound FibreBound OmissionCost
+PrivateFree PrivateBound LocalRank SharedOutputs PartnerBound FibreBound OmissionCost UpwardSelector
 Machine Cone Tests Separation Joins Maximum Model Result""".split()
 BASE = {"propext", "Quot.sound"}
 CLASSICAL = BASE | {"Classical.choice"}
@@ -361,6 +361,39 @@ ROOTS.update({
     "OmissionCost.gap": BASE,
     "OmissionCost.count": BASE,
     "OmissionCost.control": set(),
+    "UpwardSelector.sub": {"propext"},
+    "UpwardSelector.base": set(),
+    "UpwardSelector.states": set(),
+    "UpwardSelector.flags": set(),
+    "UpwardSelector.state": {"propext"},
+    "UpwardSelector.extend": {"propext"},
+    "UpwardSelector.row": {"propext"},
+    "UpwardSelector.weight": set(),
+    "UpwardSelector.rows": {"propext"},
+    "UpwardSelector.lifting": {"propext"},
+    "UpwardSelector.colour": {"propext"},
+    "UpwardSelector.clashes": set(),
+    "UpwardSelector.forced": {"propext"},
+    "UpwardSelector.certificate": {"propext"},
+    "UpwardSelector.colours": {"propext"},
+    "UpwardSelector.limit": {"propext"},
+    "UpwardSelector.budget": {"propext"},
+    "UpwardSelector.Selector": {"propext"},
+    "UpwardSelector.separate": CLASSICAL,
+    "UpwardSelector.count": CLASSICAL,
+    "UpwardSelector.size": set(),
+    "UpwardSelector.slice": CLASSICAL,
+    "UpwardSelector.upper": CLASSICAL,
+    "UpwardSelector.picks": {"propext"},
+    "UpwardSelector.witness": {"propext"},
+    "UpwardSelector.localControl": {"propext"},
+    "UpwardSelector.nested": CLASSICAL,
+    "UpwardSelector.attained": CLASSICAL,
+    "UpwardSelector.sharp": {"propext"},
+    "UpwardSelector.enlarge": {"propext"},
+    "UpwardSelector.routing": {"propext"},
+    "UpwardSelector.imageSize": {"propext"},
+    "UpwardSelector.images": {"propext"},
 })
 
 
@@ -432,7 +465,7 @@ def verify(root):
             "TaggedOrder", "TournamentTable", "LayerBound", "EndpointBound", "FamilyResult",
             "TraceBound", "TraceBoundAdaptive", "TraceBoundCover", "PrivateFree",
             "PrivateBound", "LocalRank", "SharedOutputs", "PartnerBound",
-            "FibreBound", "OmissionCost", "--", *ROOTS, stdout=stream)
+            "FibreBound", "OmissionCost", "UpwardSelector", "--", *ROOTS, stdout=stream)
     with proof.open("rb") as stream:
         print("Export SHA256", hashlib.file_digest(stream, "sha256").hexdigest(), flush=True)
     lean = read(binaries / "leanchecker", "--from-export", proof)
