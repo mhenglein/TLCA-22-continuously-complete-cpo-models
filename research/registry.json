@@ -2067,7 +2067,10 @@
         "results/omission_rank_small.txt",
         "notes/2026-12-14-omission-three.md",
         "results/omission_rank_three.py",
-        "results/omission_rank_three.txt"
+        "results/omission_rank_three.txt",
+        "notes/2026-12-14-omission-merge.md",
+        "results/omission_rank_merge.py",
+        "results/omission_rank_merge.txt"
       ],
       "reviews": []
     },
