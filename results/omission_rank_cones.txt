@@ -1,0 +1,17 @@
+168 upward families, 1551 minimal winner tables
+206 without a single empty cone packing, 13 certificates
+1 labels, 1 maximal intersecting families, 3 upsets
+2 labels, 2 maximal intersecting families, 6 upsets
+3 labels, 4 maximal intersecting families, 20 upsets
+4 labels, 12 maximal intersecting families, 168 upsets
+5 labels, 81 maximal intersecting families, 7581 upsets
+1 labels, 2 maps losing at most two, 2 loss and image pairs
+2 labels, 9 maps losing at most two, 7 loss and image pairs
+3 labels, 215 maps losing at most two, 79 loss and image pairs
+4 labels, 144464 maps losing at most two, 7694 loss and image pairs
+Full tree discrepancy and multiplicity [(-1, 32)]
+1 labels, 1 marked tournaments, 2 slice comparisons
+2 labels, 4 marked tournaments, 12 slice comparisons
+3 labels, 32 marked tournaments, 148 slice comparisons
+4 labels, 536 marked tournaments, 3744 slice comparisons
+5 labels, 18304 marked tournaments, 190208 slice comparisons
