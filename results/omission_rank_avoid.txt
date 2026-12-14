@@ -1,0 +1,2 @@
+width bits 300 fresh exponent 1/6
+view comparisons 4508 unchanged at distance above width 2170
