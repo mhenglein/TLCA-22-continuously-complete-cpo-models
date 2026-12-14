@@ -1,7 +1,7 @@
 \documentclass[11pt,a4paper]{article}
 \usepackage{tlca22}
 \newcommand{\proofrev}{99f1bebbc1ed735040ae27159652c1428a1f7e2d}
-\title{Omitted colours and the sixth finite representation bound}
+\title{Omitted colours and finite ranges\\in ordered combinatory algebras}
 \author{TLCA 22 verification project}
 \date{14 December 2026}
 \begin{document}
@@ -380,8 +380,9 @@ the six. Together with the four remaining retained values it
 gives a five-cover, a contradiction.
 
 For $r=5$, let $P$ denote the five retained colours.
-Choose $x_a$ missing on the input with $i$ and all retained
-representatives except the one of colour $a$. This label is
+For each $a\in P$ choose $x_a\in B_a\setminus D_{P-\{a\}}$.
+Indeed, the four other retained values lie in this proper
+output and together with $B_a$ cover $V$. Thus $x_a$ is
 private to $B_a$ among the five. Its partner colour could be
 one of the two unchosen colours. Write $X=\{x_a:a\in P\}$.
 For two or three retained colours $J$, the row $D_J$ contains
@@ -394,8 +395,8 @@ Neither unchosen incident value can contain two members of
 $X$. Otherwise take $i$, a partner yielding that value, and
 representatives of two retained colours different from the
 indices of those two members. The output contains at least
-four members of $X$. It strictly contains an incident value
-since the incident values all have the same size. This gives
+four members of $X$ and includes distinct incident values of
+the same size. It is therefore larger than any of them. This gives
 an extra output. Thus at most two members of $X$ have unchosen
 colours. Among any four members of $X$ there are two with
 distinct retained colours. Adjoining them to $i$ gives a
@@ -527,10 +528,10 @@ justifies using real lower bounds without rounding.
 
 \begin{proof}[Proof of \cref{th:main} at rank seven]
 If $n\le101$, take the fewest labels at this budget.
-The bounds through rank six now give $9\le m\le33$ by
-\cite[Theorem~5.1 and Corollary~5.3]{free}.
-The hypotheses there hold because seven would be the first
-failing rank. Again singletons and the empty set are fixed,
+Since the bound $2^k-1$ now holds through rank six, such an
+assignment would make seven the first failing rank. Hence
+$9\le m\le33$ by~\cite[Theorem~5.1 and Corollary~5.3]{free}.
+Again singletons and the empty set are fixed,
 and all coatoms occur. The analogue of \eqref{eq:charge}
 uses inputs of sizes two through five and upper bound $101$.
 
@@ -543,7 +544,8 @@ Set
                      q=\frac{5r}{r-4},\qquad
                      p=\frac{14r+q}{r-3}.
 \]
-We claim $b_2=r+q$ and $b_3=r+p$. We repeat the incidence
+We can use the real lower bounds $b_2=r+q$ and $b_3=r+p$.
+The actual counts may be larger. We repeat the incidence
 argument of~\cite[Proposition~4.1]{counts}, whose statement
 assumes at least eight labels, to include $r=6,7$.
 At each of the $r$ labels there are at least five distinct
