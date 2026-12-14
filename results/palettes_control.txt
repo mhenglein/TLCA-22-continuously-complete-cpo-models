@@ -1,0 +1,13 @@
+0 labels. 1 partitions, minima [1], 0 reduced, 0 raised rank, 0 larger images.
+1 labels. 2 partitions, minima [1, 2], 0 reduced, 0 raised rank, 0 larger images.
+2 labels. 15 partitions, minima [1, 2, 4], 8 reduced, 0 raised rank, 0 larger images.
+3 labels. 4140 partitions, minima [1, 2, 4, 8], 2490 reduced, 126 raised rank, 0 larger images.
+1 labels. 2 contractions, 3 covers, 0 with cover smaller than image.
+2 labels. 9 contractions, 37 covers, 0 with cover smaller than image.
+3 labels. 216 contractions, 7833 covers, 12 with cover smaller than image.
+Gap, s=3, rank 2, 7 colours, 11 outputs.
+Gap, s=4, rank 2, 8 colours, 26 outputs.
+Gap, s=5, rank 2, 9 colours, 57 outputs.
+Gap, s=4, rank 6, 126 colours, 364 outputs.
+Gap, s=5, rank 7, 286 colours, 1524 outputs.
+Gap, s=6, rank 8, 638 colours, 6206 outputs.
