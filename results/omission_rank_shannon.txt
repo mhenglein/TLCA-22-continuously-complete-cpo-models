@@ -1,0 +1,17 @@
+1 0 {'unit': 1}
+2 0 {'unit': 1}
+2 1 {'unit': 1}
+3 0 {'unit': 1}
+3 1 {'unit': 2}
+3 2 {'unit': 1}
+4 0 {'unit': 1}
+4 1 {'unit': 3, 'row': 1}
+4 2 {'unit': 7}
+4 3 {'unit': 1}
+5 0 {'unit': 1}
+5 1 {'unit': 6, 'row': 6}
+5 2 {'unit': 319, 'row': 200, 'edge': 9}
+5 3 {'unit': 15}
+5 4 {'unit': 1}
+Closed classes 577 {'unit': 361, 'row': 207, 'edge': 9}
+Five-label local information strictly above 3+1/50 bits.
