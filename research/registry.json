@@ -1965,7 +1965,7 @@
       "status": "active",
       "path": "research/approaches/A040.md",
       "owner": "Codex TLCA-22",
-      "next_step": "Test overlapping survival witnesses beyond fixed graphs. A sharp absolute omission count or an o(d) exponent loss under C030 would suffice.",
+      "next_step": "Can the count reach 2^(k−o(d)) under C030 for unions of one winner per (d+1)-set with q=o(2^d) disjoint witnesses at each label?",
       "depends_on": [
         "A019",
         "A038",
@@ -1992,7 +1992,10 @@
         "results/omission_rank_density.txt",
         "notes/2026-12-14-omission-conflict.md",
         "results/omission_rank_conflict.py",
-        "results/omission_rank_conflict.txt"
+        "results/omission_rank_conflict.txt",
+        "notes/2026-12-14-omission-winners.md",
+        "results/omission_rank_winners.py",
+        "results/omission_rank_winners.txt"
       ],
       "reviews": []
     },

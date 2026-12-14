@@ -164,7 +164,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A040: What does deleting labels actually remove?](../research/approaches/A040.md) (active)
   - Owner: Codex TLCA-22
-  - Next: Test overlapping survival witnesses beyond fixed graphs. A sharp absolute omission count or an o(d) exponent loss under C030 would suffice.
+  - Next: Can the count reach 2^(k−o(d)) under C030 for unions of one winner per (d+1)-set with q=o(2^d) disjoint witnesses at each label?
 
 ## Claims
 

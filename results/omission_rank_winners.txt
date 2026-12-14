@@ -1,0 +1,8 @@
+Five labels with maximum matching size 2. Outputs 12
+One packet on 14 labels. Old maps 36 with some incomplete decoding off full packets 36
+4096 packets. Exceptional ratio times 8 is strictly below one.
+d=64 q=ceil(0.7*2^d). Fixed sets and every label pass.
+d=128 q=ceil(0.7*2^d). Fixed sets and every label pass.
+d=256 q=ceil(0.7*2^d). Fixed sets and every label pass.
+d=512 q=ceil(0.7*2^d). Fixed sets and every label pass.
+Boundary exponent bounds, one and two witnesses -43173/43520 -1163/1360
