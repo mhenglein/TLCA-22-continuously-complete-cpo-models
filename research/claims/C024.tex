@@ -12,8 +12,8 @@
 \maketitle
 
 \begin{abstract}
-A monotone map on subsets of a finite set may discard at most two
-elements of each input. Can one choose a quarter of the inputs,
+Consider a monotone map taking each subset of a finite set to
+itself minus at most two elements. Can one choose a quarter of the inputs,
 closed under taking supersets, with all outputs distinct? On twelve
 labels we give a map with 1468 outputs for which the maximum is
 971 instead of 1024. Nevertheless every upward family maps onto
@@ -73,8 +73,8 @@ output $H(E(X))$, with $X\subseteq E(X)$, so that no output is
 assigned more than $2^d$ times.
 \end{proposition}
 \begin{proof}
-Under the uniform measure two upward families have intersection
-of measure at least the product of their measures. Indeed, condition
+By Harris's inequality~\cite{harris}, two upward families under uniform measure
+intersect in measure at least the product of their measures. Indeed, condition
 on a last bit and induct on $m$, starting with the one-point cube.
 For conditional densities $a_0\le a_1$ and $b_0\le b_1$, the
 average of the conditional products exceeds or equals the product
@@ -220,7 +220,7 @@ $i\notin X$. The following version allows a full reset on small
 inputs and a single winner on the first nonempty layer.
 
 \begin{theorem}\label{th:products}
-For each $r\ge2$ there is a monotone contraction $J$ on $12r$
+For each $r\ge1$ there is a monotone contraction $J$ on $12r$
 labels, losing at most $2r$, such that
 \begin{align*}
   \sel(J)&=971^r, & |\im J|&=1468^r,\\
@@ -253,26 +253,34 @@ given ordinary label can lose it. Every auxiliary label can be
 first or last in an all-auxiliary input of size $2r+1$ since
 there are $8r$ such labels. Thus it too can lose.
 
-The product already has all singletons and the empty output.
-In one block each output has a preimage of size at least two,
-each nonempty output one of size at least three, and each output
-of size at least two one of size at least four. Indeed, a nonempty
-state uses at least two auxiliary labels and every ordinary output
-there is attained on at least a pair. For the empty ordinary
-output use an opposite pair. In the empty state use an ordinary
-pair, triple or the full four-set as required. Hence any product
-output of size at least two has a preimage of size at least
-$2r+2$. This proves equality of the images.
+Consider the upward family $\mathcal R$ of inputs with at least
+two ordinary labels in each block. On this family $J=H^r$.
+At size $2r$ there are only ordinary pairs, which all give the
+empty output. At size $2r+1$ the input has one additional label,
+giving a singleton as above. Larger inputs stay unchanged.
 
-A selector projects in each block to an upward family. Any two
-different members of this projection can both be extended by
-all other blocks, by upward closure. Those extensions have size
-at least $12(r-1)>2r+1$, where $J=H^r$. So each projection is
-a selector for $H$, proving the upper bound by multiplication.
-Conversely, take the product of the selectors from \cref{tab:counts}.
-Each input has size at least $3r>2r+1$, so injectivity persists.
-The same size estimate applies to the enlarged inputs of the
-matching. The product matching has capacity $4^r$ per output.
+Every output of $H^r$ occurs on $\mathcal R$. With the auxiliary
+input fixed, every ordinary output occurs on an ordinary input
+of size at least two. Indeed, the empty output is attained on an
+opposite pair, and all nonempty outputs require at least a pair.
+The reset supplies only the empty output and singletons, already
+present. Thus the two images coincide.
+
+Every selector for $J$ lies in $\mathcal R$. Otherwise, in a
+deficient block extend its ordinary input to a singleton and
+then to the pair with the opposite label. In both extensions
+fill all auxiliary labels and all other blocks. The two inputs
+are large enough to avoid any reset. Both have empty ordinary
+output in the chosen block, contradicting injectivity.
+
+It follows that a selector for $J$ is one for $H^r$. Its
+projection to each block is a selector for $H$, since two
+different members of the projection can both be extended by
+filling the other blocks. This gives the upper bound by
+multiplication. Conversely the product of the selectors in
+\cref{tab:counts} lies in $\mathcal R$ and attains the bound.
+The enlarged inputs of the product matching lie in $\mathcal R$
+too, so its capacity remains $4^r$.
 
 Finally, a good input for $J$ is good for $H^r$ since $J$ only
 discards outputs. Each projection must therefore be good for $H$.
@@ -359,7 +367,7 @@ associated assignment of rank $10r$ fixes the empty set and
 singletons, attains every one-label complement, and has
 $1468^r-1$ proper values. A free set $W$, meaning
 $i\notin C(W\setminus\{i\})$ for all $i\in W$, is the complement
-of a good set. Its maximum size is $9r$. Thus the obstruction
+of a good set. Its maximum size is $9r$. Thus for $r\ge2$ the obstruction
 persists without a free $(10r-1)$-set~\cite{free}.
 
 The assignment question arose in an extension of TLCA~22.
@@ -380,7 +388,7 @@ under full continuous representation~\cite{honsell}.
 
 Lean 4.36.0 with its standard library checks the twelve-label
 calculation. The
-\lean{UpwardSelector}{21}{four ordinary output rules} use masks
+\lean{UpwardSelector}{21}{ordinary output masks} use masks
 as in \cref{tab:counts}, with $G,A,B$ encoded by bits $1,2,4$.
 The \lean{UpwardSelector}{32}{row checks} cover both kinds of
 monotonicity and loss. The
@@ -404,12 +412,16 @@ choice and quotient soundness. Independently,
 \href{\repository/blob/290eb57b36040420017d32ca021e4f644bab89f3/results/selector_control.py}{\texttt{python3 results/selector\_control.py}}
 enumerates the 168 upward families of the four-label cube,
 checks simultaneous attainment and tests all 4096 whole inputs.
+A \href{\repository/blob/fd615cbde10d38d5a602a0aed3df32387f76930b/results/selector_control.py}{further test} checks the reset at $r=1$.
 The project uses AI for writing, proofs and internal review.
 
 \begin{thebibliography}{9}
 \bibitem{hall} P.~Hall.
 \href{https://doi.org/10.1112/jlms/s1-10.37.26}{On representatives of subsets}.
 \emph{J. London Math. Soc.} 10 (1935), 26--30.
+\bibitem{harris} Y.~Zhao.
+\href{https://ocw.mit.edu/courses/18-226-probabilistic-methods-in-combinatorics-fall-2022/mit18_226_f22_lec_full.pdf}{Probabilistic Methods in Combinatorics}.
+MIT 18.226 (2022), Theorem 7.1.1 (Harris's inequality).
 \bibitem{honsell} F.~Honsell.
 \href{https://tlca.di.unito.it/opltlca/problem22.pdf}{TLCA problem 22}.
 \bibitem{pairs} TLCA 22 verification project.
