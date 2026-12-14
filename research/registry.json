@@ -807,7 +807,7 @@
       "status": "active",
       "path": "research/approaches/A019.md",
       "owner": "Codex TLCA-22",
-      "next_step": "Prove the uniform count or realize a first failing minimum via C018. C023 leaves 108–126. Test the matching ratio directly after C024.",
+      "next_step": "Prove the uniform count or realize a first failing minimum via C018. C023 leaves 108–126. Test fractional covers after C025 and matching after C024.",
       "depends_on": [
         "C010",
         "C011",
@@ -1519,6 +1519,65 @@
       ],
       "reviews": [
         "reviews/selector.md"
+      ]
+    },
+    {
+      "id": "A032",
+      "title": "Can intervals force the image bound?",
+      "status": "completed",
+      "path": "research/approaches/A032.md",
+      "owner": "",
+      "next_step": "Test the fractional point-cover bound on winner maps. Preserve the distinction between a cover and the image.",
+      "depends_on": [
+        "A019",
+        "A030",
+        "A031",
+        "C018",
+        "C019",
+        "C020",
+        "C024"
+      ],
+      "evidence": [
+        "research/claims/C025.tex",
+        "research/claims/C025.pdf",
+        "standalone/IntervalCode.lean",
+        "results/overlap_control.py",
+        "results/overlap_control.txt",
+        "results/overlap.txt",
+        "results/overlap.md",
+        "sources/tables.md"
+      ],
+      "reviews": [
+        "reviews/overlap.md"
+      ]
+    },
+    {
+      "id": "C025",
+      "title": "Disjoint intervals and the number of outputs of a monotone contraction",
+      "status": "established",
+      "path": "research/claims/C025.md",
+      "owner": "",
+      "next_step": "Test the remaining point-cover inequalities. The examples obey the proposed numerical bound.",
+      "depends_on": [
+        "A032",
+        "C018",
+        "C019",
+        "C020",
+        "C023",
+        "C024"
+      ],
+      "evidence": [
+        "research/claims/C025.tex",
+        "research/claims/C025.pdf",
+        "standalone/IntervalCode.lean",
+        "results/overlap_control.py",
+        "results/overlap_control.txt",
+        "results/overlap.txt",
+        "results/overlap.md",
+        "sources/tables.md"
+      ],
+      "reviews": [
+        "reviews/overlap.md"
       ]
     }
   ]

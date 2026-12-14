@@ -18,11 +18,13 @@
 
 **A limit on one proof strategy.** [Upward families](research/claims/C024.pdf) gives a 12-label map with 1,468 outputs. At most 971 inputs can form an upward family with distinct outputs, below the proposed 1,024. The [matching test](research/approaches/A031.md) still works on this map. [Lean checks the maximum](standalone/UpwardSelector.lean#L146).
 
+**Disjoint intervals.** [The interval construction](research/claims/C025.pdf) has fewer than 2^137 disjoint intervals at rank 256. Its actual outputs realize all patterns on 65,280 labels. This rules out proving the general bound by finding 2^k disjoint intervals on every map. [Lean checks the recurrence and the comparison with 2^256](standalone/IntervalCode.lean#L268).
+
 **Rigidity.** Every surjective application endomorphism of these examples is the identity. Yet [every nontrivial combinatory algebra contains disjoint proper copies](research/claims/C015.pdf) if only application must be preserved.
 
 ## Papers
 
-[Download all LaTeX sources](research/claims/TLCA22-sources.zip) · [Build instructions](research/claims/BUILD.md) · [Current checks](results/selector.md) · [Rank seven](results/omissions.md) · [Previous checks](results/partner.md) · [Shared outputs](results/complement.md) · [Label bound](results/local-rank.md) · [Endpoint checks](results/endpoints.md) · [Earlier count](results/layers.md) · [Complementary pairs](results/tournament.md) · [Ten-paper edition](results/journal.md)
+[Download all LaTeX sources](research/claims/TLCA22-sources.zip) · [Build instructions](research/claims/BUILD.md) · [Current checks](results/overlap.md) · [Selectors](results/selector.md) · [Rank seven](results/omissions.md) · [Previous checks](results/partner.md) · [Shared outputs](results/complement.md) · [Label bound](results/local-rank.md) · [Endpoint checks](results/endpoints.md) · [Earlier count](results/layers.md) · [Complementary pairs](results/tournament.md) · [Ten-paper edition](results/journal.md)
 
 | Result | Reading copy | Source | Proof guide |
 | --- | --- | --- | --- |
@@ -45,10 +47,11 @@
 | Omitted colours and first failures through 101 | [PDF](research/claims/C022.pdf) | [LaTeX](research/claims/C022.tex) | [C022](research/claims/C022.md) |
 | Counting omitted labels twice, through 107 | [PDF](research/claims/C023.pdf) | [LaTeX](research/claims/C023.tex) | [C023](research/claims/C023.md) |
 | Upward families and the number of outputs | [PDF](research/claims/C024.pdf) | [LaTeX](research/claims/C024.tex) | [C024](research/claims/C024.md) |
+| Disjoint intervals and the number of outputs | [PDF](research/claims/C025.pdf) | [LaTeX](research/claims/C025.tex) | [C025](research/claims/C025.md) |
 
 ## Reproduce
 
-Use Python 3.11 or later. With Lean 4.36.0, the first command builds in a fresh directory, checks 888 exact axiom sets and replays the proofs in Lean and Nanoda. The second command rebuilds the papers and ZIP with Tectonic 0.17.0.
+Use Python 3.11 or later. With Lean 4.36.0, the first command builds in a fresh directory, checks 918 exact axiom sets and replays the proofs in Lean and Nanoda. The second command rebuilds the papers and ZIP with Tectonic 0.17.0.
 
 ```sh
 python3 standalone/check.py
@@ -56,12 +59,13 @@ python3 research/render_paper.py
 python3 results/omissions_control.py
 python3 results/chain_control.py
 python3 results/selector_control.py
+python3 results/overlap_control.py
 ```
 
 The [trace controls](results/22-private/README.md) and [earlier integer counts](results/tables.md) run separately with the Python standard library.
 
-[Proof transcript](results/selector.txt) · [Checks and limits](results/selector.md) · [Rank seven](results/omissions.txt) · [Previous transcript](results/partner.txt) · [Earlier weights](results/partner.md) · [Earlier label count](results/local-rank.md) · [Earlier replay](results/22-private/README.md) · [Finite characterization](results/families.md) · [Previous spectrum checks](results/spectrum.md) · [Style](research/claims/tlca22.sty) · [Earlier edition](results/tidy.md) · [Uniform construction](results/uniform.md)
+[Proof transcript](results/overlap.txt) · [Checks and limits](results/overlap.md) · [Selectors](results/selector.md) · [Rank seven](results/omissions.txt) · [Previous transcript](results/partner.txt) · [Earlier weights](results/partner.md) · [Earlier label count](results/local-rank.md) · [Earlier replay](results/22-private/README.md) · [Finite characterization](results/families.md) · [Previous spectrum checks](results/spectrum.md) · [Style](research/claims/tlca22.sty) · [Earlier edition](results/tidy.md) · [Uniform construction](results/uniform.md)
 
-The project used AI for research, writing and independent internal readings. See the [selector review](reviews/selector.md), [projection review](reviews/omissions.md), [omitted-colour review](reviews/partner.md), [shared output review](reviews/complement.md), [label bound review](reviews/local-rank.md), [free-set reviews](reviews/private.md), [counting and trace reviews](reviews/tables.md), [finite characterization review](reviews/families.md), [endpoint review](reviews/endpoints.md), [earlier proof review](reviews/layers.md), [complementary pairs review](reviews/tournament.md), [spectrum reviews](reviews/spectrum.md) and [manuscript comparisons](reviews/journal.md). They are internal checks.
+The project used AI for research, writing and independent internal readings. See the [interval review](reviews/overlap.md), [selector review](reviews/selector.md), [projection review](reviews/omissions.md), [omitted-colour review](reviews/partner.md), [shared output review](reviews/complement.md), [label bound review](reviews/local-rank.md), [free-set reviews](reviews/private.md), [counting and trace reviews](reviews/tables.md), [finite characterization review](reviews/families.md), [endpoint review](reviews/endpoints.md), [earlier proof review](reviews/layers.md), [complementary pairs review](reviews/tournament.md), [spectrum reviews](reviews/spectrum.md) and [manuscript comparisons](reviews/journal.md). They are internal checks.
 
 [Current state](STATE.md) · [Plan](research/PLAN.md) · [Claims and evidence](research/INDEX.md) · [Earlier order proof](research/claims/C002.md) · [Contributing](CONTRIBUTING.md)

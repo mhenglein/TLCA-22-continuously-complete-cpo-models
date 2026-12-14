@@ -80,7 +80,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A019: Which smallest missing ranges are possible?](../research/approaches/A019.md) (active)
   - Owner: Codex TLCA-22
-  - Next: Prove the uniform count or realize a first failing minimum via C018. C023 leaves 108–126. Test the matching ratio directly after C024.
+  - Next: Prove the uniform count or realize a first failing minimum via C018. C023 leaves 108–126. Test fractional covers after C025 and matching after C024.
 
 - [A020: Academic edition of the TLCA 22 papers](../research/approaches/A020.md) (completed)
   - Owner: unassigned
@@ -129,6 +129,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [A031: Do upward selectors prove the all-rank count?](../research/approaches/A031.md) (completed)
   - Owner: unassigned
   - Next: Use the multiplicative matching ratio directly. No subexponential relaxation of the selector strategy suffices.
+
+- [A032: Can intervals force the image bound?](../research/approaches/A032.md) (completed)
+  - Owner: unassigned
+  - Next: Test the fractional point-cover bound on winner maps. Preserve the distinction between a cover and the image.
 
 ## Claims
 
@@ -227,6 +231,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C024: Upward families and the number of outputs of a monotone contraction](../research/claims/C024.md) (established)
   - Owner: unassigned
   - Next: Test the upper-input matching conjecture on overlapping slices. The 971-input maximum disproves only the selector bound.
+
+- [C025: Disjoint intervals and the number of outputs of a monotone contraction](../research/claims/C025.md) (established)
+  - Owner: unassigned
+  - Next: Test the remaining point-cover inequalities. The examples obey the proposed numerical bound.
 
 ## Experiments
 
