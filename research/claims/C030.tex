@@ -203,13 +203,14 @@ Define $C(S)$ for $|S|<r$ as follows.
  \bigcup_{j\in\{0,1\},\, U_j\subseteq S}(V_0\setminus M_j).
 \end{equation}
 \end{enumerate}
-The test is on $S$ itself. If $S$ contains $U_j$, then
-$|S|\ge r-t-1>a$ and $|S\setminus W|\le |T|\le t$.
-Thus an insertion persists under enlargement of a short input.
-The rule is extensive. It increases within a region, and on
-leaving a region the new ordinary value contains $D$, hence
-$W$. Once a set is near no witness its supersets remain so.
-This proves monotonicity across all cases.
+Test $S$ itself. If $U_j\subseteq S\subseteq S'$ and
+$|S'|<r$, then $|S|\ge r-t-1>a$ and
+$|S'\setminus W|\le(r-1)-(|W|-1)=|T|\le t$.
+Thus each insertion persists in the same region.
+The rule is extensive and increases within a region.
+On leaving a region we have $S\cup W\subseteq G(S')$
+since $W\subseteq D$. Once a set is near no witness,
+its supersets remain so. This proves monotonicity.
 
 Without an insertion the value lies in $G(S)$ and is proper.
 With exactly one insertion, a full value would require that
@@ -362,10 +363,11 @@ Small inputs are still fixed. Given $T$ as in \eqref{eq:forced},
 write $T_0=T\cap V_0$. For nonempty $T_0$ use its old witness,
 and otherwise take any $r$ old labels. Adjoin every new
 coordinate outside $T$. The resulting input $W$ has size
-$k-|T|$ and value $V\setminus T$. At least two new coordinates
-occur in $W$. Deleting either leaves the old value unchanged,
-and the two resulting values together recover every required
-new coordinate. This proves \eqref{eq:forced}.
+$k-|T|$ and value $V\setminus T$. It has
+$k-r-|T\setminus V_0|\ge k-r-t\ge2$ new coordinates
+eventually, since $r+t=o(k)$. Deleting each of two separately
+gives two values with the same old part and union
+$V\setminus T$, proving \eqref{eq:forced}.
 
 A free set in the product cannot contain $r-1$ old labels.
 By \cref{lem:amplify} its size is at most
@@ -467,9 +469,9 @@ since $k/m$ also tends to zero.
 
 \subsection{Half of the actual number of values}
 A different proposed bound asks for a label omitted by at
-least half of the actual values. The following example also
-excludes the easy explanations from a missing singleton,
-a missing value of size $m-1$, or a free $(k-1)$-set.
+least half of the actual values. The following example fails this
+bound even with fixed singletons, all values of size $m-1$
+forced by \eqref{eq:forced} and no free $(k-1)$-set.
 
 \begin{example}\label{ex:six}
 Take $V=\{0,1,2,3,4,5\}$. For each triple choose its
