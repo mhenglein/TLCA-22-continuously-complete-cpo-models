@@ -24,6 +24,7 @@ import SharedOutputs
 import PartnerBound
 import FibreBound
 import OmissionCost
+import IncidenceCost
 import UpwardSelector
 import IntervalCode
 
@@ -891,6 +892,28 @@ import IntervalCode
 #print axioms OmissionCost.gap
 #print axioms OmissionCost.count
 #print axioms OmissionCost.control
+#print axioms IncidenceCost.Used
+#print axioms IncidenceCost.excluded
+#print axioms IncidenceCost.Exclusive
+#print axioms IncidenceCost.saturated
+#print axioms IncidenceCost.endpoints
+#print axioms IncidenceCost.identityRow
+#print axioms IncidenceCost.identityTable
+#print axioms IncidenceCost.tight
+#print axioms IncidenceCost.scale
+#print axioms IncidenceCost.price
+#print axioms IncidenceCost.endpoint
+#print axioms IncidenceCost.valid
+#print axioms IncidenceCost.inner
+#print axioms IncidenceCost.six
+#print axioms IncidenceCost.lifted
+#print axioms IncidenceCost.large
+#print axioms IncidenceCost.costs
+#print axioms IncidenceCost.passes
+#print axioms IncidenceCost.margins
+#print axioms IncidenceCost.checked
+#print axioms IncidenceCost.count
+#print axioms IncidenceCost.control
 #print axioms UpwardSelector.sub
 #print axioms UpwardSelector.base
 #print axioms UpwardSelector.states

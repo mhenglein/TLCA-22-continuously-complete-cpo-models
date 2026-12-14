@@ -31,7 +31,7 @@ EndpointFive EndpointLocal EndpointCharge EndpointBound
 FamilyComplex FamilyExtract FamilyStage FamilyArrow FamilyFinite FamilyTower
 FamilySection FamilyLimit FamilyApply FamilyRel FamilyCode FamilyBind
 FamilyLift FamilyGround FamilyResult TraceBound TraceBoundAdaptive TraceBoundCover
-PrivateFree PrivateBound LocalRank SharedOutputs PartnerBound FibreBound OmissionCost UpwardSelector IntervalCode
+PrivateFree PrivateBound LocalRank SharedOutputs PartnerBound FibreBound OmissionCost IncidenceCost UpwardSelector IntervalCode
 Machine Cone Tests Separation Joins Maximum Model Result""".split()
 BASE = {"propext", "Quot.sound"}
 CLASSICAL = BASE | {"Classical.choice"}
@@ -361,6 +361,28 @@ ROOTS.update({
     "OmissionCost.gap": BASE,
     "OmissionCost.count": BASE,
     "OmissionCost.control": set(),
+    "IncidenceCost.Used": set(),
+    "IncidenceCost.excluded": BASE,
+    "IncidenceCost.Exclusive": set(),
+    "IncidenceCost.saturated": CLASSICAL,
+    "IncidenceCost.endpoints": BASE,
+    "IncidenceCost.identityRow": {"propext"},
+    "IncidenceCost.identityTable": CLASSICAL,
+    "IncidenceCost.tight": CLASSICAL,
+    "IncidenceCost.scale": set(),
+    "IncidenceCost.price": set(),
+    "IncidenceCost.endpoint": set(),
+    "IncidenceCost.valid": set(),
+    "IncidenceCost.inner": set(),
+    "IncidenceCost.six": set(),
+    "IncidenceCost.lifted": set(),
+    "IncidenceCost.large": set(),
+    "IncidenceCost.costs": set(),
+    "IncidenceCost.passes": set(),
+    "IncidenceCost.margins": set(),
+    "IncidenceCost.checked": BASE,
+    "IncidenceCost.count": BASE,
+    "IncidenceCost.control": BASE,
     "UpwardSelector.sub": {"propext"},
     "UpwardSelector.base": set(),
     "UpwardSelector.states": set(),
@@ -495,7 +517,7 @@ def verify(root):
             "TaggedOrder", "TournamentTable", "LayerBound", "EndpointBound", "FamilyResult",
             "TraceBound", "TraceBoundAdaptive", "TraceBoundCover", "PrivateFree",
             "PrivateBound", "LocalRank", "SharedOutputs", "PartnerBound",
-            "FibreBound", "OmissionCost", "UpwardSelector", "IntervalCode", "--", *ROOTS, stdout=stream)
+            "FibreBound", "OmissionCost", "IncidenceCost", "UpwardSelector", "IntervalCode", "--", *ROOTS, stdout=stream)
     with proof.open("rb") as stream:
         print("Export SHA256", hashlib.file_digest(stream, "sha256").hexdigest(), flush=True)
     lean = read(binaries / "leanchecker", "--from-export", proof)
