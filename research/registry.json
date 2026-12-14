@@ -2109,7 +2109,10 @@
         "results/omission_rank_avoid.txt",
         "notes/2026-12-14-omission-exterior.md",
         "results/omission_rank_exterior.py",
-        "results/omission_rank_exterior.txt"
+        "results/omission_rank_exterior.txt",
+        "notes/2026-12-14-omission-prefix.md",
+        "results/omission_rank_prefix.py",
+        "results/omission_rank_prefix.txt"
       ],
       "reviews": []
     },
