@@ -49,7 +49,8 @@ A yes at $p$ requires $p\in H(X)$, and a no requires $p\notin X$.
 Call these \emph{forced answers}. The two subtrees at the first
 split of two paths require disjoint intervals. Thus depth $h$
 gives $2^h\le\nu(H)$. Ordinary output queries~\cite{queries}
-only need $p\notin H(X)$ for a no.
+only need $p\notin H(X)$ for a no. In \cref{sec:normal}
+we test the packing bound with additional boundary conditions.
 
 \begin{theorem}\label{th:main}
 For each $k\ge2$ there is a monotone contraction of rank $k$
@@ -137,8 +138,10 @@ and $T_M\subseteq A_p\subseteq U_N$.
 
 Consequently in a disjoint family exactly one of
 $T_N\setminus U_M$ and $T_M\setminus U_N$ is nonempty.
-Only this implication is needed. The two conditions on sets of
-symbols alone need not give a single witnessing label.
+Only this implication is needed. For example, take $r=2$, $N=\{(0,\{2\}),(1,\{3\})\}$ and
+$M=\{(2,\varnothing),(3,\varnothing)\}$. The displayed
+conditions in \cref{lem:direction} hold, but neither label of
+$N$ holds both $2$ and $3$.
 
 \subsection{Tournament codes and a direct bound}
 
@@ -254,6 +257,78 @@ other than $b$. Group any desired exceptions into at most $r$
 sets of size at most $r$ and omit one label with tag $b$ holding
 each group.
 
+\section{Boundary conditions at a first failure}\label{sec:normal}
+
+A test which fails for arbitrary maps might still succeed after the
+numerical reductions in~\cite{free}. We check two of those conditions.
+A coatom is the full set minus one label.
+
+\begin{proposition}\label{prop:normal}
+There are maps $J$ of unbounded ranks $K$ for which
+$\nu(J)/2^K$ tends to zero, even with all of the following properties.
+For loss $d$, the map vanishes through size $d$ and takes singleton
+values at size $d+1$. Every singleton occurs there. It fixes all
+coatoms and the full set. Its image has at least $2^K$ members.
+\end{proposition}
+\begin{proof}
+Use $r=k-1\ge5$ and the same symbols as before. Retain only labels
+with nonempty $A_x$. Write $m$ for this new number of labels and
+$H'$ for rule~\eqref{eq:rule} on them. The witness $(a,T_N)$
+still works for $1\le |N|\le r$, and the full input is fixed.
+Omitting $k$ distinct tags still gives an empty output. Thus
+$d=m-k$, and the comparison and column proofs still give
+$\nu(H')\le k^{O(\log k)}$.
+
+For each old label $p$, choose a different omission of size $r$
+on which it survives. To see why this is possible, fix $b\in A_p$.
+Each omitted label may have tag $b$ and hold any $r$ symbols
+other than $b,t_p$. There are $P=\binom{n-2}{r}$ such labels.
+Using $\binom{u}{r}\ge(u/r)^r$ for $u\ge r$, we get
+\[
+ P\ge r^r,\qquad
+ \binom{P}{r}\ge r^{r(r-1)}\ge r^{3(r+1)}\ge n^{r+1}\ge m.
+\]
+Here $n=r(r+1)+1\le r^3$. A label can be encoded by its tag and
+a list of $r$ symbols, padding a sorted list with the tag.
+The choices can therefore be made greedily.
+
+Adjoin $t=\lceil\log_2 m\rceil$ new labels and take the product
+with the identity on them. On the combined inputs make three changes.
+Return the empty set through size $d$. At size $d+1$ keep just one
+survivor. For each prescribed old witness use no new labels in the
+input, so its size is $m-r=d+1$. To realize a new label take it
+alone among the new labels together with any $d$ old labels.
+On all other inputs of this size choose any survivor, which exists
+by the product loss bound. Finally fix every coatom.
+These changes preserve inclusion and contractivity. The result
+has loss exactly $d$ and rank $K=k+t$.
+
+Before the changes an interval fixes its new coordinates, so a
+packing has size at most $2^t\nu(H')$. The first two changes enlarge
+intervals. The last changes at most $m+t$ of them. Consequently
+\[
+ \frac{\nu(J)}{2^K}
+ \le \frac{\nu(H')}{2^k}+\frac{m+t}{2^{k+t}}
+ \le \frac{\nu(H')+2}{2^k}\longrightarrow0 .
+\]
+To count actual outputs, observe $k$ old labels $(a,\{b\})$ with
+distinct $a\ne b$ and all new labels. Omit two old labels
+$(b,\{c\})$ with distinct spare symbols $c$ outside these tags and
+$b$. Partition the old tags to be made false into at most two
+nonempty groups of size at most $r$, and omit a label tagged $b$
+holding each group. Thus at least two and at most four old labels
+are missing. Whatever the new input, its old part alone has size
+at least $m-4>d+1$. All changes are avoided and every observation
+pattern occurs.
+\end{proof}
+
+In particular these examples eventually have no free $(K-1)$-set
+in the complementary assignment. Indeed, freeness of $F$ means
+that every $i\in F$ survives when $F\setminus\{i\}$ is missing.
+For omissions $N\subseteq F$, every point of the corresponding
+interval then has trace $F\setminus N$ on $F$. A free set of
+size $K-1$ would give $2^{K-1}$ disjoint intervals.
+
 \section{What the examples leave open}
 
 Let $\tau$ be the minimum size of a set of points meeting all
@@ -328,7 +403,7 @@ strict comparison with $2^{256}$ without enumerating the cube.
 The conversion to rank uses finite cardinalities on paper.
 The sharper arithmetic with $2^{137}$, the two comparisons in
 \cref{eq:comparison}, the exact query depth, the restriction to
-short omissions and \cref{prop:power} are paper arguments.
+short omissions, \cref{prop:normal} and \cref{prop:power} are paper arguments.
 
 Run \texttt{python3 standalone/check.py} with Python 3.11 or later
 to check exact axiom sets and replay in Lean and Nanoda.
@@ -351,6 +426,8 @@ Research Science Institute, 2015, \S\S2--3.
 \claim{C018.pdf}{A finite characterization of first failures of continuous representation}.
 \bibitem{queries} TLCA 22 verification project.
 \claim{C019.pdf}{Counting monotone set assignments by incidences and adaptive queries}.
+\bibitem{free} TLCA 22 verification project.
+\claim{C020.pdf}{Free sets and local covers in monotone set assignments}.
 \bibitem{omissions} TLCA 22 verification project.
 \claim{C023.pdf}{Counting omitted labels twice in monotone set assignments}.
 \bibitem{selector} TLCA 22 verification project.
