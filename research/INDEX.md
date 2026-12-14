@@ -80,7 +80,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A019: Which smallest missing ranges are possible?](../research/approaches/A019.md) (active)
   - Owner: Codex TLCA-22
-  - Next: Prove the uniform image bound or realize a first failing minimum via C018. C028 leaves 111–126. Compare the bounds on all labels in C029, Remark 4.4.
+  - Next: Prove the uniform count or realize a first failing minimum via C018. Try the small excess test in C030. C028 leaves 111–126.
 
 - [A020: Academic edition of the TLCA 22 papers](../research/approaches/A020.md) (completed)
   - Owner: unassigned
@@ -152,7 +152,11 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A037: How do overlapping failures change the local count?](../research/approaches/A037.md) (completed)
   - Owner: unassigned
-  - Next: At a first failure compare the numbers of outputs omitting each label. Test the simultaneous upper bound of 2^(k−1)−1.
+  - Next: C030 reduces the omission count to one label with an arbitrarily slowly growing excess of labels over rank.
+
+- [A038: How many values can omit a label at once?](../research/approaches/A038.md) (completed)
+  - Owner: unassigned
+  - Next: Test the entropy method on monotone contractions with few extra labels. A linear loss beyond d is insufficient.
 
 ## Claims
 
@@ -271,6 +275,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C029: Overlapping failures of a common omission in monotone set assignments](../research/claims/C029.md) (established)
   - Owner: unassigned
   - Next: Prove the unconditional local estimate in Theorem 4.2, or use the extra global restriction in Remark 4.4. The rank-seven interval remains 111–126.
+
+- [C030: Counting omissions in monotone set assignments](../research/claims/C030.md) (established)
+  - Owner: unassigned
+  - Next: Prove the one-label estimate of Theorem 1.2 or realize a first failing minimum. The gap is 111–126.
 
 ## Experiments
 

@@ -807,7 +807,7 @@
       "status": "active",
       "path": "research/approaches/A019.md",
       "owner": "Codex TLCA-22",
-      "next_step": "Prove the uniform image bound or realize a first failing minimum via C018. C028 leaves 111–126. Compare the bounds on all labels in C029, Remark 4.4.",
+      "next_step": "Prove the uniform count or realize a first failing minimum via C018. Try the small excess test in C030. C028 leaves 111–126.",
       "depends_on": [
         "C010",
         "C011",
@@ -1808,7 +1808,7 @@
       "status": "completed",
       "path": "research/approaches/A037.md",
       "owner": "",
-      "next_step": "At a first failure compare the numbers of outputs omitting each label. Test the simultaneous upper bound of 2^(k−1)−1.",
+      "next_step": "C030 reduces the omission count to one label with an arbitrarily slowly growing excess of labels over rank.",
       "depends_on": [
         "A019",
         "A036",
@@ -1869,6 +1869,66 @@
       ],
       "reviews": [
         "reviews/common_core.md"
+      ]
+    },
+    {
+      "id": "A038",
+      "title": "How many values can omit a label at once?",
+      "status": "completed",
+      "path": "research/approaches/A038.md",
+      "owner": "",
+      "next_step": "Test the entropy method on monotone contractions with few extra labels. A linear loss beyond d is insufficient.",
+      "depends_on": [
+        "A019",
+        "A030",
+        "A037",
+        "C018",
+        "C020",
+        "C029"
+      ],
+      "evidence": [
+        "research/claims/C030.tex",
+        "research/claims/C030.pdf",
+        "standalone/BoundaryLift.lean",
+        "results/avoidance_control.py",
+        "results/avoidance_control.txt",
+        "results/avoidance.txt",
+        "results/avoidance.md",
+        "sources/tables.md"
+      ],
+      "reviews": [
+        "reviews/avoidance.md"
+      ]
+    },
+    {
+      "id": "C030",
+      "title": "Counting omissions in monotone set assignments",
+      "status": "established",
+      "path": "research/claims/C030.md",
+      "owner": "",
+      "next_step": "Prove the one-label estimate of Theorem 1.2 or realize a first failing minimum. The gap is 111–126.",
+      "depends_on": [
+        "A038",
+        "C013",
+        "C017",
+        "C018",
+        "C020",
+        "C022",
+        "C028",
+        "C029"
+      ],
+      "evidence": [
+        "research/claims/C030.tex",
+        "research/claims/C030.pdf",
+        "standalone/BoundaryLift.lean",
+        "results/avoidance_control.py",
+        "results/avoidance_control.txt",
+        "results/avoidance.txt",
+        "results/avoidance.md",
+        "sources/tables.md"
+      ],
+      "reviews": [
+        "reviews/avoidance.md"
       ]
     }
   ]
