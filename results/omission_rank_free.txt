@@ -1,0 +1,10 @@
+Rank 3 on 21 labels, 7 vertices. Free rows 8, all rows 30. Per label 3 and 4.
+Rank 4 on 969 labels, 19 vertices. Free rows 20, all rows 1161. Per label 4 and 8.
+115 four-vertex graphs with common out-neighbors, no covering pair.
+Cyclic example. Full 30, free 22 on 29 inputs. Every face 12 on 12.
+Three copies reset at nine. Free 10648 and each face 5808 by products.
+Two groups of five. Sources 88, every positive face 47. Full image 87.
+1 labels, 2 maps, 1 positive ranks, 0 coatom tests.
+2 labels, 9 maps, 8 positive ranks, 1 coatom tests.
+3 labels, 216 maps, 215 positive ranks, 76 coatom tests.
+4 labels, 160000 maps, 159999 positive ranks, 121390 coatom tests.

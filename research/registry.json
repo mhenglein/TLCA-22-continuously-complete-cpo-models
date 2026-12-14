@@ -2049,7 +2049,10 @@
         "results/omission_rank_good.txt",
         "notes/2026-12-14-omission-order.md",
         "results/omission_rank_order.py",
-        "results/omission_rank_order.txt"
+        "results/omission_rank_order.txt",
+        "notes/2026-12-14-omission-free.md",
+        "results/omission_rank_free.py",
+        "results/omission_rank_free.txt"
       ],
       "reviews": []
     },
