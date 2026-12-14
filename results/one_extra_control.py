@@ -111,6 +111,41 @@ def test_outside(k, exclusive):
     assert all(len(Z) < len(B) for Z in outside) == exclusive
 
 
+def test_profile(k, width, loss):
+    # Equality in the exponential estimate for abstract lists. Only
+    # the extensions of the specified J are counted.
+    i, z, h = 0, k-1, k
+    Y = frozenset(range(1, k))
+    U = Y-{z}
+    J = frozenset(range(1, width+1))
+    W = U-J
+    s = len(W)
+    Z = frozenset(sorted(W)[:loss-1])
+    V = frozenset(range(k+max(1, loss-1)))
+
+    def rule(S):
+        if (loss == 1 and i in S) or U <= S:
+            return S | {z}
+        return S | Z if J | {i} <= S else S
+
+    actual = assignment(V, k, rule)
+    assert z in actual[U] and h not in actual[U | {i}]
+    D = {L: L | {i, h} if J <= L else L | {i} for L in subsets(Y, 2, k-3)}
+    assert all((R & Y) == L for L, R in D.items())
+    assert all(D[L] <= D[K] for L in D for K in D if L <= K)
+    assert h in D[J]
+    B = {x: actual[frozenset({i, x})] for x in U}
+    assert len(V-set().union(*B.values())) == loss
+    outputs = set()
+    for A in subsets(W, 1, s):
+        value = actual[(U-A) | {i}]
+        assert value not in D.values()
+        H = {x for x in U if not B[x] <= value}
+        assert H == A-Z
+        outputs.add(value)
+    assert len(outputs) == (2**s-1 if loss == 1 else 2**(s-loss+1))
+
+
 if __name__ == "__main__":
     compare()
     for k in range(6, 10):
@@ -119,3 +154,10 @@ if __name__ == "__main__":
         for exclusive in (True, False):
             test_outside(k, exclusive)
     print("Ranks 6 to 9: forced containment, two failures and outside-pair controls pass")
+    checked = 0
+    for k in range(6, 10):
+        for width in range(2, k-2):
+            for loss in range(1, k-2-width+1):
+                test_profile(k, width, loss)
+                checked += 1
+    print("Sharp profiles on abstract lists", checked)
