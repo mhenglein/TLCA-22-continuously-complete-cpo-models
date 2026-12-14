@@ -22,6 +22,8 @@ import PrivateBound
 import LocalRank
 import SharedOutputs
 import PartnerBound
+import FibreBound
+import OmissionCost
 
 #print axioms Independent.noBeta
 #print axioms Independent.noBetaEta
@@ -864,3 +866,26 @@ import PartnerBound
 #print axioms PartnerBound.exactDiv
 #print axioms PartnerBound.margin
 #print axioms PartnerBound.count
+
+#print axioms FibreBound.Fits
+#print axioms FibreBound.Private
+#print axioms FibreBound.partition
+#print axioms FibreBound.parts
+#print axioms FibreBound.present
+#print axioms FibreBound.omissions
+#print axioms FibreBound.project
+#print axioms FibreBound.lower
+#print axioms FibreBound.singleton
+#print axioms FibreBound.partialPart
+#print axioms OmissionCost.scale
+#print axioms OmissionCost.outer
+#print axioms OmissionCost.inner
+#print axioms OmissionCost.six
+#print axioms OmissionCost.lifted
+#print axioms OmissionCost.large
+#print axioms OmissionCost.costs
+#print axioms OmissionCost.passes
+#print axioms OmissionCost.margins
+#print axioms OmissionCost.gap
+#print axioms OmissionCost.count
+#print axioms OmissionCost.control

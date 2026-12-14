@@ -31,7 +31,7 @@ EndpointFive EndpointLocal EndpointCharge EndpointBound
 FamilyComplex FamilyExtract FamilyStage FamilyArrow FamilyFinite FamilyTower
 FamilySection FamilyLimit FamilyApply FamilyRel FamilyCode FamilyBind
 FamilyLift FamilyGround FamilyResult TraceBound TraceBoundAdaptive TraceBoundCover
-PrivateFree PrivateBound LocalRank SharedOutputs PartnerBound
+PrivateFree PrivateBound LocalRank SharedOutputs PartnerBound FibreBound OmissionCost
 Machine Cone Tests Separation Joins Maximum Model Result""".split()
 BASE = {"propext", "Quot.sound"}
 CLASSICAL = BASE | {"Classical.choice"}
@@ -339,6 +339,28 @@ ROOTS.update({
     "PartnerBound.exactDiv": BASE,
     "PartnerBound.margin": BASE,
     "PartnerBound.count": BASE,
+    "FibreBound.Fits": set(),
+    "FibreBound.Private": set(),
+    "FibreBound.partition": {"Classical.choice"},
+    "FibreBound.parts": CLASSICAL,
+    "FibreBound.present": CLASSICAL,
+    "FibreBound.omissions": CLASSICAL,
+    "FibreBound.project": CLASSICAL,
+    "FibreBound.lower": CLASSICAL,
+    "FibreBound.singleton": CLASSICAL,
+    "FibreBound.partialPart": CLASSICAL,
+    "OmissionCost.scale": set(),
+    "OmissionCost.outer": set(),
+    "OmissionCost.inner": set(),
+    "OmissionCost.six": set(),
+    "OmissionCost.lifted": set(),
+    "OmissionCost.large": set(),
+    "OmissionCost.costs": set(),
+    "OmissionCost.passes": set(),
+    "OmissionCost.margins": set(),
+    "OmissionCost.gap": BASE,
+    "OmissionCost.count": BASE,
+    "OmissionCost.control": set(),
 })
 
 
@@ -409,7 +431,8 @@ def verify(root):
             "RigidHom", "FiniteControls", "CubeControls", "Seven", "Uniform", "SpectrumThirty",
             "TaggedOrder", "TournamentTable", "LayerBound", "EndpointBound", "FamilyResult",
             "TraceBound", "TraceBoundAdaptive", "TraceBoundCover", "PrivateFree",
-            "PrivateBound", "LocalRank", "SharedOutputs", "PartnerBound", "--", *ROOTS, stdout=stream)
+            "PrivateBound", "LocalRank", "SharedOutputs", "PartnerBound",
+            "FibreBound", "OmissionCost", "--", *ROOTS, stdout=stream)
     with proof.open("rb") as stream:
         print("Export SHA256", hashlib.file_digest(stream, "sha256").hexdigest(), flush=True)
     lean = read(binaries / "leanchecker", "--from-export", proof)
