@@ -1,0 +1,4 @@
+Sharp examples 111 inputs 427755
+Three labels 216 contractions, 124 nonidentity fixing top
+Embeddings 199 inputs 200689
+Wrong host on a mixed input forces a full value at rank six
