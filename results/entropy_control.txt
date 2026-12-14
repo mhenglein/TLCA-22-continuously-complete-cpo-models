@@ -3,6 +3,7 @@ Tangent 4/5 lower bias 381/1250 upper multiplier 2507/2500 integral below 279/25
 Total strictly below 2499/1000
 Two copies: 41472 conditional tests with multiplicity. All one-copy marginal identities and aggregate bounds passed.
 Rejected shared suffix, wrong marginal and nonmonotone map.
+Two-label AND: information loss / peak mean deletions in (2.377, 2.378).
 Delete first 1 on 4 labels, defect/d at least 1062 thousandths.
 Delete first 2 on 8 labels, defect/d at least 1216 thousandths.
 Delete first 8 on 32 labels, defect/d at least 1673 thousandths.

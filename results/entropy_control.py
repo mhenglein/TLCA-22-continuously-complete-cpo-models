@@ -27,7 +27,11 @@ def constants():
         c, e = log_bounds(1+1/x)
         flo, fhi = (a+x*c)/(2*h2), (b+x*e)/(2*l2)
         alo, ahi = x*c/(b+x*e), x*e/(a+x*c)
-        assert 0 < flo <= fhi < 1 and 0 < alo <= ahi < 1
+        fmin, fmax, amin, amax = ((60418, 60419, 59827, 59828)
+                                   if x == Q(2, 5) else (89196, 89197, 52464, 52465))
+        assert fmin < 100000*flo <= 100000*fhi < fmax
+        assert amin < 100000*alo <= 100000*ahi < amax
+        fhi, alo, ahi = Q(fmax, 100000), Q(amin, 100000), Q(amax, 100000)
         # p < 1 - 2^(-alpha), M > f(x) x^(-alpha).
         assert log_bounds(1-p)[0]+alo*l2 > 0
         assert log_bounds(M/fhi)[0]+ahi*log_bounds(x)[0] > 0
@@ -115,6 +119,18 @@ def coupled():
     print("Rejected shared suffix, wrong marginal and nonmonotone map.")
 
 
+def mean_loss():
+    # Two-point ground set. Only the full input gives a nonempty output.
+    both = [0, 0, 0, 3]
+    assert [sum((x & ~y).bit_count() for x, y in enumerate(both)
+                if x.bit_count() == j) for j in range(3)] == [0, 2, 0]
+    assert sorted(Counter(both).values()) == [1, 3]
+    lo, hi = log_bounds(3)
+    assert Q(3, 2)*lo/log_bounds(2)[1] > Q(2377, 1000)
+    assert Q(3, 2)*hi/log_bounds(2)[0] < Q(2378, 1000)
+    print("Two-label AND: information loss / peak mean deletions in (2.377, 2.378).")
+
+
 def ordered():
     for d in [1, 2, 8, 32, 128]:
         m = 4*d
@@ -142,5 +158,6 @@ if __name__ == "__main__":
         raise SystemExit("Assertions required")
     constants()
     coupled()
+    mean_loss()
     ordered()
     cube_counts()
