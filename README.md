@@ -8,13 +8,13 @@
 
 **What the independent proof adds.** One prefix sends every term in a fixed finite context to the same value and still distinguishes all βη classes syntactically. In particular T K and T I always agree, though they differ even modulo βη. The [standalone proof](standalone) uses Lean’s standard library. It derives bottom, allows nonunique representatives and assumes no extensionality. See the [exact conventions](research/problem.md), [independent AI reviews](reviews/context.md) and [earlier proof paths](formal/README.md).
 
-**Finite ranges.** The first missing size is the least number of values taken by an unrepresented Scott-continuous self-map of finite range, if one exists. Suppose all such maps with at most two values are represented. Under the [domain and application hypotheses](research/claims/C017.md), the only possible least missing sizes through 107 are **3, 7, 15, 31 and 63**. The [examples](standalone/Uniform.lean#L46) attain every size 2^n − 1 for n ≥ 2, represent all maps with bounded range and preserve the comparison on closed inputs.
+**Finite ranges.** The first missing size is the least number of values taken by an unrepresented Scott-continuous self-map of finite range, if one exists. Suppose all such maps with at most two values are represented. Under the [domain and application hypotheses](research/claims/C017.md), the only possible least missing sizes through 108 are **3, 7, 15, 31 and 63**. The [examples](standalone/Uniform.lean#L46) attain every size 2^n − 1 for n ≥ 2, represent all maps with bounded range and preserve the comparison on closed inputs.
 
-**Current bounds.** [Counting omitted labels twice](research/claims/C023.pdf) proves that representation through 63 implies representation through 107. [Omitted colours](research/claims/C022.pdf) gives the sharp jump from 31 through 62. These are paper proofs. Lean checks the [projection](standalone/FibreBound.lean), [conditional weights](standalone/OmissionCost.lean) and [tournament step](standalone/PartnerBound.lean). It proves [8–14](standalone/SpectrumGap.lean#L34), [16–30](standalone/SpectrumThirty.lean#L113) and [32–56](standalone/EndpointBound.lean#L76) end to end.
+**Current bounds.** [Counting the pairs omitted by an output](research/claims/C026.pdf) proves that representation through 63 implies representation through 108. The proof bounds how often an output can be counted by looking at the two labels it omits. [Omitted colours](research/claims/C022.pdf) gives the sharp jump from 31 through 62. These are paper proofs. Lean checks the [projection](standalone/FibreBound.lean), [exclusion and conditional bound](standalone/IncidenceCost.lean) and [tournament step](standalone/PartnerBound.lean). It proves [8–14](standalone/SpectrumGap.lean#L34), [16–30](standalone/SpectrumThirty.lean#L113) and [32–56](standalone/EndpointBound.lean#L76) end to end.
 
 **Finite characterization.** [A first failure is exactly a finite minimum](research/claims/C018.pdf). Lean checks [extraction and realization](standalone/FamilyResult.lean#L66). For each proposed size this gives a finite test. The paper proves that the whole list is exhaustive exactly when every monotone assignment of proper supersets or equal sets on inputs of size below k takes at least 2^k − 1 values.
 
-**Open question.** Can any other first size occur? The next [unresolved interval](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/issues/57) is **108–126**. At rank seven the sharp target is 127 outputs. The [rank-seven comparison](research/claims/C023.pdf#page=8) still allows smaller counts. At any first failing rank k, [Theorem 5.1](research/claims/C020.pdf#page=5) bounds the fewest labels m by **2(2m + 7)² < (2^(k−1) + m + 7)²**. See the [general question](research/approaches/A019.md).
+**Open question.** Can any other first size occur? The next [unresolved interval](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/issues/57) is **109–126**. At rank seven the sharp target is 127 outputs. If 109 occurs, the [smallest example](research/claims/C026.pdf#page=6) has 13–19 labels. At any first failing rank k, [Theorem 5.1](research/claims/C020.pdf#page=5) bounds the fewest labels m by **2(2m + 7)² < (2^(k−1) + m + 7)²**. See the [general question](research/approaches/A019.md).
 
 **A limit on one proof strategy.** [Upward families](research/claims/C024.pdf) gives a 12-label map with 1,468 outputs. At most 971 inputs can form an upward family with distinct outputs, below the proposed 1,024. The [matching test](research/approaches/A031.md) still works on this map. [Lean checks the maximum](standalone/UpwardSelector.lean#L146).
 
@@ -24,7 +24,7 @@
 
 ## Papers
 
-[Download all LaTeX sources](research/claims/TLCA22-sources.zip) · [Build instructions](research/claims/BUILD.md) · [Current checks](results/overlap.md) · [Selectors](results/selector.md) · [Rank seven](results/omissions.md) · [Previous checks](results/partner.md) · [Shared outputs](results/complement.md) · [Label bound](results/local-rank.md) · [Endpoint checks](results/endpoints.md) · [Earlier count](results/layers.md) · [Complementary pairs](results/tournament.md) · [Ten-paper edition](results/journal.md)
+[Download all LaTeX sources](research/claims/TLCA22-sources.zip) · [Build instructions](research/claims/BUILD.md) · [Current checks](results/incidence.md) · [Intervals](results/overlap.md) · [Selectors](results/selector.md) · [Rank seven](results/omissions.md) · [Previous checks](results/partner.md) · [Shared outputs](results/complement.md) · [Label bound](results/local-rank.md) · [Endpoint checks](results/endpoints.md) · [Earlier count](results/layers.md) · [Complementary pairs](results/tournament.md) · [Ten-paper edition](results/journal.md)
 
 | Result | Reading copy | Source | Proof guide |
 | --- | --- | --- | --- |
@@ -48,10 +48,11 @@
 | Counting omitted labels twice, through 107 | [PDF](research/claims/C023.pdf) | [LaTeX](research/claims/C023.tex) | [C023](research/claims/C023.md) |
 | Upward families and the number of outputs | [PDF](research/claims/C024.pdf) | [LaTeX](research/claims/C024.tex) | [C024](research/claims/C024.md) |
 | Disjoint intervals and the number of outputs | [PDF](research/claims/C025.pdf) | [LaTeX](research/claims/C025.tex) | [C025](research/claims/C025.md) |
+| Counting omitted pairs, through 108 | [PDF](research/claims/C026.pdf) | [LaTeX](research/claims/C026.tex) | [C026](research/claims/C026.md) |
 
 ## Reproduce
 
-Use Python 3.11 or later. With Lean 4.36.0, the first command builds in a fresh directory, checks 918 exact axiom sets and replays the proofs in Lean and Nanoda. The second command rebuilds the papers and ZIP with Tectonic 0.17.0.
+Use Python 3.11 or later. With Lean 4.36.0, the first command builds in a fresh directory, checks 940 exact axiom sets and replays the proofs in Lean and Nanoda. The second command rebuilds the papers and ZIP with Tectonic 0.17.0.
 
 ```sh
 python3 standalone/check.py
@@ -60,6 +61,8 @@ python3 results/omissions_control.py
 python3 results/chain_control.py
 python3 results/selector_control.py
 python3 results/overlap_control.py
+python3 results/incidence_control.py
+python3 results/incidence_alignment.py
 ```
 
 The [trace controls](results/22-private/README.md) and [earlier integer counts](results/tables.md) run separately with the Python standard library.
