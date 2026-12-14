@@ -446,9 +446,11 @@ If $\{i,j\}$ is exclusive then $|C(\{i,x\})|<|B|$ for
 all $x\in W$.
 \end{lemma}
 \begin{proof}
-For each $x\in W$ the value on $(W-x)+i+j$ contains
-$V-x$ and must omit $x$. Nonfreeness of $W+j$ therefore
-forces $j\in C(W)$. Choose $h\notin C(W+i)$.
+For $x\in W$ the input $(W-x)+i+j$ has size $k-1$.
+Its value contains $B\cup(W-x)=V-x$ and is proper.
+Hence it omits $x$. By monotonicity $x\notin C((W-x)+j)$
+as well. No member of $W$ can witness nonfreeness of $W+j$,
+so $j\in C(W)$. Choose $h\notin C(W+i)$.
 Then $h\in B$ and $h\ne j$. Each $C(\{i,x\})$ omits $h$
 and, by exclusivity, omits $j$. It lies in
 $C(\{i,j,x\})=B+x$ by \eqref{eq:cap}. The two omissions
