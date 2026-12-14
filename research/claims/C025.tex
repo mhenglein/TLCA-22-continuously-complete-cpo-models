@@ -208,12 +208,11 @@ row remains, proving the recurrence.
 \end{proof}
 
 Apply \cref{lem:halve} with ones on $T_N$ and zeros outside $U_N$.
+It counts all rows, including overlaps, so $\nu(H)\le B_t$ for $n<2^t$.
 Since $B_{t+1}+1\le 2^{t+1}(B_t+1)$, we have
-$B_t+1\le 2^{1+t(t+1)/2}$. Take $t=\lceil\log_2(n+1)\rceil$.
-This proves the asymptotic estimate of \cref{th:main}.
-For $k=256$, $n=65281<2^{16}$ and $B_{16}<2^{137}$
-by the recurrence. In particular, the ratio to $2^k$ tends
-to zero exponentially.
+$B_t+1\le 2^{1+t(t+1)/2}$. Take $t=\lceil\log_2(n+1)\rceil=O(\log k)$.
+For $k=256$, $n=65281<2^{16}$ and $\nu(H)\le B_{16}<2^{137}$
+by the recurrence.
 
 \section{Questions with forced answers}
 
@@ -339,10 +338,9 @@ one on each interval, and minimize their sum. We have
 \[
        \nu(H)\le\tau^*(H)\le\tau(H)\le |\im H|.
 \]
-The first inequality sums the constraints over disjoint intervals.
-The last uses $H$ itself. Our construction obstructs the first
-quantity as a universal lower bound of $2^k$. It does not decide
-that bound for the other three quantities.
+Sum the constraints over disjoint intervals for the first inequality
+and choose $H$ for the last. A universal lower bound of $2^k$ fails
+for $\nu$ and remains open for the other three quantities.
 
 \begin{proposition}\label{prop:power}
 The universal inequalities $\tau^*(H)\ge 2^k$ and $\tau(H)\ge 2^k$
@@ -362,13 +360,14 @@ size at most $(sm+1)\lceil w^s\rceil<2^{sk}$, violating the
 integral inequality at rank $sk$.
 \end{proof}
 
-For the underlying image question, complement both inputs and
-outputs and restrict to inputs smaller than $k$. This gives a
-monotone extensive assignment with proper values. In the reverse
-direction extend an assignment by the whole set on larger inputs,
-then complement. The extended count includes exactly one extra
-value. For a general contraction the restricted assignment gives
-a lower bound for the image after adding the empty output.
+For the image question at $k\ge2$ put
+$C(S)=V\setminus H(V\setminus S)$ for $|S|<k$.
+It is increasing and extensive. Its values are proper since
+$|V\setminus S|>d$. Their complements and the empty set all
+occur in the image of $H$. Conversely, extend such an assignment
+by $V$ on larger inputs and complement both inputs and outputs.
+The resulting contraction has empty output exactly through size
+$m-k$ and one more output than the original assignment.
 
 On a pointed bounded-complete algebraic dcpo, take separately
 Scott-continuous application, $Kxy=x$, $Sxyz=xz(yz)$, $Lxy=y$ and
@@ -384,10 +383,11 @@ concerns closed equations under full representation~\cite{honsell}.
 
 \section{Formal verification}
 
-With Lean 4.36.0 and its standard library, the
-\lean{IntervalCode}{175}{labels} use predicates represented by
-lists of length at most $r$. The \lean{IntervalCode}{185}{output rule}
-uses lists of missing labels and depends only on membership.
+In Lean 4.36.0 with its standard library,
+\lean{IntervalCode}{175}{labels} hold sets represented by lists
+of length at most $r$. The \lean{IntervalCode}{185}{rule} tests membership.
+List omissions without repetition for cardinality bounds.
+Use all symbols as columns, $65281$ of them at rank $256$.
 Lean proves \lean{IntervalCode}{188}{contractivity},
 \lean{IntervalCode}{191}{monotonicity},
 \lean{IntervalCode}{204}{survival for short lists},
@@ -405,12 +405,12 @@ The sharper arithmetic with $2^{137}$, the two comparisons in
 \cref{eq:comparison}, the exact query depth, the restriction to
 short omissions, \cref{prop:normal} and \cref{prop:power} are paper arguments.
 
-Run \texttt{python3 standalone/check.py} with Python 3.11 or later
-to check exact axiom sets and replay in Lean and Nanoda.
-The permitted axioms are propositional extensionality, classical
-choice and quotient soundness. The independent
+With Python 3.11 or later, \texttt{python3 standalone/check.py}
+audits exact axiom sets and replays in Lean and Nanoda.
+Only propositional extensionality, classical choice and quotient
+soundness are permitted. Run
 \href{\repository/blob/0f675615dec9edeb80acf26ede368d80ccb89736/results/overlap_control.py}{\texttt{python3 results/overlap\_control.py}}
-tests small instances and the recurrence. The project uses AI
+to test small instances and the recurrence. The project uses AI
 for writing, proofs and internal review.
 
 \begin{thebibliography}{9}
