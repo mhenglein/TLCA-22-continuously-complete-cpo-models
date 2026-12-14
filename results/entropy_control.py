@@ -1,7 +1,7 @@
 """Exact checks for C031. Python 3.12 standard library. No sampling."""
 from collections import Counter
 from fractions import Fraction as Q
-from itertools import product
+from itertools import combinations, product
 from math import comb, prod
 
 from chain_control import contractions
@@ -131,6 +131,53 @@ def mean_loss():
     print("Two-label AND: information loss / peak mean deletions in (2.377, 2.378).")
 
 
+def block_lists():
+    # For every block B and s<=d take the candidate law indexed by
+    # the first s labels of B. Count inverse images directly.
+    cases = 0
+    samples = 0
+    for m, d in [(4, 1), (6, 2), (9, 3), (10, 4)]:
+        for block in combinations(range(m), 2*d):
+            B = sum(1 << i for i in block)
+            first = sum(1 << i for i in block[:d])
+            table = []
+            for x in range(1 << m):
+                u = x & B
+                for _ in range(d):
+                    u &= u-1
+                table.append((x & ~B) | u)
+            assert all(not y & ~x and (x ^ y).bit_count() <= d
+                       for x, y in enumerate(table))
+            assert all(y & ~table[x | (1 << j)] == 0
+                       for x, y in enumerate(table) for j in range(m))
+            assert set(table) == {x for x in range(1 << m) if not x & first}
+            for s in range(d+1):
+                chosen = sum(1 << i for i in block[:s])
+                law = Counter(y for x, y in enumerate(table) if x & chosen == chosen)
+                size = 2**(m-s)
+                assert sum(law.values()) == size
+                # Output entropy >= m-2d+s, equality to m-d for s=d.
+                assert prod(n**n for n in law.values()) <= 2**((2*d-2*s)*size)
+                assert (len(law) == 2**(m-d) and len(set(law.values())) == 1) == (s == d)
+                cases += 1
+                samples += size
+    print("Ordered blocks:", cases, "laws chosen after seeing a block,",
+          samples, "inputs. All support, loss and entropy bounds passed.")
+    # Independently test the light-prefix inequality for every heavy pattern.
+    count = 0
+    for d in range(1, 7):
+        for h in range(d+1):
+            r = 2*d-h
+            for j in range(h+1):
+                for heavy in combinations(range(r), j):
+                    mask = sum(1 << i for i in heavy)
+                    for x in range(1 << r):
+                        assert 2*max(0, x.bit_count()-d) <= abs(
+                            2*(x & ~mask).bit_count()-(r-j))
+                        count += 1
+    print("Light-prefix pointwise checks:", count)
+
+
 def ordered():
     for d in [1, 2, 8, 32, 128]:
         m = 4*d
@@ -160,4 +207,5 @@ if __name__ == "__main__":
     coupled()
     mean_loss()
     ordered()
+    block_lists()
     cube_counts()

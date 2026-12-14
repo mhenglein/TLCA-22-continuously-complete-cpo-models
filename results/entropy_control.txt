@@ -9,6 +9,8 @@ Delete first 2 on 8 labels, defect/d at least 1216 thousandths.
 Delete first 8 on 32 labels, defect/d at least 1673 thousandths.
 Delete first 32 on 128 labels, defect/d at least 1888 thousandths.
 Delete first 128 on 512 labels, defect/d at least 1964 thousandths.
+Ordered blocks: 618 laws chosen after seeing a block, 171744 inputs. All support, loss and entropy bounds passed.
+Light-prefix pointwise checks: 246584
 1 labels, 2 maps. Defect > d by loss [0, 0]
 2 labels, 9 maps. Defect > d by loss [0, 3, 0]
 3 labels, 216 maps. Defect > d by loss [0, 39, 19, 0]
