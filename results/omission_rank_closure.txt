@@ -1,0 +1,6 @@
+Empty pairs, restricted and total counts ([3, 12], 15, 32)
+Empty pairs, restricted and total counts ([3, 5], 7, 16)
+Labels 1 restricted tests 1 compressions 0
+Labels 2 restricted tests 8 compressions 0
+Labels 3 restricted tests 215 compressions 1
+Labels 4 restricted tests 159999 compressions 7063
