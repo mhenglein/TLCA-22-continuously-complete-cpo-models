@@ -3,7 +3,7 @@
 \newcommand{\proofrev}{2796b6064d5a2c5766bdb945ae3014914d5d45b3}
 \title{Counting the outputs of a monotone map\\by complementary pairs}
 \author{TLCA 22 verification project}
-\date{13 December 2026}
+\date{13 December 2026, revised 14 December 2026}
 
 \begin{document}
 \maketitle
@@ -196,9 +196,12 @@ $\{3,4,5\}$ are good. Both have image $\{3\}$.
 
 These examples disprove the extension of this proof. They leave
 open the general bound $2^k-1$ for $C$ and the classification of
-first omissions. The first unresolved interval is still 32--62.
-Even a failure of the finite bound would require a realization
-argument to give a model.
+first omissions. For realization at a minimum see the
+\claim{C018.pdf}{finite characterization}. The
+\claim{C022.pdf}{rank-six argument} excludes 32--62. The
+\claim{C028.pdf}{next bound} leaves 111--126 open. For loss
+at most two, a \href{\repository/blob/7442cde9607cb93ce860ef79ea91f19eb8eef3bc/standalone/OmissionTwo.lean\#L70}{later Lean proof}
+gives at least $2^{m-2}$ outputs for $m\ge2$.
 
 \section{Formal verification}
 

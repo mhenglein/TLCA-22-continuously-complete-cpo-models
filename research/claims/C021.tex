@@ -3,7 +3,7 @@
 \newcommand{\proofrev}{ec9516d8fba9e208b12bc338fa721b7d71d66043}
 \title{Counting shared outputs of monotone set assignments}
 \author{TLCA 22 verification project}
-\date{13 December 2026}
+\date{13 December 2026, revised 14 December 2026}
 \begin{document}
 \maketitle
 
@@ -520,12 +520,13 @@ axiom set and replays the proof export in Lean and Nanoda.
 The permitted axioms are propositional extensionality,
 classical choice and quotient soundness.
 
-The remaining sizes before 63 are 61 and 62. The table in
+This proof leaves 61 and 62. The subsequent
+\claim{C022.pdf}{rank-six count} excludes both. The table in
 \cref{sec:global} leaves nine to twelve labels for 61 and
 nine to fourteen for 62, after minimization at the given budget.
 \Cref{prop:nine} reduces the first interval to ten through twelve.
-One needs to control intersections even when some members of
-a block are not endpoints. At general rank the two lemmas in
+Intersections matter even when some members of a block are
+not endpoints. At general rank the two lemmas in
 \cref{sec:local} leave open how to count labels with many
 incident values, all smaller than the largest allowed size.
 
