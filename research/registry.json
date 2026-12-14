@@ -479,7 +479,7 @@
       "status": "established",
       "path": "research/claims/C010.md",
       "owner": "",
-      "next_step": "C017 reaches 56 in Lean. C027 classifies through 109 on paper. Test 110–126. See C015 for proper embeddings.",
+      "next_step": "C017 reaches 56 in Lean. C028 classifies through 110 on paper. Test 111–126. See C015 for proper embeddings.",
       "depends_on": [
         "A013",
         "C009"
@@ -567,7 +567,7 @@
       "status": "established",
       "path": "research/claims/C011.md",
       "owner": "",
-      "next_step": "C017 reaches 56 in Lean. C027 classifies through 109 on paper. Test 110–126. See C015 for proper embeddings.",
+      "next_step": "C017 reaches 56 in Lean. C028 classifies through 110 on paper. Test 111–126. See C015 for proper embeddings.",
       "depends_on": [
         "A014",
         "C009",
@@ -664,7 +664,7 @@
       "status": "established",
       "path": "research/claims/C012.md",
       "owner": "",
-      "next_step": "C017 reaches 56 in Lean. C027 classifies through 109 on paper. Test 110–126. See C015 for proper embeddings.",
+      "next_step": "C017 reaches 56 in Lean. C028 classifies through 110 on paper. Test 111–126. See C015 for proper embeddings.",
       "depends_on": [
         "A016",
         "C010",
@@ -758,7 +758,7 @@
       "status": "established",
       "path": "research/claims/C013.md",
       "owner": "",
-      "next_step": "C017 reaches 56 in Lean. C027 classifies through 109 on paper. Test 110–126. See C015 for proper embeddings.",
+      "next_step": "C017 reaches 56 in Lean. C028 classifies through 110 on paper. Test 111–126. See C015 for proper embeddings.",
       "depends_on": [
         "A018",
         "C011",
@@ -807,7 +807,7 @@
       "status": "active",
       "path": "research/approaches/A019.md",
       "owner": "Codex TLCA-22",
-      "next_step": "Prove the uniform image bound or realize a first failing minimum via C018. C027 leaves 110–126. Test matching and the stronger cover condition in A033.",
+      "next_step": "Prove the uniform image bound or realize a first failing minimum via C018. C028 leaves 111–126. Test matching and the stronger cover condition in A033.",
       "depends_on": [
         "C010",
         "C011",
@@ -985,7 +985,7 @@
       "status": "established",
       "path": "research/claims/C017.md",
       "owner": "",
-      "next_step": "Use C018 at the first failing rank. The ordinary argument now reaches 109 in C027.",
+      "next_step": "Use C018 at the first failing rank. The ordinary argument now reaches 110 in C028.",
       "depends_on": [
         "A022",
         "C014",
@@ -1146,7 +1146,7 @@
       "status": "established",
       "path": "research/claims/C019.md",
       "owner": "",
-      "next_step": "Resolve the uniform inequality. Paper proofs reach 109, the full Lean bound is 56.",
+      "next_step": "Resolve the uniform inequality. Paper proofs reach 110, the full Lean bound is 56.",
       "depends_on": [
         "A025",
         "C013",
@@ -1309,7 +1309,7 @@
       "status": "established",
       "path": "research/claims/C021.md",
       "owner": "",
-      "next_step": "C022 closes 61–62. C027 excludes 64–109. Test larger ranks.",
+      "next_step": "C022 closes 61–62. C028 excludes 64–110. Test larger ranks.",
       "depends_on": [
         "A028",
         "C013",
@@ -1368,7 +1368,7 @@
       "status": "established",
       "path": "research/claims/C022.md",
       "owner": "",
-      "next_step": "C027 gives 110 at rank seven. Test compatibility of counts at different labels.",
+      "next_step": "C028 gives 111 at rank seven. Test compatibility of counts at different labels.",
       "depends_on": [
         "A029",
         "C010",
@@ -1434,7 +1434,7 @@
       "status": "established",
       "path": "research/claims/C023.md",
       "owner": "",
-      "next_step": "Reach 127 at rank seven or find a smaller minimum. C027 reaches 110 and tests the label count at 110.",
+      "next_step": "Reach 127 at rank seven or find a smaller minimum. C028 reaches 111 and tests the label count at 111.",
       "depends_on": [
         "A030",
         "C013",
@@ -1645,7 +1645,7 @@
       "status": "established",
       "path": "research/claims/C026.md",
       "owner": "",
-      "next_step": "Prove the count at every rank or find a first failure. C027 rules out 109 at rank seven.",
+      "next_step": "Prove the count at every rank or find a first failure. C028 rules out 109 and 110 at rank seven.",
       "depends_on": [
         "A034",
         "C013",
@@ -1707,7 +1707,7 @@
       "status": "established",
       "path": "research/claims/C027.md",
       "owner": "",
-      "next_step": "Prove the general image inequality or find a first failure. If 110 occurs at rank seven, the smallest example has 13–18 labels.",
+      "next_step": "Prove the general image inequality or find a first failure. C028 rules out 110 at rank seven.",
       "depends_on": [
         "A035",
         "C013",
@@ -1732,6 +1732,74 @@
       ],
       "reviews": [
         "reviews/repricing.md"
+      ]
+    },
+    {
+      "id": "A036",
+      "title": "How many unlisted values does one failed omission force?",
+      "status": "completed",
+      "path": "research/approaches/A036.md",
+      "owner": "",
+      "next_step": "Compare the pair values a shared output must contain with the cap on its smallest input. Control overlaps between the unlisted families.",
+      "depends_on": [
+        "A019",
+        "A034",
+        "C018",
+        "C020",
+        "C021",
+        "C022",
+        "C023",
+        "C026",
+        "A035",
+        "C016",
+        "C027"
+      ],
+      "evidence": [
+        "research/claims/C028.tex",
+        "research/claims/C028.pdf",
+        "standalone/OneExtra.lean",
+        "results/one_extra_control.py",
+        "results/one_extra_control.txt",
+        "results/one_extra.txt",
+        "results/one_extra.md",
+        "sources/tables.md"
+      ],
+      "reviews": [
+        "reviews/one_extra.md"
+      ]
+    },
+    {
+      "id": "C028",
+      "title": "Exceptional values in monotone set assignments",
+      "status": "established",
+      "path": "research/claims/C028.md",
+      "owner": "",
+      "next_step": "Prove the general inequality or realize the smallest failure. If 111 occurs at rank seven, the smallest example has 13–19 labels.",
+      "depends_on": [
+        "A036",
+        "C013",
+        "C016",
+        "C017",
+        "C018",
+        "C020",
+        "C021",
+        "C022",
+        "C023",
+        "C026",
+        "C027"
+      ],
+      "evidence": [
+        "research/claims/C028.tex",
+        "research/claims/C028.pdf",
+        "standalone/OneExtra.lean",
+        "results/one_extra_control.py",
+        "results/one_extra_control.txt",
+        "results/one_extra.txt",
+        "results/one_extra.md",
+        "sources/tables.md"
+      ],
+      "reviews": [
+        "reviews/one_extra.md"
       ]
     }
   ]

@@ -80,7 +80,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A019: Which smallest missing ranges are possible?](../research/approaches/A019.md) (active)
   - Owner: Codex TLCA-22
-  - Next: Prove the uniform image bound or realize a first failing minimum via C018. C027 leaves 110–126. Test matching and the stronger cover condition in A033.
+  - Next: Prove the uniform image bound or realize a first failing minimum via C018. C028 leaves 111–126. Test matching and the stronger cover condition in A033.
 
 - [A020: Academic edition of the TLCA 22 papers](../research/approaches/A020.md) (completed)
   - Owner: unassigned
@@ -146,6 +146,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Test several omissions at once in a projection with a free set. Compare costs at different labels.
 
+- [A036: How many unlisted values does one failed omission force?](../research/approaches/A036.md) (completed)
+  - Owner: unassigned
+  - Next: Compare the pair values a shared output must contain with the cap on its smallest input. Control overlaps between the unlisted families.
+
 ## Claims
 
 - [C001: Peng’s uniform closed equation excludes both theories](../research/claims/C001.md) (established)
@@ -186,19 +190,19 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C010: Three outputs suffice through six](../research/claims/C010.md) (established)
   - Owner: unassigned
-  - Next: C017 reaches 56 in Lean. C027 classifies through 109 on paper. Test 110–126. See C015 for proper embeddings.
+  - Next: C017 reaches 56 in Lean. C028 classifies through 110 on paper. Test 111–126. See C015 for proper embeddings.
 
 - [C011: Testing full representation with finite cubes](../research/claims/C011.md) (established)
   - Owner: unassigned
-  - Next: C017 reaches 56 in Lean. C027 classifies through 109 on paper. Test 110–126. See C015 for proper embeddings.
+  - Next: C017 reaches 56 in Lean. C028 classifies through 110 on paper. Test 111–126. See C015 for proper embeddings.
 
 - [C012: A rigid model with first failure at seven](../research/claims/C012.md) (established)
   - Owner: unassigned
-  - Next: C017 reaches 56 in Lean. C027 classifies through 109 on paper. Test 110–126. See C015 for proper embeddings.
+  - Next: C017 reaches 56 in Lean. C028 classifies through 110 on paper. Test 111–126. See C015 for proper embeddings.
 
 - [C013: Sharp finite tests for continuous representation](../research/claims/C013.md) (established)
   - Owner: unassigned
-  - Next: C017 reaches 56 in Lean. C027 classifies through 109 on paper. Test 110–126. See C015 for proper embeddings.
+  - Next: C017 reaches 56 in Lean. C028 classifies through 110 on paper. Test 111–126. See C015 for proper embeddings.
 
 - [C014: Gaps in the finite representation spectrum](../research/claims/C014.md) (established)
   - Owner: unassigned
@@ -214,7 +218,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C017: Finite ranges of continuous maps in ordered combinatory algebras](../research/claims/C017.md) (established)
   - Owner: unassigned
-  - Next: Use C018 at the first failing rank. The ordinary argument now reaches 109 in C027.
+  - Next: Use C018 at the first failing rank. The ordinary argument now reaches 110 in C028.
 
 - [C018: A finite characterization of first failures of continuous representation](../research/claims/C018.md) (established)
   - Owner: unassigned
@@ -222,7 +226,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C019: Counting monotone set assignments by incidences and adaptive queries](../research/claims/C019.md) (established)
   - Owner: unassigned
-  - Next: Resolve the uniform inequality. Paper proofs reach 109, the full Lean bound is 56.
+  - Next: Resolve the uniform inequality. Paper proofs reach 110, the full Lean bound is 56.
 
 - [C020: Free sets and local covers in monotone set assignments](../research/claims/C020.md) (established)
   - Owner: unassigned
@@ -230,15 +234,15 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C021: Counting shared outputs of monotone set assignments](../research/claims/C021.md) (established)
   - Owner: unassigned
-  - Next: C022 closes 61–62. C027 excludes 64–109. Test larger ranks.
+  - Next: C022 closes 61–62. C028 excludes 64–110. Test larger ranks.
 
 - [C022: Omitted colours and finite ranges in ordered combinatory algebras](../research/claims/C022.md) (established)
   - Owner: unassigned
-  - Next: C027 gives 110 at rank seven. Test compatibility of counts at different labels.
+  - Next: C028 gives 111 at rank seven. Test compatibility of counts at different labels.
 
 - [C023: Counting omitted labels twice in monotone set assignments](../research/claims/C023.md) (established)
   - Owner: unassigned
-  - Next: Reach 127 at rank seven or find a smaller minimum. C027 reaches 110 and tests the label count at 110.
+  - Next: Reach 127 at rank seven or find a smaller minimum. C028 reaches 111 and tests the label count at 111.
 
 - [C024: Upward families and the number of outputs of a monotone contraction](../research/claims/C024.md) (established)
   - Owner: unassigned
@@ -250,11 +254,15 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C026: Counting monotone set assignments by the pairs they omit](../research/claims/C026.md) (established)
   - Owner: unassigned
-  - Next: Prove the count at every rank or find a first failure. C027 rules out 109 at rank seven.
+  - Next: Prove the count at every rank or find a first failure. C028 rules out 109 and 110 at rank seven.
 
 - [C027: Common omissions in covers of monotone set assignments](../research/claims/C027.md) (established)
   - Owner: unassigned
-  - Next: Prove the general image inequality or find a first failure. If 110 occurs at rank seven, the smallest example has 13–18 labels.
+  - Next: Prove the general image inequality or find a first failure. C028 rules out 110 at rank seven.
+
+- [C028: Exceptional values in monotone set assignments](../research/claims/C028.md) (established)
+  - Owner: unassigned
+  - Next: Prove the general inequality or realize the smallest failure. If 111 occurs at rank seven, the smallest example has 13–19 labels.
 
 ## Experiments
 
