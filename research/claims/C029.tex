@@ -16,7 +16,9 @@ the estimate is unconditional and sharp. The general estimate
 uses an image bound at lower ranks. Its unrestricted form, even
 for a single family of extra values with actual partners, is
 equivalent to the image conjecture itself. We prove the converse
-by encoding any monotone contraction in such a family.
+by encoding a monotone contraction in such a family.
+The equivalence persists when no set of size one below the
+rank is free and every set missing just one label is a value.
 \end{abstract}
 
 \section{The counting question}
@@ -108,7 +110,8 @@ at most once.
 
 The premises hold at any first failing rank $k$, since the
 ranks used are strictly smaller. The next result explains why
-removing the premises is difficult.
+removing the premises is difficult. A stronger version appears
+in \cref{th:free}.
 
 \begin{theorem}\label{th:equiv}
 The assertions $P_k$ at all ranks are equivalent to the following
@@ -325,8 +328,8 @@ loss at most $d<s$ has at least $2^{s-d}$ values.
 
 We may assume $G(T)=T$. Indeed keep $D=T\setminus G(T)$
 in every input and replace $G$ by $A\mapsto G(A\cup D)$
-on $T\setminus D$. The new outputs avoid $D$ by monotonicity and are thus
-contained in $A$. The loss at $A$ drops by exactly $|D|$.
+on $T\setminus D$. The new outputs avoid $D$
+by monotonicity and are thus contained in $A$. The loss at $A$ drops by exactly $|D|$.
 Both $s$ and the loss budget decrease by $|D|$, the new map
 fixes its full set and its image is contained in the old one.
 If the new budget is zero the claim follows from the identity.
@@ -363,6 +366,134 @@ every free $(k-1)$-set, or minimize the number of values
 of the whole assignment.
 \end{remark}
 
+\subsection{Excluding every large free set}
+
+Say that $W$ is free if $y\notin C(W\setminus\{y\})$ for
+each $y\in W$. In \cref{lem:lift} every set of $k-1$ labels
+avoiding $i$ and $j$ is free, since all its subsets are fixed.
+A counterexample at the first failing rank cannot have such a
+free set~\cite[Lemma~2.2]{free}. Among counterexamples
+at that rank, one with the fewest labels must also attain
+every coatom $V\setminus\{v\}$. Otherwise restrict to the
+missing coatom and intersect all outputs with it. This gives
+a smaller counterexample, since $m=k$ forces the identity.
+We can impose both restrictions.
+
+\begin{theorem}\label{th:free}
+The equivalence of \cref{th:equiv} still holds if the local
+test is restricted further to $d\ge7$ and assignments with
+no free $(k-1)$-set and every coatom among their values.
+\end{theorem}
+\begin{proof}
+Only the encoding direction needs proof. After the reduction
+to $G(T)=T$, discard the identity case, which satisfies the
+bound. We may take $d\ge7$. Otherwise take a product with
+$7-d$ copies of the two-label contraction returning both
+labels on the full input and the empty set elsewhere.
+Each factor adds two labels, increases the loss budget by one
+and doubles the image size. It fixes its top. The target
+$2^{s-d}$ also doubles, so the result for the product implies
+the original inequality.
+
+Use $X=T$, $R=J$ and $a=d$ as in the previous proof.
+Orient the pairs of $J$ so each vertex has at least three
+predecessors and every pair has a common predecessor. On
+seven vertices take the quadratic residue tournament
+of~\cite[pp.~45, 47]{tournament}, up to relabelling. Let
+$x$ beat $y$ if $y-x$ is $1,2$ or $4$ modulo seven.
+The six differences of two distinct members of $\{1,2,4\}$
+give every nonzero residue, proving the pair property.
+Let all seven beat the remaining vertices and orient pairs
+among those arbitrarily.
+
+Fix a three-element subset $M$ of $T$. At each input $S$
+of size $k-2$ add $P$ to the original value. Let $H_0$ be the set of holes. If $S\cap P=\varnothing$
+and $S$ meets $H_0+z$, make the following
+additional insertions.
+\begin{enumerate}
+\item Add each core label beaten by some member of $J\cap S$.
+\item If $|J\cap S|\le1$, add $M$.
+\end{enumerate}
+At size $k-1$ include all insertions made at the immediate
+subsets. This preserves monotonicity. The empty set, singletons
+and pairs are unchanged. At every encoded input, even before
+any deletion, $P$ is already present in the output and the
+input has neither $z$ nor a hole. The list also stays fixed.
+A listed input of size $k-2$ with no partner in $P$ would
+have to lie in $T\cup\{i,z\}$, of size $s+2<k-2$.
+
+We check properness. No insertion supplies $i$, so suppose
+$i$ is present. At the two affected sizes the original value
+already contains $P$. If all core labels are present in the
+input, $M$ cannot be inserted by these rules, even from an
+immediate subset, and the value is unchanged. Otherwise the
+first and third original rules are inactive. Without a new
+insertion of $M$ the bound of $2d$ additions holds even if we
+add the whole core. Each input partner in $P$ saves one place
+in $P$ and supplies only one hole.
+
+If the rule for $M$ is used, the input has at most two core
+labels. With at most one, at most one partner from $P$ is
+present. Some core label is still missing, since a sole core
+label has at least three predecessors and a partner supplies
+at most one of them. With no core label the same conclusion
+is immediate. With two, the insertion of $M$ must come
+from deleting a core label, so there is no input partner in
+$P$. A common predecessor of the two is still missing.
+
+Finally take $|W|=k-1$. A partner in $P$ is forced when
+deleted. In its absence, if $W$ contains $z$ or a hole and
+at least two core labels, delete a beaten core label.
+With at most one core label, $W$ misses at most two members
+of $T$. Indeed the available labels outside $T$ are then at
+most $d+3$, whereas $|W|=s+d+1$. Delete a member of $M$
+present in $W$. In both cases the rule at size $k-2$ restores
+the deleted label. The only remaining set is $U+i$. Since
+$G$ is not the identity it erases some singleton $\{x\}$,
+so the formula for $F(\{x\})$ restores $x$. No $W$ is free.
+
+It remains to produce the coatoms. At this stage every value
+containing $i$ on a nonsingleton input contains $P$, ruling
+out the coatoms missing a partner. Cyclically order $P$ and
+let each partner beat the next two. Orient the other pairs
+arbitrarily. This is consistent since $d\ge7$.
+On inputs of size $k-2$ that omit $i$ and meet $P$, insert
+only the partners beaten by a present partner in place of
+all of $P$. Inherit the revised insertions as before.
+This only shrinks the inserted sets, leaving properness,
+monotonicity and the count intact. Indeed all inputs used
+for the count and the list contain $i$, and the original
+rule already supplies $P$ there. To recover a deleted
+partner in a set $W$ without $i$, delete a beaten partner
+when two or more occur. For a sole partner, deletion still
+forces all of $P$.
+
+For each label $v$ choose a different input $W_v$ of size
+$k-1$ omitting $i$ and $v$. For $v\in P$ take its next two
+partners and $k-3$ fixed members of $U$. Every immediate
+subset retains a partner, and neither partner beats $v$.
+For $v\notin P+i$ take all partners and, in a cyclic order
+of $V\setminus(P+i)$, the $s+1$ labels following $v$.
+For $v=i$ use all partners and a nonconsecutive set of
+$s+1$ labels in this order. There is room since the order
+has $s+2d+1$ labels. These choices are distinct. None
+contains $U$ and each immediate subset meets $P$. Thus
+only partners can be added and $v$ is never added.
+Enlarge each $C(W_v)$ to $V\setminus\{v\}$. These inputs
+are maximal and outside the count and the list. Nonfreeness
+tests use only the preceding size. This proves the claim.
+\end{proof}
+
+\begin{example}
+The indegrees alone do not justify this modification.
+On seven core labels use differences $1,2,3$ instead.
+Vertices 0 and 3 have no common predecessor. Use the input
+consisting of $i,z$, all holes, these two core labels and
+$T\setminus M$. It has size $k-1$. Its immediate subsets
+restore $M$ and every other core label, forcing the full
+value.
+\end{example}
+
 \subsection{Application to finite ranges}
 Take a pointed bounded-complete algebraic directed-complete
 partial order. Directed sets are nonempty. Application is
@@ -388,7 +519,8 @@ no model. Honsell's original problem~\cite{honsell} concerns
 closed equations under full continuous completeness.
 
 \section{Formal verification}
-The Lean 4.36.0 proof uses the case $X=T$, $R=J$ and $a=d$.
+The Lean 4.36.0 proof checks the original construction with
+$X=T$, $R=J$ and $a=d$, before the insertions of \cref{th:free}.
 A \lean{CommonCore}{10}{row} has two flags and four predicates
 for $T,J,P$ and the holes. The \lean{CommonCore}{38}{assignment}
 is \lean{CommonCore}{46}{extensive} and
@@ -416,6 +548,14 @@ The \href{\repository/blob/07f655c3b8d60c0eb1731953e28be6e5ed8d9d4f/results/comm
 check 111 sharp examples, all 216 contractions on three labels,
 the 199 applicable choices of a nonidentity map fixing the
 full set and its budget, and the misplaced partner example.
+The \href{\repository/blob/8fd07c9d2b9459d52ac3317b198a48c93b0459ce/results/common_core_free.py}{additional tests}
+check representative inputs at the two modified sizes for
+$d=7,8$ and $s=d+2$. Run
+\texttt{python3 results/common\_core\_free.py}.
+The \href{\repository/blob/2c930f91d4f7ca668df281c21a7d3af52897227f/results/common_core_coatom.py}{coatom tests}
+check the partner rule and the chosen inputs in twelve cases.
+Run \texttt{python3 results/common\_core\_coatom.py}.
+The proof of \cref{th:free} is on paper.
 These tests do not decide the general inequality. With Python
 3.11 or later run \texttt{python3 results/common\_core\_control.py}
 and \texttt{python3 standalone/check.py}. The latter checks
@@ -424,7 +564,10 @@ Only propositional extensionality, classical choice and quotient
 soundness are permitted. The project uses AI for research,
 writing and internal review.
 
-\begin{thebibliography}{6}
+\begin{thebibliography}{8}
+\bibitem{tournament} R.~L.~Graham and J.~H.~Spencer.
+\href{https://doi.org/10.4153/CMB-1971-007-1}{A constructive solution to a tournament problem}.
+\emph{Canadian Mathematical Bulletin} 14 (1971), 45--48.
 \bibitem{honsell} F.~Honsell.
 \href{https://tlca.di.unito.it/opltlca/problem22.pdf}{TLCA problem 22},
 submitted 2007, list updated 2014.
@@ -434,6 +577,8 @@ submitted 2007, list updated 2014.
 \claim{C016.pdf}{Counting the outputs of a monotone map by complementary pairs}.
 \bibitem{family} TLCA 22 verification project.
 \claim{C018.pdf}{A finite characterization of first failures of continuous representation}.
+\bibitem{free} TLCA 22 verification project.
+\claim{C020.pdf}{Free sets and local covers in monotone set assignments}.
 \bibitem{six} TLCA 22 verification project.
 \claim{C022.pdf}{Omitted colours and finite ranges in ordered combinatory algebras}.
 \bibitem{exception} TLCA 22 verification project.
