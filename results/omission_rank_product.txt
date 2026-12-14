@@ -1,0 +1,12 @@
+No one-win label, two-win count 0 tail 57/64 bound 121/64
+No one-win label, two-win count 1 tail 45/64 bound 183/100
+No one-win label, two-win count 2 tail 35/64 bound 60231/32500
+No one-win label, two-win count 3 tail 13/32 bound 29313/15625
+No one-win label, two-win count 4 tail 7/32 bound 721041/390625
+No one-win label, two-win count 5 tail 1/16 bound 17138592/9765625
+All bounds pass.
+1 1 tournaments, maximum without sink n/a
+2 2 tournaments, maximum without sink n/a
+3 8 tournaments, maximum without sink 1384/729
+4 64 tournaments, maximum without sink 464/243
+5 1024 tournaments, maximum without sink 1420/729

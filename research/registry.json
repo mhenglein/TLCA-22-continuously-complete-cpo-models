@@ -2004,7 +2004,10 @@
         "results/omission_rank_blocks.txt",
         "notes/2026-12-14-omission-shannon.md",
         "results/omission_rank_shannon.py",
-        "results/omission_rank_shannon.txt"
+        "results/omission_rank_shannon.txt",
+        "notes/2026-12-14-omission-product.md",
+        "results/omission_rank_product.py",
+        "results/omission_rank_product.txt"
       ],
       "reviews": []
     },
