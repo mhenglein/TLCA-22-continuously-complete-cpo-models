@@ -1,8 +1,9 @@
 Identity ranks 2 to 6. Relaxed vectors give 41/3 and 63/4 below 16.
 First missing label, rank 4. Image including top 17, scores 41/3 63/4 63/4
 Two disjoint triangles, rank 5. Image including top 50 weighted visits 124/5 377/10 154/5
-1 labels 2 contractions. Minima by loss 2 1
-2 labels 9 contractions. Minima by loss 4 2 1
-3 labels 216 contractions. Minima by loss 8 4 2 1
-4 labels 160000 contractions. Minima by loss 16 8 4 2 1
+1 labels 2 contractions. Minima by loss 2 1 upper families 3 all cuts and selectors pass
+2 labels 9 contractions. Minima by loss 4 2 1 upper families 6 all cuts and selectors pass
+3 labels 216 contractions. Minima by loss 8 4 2 1 upper families 20 all cuts and selectors pass
+4 labels 160000 contractions. Minima by loss 16 8 4 2 1 upper families 168 all cuts and selectors pass
 Three labels. Output entropy for uniform input 7/4. No fully retained face in the cycle.
+Triangle product passes with all pair outputs empty. Midpoint fails all 15 partitions, passes cuts.
