@@ -2127,7 +2127,10 @@
         "results/omission_rank_triangle.txt",
         "notes/2026-12-14-omission-empty.md",
         "results/omission_rank_empty.py",
-        "results/omission_rank_empty.txt"
+        "results/omission_rank_empty.txt",
+        "notes/2026-12-14-omission-slice.md",
+        "results/omission_rank_slice.py",
+        "results/omission_rank_slice.txt"
       ],
       "reviews": [
         "reviews/omission_rank.md"

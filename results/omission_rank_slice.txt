@@ -1,0 +1,6 @@
+no single-label substitution original 26 projection 15 allowed at mask 48 1
+forced split of mask 496 [240, 241] cap of mask 256 1
+cycles 1 proper sections failing at every cut 3
+cycles 2 proper sections failing at every cut 63
+cycles 3 proper sections failing at every cut 645
+winner sections [((4, False), 648), ((4, True), 120), ((5, False), 7573), ((5, True), 842)]
