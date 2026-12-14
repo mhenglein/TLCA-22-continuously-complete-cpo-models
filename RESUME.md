@@ -1,12 +1,12 @@
 # TLCA 22 · Research checkpoint
 
-14 December 2026 · [Current baseline](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/tree/554ca873d8ad2e92a4e633ab0937928f2f717fa2) · [Research issue](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/issues/174) · [Previous snapshot](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/tree/ffaa9b0b267fd0236052ef455ed3d222fc62a5de)
+14 December 2026 · [Current baseline](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/tree/553593ec57ec395f1261875f4cf7a8d5fb67e142) · [Research issue](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/issues/174) · [Previous snapshot](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/tree/ca66276f29de8f1b3fd188f1e0f174fd9fd03bbb)
 
-Main includes the verified work through `64e3f5440abb714956573d495e3e8401696ae9f5` and supersedes the earlier draft for those results. This snapshot uses research revision `64e3f5440abb714956573d495e3e8401696ae9f5` and selected working files. Cite main for established results. Changes below are provisional.
+Main includes the verified work through `81b77d9a901453c3ab845aa3dc106b3488f36bb2` and supersedes the earlier draft for those results. This snapshot uses research revision `81b77d9a901453c3ab845aa3dc106b3488f36bb2` and selected working files. Cite main for established results. Changes below are provisional.
 
 ## Where to resume
 
-Compare the free-witness omission test with the ordered sufficient condition and the arbitrary-loss question in A040. Check the direct counts separately from the argument at every rank. The full spectrum remains open.
+The free-witness bound and weighted omission estimates now appear on main. The earlier draft is superseded. Check whether sets with multiple witnesses admit a common distribution for upward restrictions. These results give no arbitrary-loss spectrum classification.
 
 ## Verification
 
@@ -20,8 +20,4 @@ Only file integrity was checked for the unfinished changes. Confirm the imports,
 
 ## Differences from the baseline
 
-- `notes/2026-12-14-omission-free.md`
-- `research/approaches/A040.md`
-- `research/registry.json`
-- `results/omission_rank_free.py`
-- `results/omission_rank_free.txt`
+The previous draft is superseded by main. Only this resumption note differs.
