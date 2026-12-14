@@ -34,13 +34,20 @@ FamilyLift FamilyGround FamilyResult OmissionRank OmissionWinners
 OmissionTwoBase OmissionTwoGuard OmissionTwoPairs OmissionTwoGood OmissionTwo OmissionTwoModels
 OmissionTwoTree OmissionTwoTreeGuard OmissionTwoTreeOne
 OmissionTwoTreeRoots OmissionTwoTreeAll OmissionTwoTreeAssignment
-TraceBound OmissionGraph TraceBoundAdaptive TraceBoundCover
+TraceBound OmissionGraph OmissionOrder TraceBoundAdaptive TraceBoundCover
 PrivateFree PrivateBound LocalRank SharedOutputs PartnerBound FibreBound OmissionCost IncidenceCost Repricing OneExtra CommonCore BoundaryLift EntropyLoss
 UpwardSelector IntervalCode
 Machine Cone Tests Separation Joins Maximum Model Result""".split()
 BASE = {"propext", "Quot.sound"}
 CLASSICAL = BASE | {"Classical.choice"}
 GROUPS = [
+    (set(), """OmissionOrder.Group OmissionOrder.Test OmissionOrder.Cap OmissionOrder.Group.shrink
+        OmissionOrder.Covered OmissionOrder.Plan OmissionOrder.Plan.tree OmissionOrder.Rows
+        OmissionOrder.Ready OmissionOrder.Rows.ready"""),
+    (BASE, """OmissionOrder.Ready.split OmissionOrder.read_tree OmissionOrder.Plan.first"""),
+    (CLASSICAL, """OmissionOrder.erase_groups OmissionOrder.terminal OmissionOrder.scan
+        OmissionOrder.ordered OmissionOrder.forced OmissionOrder.test_of_unique
+        OmissionOrder.test_of_rules OmissionOrder.bound OmissionOrder.first_label"""),
     (set(), """OmissionTwo.Tree OmissionTwo.Tree.lift OmissionTwo.Tree.weaken OmissionTwo.Tree.mono
         OmissionTwo.Trees OmissionTwo.Stops.swap OmissionTwo.EveryPair OmissionTwo.EveryPair.drop
         OmissionTwo.Hit OmissionTwo.hit_up OmissionTwo.Marked OmissionTwo.hit_marked OmissionTwo.triple

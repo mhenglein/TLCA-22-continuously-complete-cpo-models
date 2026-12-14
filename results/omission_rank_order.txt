@@ -1,0 +1,7 @@
+m=1 total=2 unique=2 common=2 two-loss trees=2
+m=2 total=9 unique=9 common=9 two-loss trees=9
+m=3 total=216 unique=191 common=208 two-loss trees=215
+m=4 total=160000 unique=76557 common=128947 two-loss trees=144464
+All 21 cyclic length tests, 4 to 9 labels
+Ordered block trees by actual loss [(3, 324)]
+PASS

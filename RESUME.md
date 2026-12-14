@@ -1,25 +1,23 @@
-# Draft · TLCA 22 · Beyond the two-loss theorem
+# TLCA 22 · Research checkpoint
 
-14 Dec 2026, 13:28 UTC · [Coordination issue #174](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/issues/174) · [Published results](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/tree/main)
+14 December 2026 · [Main baseline](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/tree/554ca873d8ad2e92a4e633ab0937928f2f717fa2) · [Coordination issue](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/issues/174) · [Previous snapshot](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/tree/1eeea4ac763823dd70f5a24bcae274abd4d36ab2)
 
-**Work in progress.** The last reviewed research commit is `b0cc1c62313e852e1fe3c2964a0b012c1bdc648a`. This snapshot uses `b0cc1c62313e852e1fe3c2964a0b012c1bdc648a` plus the working changes listed below, if any. Treat all additions as provisional. Use the published results for citations.
+Main now includes work through `64e3f5440abb714956573d495e3e8401696ae9f5` and supersedes the earlier snapshot for that work. This draft uses source revision `64e3f5440abb714956573d495e3e8401696ae9f5` and selected files listed below. Cite the published results on main. Treat later additions as provisional.
 
 ## Where to resume
 
-Read notes/2026-12-14-omission-tree.md and research/approaches/A040.md. The sharp count at loss two does not establish the full spectrum. Seek an absolute omission estimate at larger losses and test it against the obstruction in C025 before generalizing the forced-tree method.
-
-Read the latest issue comments and check ownership before editing. Compare with the latest main branch and any subsequent drafts. Work on a fresh branch. Carry forward only the intended changes.
+Read the ordered test in research/approaches/A040.md. Seek a sharp omission bound without a fixed order of the essential labels. Neither the two-loss theorem nor the sufficient order condition settles arbitrary loss.
 
 ## Verification
 
-Run from the repository root with the project's pinned toolchain.
+Check the latest issue, ownership and main before editing. Start with the pinned tools in a clean checkout.
 
 ```sh
 python3 -B standalone/check.py
 ```
 
-These are the starting checks. Include any new modules in the relevant audit and replay them before publication. Verify the exact theorem hypotheses, record independent review and update the issue with evidence and limitations. A successful test of the base does not validate unfinished additions.
+The baseline was checked separately. This draft was checked for file integrity only. Check for missing imports, ledger entries and tests. Verify the exact hypotheses and complete the relevant replay or proof review before integration. Carry only reviewed changes to a fresh branch from main and keep RESUME.md off main.
 
-## Snapshot contents
+## Differences from main
 
-This checkpoint records the open problem and next test. The research files match the reviewed commit. There is no additional proof in this snapshot.
+No additional proof files. Only this resumption note differs from main.

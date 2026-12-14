@@ -2043,7 +2043,13 @@
         "standalone/OmissionTwoTreeAssignment.lean",
         "standalone/OmissionTwoTreeGuard.lean",
         "standalone/OmissionTwoTreeOne.lean",
-        "standalone/OmissionTwoTreeRoots.lean"
+        "standalone/OmissionTwoTreeRoots.lean",
+        "notes/2026-12-14-omission-good.md",
+        "results/omission_rank_good.py",
+        "results/omission_rank_good.txt",
+        "notes/2026-12-14-omission-order.md",
+        "results/omission_rank_order.py",
+        "results/omission_rank_order.txt"
       ],
       "reviews": []
     },
