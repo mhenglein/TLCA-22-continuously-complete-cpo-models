@@ -400,8 +400,9 @@ indices of those two members. The output contains at least
 four members of $X$ and includes distinct incident values of
 the same size. It is therefore larger than any of them. This gives
 an extra output. Thus at most two members of $X$ have unchosen
-colours. Among any four members of $X$ there are two with
-distinct retained colours. Adjoining them to $i$ gives a
+colours. Any four members of $X$ include two whose actual pair
+colours are retained. These colours are distinct by privacy.
+Adjoining the two members to $i$ gives a
 nonincident value, hence one containing $V\setminus X$.
 Adjoining all four to $i$ must therefore miss the fifth.
 This makes $X$ free, a contradiction.
@@ -412,15 +413,18 @@ pair or triple values. If a local pair support of size $r-3$
 has at least $r-4$ endpoints among all pairs with that support,
 the grouping proof in~\cite[Lemma~5.2]{counts} gives
 $r+q\ge(r-3)+13$ and $r+p\ge(r-3)+23$.
-Otherwise the same paper gives $r+q\ge16$ and $r+p\ge24$.
-For $r\ge8$ take eight incident values, each of size at most
-$m-7$, then eight further through size three and eight further
-through four. This proves the last row.
+Otherwise \cite[\S5.1, p.~5]{counts} gives $r+q\ge16$ and $r+p\ge24$.
+Thus for $r\ge8$ both cases give at least 16 values through size
+three and 24 through four, after adjoining $i$. Choose eight
+retained incident values of size at most $m-7$. Complete the
+selection to 16 through size three, then to 24 through size four.
+Unused incident values are eligible. This proves the last row.
 
 For $r=7$ we need $q\ge10$ and $p\ge18$, immediate in the
 grouped case. In the other case write $Z$ for the sum over
 local pair values of five minus their support size.
-The incidence estimates of~\cite[\S5.1]{counts} give
+Put $r=7$ in $4r\le(r-4)q$ and $10r+Z\le(r-2)p$
+from~\cite[\S5.1, p.~5]{counts}, where $p$ is denoted by $n$. Thus
 \[
                    28\le3q,\qquad 70+Z\le5p.
 \]
@@ -449,7 +453,8 @@ One retained value smaller than $m-6$ suffices. Otherwise
 each retained value consists of the common part and one
 private label, by the same argument as for a six-cover.
 Some local pair value has support of size at most three,
-since ten values on four-element supports would account for only ten pairs.
+since ten values on four-element supports could account for
+at most ten pairs, one per two-element endpoint set.
 It contains the common part, so every private label it
 contains belongs to a retained value fully contained in it.
 Thus its size is at most $m-7+3=m-4$, giving the required gain.
@@ -556,8 +561,11 @@ do so. The pair cap $r-4$ gives at least $q$ distinct pair
 values globally. Also at least fourteen pair or triple values
 contain each label. Indeed above that label retain a minimum
 cover as before. This gives a reduced rank-five table on at
-least five labels. Its singletons and pairs already give
-at least fourteen values by~\cite[Lemma~3.1, proof]{counts}.
+least five labels. On $s$ such labels the number of singleton
+or pair values is at least $s+\lceil 4s/(s-3)\rceil$
+by~\cite[Lemma~3.1, p.~3]{counts}. This is $15,14,14$ at
+$s=5,6,7$, respectively, and at least 14 thereafter
+since $s-3+12/(s-3)\ge2\sqrt{12}$.
 Summing the incidences, the cap is $r-3$ with a saving of
 one on each pair value. This gives at least $p$ pair or triple
 values. The $r$ singleton values are separate by extensivity.
