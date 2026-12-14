@@ -71,10 +71,10 @@ theorem common (T : Table k C) (len : Y.length + 1 = k) (bad : ¬ Free C Y)
     (mono : ∀ J L : List V, Index k Y J → Index k Y L → J ⊆ L → ∀ x, D J x = true → D L x = true)
     (listed : ∀ J : List V, Index k Y J →
       ∃ L : List V, Index k Y L ∧ C (i :: J) = D L) :
-    ∃ z ∈ Y, ∃ h, h ∉ Y ∧ ∀ J : List V, J ⊆ Y.erase z → J.Nodup →
+    ∃ z ∈ Y, ∃ h, h ∉ Y ∧ C (i :: Y.erase z) h = false ∧ ∀ J : List V, J ⊆ Y.erase z → J.Nodup →
       2 ≤ J.length → J.length + 2 < k → D J h = false := by
   obtain ⟨z,hz,h,out,miss⟩ := outside T i len bad
-  refine ⟨z,hz,h,out,?_⟩
+  refine ⟨z,hz,h,out,miss,?_⟩
   intro J hj nd lo hi
   have sub : J ⊆ Y := fun _ a => List.mem_of_mem_erase (hj a)
   have idx : Index k Y J := ⟨sub,nd,lo,hi⟩
@@ -194,5 +194,130 @@ theorem control :
     w ∈ localCosts 15 ∧ 44*cost = (109*44+3)*scale ∧ cost ≤ 110*scale ∧
       31*scale+15*old ≤ 109*scale := by
   decide
+
+/-- Exchange one of the private labels for the first outside omission.
+The listed mixed inputs use h and k-4 original labels. Their index is
+forced to contain a. This gives a second independent omission, even on
+rows indexed by sets containing a. -/
+theorem exchange (T : Table k C) (rank : 6 ≤ k) (len : Y.length + 1 = k)
+    (nd : Y.Nodup) {a h : V} (ha : a ∈ Y) (ext : h ∉ Y)
+    (miss : C (i :: Y.erase a) h = false)
+    (forced : ∀ L, Index k Y L → D L h = true → a ∈ L)
+    (bad : ¬ Free C (h :: Y.erase a))
+    (trace : ∀ L, Index k Y L → ∀ x ∈ Y, D L x = true ↔ x ∈ L)
+    (mono : ∀ J L, Index k Y J → Index k Y L → J ⊆ L → ∀ x, D J x = true → D L x = true)
+    (listed : ∀ R : List V, R ⊆ Y.erase a → R.Nodup → R.length + 3 = k →
+      ∃ L, Index k Y L ∧ C (i :: R) = D L)
+    (mixed : ∀ P : List V, P ⊆ Y.erase a → P.Nodup → P.length + 4 = k →
+      ∃ L, Index k Y L ∧ C (i :: h :: P) = D L) :
+    ∃ b ∈ Y, b ≠ a ∧ ∃ g, g ∉ Y ∧ g ≠ h ∧
+      ∀ J, Index k Y J → b ∉ J → D J g = false := by
+  have la := List.length_erase_of_mem ha
+  -- Use the actual offending label, which cannot be h.
+  have witness : ∃ b ∈ h :: Y.erase a, C ((h :: Y.erase a).erase b) b = true := by
+    apply Classical.byContradiction
+    intro no
+    apply bad
+    intro b hb
+    cases eq : C ((h :: Y.erase a).erase b) b with
+    | false => rfl
+    | true => exact (no ⟨b,hb,eq⟩).elim
+  obtain ⟨b,hb,hit⟩ := witness
+  have bh : b ≠ h := by
+    rintro rfl
+    simp only [List.erase_cons_head] at hit
+    have direct := T.mono (Y.erase a) (i :: Y.erase a)
+      (fun _ v => List.mem_cons_of_mem _ v) (by omega) (by simp only [List.length_cons]; omega) b hit
+    simp [miss] at direct
+  have ba := (List.mem_cons.mp hb).resolve_left bh
+  obtain ⟨ne,by'⟩ := nd.mem_erase_iff.mp ba
+  rw [List.erase_cons_tail (by simpa using bh.symm)] at hit
+  let R := (Y.erase a).erase b
+  have lr : R.length + 3 = k := by
+    dsimp [R]
+    rw [List.length_erase_of_mem ba]
+    omega
+  have nr := (nd.erase a).erase b
+  let X := i :: h :: R
+  have lx : X.length < k := by simp only [X,List.length_cons]; omega
+  obtain ⟨g,absent⟩ := T.proper X lx
+  have gh : g ≠ h := by
+    intro e
+    have tr := T.ext X lx g (by simp [X,e])
+    simp [absent] at tr
+  -- Enlarge an index to a coatom of Y-b by excluding one unused c.
+  have lift (J : List V) (jy : J ⊆ Y) (out : b ∉ J) (small : J.length + 2 < k) :
+      ∃ L, Index k Y L ∧ J ⊆ L ∧ D L g = false := by
+    have existsC : ∃ c ∈ Y.erase b, c ∉ J := by
+      apply Classical.byContradiction
+      intro no
+      have sub : Y.erase b ⊆ J := fun x hx =>
+        Classical.byContradiction fun hn => no ⟨x,hx,hn⟩
+      have le := (nd.erase b).length_le_of_subset sub
+      rw [List.length_erase_of_mem by'] at le
+      omega
+    obtain ⟨c,hc,cj⟩ := existsC
+    have inc (x : V) (xj : x ∈ J) (xa : x ≠ a) : x ∈ R := by
+      apply (nd.erase a).mem_erase_iff.mpr
+      exact ⟨fun e => out (e ▸ xj),nd.mem_erase_iff.mpr ⟨xa,jy xj⟩⟩
+    by_cases ca : c = a
+    · obtain ⟨L,idx,eq⟩ := listed R List.erase_subset nr lr
+      have sub : i :: R ⊆ X := List.cons_subset_cons i (fun _ v => List.mem_cons_of_mem _ v)
+      have short : (i :: R).length < k := by simp only [List.length_cons]; omega
+      refine ⟨L,idx,?_,?_⟩
+      · intro x xj
+        apply (trace L idx x (jy xj)).mp
+        rw [← eq]
+        exact T.ext _ short _ (List.mem_cons_of_mem _ (inc x xj (fun e => cj ((e.trans ca.symm) ▸ xj))))
+      · rw [← eq]
+        cases e : C (i :: R) g with
+        | false => rfl
+        | true =>
+          have := T.mono _ _ sub short lx g e
+          simp [absent] at this
+    · have cr : c ∈ R := (nd.erase a).mem_erase_iff.mpr
+        ⟨(nd.mem_erase_iff.mp hc).1,nd.mem_erase_iff.mpr ⟨ca,List.mem_of_mem_erase hc⟩⟩
+      have lp : (R.erase c).length + 4 = k := by
+        rw [List.length_erase_of_mem cr]
+        omega
+      obtain ⟨L,idx,eq⟩ := mixed (R.erase c) (List.erase_subset.trans List.erase_subset)
+        (nr.erase c) lp
+      have short : (i :: h :: R.erase c).length < k := by simp only [List.length_cons]; omega
+      have sub : i :: h :: R.erase c ⊆ X :=
+        List.cons_subset_cons i (List.cons_subset_cons h List.erase_subset)
+      refine ⟨L,idx,?_,?_⟩
+      · intro x xj
+        by_cases xa : x = a
+        · rw [xa]
+          apply forced L idx
+          rw [← eq]
+          exact T.ext _ short _ (by simp)
+        · apply (trace L idx x (jy xj)).mp
+          rw [← eq]
+          have xp := (nr.mem_erase_iff (a := x) (b := c)).mpr ⟨fun e => cj (e ▸ xj),inc x xj xa⟩
+          exact T.ext _ short _ (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ xp))
+      · rw [← eq]
+        cases e : C (i :: h :: R.erase c) g with
+        | false => rfl
+        | true =>
+          have := T.mono _ _ sub short lx g e
+          simp [absent] at this
+  refine ⟨b,by',ne,g,?_,gh,?_⟩
+  · intro gy
+    by_cases gb : g = b
+    · have short : (h :: R).length < k := by simp only [List.length_cons]; omega
+      have tr := T.mono (h :: R) X (fun _ v => List.mem_cons_of_mem _ v) short lx b hit
+      rw [← gb,absent] at tr
+      contradiction
+    obtain ⟨L,idx,sub,no⟩ := lift [g] (by simp [gy]) (by simp [Ne.symm gb]) (by simp; omega)
+    have := (trace L idx g gy).mpr (sub (by simp))
+    simp [no] at this
+  · intro J idx out
+    obtain ⟨L,ix,sub,no⟩ := lift J idx.1 out idx.2.2.2
+    cases e : D J g with
+    | false => rfl
+    | true =>
+      have := mono J L idx ix sub g e
+      simp [no] at this
 
 end Repricing

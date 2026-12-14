@@ -401,6 +401,7 @@ ROOTS.update({
     "Repricing.margins": set(),
     "Repricing.count": CLASSICAL,
     "Repricing.control": CLASSICAL,
+    "Repricing.exchange": CLASSICAL,
     "UpwardSelector.sub": {"propext"},
     "UpwardSelector.base": set(),
     "UpwardSelector.states": set(),

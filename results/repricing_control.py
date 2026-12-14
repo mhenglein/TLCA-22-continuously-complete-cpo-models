@@ -140,6 +140,39 @@ def nested(m, r):
     return a
 
 
+def exchange(k):
+    # Two nonfree sets linked by a swap. The second table drops only
+    # the mixed-list premise. The second omission then fails.
+    V, Y = frozenset(range(k+2)), frozenset(range(1, k))
+    i, a, b, h, g = 0, 1, 2, k, k+1
+    W = (Y-{a}) | {h}
+    for mixed in (True, False):
+        def rule(S):
+            U = set(S)
+            if i in S:
+                if a in S or (mixed and h in S):
+                    U.add(a)
+                    U.add(h)
+                if b in S or not mixed:
+                    U.add(g)
+            if Y-{a} <= S:
+                U.add(a)
+            if W-{b} <= S:
+                U.add(b)
+            return frozenset(U)
+
+        tab = assignment(V, k, rule)
+        assert a in tab[Y-{a}] and b in tab[W-{b}]
+        assert h not in tab[(Y-{a}) | {i}]
+        rows = {J: tab[J | {i}] for J in subsets(Y, 2, k-3)}
+        assert all(D & Y == J and (h in D) == (a in J) for J, D in rows.items())
+        assert all(tab[P | {i, h}] in rows.values()
+                   for P in subsets(Y-{a}, k-4, k-4)) == mixed
+        choices = {(j, x) for j in Y-{a} for x in V-Y-{h}
+                   if all(x not in D for J, D in rows.items() if j not in J)}
+        assert choices == ({(b, g)} if mixed else set())
+
+
 def controls():
     for r in range(7, 12):
         print("Full transfer at m=15, r =", r, "amount", nested(15, r))
@@ -154,6 +187,9 @@ def controls():
             if 1 not in J:
                 assert k not in tab[J | {0}]
     print("Common omission on a specified nonfree set at ranks 5 to 9")
+    for k in range(6, 10):
+        exchange(k)
+    print("Exchange and failure without the mixed list at ranks 6 to 9")
     # With a free set, many maximum exclusive pairs can share an endpoint.
     V, H = frozenset(range(8)), frozenset(range(3))
     Y = V-H

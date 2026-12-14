@@ -21,4 +21,5 @@ Full transfer at m=15, r = 9 amount 1/72
 Full transfer at m=15, r = 10 amount 1/84
 Full transfer at m=15, r = 11 amount 1/96
 Common omission on a specified nonfree set at ranks 5 to 9
+Exchange and failure without the mixed list at ranks 6 to 9
 Free set with 5 maximum exclusive pairs through 0

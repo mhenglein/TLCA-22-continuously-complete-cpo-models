@@ -932,6 +932,7 @@ import IntervalCode
 #print axioms Repricing.margins
 #print axioms Repricing.count
 #print axioms Repricing.control
+#print axioms Repricing.exchange
 #print axioms UpwardSelector.sub
 #print axioms UpwardSelector.base
 #print axioms UpwardSelector.states
