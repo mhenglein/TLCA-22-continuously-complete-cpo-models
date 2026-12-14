@@ -1,0 +1,9 @@
+n 4 s 2 points 4096 maximum scores [6]
+n 6 s 3 points 1002 maximum scores [20]
+n 7 s 3 points 1002 maximum scores [35, 20, 155]
+n 9 s 4 points 502 maximum scores [126, 70, 686]
+s 2 n 3 overload 4 > 3
+s 3 n 5 overload 12 > 10
+s 4 n 7 overload 40 > 35
+s 5 n 9 overload 140 > 126
+prescribed label on 3887 labels, feasible groups 22529 points 6 < 8

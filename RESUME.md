@@ -1,12 +1,12 @@
 # TLCA 22 · Research checkpoint
 
-14 December 2026 · [Current baseline](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/tree/be67ace03fba6b6e3036aaabdf2545d3a495db3e) · [Research issue](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/issues/174) · [Previous snapshot](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/tree/2df722d67790c40b19cd9a0ac4333410ec527cf3)
+14 December 2026 · [Current baseline](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/tree/936d1aa9d0241584c9f625a44454404e87c7265f) · [Research issue](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/issues/174) · [Previous snapshot](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/tree/db064077726655e542dc38f57fe46e4bf449e961)
 
-Main includes the verified work through `b38e4bca3e164f69c7dd5977355a56e160dbdf26` and supersedes the earlier draft for those results. This snapshot uses research revision `b38e4bca3e164f69c7dd5977355a56e160dbdf26`. This draft now matches the published research. Earlier work is preserved in the branch history.
+Main includes the verified work through `3208422b22b7f0d292e96eb04bb9df9992311445` and supersedes the earlier draft for those results. This snapshot uses research revision `3208422b22b7f0d292e96eb04bb9df9992311445`. This draft now matches the published research. Earlier work is preserved in the branch history.
 
 ## Where to resume
 
-Basis tests alone allow sparse examples. Check how the forced traces overlap when counting the middle layer. The unrestricted spectrum remains open.
+The fractional bound holds for the tag examples. Test whether quotienting adjacent labels preserves enough cover mass for the general case. The spectrum remains open.
 
 ## Verification
 
