@@ -1,0 +1,24 @@
+Exact comparisons 1258
+excess 125/33 14 maximum
+excess 1604/1287 16 six colours
+excess 268/165 14 seven no sink
+excess 5/8 15 seven zero
+excess 95/88 15 seven one
+excess 103/88 15 seven two
+excess 41/33 14 seven three
+excess 13/33 14 six-cover
+excess 5/11 15 seven-cover
+excess 5024/1287 16 7 exact
+excess 3/44 15 8 free
+excess 3/8 17 9 maximum
+excess 17/13 18 10 maximum
+excess 10829/5760 19 11 large cover
+excess 172/51 20 large
+outside 13 to 18 3137/2464 19 9 maximum
+Full transfer at m=15, r = 7 amount 1/48
+Full transfer at m=15, r = 8 amount 1/60
+Full transfer at m=15, r = 9 amount 1/72
+Full transfer at m=15, r = 10 amount 1/84
+Full transfer at m=15, r = 11 amount 1/96
+Common omission on a specified nonfree set at ranks 5 to 9
+Free set with 5 maximum exclusive pairs through 0
