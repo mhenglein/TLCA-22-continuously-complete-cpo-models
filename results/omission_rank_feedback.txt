@@ -1,0 +1,6 @@
+binary triples 16777216 after distance test 65536 after line test 1044 exceptional 4
+relaxed binary obstruction 7 boxes 7 pairwise incompatible demands
+prices on 64 rows, sum per row 6, monotone tables 25920 minimum in tenths 80 tight 34
+actual assignment 4 positions of size 2 proper 69 largest omission count 45
+actual assignment 3 positions of size 3 proper 28 largest omission count 17
+missing-symbol obstruction for 2 through 6 positions

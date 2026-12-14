@@ -1,0 +1,9 @@
+positions 3 modulus 2 sections 4096 direct trees 4096 direct charges 15424
+positions 2 modulus 3 sections 729 direct trees 729 direct charges 2752
+positions 2 modulus 4 sections 4096 direct trees 4096 direct charges 61696
+positions 5 modulus 2 sections 36 direct trees 0 direct charges 0
+positions 3 modulus 9 sections 24 direct trees 0 direct charges 0
+binary obstruction, direct tree PASS, sizes and payments (4, 2) (8, 4) (4, 2) (2, 2) (8, 4) (4, 3) (4, 3) (2, 2) (4, 2) (4, 2) (4, 2) (8, 4) (8, 4) (2, 1) (4, 2) (2, 1)
+six vector positions, cells 56 size 8, omissions per label 7
+actual rank 7 labels 448 proper values by formula 10525309693585
+three positions of two bits, arbitrary lower-digit offsets, 48 trees and sections

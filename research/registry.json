@@ -2130,7 +2130,13 @@
         "results/omission_rank_empty.txt",
         "notes/2026-12-14-omission-slice.md",
         "results/omission_rank_slice.py",
-        "results/omission_rank_slice.txt"
+        "results/omission_rank_slice.txt",
+        "notes/2026-12-14-omission-feedback.md",
+        "results/omission_rank_feedback.py",
+        "results/omission_rank_feedback.txt",
+        "notes/2026-12-14-omission-scalar.md",
+        "results/omission_rank_scalar.py",
+        "results/omission_rank_scalar.txt"
       ],
       "reviews": [
         "reviews/omission_rank.md"
