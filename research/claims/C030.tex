@@ -1,0 +1,582 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{tlca22}
+\newcommand{\proofrev}{51a163068c7564d8598df2b3ade2f1f1f6d13c16}
+\newcommand{\im}{\operatorname{im}}
+\title{Counting omissions in monotone set assignments}
+\author{TLCA 22 verification project}
+\date{14 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Consider an increasing map that sends each set of fewer than
+$k$ labels to a proper superset or to itself. Must it take at
+least $2^k-1$ values? We reduce the question to counting values
+omitting one label, on $k+d$ labels where $d$ tends to infinity
+as slowly as desired. A loss of $\sqrt d$ in the exponent is
+allowed. We may require that all small inputs are fixed, all
+values close to the full set are forced by smaller inputs, and
+no sufficiently large set is free. The proof amplifies a possible
+failure by products and changes the map near separated sets.
+With many more labels, averaging the omission counts can fail
+by an unbounded factor even under strong boundary conditions.
+The general lower bound remains open.
+\end{abstract}
+
+\section{The question and the reduction}
+
+Let $V$ have $m\ge k\ge 1$ elements, called labels. An
+\emph{assignment of rank $k$} gives a value $C(S)$ to every
+$S\subseteq V$ of size less than $k$, including the empty set.
+We require
+\[
+ S\subseteq C(S)\subsetneq V,\qquad
+ S\subseteq S'\ \Longrightarrow\ C(S)\subseteq C(S')
+ \quad (|S'|<k).
+\]
+There is no idempotence requirement. Write $P_k$ for the
+assertion that every such assignment has at least $2^k-1$
+distinct values, and $P$ for the conjunction over $k$.
+Adjoining the same $m-k$ labels to every input attains the bound.
+The assertion is known through rank six~\cite{six}. At rank
+seven the current bounds are 111 and 127~\cite{exception}.
+
+For $v\in V$ we count distinct values omitting $v$, regardless
+of how many inputs produce them. At the first rank where $P_k$
+fails, each counterexample omits each label in fewer than
+$2^{k-1}$ values~\cite[Remark~4.4]{local}. Indeed, the map
+\[
+ S\longmapsto C(S\cup\{v\})\setminus\{v\},
+ \qquad S\subseteq V\setminus\{v\},\quad |S|<k-1,
+\]
+gives at least $2^{k-1}-1$ original values containing $v$.
+We give a test with a much smaller target, without the premise
+that the rank is the first to fail.
+
+\begin{definition}\label{def:boundary}
+A set $F$ of size at most $k$ is \emph{free} if
+$x\notin C(F\setminus\{x\})$ for every $x\in F$. For positive
+integers $t,g$ impose the following conditions.
+\begin{enumerate}
+\item $C(S)=S$ for $|S|\le 34t$.
+\item For each $T\subseteq V$ with $1\le |T|\le t$ there is
+a set $W$ of size $k-|T|$ with
+\begin{equation}\label{eq:forced}
+ \bigcup_{w\in W}C(W\setminus\{w\})=C(W)=V\setminus T .
+\end{equation}
+\item No set of size $k-g$ is free.
+\end{enumerate}
+Call a value $Y$ \emph{interior} if $34t<|Y|<m-t-1$.
+Write $N_v$ for the number of distinct interior values
+omitting $v$. We use these conditions only with $34t<k-g$.
+\end{definition}
+
+\begin{theorem}\label{th:dense}
+Fix any positive integer sequence $d=d(k)$ tending to infinity
+with $d=o(k)$. Take
+\[
+  m=k+d,\qquad t=\lfloor d/130560\rfloor,\qquad
+  g=\lfloor\sqrt d\rfloor .
+\]
+Then $P$ is equivalent to the following assertion. For
+arbitrarily large $k$, every assignment satisfying
+\cref{def:boundary} has at least one label $v$ with
+\[
+                         N_v\ge 2^{k-\sqrt d}.
+\]
+If $P$ holds, then for every sufficiently large $k$ and every
+such assignment, at least $(1-o(1))k$ labels have
+$N_v\ge(1/2-o(1))2^k$. If $P$ fails, then at every sufficiently
+large $k$ there is such an assignment with fewer than
+$2^{k-cd}$ values in total, for some constant $c>0$.
+\end{theorem}
+
+For example, one may take $d=\lceil\log_2\log_2 k\rceil$
+for $k\ge4$. The point of allowing a loss in the exponent is
+that any one failure, repeated on disjoint sets of labels,
+would give a loss linear in $d$. The difficulty is to preserve
+that saving while imposing the first two conditions. We reserve
+separate sets for the different omissions in \eqref{eq:forced}.
+We change the assignment near each of them, at a cost
+exponentially smaller than the target on the changed coordinates.
+
+\subsection{Application to representation}
+The motivation is a finite-range question distinct from
+Honsell's problem about equality of closed terms~\cite{honsell}.
+Take a partially ordered set with bottom, joins of bounded
+subsets and suprema of nonempty directed subsets. Each point
+is the directed supremum of the compact points below it. A compact
+point below a directed supremum is below a member of the
+directed set. Application is separately Scott-continuous, that
+is, increasing and preserving these suprema in each argument.
+Require points $K,S,L$ with $Kxy=x$, $Sxyz=xz(yz)$ and $Lxy=y$,
+and require $(\forall x,\ px\le qx)\Rightarrow p\le q$.
+Let $R_j$ say that every Scott-continuous self-map with at most
+$j$ values is $x\mapsto px$ for some $p$. Assume $R_2$.
+
+By~\cite[Theorem~4.2]{family}, $P$ is equivalent to the
+assertion that every least finite failure of $R_j$ has the form
+$2^n-1$, $n\ge2$. All these sizes occur~\cite{models}.
+A table at a first failing rank would give an upper bound on
+the minimum over assignments on that ground set. It is the
+minimum that the model construction realizes. Neither the
+counterexamples to averaging below nor the conditional
+constructions provide a failure of $P$.
+
+\section{Changing an assignment near separated sets}
+
+We first work at a smaller rank, denoted by $r$. Let $\ell,t$
+be positive integers and put
+\begin{equation}\label{eq:scales}
+ r=512\ell t,\qquad M=2^{2\ell+6},\qquad
+ a=34t,\qquad Mr\le m_0\le \tfrac54 Mr.
+\end{equation}
+Partition a ground set $V_0$ of size $m_0$ into $K$ of size
+$2r$ and a set $D$ of additional labels. We allow slack in
+$m_0$ to handle every remainder in \cref{th:dense}.
+
+\begin{lemma}\label{lem:change}
+Given a rank-$r$ assignment $C_0$ on $K$ with $n$ values,
+there is a rank-$r$ assignment $C$ on $V_0$ satisfying the first
+two conditions of \cref{def:boundary} such that
+\begin{enumerate}
+\item all $n$ values $D\cup C_0(U)$ occur, and there are at
+most $2^{480\ell t}$ further values,
+\item every free set of $C$ of size strictly between $a+2$
+and $r$ is a free set of $C_0$ contained in $K$.
+\end{enumerate}
+\end{lemma}
+
+\subsection{Choosing the sets}
+Write $B(s)=\sum_{j=0}^s\binom{m_0}j$. For $1\le s\le m_0$,
+expanding $(1+s/m_0)^{m_0}\le e^s$ gives $B(s)\le(3m_0/s)^s$.
+We shall use
+\begin{equation}\label{eq:balls}
+ B(t)\le 2^{19\ell t},\qquad
+ B(16t)\le 2^{240\ell t},\qquad B(34t)\le 2^{476\ell t}.
+\end{equation}
+Indeed, using $\ell\le2^{\ell-1}$ gives
+$3m_0/t\le 2^{3\ell+16}$. Dividing by 16 gives at most
+$2^{3\ell+12}$. Dividing instead by 34 gives at most
+$2^{3\ell+11}$. These exponents are at most $19\ell$,
+$15\ell$ and $14\ell$, respectively.
+
+Inside $D$ take $r$ disjoint blocks of size $M-2$. Reserve
+one label in each and use the other $b=M-3$ as letters.
+For each nonempty $T\subseteq V_0$ of size at most $t$ choose
+a word of length $r$, one letter from each block. Require any
+two words to agree in fewer than $32t$ positions. This is
+the greedy code argument~\cite[\S1]{gv}. The fraction excluded
+by a previously chosen word is at most
+\[
+ \binom r{32t}b^{-32t}
+ \le (48\ell/b)^{32t}\le 2^{-32\ell t}.
+\]
+The last inequality follows from
+$48\ell\,2^\ell\le24\cdot 2^{2\ell}\le M-3$.
+By \eqref{eq:balls} the excluded fractions sum to less than
+one. From the word for $T$ remove $|T|$ letters, including
+every letter in $T$. The remaining set $W_T$ lies in
+$D\setminus T$, has size $r-|T|$ and meets any other
+$W_{T'}$ in fewer than $32t$ labels.
+
+\subsection{The rule on every input}
+\begin{proof}[Proof of \cref{lem:change}]
+Start with the assignment
+\[
+                  G(S)=D\cup C_0(S\cap K).
+\]
+Call $S$ near $W$ if $|S\setminus W|\le t$. An input of size
+greater than $a$ is near at most one $W_T$, since otherwise
+its size is at most $|W_T\cap W_{T'}|+2t$. Nearness passes to
+subsets.
+
+For each $W=W_T$ choose two different immediate subsets
+$U_0,U_1$ of $W$ and two different labels $p_0,p_1$ outside
+$W\cup T$. Write $M_j=T\cup\{p_j\}$ for $j=0,1$.
+Define $C(S)$ for $|S|<r$ as follows.
+\begin{enumerate}
+\item For $|S|\le a$ use $S$.
+\item Otherwise, if $S$ is near no chosen set, use $G(S)$.
+\item Otherwise use the unique nearby $W$ and put
+\begin{equation}\label{eq:rule}
+ C(S)=S\cup W\cup
+ \bigcup_{j\in\{0,1\},\, U_j\subseteq S}(V_0\setminus M_j).
+\end{equation}
+\end{enumerate}
+The test is on $S$ itself. If $S$ contains $U_j$, then
+$|S|\ge r-t-1>a$ and $|S\setminus W|\le |T|\le t$.
+Thus an insertion persists under enlargement of a short input.
+The rule is extensive. It increases within a region, and on
+leaving a region the new ordinary value contains $D$, hence
+$W$. Once a set is near no witness its supersets remain so.
+This proves monotonicity across all cases.
+
+Without an insertion the value lies in $G(S)$ and is proper.
+With exactly one insertion, a full value would require that
+$S$ contain $U_j$ and $M_j$. These disjoint sets have
+combined size $r$. With both insertions, $S$ contains
+$U_0\cup U_1=W$ and would also have to contain $T$, again
+impossible. At $W$ the two insertions give $V_0\setminus T$.
+Their union already occurs across $U_0,U_1$, which proves
+\eqref{eq:forced}.
+
+Every old input $U\subseteq K$ of size greater than $a$ is
+near no witness. For smaller $U$ add $a+1$ reserved letters.
+The enlarged input has size at most $2a+1<r$ and is near no
+witness either. This realizes every $D\cup C_0(U)$. The small
+fixed values contribute at most $B(a)$ others. The values
+$S\cup W$ cost at most $B(t)^2$ choices of $T$ and $S\setminus W$.
+After any insertion the complement has size at most $t+1$.
+Thus the number of further values is at most
+$2B(a)+B(t)^2\le 2^{480\ell t}$ by \eqref{eq:balls}.
+
+Suppose $a+2<|F|<r$ and $F$ is free. If $F\setminus\{x\}$
+is near $W$ for some $x\in F$, choose
+$y\in (F\setminus\{x\})\cap W$. Such a label exists since
+$|F|-1>t$. If $F\setminus\{y\}$ is near a chosen set, it
+must be $W$, by uniqueness at $F\setminus\{x,y\}$. In this
+case $y$ is recovered by \eqref{eq:rule}. In the other case
+$G$ recovers it since $y\in D$. Both contradict freeness.
+Thus all deletions use $G$, which implies $F\subseteq K$
+and freeness for $C_0$.
+\end{proof}
+
+\begin{example}\label{ex:bad}
+Here is a small instance of the insertion rule. Use $r=6$,
+$t=1$, a cutoff of two, $W=\{1,2,3,4,5\}$ and $T=\{6\}$.
+Take $U_0=W\setminus\{1\}$, $U_1=W\setminus\{2\}$ and
+$p_0=7$, $p_1=8$. The input $U_0\cup\{6\}$ activates only
+the first insertion, giving $V_0\setminus\{7\}$. Testing
+after adjoining $W$ would activate both and give $V_0$.
+Taking $p_0=p_1$ instead would leave an extra label missing
+at $W$. This example illustrates the local rule outside
+the parameter range of \eqref{eq:scales}.
+\end{example}
+
+\section{Amplification and the small excess test}
+
+\subsection{Products}
+Extend each assignment of rank $u$ to the full Boolean
+lattice by returning its whole ground set on inputs of size
+at least $u$. On disjoint ground sets take the union of the
+extended values, then restrict inputs to size less than the
+sum of the ranks. This is an assignment because a full value
+requires at least that many labels. Before restriction the
+numbers of values multiply. After restriction every combination
+except the all-full one still occurs. For a full component
+choose any input of its rank. For a proper component a smaller
+input suffices. We can also include unused labels in every
+output, without changing the number of values.
+
+Freeness passes to subsets by monotonicity. If a factor has
+no free set of size $s\le u$, a free set in the product meets
+that factor in at most $s-1$ labels. Otherwise take $s$ such
+labels and test their deletions inside the factor. Unused labels
+always included in the output cannot belong to a free set.
+
+\begin{lemma}\label{lem:amplify}
+If $P$ fails, there are a constant $\rho\in(0,1)$ and a
+positive integer $b_0$ such that, for the parameters of
+\eqref{eq:scales} and $h=\lfloor r/b_0\rfloor\ge1$, there is
+an assignment satisfying the first two conditions of
+\cref{def:boundary} at rank $r$, with at most
+\[
+                 2^r\bigl(\rho^h+2^{-32\ell t}\bigr)
+\]
+values and no free set of size $r-1$. More generally a free
+set of size less than $r$ has size at most
+$\max(a+2,r-2h)$.
+\end{lemma}
+\begin{proof}
+Take a counterexample at the first failing rank $u$ on $v$
+labels, with $q<2^u-1$ values. It has no free $(u-1)$-set
+by~\cite[Lemma~2.2]{free}. Indeed, if $F$ were such a set
+then $C(S)\cap F=S$ for all $S\subseteq F$. These $2^{u-1}$
+values omit any label outside $C(F)$, and projecting above
+one such label supplies $2^{u-1}-1$ more.
+
+Put $b_0=\max(u,v-u)$ and $\rho=(q+1)/2^u$.
+Use $h$ copies of this counterexample and $r-hu$ independent
+identity coordinates, each a rank-one factor. This uses
+$r+h(v-u)\le2r$ labels. Include the remaining labels of $K$
+in every output. The number of values is
+$(q+1)^h 2^{r-hu}-1$. Each copy contributes at most $u-2$
+labels to a free set. Therefore a free set has at most
+$r-2h$ labels. Apply \cref{lem:change} and use
+$480\ell t=r-32\ell t$.
+\end{proof}
+
+\subsection{The forward count}
+\begin{lemma}\label{lem:bias}
+For any nonempty family of $Q$ distinct subsets of an $m$-set
+let $p_i$ be the fraction omitting label $i$. Then
+\[
+             \sum_{i=1}^m (p_i-1/2)^2
+             \le \tfrac{\ln 2}{2}(m-\log_2 Q).
+\]
+\end{lemma}
+\begin{proof}
+Use the elementary entropy bound for a family of binary
+vectors~\cite[\S8.1]{entropy}. For completeness, give each
+subset the product probability with independent omission
+probabilities $p_i$. The arithmetic mean of the probabilities
+of the $Q$ members is at most $1/Q$. Their geometric mean is
+$2^{-\sum_i H(p_i)}$, where
+$H(p)=-p\log_2 p-(1-p)\log_2(1-p)$ with $0\log_2 0=0$.
+Thus $\log_2 Q\le\sum_i H(p_i)$. On $(0,1)$ we have
+$H''(p)=-1/((\ln 2)p(1-p))\le-4/\ln 2$. Expanding at $1/2$
+and using continuity at the endpoints proves the inequality.
+\end{proof}
+
+\begin{proof}[Proof of \cref{th:dense}]
+Suppose $P$ holds. Choose $Q=2^k-1$ distinct values.
+By \cref{lem:bias} at most $O(\sqrt{dk})$ labels have
+$|p_i-1/2|>(d/k)^{1/4}$. The values discarded at the two
+ends number at most
+\[
+           2\sum_{j\le 34t}\binom mj
+           \le 2(3m/(34t))^{34t}=2^{o(k)},
+\]
+since $t=o(k)$ and $x\log(1/x)\to0$ as $x\downarrow0$.
+The stronger conclusion follows, uniformly over all assignments
+even without the boundary conditions. As $d\to\infty$ it
+implies the proposed test.
+
+Suppose $P$ fails. Set $\ell=1$, $r=512t$ and $m_0=r+d$.
+Since $130560=255\cdot512$,
+\[
+               256r\le m_0<256r+130560\le\tfrac54\,256r
+\]
+for $t\ge4$. Use \cref{lem:amplify} and add $k-r$
+independent identity coordinates, forming a product on $k+d$
+labels. Here $r=o(k)$, $h$ grows linearly in $d$ and
+$r-1>a+2$. The number of values divided by $2^k$ is bounded by
+\begin{equation}\label{eq:saving}
+                   \rho^h+2^{-32t}+2^{-r}.
+\end{equation}
+The last term allows for the full old value restored before
+taking the product. Thus for a fixed $c>0$ the number of values
+is less than $2^{k-cd}$ for every sufficiently large $k$.
+
+Small inputs are still fixed. Given $T$ as in \eqref{eq:forced},
+write $T_0=T\cap V_0$. For nonempty $T_0$ use its old witness,
+and otherwise take any $r$ old labels. Adjoin every new
+coordinate outside $T$. The resulting input $W$ has size
+$k-|T|$ and value $V\setminus T$. At least two new coordinates
+occur in $W$. Deleting either leaves the old value unchanged,
+and the two resulting values together recover every required
+new coordinate. This proves \eqref{eq:forced}.
+
+A free set in the product cannot contain $r-1$ old labels.
+By \cref{lem:amplify} its size is at most
+\[
+                 k-r+\max(a+2,r-2h)< k-\lfloor\sqrt d\rfloor
+\]
+for all sufficiently large $k$. Both $r-a-2$ and $2h$ grow
+linearly in $d$. Finally $cd>\sqrt d$ eventually. The test
+then fails at every sufficiently large rank.
+\end{proof}
+
+\begin{remark}\label{rem:nonempty}
+The restricted class is nonempty independently of the answer
+to $P$. On three labels in cyclic order take rank two. Fix
+the empty set and send each singleton to itself and its successor.
+A free set has at most one element. At the parameters used in
+the last proof take $g+1$ copies in $K$, fill out the rank $r$
+by identity coordinates and include the unused labels in every
+value. There is room since $g+1=o(r)$. Apply \cref{lem:change}
+and the same identity extension. The free-set bound now uses
+$r-(g+1)$ in place of $r-2h$, which suffices.
+\end{remark}
+
+\section{A test with many additional labels}
+
+The reduction also gives a different regime, where $m/k$ can
+grow arbitrarily quickly with $t$. Here the average over all
+labels need not be comparable to $2^k$.
+
+\begin{theorem}\label{th:many}
+Fix any sequence of integers $\ell=\ell(t)\ge1$. At
+$k=512\ell t$, $m=Mk$, $M=2^{2\ell+6}$, impose
+\cref{def:boundary} with $g=1$. The following are equivalent.
+\begin{enumerate}
+\item $P$ holds.
+\item For arbitrarily large $t$, every such assignment has
+at least $k/2$ labels $v$ satisfying $N_v\ge 2^{k-3\ell-11}$.
+\item For arbitrarily large $t$, every such assignment has
+at least one such label.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Assume $P$. Suppose fewer than $k/2$ labels reach the stated
+threshold. Call the others low. The number of subsets missing
+at most $16t$ low labels is at most
+$2^{k/2}B(16t)\le 2^{496\ell t}$, by specifying all high
+labels present and the low ones absent. Here $m_0=m$ and
+$r=k$ in \eqref{eq:scales}. Discard these subsets and both ends
+of the size range from the values. By \eqref{eq:balls} at least
+\[
+              2^k-1-2^{496\ell t}-2B(34t)>2^{k-1}
+\]
+remain. Counting their
+omitted low labels with multiplicity gives
+\[
+             \sum_{v\ {\rm low}}N_v
+              > 16t\,2^{k-1}
+              \ge m\,2^{k-3\ell-11},
+\]
+where the last inequality uses $\ell\le 2^{\ell-1}$.
+This is impossible. Again the forward proof uses no boundary
+hypothesis.
+
+The second statement implies the third. If $P$ fails,
+\cref{lem:amplify} gives the required boundary conditions
+for all sufficiently large $t$. Its bound divided by $2^k$
+is less than $2^{-3\ell-11}$ eventually, uniformly in $\ell$.
+Indeed $h\ge 512\ell t/b_0-1$, so both summands decay
+exponentially in $\ell t$ with fixed positive rates.
+Even one label cannot meet the threshold.
+\end{proof}
+
+\begin{proposition}\label{prop:mean}
+At the parameters of \cref{th:many} there are assignments
+satisfying the three conditions with $2^k-1<|\im C|<2^{k+1}$
+and
+\[
+ \frac{1}{m\,2^k}\sum_{v\in V}
+       |\{Y\in\im C:v\notin Y\}|\le \frac4M+2^{-32\ell t}.
+\]
+\end{proposition}
+\begin{proof}
+Use two copies of the cyclic triangle of \cref{rem:nonempty}
+and $k-4$ identity coordinates. Complete $K$ as before.
+A triangle extended by its full value has five values. The
+ordinary count is $n=25\cdot 2^{k-4}-1$ and every free set
+has at most $k-2$ members. Apply \cref{lem:change}.
+The count is between $n$ and $n+2^{480\ell t}$, giving the
+strict bounds. Every ordinary value contains $D$ so omits
+at most $2k$ labels. Bound every other value by $m$ omissions.
+Dividing $2kn+m\,2^{480\ell t}$ by $m\,2^k$ gives the result.
+\end{proof}
+
+Taking $\ell=t$ makes the right side tend to zero. For any
+fixed $\varepsilon>0$ the proportion of labels omitted by at
+least $\varepsilon 2^k$ values then tends to zero, even counting
+the two ends. This leaves room for many exceptional labels
+since $k/m$ also tends to zero.
+
+\subsection{Half of the actual number of values}
+A different proposed bound asks for a label omitted by at
+least half of the actual values. The following example also
+excludes the easy explanations from a missing singleton,
+a missing value of size $m-1$, or a free $(k-1)$-set.
+
+\begin{example}\label{ex:six}
+Take $V=\{0,1,2,3,4,5\}$. For each triple choose its
+least member unless the following table specifies another
+choice. We write $012$ for $\{0,1,2\}$ and similarly below.
+\begin{center}
+\begin{tabular}{cl}
+\toprule
+Chosen label & Triples\\
+\midrule
+1 & $012,013$\\
+2 & $023,123$\\
+3 & $234,235$\\
+4 & $024,034,245,345$\\
+5 & $045,125,135,145$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $|A|\le4$ let $H(A)$ be the set of choices on triples
+in $A$. Set $H(A)=A$ for $|A|\ge5$. This is increasing and
+$H(A)\subseteq A$. It loses at most two elements since three
+lost elements would contain their own choice. The image consists
+of the empty and full sets, all singletons and their complements,
+and the following sets, obtained by inspecting the fifteen
+four-element inputs.
+\[
+              12,\ 34,\ 05,\ 023,\ 123,\ 014,\ 234,\
+              015,\ 235,\ 045,\ 145 .
+\]
+Each label occurs in 12 of the 25 values. The complementary
+rank-four assignment $C(S)=V\setminus H(V\setminus S)$ fixes
+singletons and takes every value of size five. No four-set
+$F$ is free. For the pair $V\setminus F$ there is a triple
+containing it with choice in the pair, as one checks from the
+table. The remaining member of that triple is recovered on
+deletion from $F$.
+
+Take the product of two copies. There are $25^2-1=624$
+proper values and each label is omitted by $12\cdot25=300$
+of them. The assignment still fixes singletons. A free set
+has size at most six, and the rank is eight. Each value
+missing just one label occurs at a seven-set, using a
+triple in one factor and a four-set in the other. Deleting
+one label in each factor in turn proves \eqref{eq:forced}
+for that value. Thus $300<624/2$ even with these restrictions.
+This does not impose the $34t$ fixed layers of
+\cref{def:boundary}. The absolute target at rank eight is
+only $2^7=128$ omissions at one label in the projection
+argument, and the conjectured total is 255.
+\end{example}
+
+\section{Verification and limits}
+The \lean{BoundaryLift}{51}{local hypotheses} and
+\lean{BoundaryLift}{60}{ordinary assignment} in Lean 4.36.0
+use predicates on labels. For finite cardinalities list all
+labels once. The two distinguished subsets cover their witness.
+The hypotheses specify the sizes needed for the two disjoint
+unions in the proof and the bound on intersections.
+For the \lean{BoundaryLift}{82}{new assignment} Lean checks
+\lean{BoundaryLift}{89}{fixed inputs},
+\lean{BoundaryLift}{95}{uniqueness},
+\lean{BoundaryLift}{117}{persistence of an insertion},
+\lean{BoundaryLift}{146}{monotonicity} and
+\lean{BoundaryLift}{199}{properness}.
+It proves \lean{BoundaryLift}{216}{the equality across the two
+distinguished subsets}, \lean{BoundaryLift}{249}{retention of
+old values} given a disjoint reserve that leaves the ordinary
+value unchanged, and \lean{BoundaryLift}{303}{transfer of
+large free sets} to the ordinary assignment. The choice of
+sets, numerical bounds, products, reductions and application
+to models are paper arguments.
+
+From the repository root with Python 3.12, run
+\texttt{python3 standalone/check.py} to check the exact axioms
+and replay the export with Lean and Nanoda. The permitted
+axioms are propositional extensionality, classical choice and
+quotient soundness. Run \texttt{python3 results/avoidance\_control.py}
+for the \href{\repository/blob/f84a86411bef85b897e6db64749aa2b034fd5265/results/avoidance_control.py}{direct tests}.
+They include every short input in a two-witness example, all
+inputs of \cref{ex:six} and its square within their ranks,
+and selected inputs for 357 witnesses constructed from affine
+lines. These are checks of examples. The missing step is
+a uniform lower bound such as the one-label test of
+\cref{th:dense}, or a failing assignment.
+The project uses AI for research, writing and internal review.
+
+\begin{thebibliography}{9}
+\bibitem{gv} V.~Guruswami.
+\href{https://www.cs.cmu.edu/~venkatg/teaching/codingtheory/notes/notes2.pdf}{Notes 2: Gilbert--Varshamov bound}.
+Introduction to Coding Theory, Carnegie Mellon University, January 2010.
+\bibitem{honsell} F.~Honsell.
+\href{https://tlca.di.unito.it/opltlca/problem22.pdf}{TLCA problem 22},
+submitted 2007, list updated 2014.
+\bibitem{entropy} Y.~Polyanskiy and Y.~Wu.
+\href{https://people.lids.mit.edu/yp/homepage/data/itbook-2022.pdf}{Information Theory}.
+Manuscript, October 2022, pp.~128--129.
+\bibitem{models} TLCA 22 verification project.
+\claim{C013.pdf}{Sharp finite tests for continuous representation}.
+\bibitem{family} TLCA 22 verification project.
+\claim{C018.pdf}{A finite characterization of first failures of continuous representation}.
+\bibitem{free} TLCA 22 verification project.
+\claim{C020.pdf}{Free sets and local covers in monotone set assignments}.
+\bibitem{six} TLCA 22 verification project.
+\claim{C022.pdf}{Omitted colours and finite ranges in ordered combinatory algebras}.
+\bibitem{exception} TLCA 22 verification project.
+\claim{C028.pdf}{Exceptional values in monotone set assignments}.
+\bibitem{local} TLCA 22 verification project.
+\claim{C029.pdf}{Overlapping failures of a common omission in monotone set assignments}.
+\end{thebibliography}
+\end{document}
