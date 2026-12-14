@@ -139,6 +139,48 @@ def every_singleton():
           len(seen), "ordinary values retained. Selected inputs only.")
 
 
+def six():
+    # Two copies of the rank-four example from the search in issue 176.
+    spec = ["", "012 013", "023 123", "234 235", "024 034 245 345",
+            "045 125 135 145"]
+    exceptional = {sum(1 << int(i) for i in word): 1 << j
+                   for j, group in enumerate(spec) for word in group.split()}
+
+    def h(x):
+        if x.bit_count() >= 5:
+            return x
+        y = 0
+        for team in combinations(bits(x), 3):
+            y |= exceptional.get(sum(team), team[0])
+        return y
+
+    for copies in (1, 2):
+        k = 4 * copies
+        v = (1 << (6*copies))-1
+        table = {}
+        free = Counter()
+        for x in inputs(v, k):
+            y = 0
+            for i in range(0, 6*copies, 6):
+                y |= (63 ^ h(63 ^ ((x >> i) & 63))) << i
+            assert x & ~y == 0 and y != v
+            assert all(table[x ^ b] & ~y == 0 for b in bits(x))
+            if all(not table[x ^ b] & b for b in bits(x)):
+                free[x.bit_count()] += 1
+            table[x] = y
+        values = set(table.values())
+        assert len(values) == 25**copies-1
+        assert max(free) == 3*copies and free[max(free)] == 10**copies
+        for b in bits(v):
+            assert table[b] == b and v ^ b in values
+            assert sum(not y & b for y in values) == 12*25**(copies-1)
+            if copies == 2:
+                w = next(x for x in table if table[x] == v ^ b and x.bit_count() == k-1)
+                assert all(any(table[w ^ j] & i for j in bits(w)) for i in bits(v ^ b))
+        print("Rank", k, "rows", len(table), "values", len(values), "omissions per label",
+              12*25**(copies-1), "largest free size", max(free))
+
+
 def identity_extension():
     # A rank-three assignment extended by four independent bits.
     # Give the four old labels a different coatom on each pair of adjacent
@@ -203,4 +245,5 @@ if __name__ == "__main__":
     exhaustive()
     every_singleton()
     identity_extension()
+    six()
     estimates()
