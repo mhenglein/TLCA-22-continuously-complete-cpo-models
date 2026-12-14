@@ -32,7 +32,7 @@ $H(X)\subseteq X$. Define its \emph{loss} $d$ and \emph{rank} $k$ by
   d=\max_X |X\setminus H(X)|=\max_{H(X)=\varnothing}|X|,
   \qquad k=m-d.
 \]
-The equality holds because $X\setminus H(X)$ has empty output.
+The equality holds because $H(X\setminus H(X))\subseteq H(X)\cap(X\setminus H(X))=\varnothing$.
 We study the question $|\im H|\ge 2^k$ from~\cite{selector}.
 It suffices to find $2^k$ pairwise disjoint intervals
 \[
@@ -112,7 +112,7 @@ Then $T_N\subseteq\{b\}$ and $U_N=S$.
 \begin{example}
 At rank three, $D=\{0,\ldots,6\}$ and there are
 $7(1+6+15)=154$ labels. Omit $(0,\{1\})$ and $(0,\{2\})$.
-A survivor holds $0$ and has tag outside $\{1,2\}$.
+A survivor holds $0$ and has tag outside $\{0,1,2\}$.
 Of the six observations with $b=0$, exactly those tagged
 $3,4,5,6$ succeed. Ordinary queries can ask all six questions.
 We will see that even three levels with forced answers are impossible.
@@ -148,7 +148,7 @@ $N$ holds both $2$ and $3$.
 A tournament code of length $s$ consists of words in
 $\{0,1,*\}^s$ such that each pair has a $1$ against a $0$ in
 exactly one direction. Several columns may witness that direction.
-Write $L(s)$ for the largest size. For $T_N\subseteq U_N$, mark
+Write $L(s)$ for the largest size. First take rows with $T_N\subseteq U_N$. Mark
 a $1$ on $T_N$, a $0$ outside $U_N$ and a star elsewhere.
 By \cref{lem:direction} these rows in a disjoint family form
 a tournament code. In any other row choose a symbol of
@@ -211,8 +211,8 @@ Apply \cref{lem:halve} with ones on $T_N$ and zeros outside $U_N$.
 It counts all rows, including overlaps, so $\nu(H)\le B_t$ for $n<2^t$.
 Since $B_{t+1}+1\le 2^{t+1}(B_t+1)$, we have
 $B_t+1\le 2^{1+t(t+1)/2}$. Take $t=\lceil\log_2(n+1)\rceil=O(\log k)$.
-For $k=256$, $n=65281<2^{16}$ and $\nu(H)\le B_{16}<2^{137}$
-by the recurrence.
+For $k=256$, $n=65281<2^{16}$. The recurrence gives
+$\nu(H)\le B_{16}<B_{16}+65281<2^{137}$.
 
 \section{Questions with forced answers}
 
@@ -251,8 +251,8 @@ This completes \cref{th:main}. The upper bounds on both tests
 also hold if we replace the output by the empty set whenever
 $|N|>r$. This widens intervals and preserves rank by
 \cref{lem:rank}. The proof of \cref{lem:traces} uses unrestricted
-omissions. After this change one can still observe $r^2$ tags
-other than $b$. Group any desired exceptions into at most $r$
+omissions. After this change one can still use $r^2$ fixed observations
+$(a,\{b\})$ with $a\ne b$. Group any desired exceptions into at most $r$
 sets of size at most $r$ and omit one label with tag $b$ holding
 each group.
 
@@ -274,8 +274,8 @@ Use $r=k-1\ge5$ and the same symbols as before. Retain only labels
 with nonempty $A_x$. Write $m$ for this new number of labels and
 $H'$ for rule~\eqref{eq:rule} on them. The witness $(a,T_N)$
 still works for $1\le |N|\le r$, and the full input is fixed.
-Omitting $k$ distinct tags still gives an empty output. Thus
-$d=m-k$, and the comparison and column proofs still give
+Omitting $k$ distinct tags gives an empty output. Thus the
+largest input with empty output has size $d=m-k$. The column proof gives
 $\nu(H')\le k^{O(\log k)}$.
 
 For each old label $p$, choose a different omission of size $r$
@@ -291,20 +291,21 @@ Here $n=r(r+1)+1\le r^3$. A label can be encoded by its tag and
 a list of $r$ symbols, padding a sorted list with the tag.
 The choices can therefore be made greedily.
 
-Adjoin $t=\lceil\log_2 m\rceil$ new labels and take the product
-with the identity on them. On the combined inputs make three changes.
-Return the empty set through size $d$. At size $d+1$ keep just one
-survivor. For each prescribed old witness use no new labels in the
+Adjoin $t=\lceil\log_2 m\rceil$ new labels. On old and new
+parts $X,F$ put $J_0(X\cup F)=H'(X)\cup F$. Keep $J_0$ unchanged
+except for three rules. Return the empty set through size $d$.
+At size $d+1$ keep one member of the product output $J_0$. For each prescribed old witness use no new labels in the
 input, so its size is $m-r=d+1$. To realize a new label take it
 alone among the new labels together with any $d$ old labels.
-On all other inputs of this size choose any survivor, which exists
-by the product loss bound. Finally fix every coatom.
-These changes preserve inclusion and contractivity. The result
-has loss exactly $d$ and rank $K=k+t$.
+On the remaining inputs of size $d+1$ choose any survivor,
+which exists by the loss bound. Finally fix every coatom.
+Each singleton persists above its input by product monotonicity.
+The reset below and fixed coatoms above preserve inclusion and
+contractivity. The result has loss $d$ and rank $K=k+t$.
 
 Before the changes an interval fixes its new coordinates, so a
 packing has size at most $2^t\nu(H')$. The first two changes enlarge
-intervals. The last changes at most $m+t$ of them. Consequently
+intervals. The last changes at most $m+t$. Since $t\le m\le2^t$,
 \[
  \frac{\nu(J)}{2^K}
  \le \frac{\nu(H')}{2^k}+\frac{m+t}{2^{k+t}}
@@ -317,8 +318,9 @@ $b$. Partition the old tags to be made false into at most two
 nonempty groups of size at most $r$, and omit a label tagged $b$
 holding each group. Thus at least two and at most four old labels
 are missing. Whatever the new input, its old part alone has size
-at least $m-4>d+1$. All changes are avoided and every observation
-pattern occurs.
+at least $m-4>d+1$. All changes are avoided, so the $2^k$ old
+patterns combine freely with all $2^t$ new ones, giving at least
+$2^K$ outputs.
 \end{proof}
 
 In particular these examples eventually have no free $(K-1)$-set
@@ -348,8 +350,9 @@ are equivalent when testing all finite monotone contractions.
 \end{proposition}
 \begin{proof}
 Only one direction needs proof. Suppose a fractional cover has
-weight $w<2^k$. In the $s$-fold product on disjoint copies of $V$,
-losses add and the intervals are products. Multiplying point
+weight $w<2^k$. Apply $H$ separately on $s$ disjoint copies of $V$.
+Losses add to $sd$ at maximum, giving rank $sk$, and the intervals
+are products. Multiplying point
 weights gives a cover of weight $w^s$. Draw points independently
 from this cover divided by $w^s$. After $\lceil w^s\rceil$
 draws the chance of missing a given interval is at most
@@ -377,7 +380,7 @@ is an application row. By~\cite[Theorem~4.2]{family}, the image
 bound at all ranks is equivalent to every least missing finite
 range size, when one exists, being $2^k-1$ for some $k\ge2$.
 A failure of an auxiliary inequality does not supply a failing
-assignment. The rank-seven assignment bound remains 108 against
+assignment. The proved rank-seven lower bound is 108 against
 a conjectured 127~\cite{omissions}. Honsell's original question
 concerns closed equations under full representation~\cite{honsell}.
 
