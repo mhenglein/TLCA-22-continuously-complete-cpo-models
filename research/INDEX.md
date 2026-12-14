@@ -80,7 +80,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A019: Which smallest missing ranges are possible?](../research/approaches/A019.md) (active)
   - Owner: Codex TLCA-22
-  - Next: Prove the uniform count for every rank or find its first failure and realize the corresponding minimum by C018.
+  - Next: Prove the uniform count or realize a first failing minimum via C018. C023 leaves 108–126 at rank seven. Test the two matching conditions in A030.
 
 - [A020: Academic edition of the TLCA 22 papers](../research/approaches/A020.md) (completed)
   - Owner: unassigned
@@ -122,6 +122,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Test the uniform count when the number of partner colours exceeds the rank.
 
+- [A030: Chains and a second count of omitted labels](../research/approaches/A030.md) (completed)
+  - Owner: unassigned
+  - Next: Test the matching conditions beyond the class with consistent winners across blocks.
+
 ## Claims
 
 - [C001: Peng’s uniform closed equation excludes both theories](../research/claims/C001.md) (established)
@@ -162,19 +166,19 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C010: Three outputs suffice through six](../research/claims/C010.md) (established)
   - Owner: unassigned
-  - Next: C017 reaches 56 in Lean. C022 classifies through 101 on paper. Test 102–126. See C015 for proper embeddings.
+  - Next: C017 reaches 56 in Lean. C023 classifies through 107 on paper. Test 108–126. See C015 for proper embeddings.
 
 - [C011: Testing full representation with finite cubes](../research/claims/C011.md) (established)
   - Owner: unassigned
-  - Next: C017 reaches 56 in Lean. C022 classifies through 101 on paper. Test 102–126. See C015 for proper embeddings.
+  - Next: C017 reaches 56 in Lean. C023 classifies through 107 on paper. Test 108–126. See C015 for proper embeddings.
 
 - [C012: A rigid model with first failure at seven](../research/claims/C012.md) (established)
   - Owner: unassigned
-  - Next: C017 reaches 56 in Lean. C022 classifies through 101 on paper. Test 102–126. See C015 for proper embeddings.
+  - Next: C017 reaches 56 in Lean. C023 classifies through 107 on paper. Test 108–126. See C015 for proper embeddings.
 
 - [C013: Sharp finite tests for continuous representation](../research/claims/C013.md) (established)
   - Owner: unassigned
-  - Next: C017 reaches 56 in Lean. C022 classifies through 101 on paper. Test 102–126. See C015 for proper embeddings.
+  - Next: C017 reaches 56 in Lean. C023 classifies through 107 on paper. Test 108–126. See C015 for proper embeddings.
 
 - [C014: Gaps in the finite representation spectrum](../research/claims/C014.md) (established)
   - Owner: unassigned
@@ -190,7 +194,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C017: Finite ranges of continuous maps in ordered combinatory algebras](../research/claims/C017.md) (established)
   - Owner: unassigned
-  - Next: Use C018 at the first failing rank. The ordinary argument now reaches 101 in C022.
+  - Next: Use C018 at the first failing rank. The ordinary argument now reaches 107 in C023.
 
 - [C018: A finite characterization of first failures of continuous representation](../research/claims/C018.md) (established)
   - Owner: unassigned
@@ -198,7 +202,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C019: Counting monotone set assignments by incidences and adaptive queries](../research/claims/C019.md) (established)
   - Owner: unassigned
-  - Next: Resolve the uniform inequality. Paper proofs reach 101, the full Lean bound is 56.
+  - Next: Resolve the uniform inequality. Paper proofs reach 107, the full Lean bound is 56.
 
 - [C020: Free sets and local covers in monotone set assignments](../research/claims/C020.md) (established)
   - Owner: unassigned
@@ -206,11 +210,15 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C021: Counting shared outputs of monotone set assignments](../research/claims/C021.md) (established)
   - Owner: unassigned
-  - Next: Use the two restrictions at higher ranks. C022 closes 61–62 and excludes first failures at 64–101.
+  - Next: C022 closes 61–62. C023 excludes 64–107. Test larger ranks.
 
 - [C022: Omitted colours and finite ranges in ordered combinatory algebras](../research/claims/C022.md) (established)
   - Owner: unassigned
-  - Next: Close the gap from 102 to 127 at rank seven and seek the same bound at all ranks.
+  - Next: C023 gives 108 at rank seven. Test compatibility of counts at different labels.
+
+- [C023: Counting omitted labels twice in monotone set assignments](../research/claims/C023.md) (established)
+  - Owner: unassigned
+  - Next: Reach 127 at rank seven or find a smaller minimum. For 108 the least label count must be 13–19.
 
 ## Experiments
 

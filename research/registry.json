@@ -479,7 +479,7 @@
       "status": "established",
       "path": "research/claims/C010.md",
       "owner": "",
-      "next_step": "C017 reaches 56 in Lean. C022 classifies through 101 on paper. Test 102–126. See C015 for proper embeddings.",
+      "next_step": "C017 reaches 56 in Lean. C023 classifies through 107 on paper. Test 108–126. See C015 for proper embeddings.",
       "depends_on": [
         "A013",
         "C009"
@@ -567,7 +567,7 @@
       "status": "established",
       "path": "research/claims/C011.md",
       "owner": "",
-      "next_step": "C017 reaches 56 in Lean. C022 classifies through 101 on paper. Test 102–126. See C015 for proper embeddings.",
+      "next_step": "C017 reaches 56 in Lean. C023 classifies through 107 on paper. Test 108–126. See C015 for proper embeddings.",
       "depends_on": [
         "A014",
         "C009",
@@ -664,7 +664,7 @@
       "status": "established",
       "path": "research/claims/C012.md",
       "owner": "",
-      "next_step": "C017 reaches 56 in Lean. C022 classifies through 101 on paper. Test 102–126. See C015 for proper embeddings.",
+      "next_step": "C017 reaches 56 in Lean. C023 classifies through 107 on paper. Test 108–126. See C015 for proper embeddings.",
       "depends_on": [
         "A016",
         "C010",
@@ -758,7 +758,7 @@
       "status": "established",
       "path": "research/claims/C013.md",
       "owner": "",
-      "next_step": "C017 reaches 56 in Lean. C022 classifies through 101 on paper. Test 102–126. See C015 for proper embeddings.",
+      "next_step": "C017 reaches 56 in Lean. C023 classifies through 107 on paper. Test 108–126. See C015 for proper embeddings.",
       "depends_on": [
         "A018",
         "C011",
@@ -807,7 +807,7 @@
       "status": "active",
       "path": "research/approaches/A019.md",
       "owner": "Codex TLCA-22",
-      "next_step": "Prove the uniform count for every rank or find its first failure and realize the corresponding minimum by C018.",
+      "next_step": "Prove the uniform count or realize a first failing minimum via C018. C023 leaves 108–126 at rank seven. Test the two matching conditions in A030.",
       "depends_on": [
         "C010",
         "C011",
@@ -985,7 +985,7 @@
       "status": "established",
       "path": "research/claims/C017.md",
       "owner": "",
-      "next_step": "Use C018 at the first failing rank. The ordinary argument now reaches 101 in C022.",
+      "next_step": "Use C018 at the first failing rank. The ordinary argument now reaches 107 in C023.",
       "depends_on": [
         "A022",
         "C014",
@@ -1146,7 +1146,7 @@
       "status": "established",
       "path": "research/claims/C019.md",
       "owner": "",
-      "next_step": "Resolve the uniform inequality. Paper proofs reach 101, the full Lean bound is 56.",
+      "next_step": "Resolve the uniform inequality. Paper proofs reach 107, the full Lean bound is 56.",
       "depends_on": [
         "A025",
         "C013",
@@ -1309,7 +1309,7 @@
       "status": "established",
       "path": "research/claims/C021.md",
       "owner": "",
-      "next_step": "Use the two restrictions at higher ranks. C022 closes 61–62 and excludes first failures at 64–101.",
+      "next_step": "C022 closes 61–62. C023 excludes 64–107. Test larger ranks.",
       "depends_on": [
         "A028",
         "C013",
@@ -1368,7 +1368,7 @@
       "status": "established",
       "path": "research/claims/C022.md",
       "owner": "",
-      "next_step": "Close the gap from 102 to 127 at rank seven and seek the same bound at all ranks.",
+      "next_step": "C023 gives 108 at rank seven. Test compatibility of counts at different labels.",
       "depends_on": [
         "A029",
         "C010",
@@ -1392,6 +1392,71 @@
       ],
       "reviews": [
         "reviews/partner.md"
+      ]
+    },
+    {
+      "id": "A030",
+      "title": "Chains and a second count of omitted labels",
+      "status": "completed",
+      "path": "research/approaches/A030.md",
+      "owner": "",
+      "next_step": "Test the matching conditions beyond the class with consistent winners across blocks.",
+      "depends_on": [
+        "A019",
+        "A029",
+        "C016",
+        "C017",
+        "C018",
+        "C020",
+        "C021",
+        "C022"
+      ],
+      "evidence": [
+        "research/claims/C023.tex",
+        "research/claims/C023.pdf",
+        "standalone/FibreBound.lean",
+        "standalone/OmissionCost.lean",
+        "results/omissions_control.py",
+        "results/omissions_control.txt",
+        "results/omissions.md",
+        "results/omissions.txt",
+        "sources/tables.md",
+        "results/chain_control.py",
+        "results/chain_control.txt"
+      ],
+      "reviews": [
+        "reviews/omissions.md"
+      ]
+    },
+    {
+      "id": "C023",
+      "title": "Counting omitted labels twice in monotone set assignments",
+      "status": "established",
+      "path": "research/claims/C023.md",
+      "owner": "",
+      "next_step": "Reach 127 at rank seven or find a smaller minimum. For 108 the least label count must be 13–19.",
+      "depends_on": [
+        "A030",
+        "C013",
+        "C017",
+        "C018",
+        "C020",
+        "C021",
+        "C022"
+      ],
+      "evidence": [
+        "research/claims/C023.tex",
+        "research/claims/C023.pdf",
+        "standalone/FibreBound.lean",
+        "standalone/OmissionCost.lean",
+        "results/omissions_control.py",
+        "results/omissions_control.txt",
+        "results/omissions.md",
+        "results/omissions.txt",
+        "sources/tables.md"
+      ],
+      "reviews": [
+        "reviews/omissions.md"
       ]
     }
   ]
