@@ -30,7 +30,7 @@ EndpointTrace EndpointGroup EndpointCount EndpointWeights
 EndpointFive EndpointLocal EndpointCharge EndpointBound
 FamilyComplex FamilyExtract FamilyStage FamilyArrow FamilyFinite FamilyTower
 FamilySection FamilyLimit FamilyApply FamilyRel FamilyCode FamilyBind
-FamilyLift FamilyGround FamilyResult OmissionRank TraceBound TraceBoundAdaptive TraceBoundCover
+FamilyLift FamilyGround FamilyResult OmissionRank TraceBound OmissionGraph TraceBoundAdaptive TraceBoundCover
 PrivateFree PrivateBound LocalRank SharedOutputs PartnerBound FibreBound OmissionCost IncidenceCost Repricing OneExtra CommonCore BoundaryLift EntropyLoss
 UpwardSelector IntervalCode
 Machine Cone Tests Separation Joins Maximum Model Result""".split()
@@ -305,6 +305,24 @@ GROUPS = [
 ]
 ROOTS = {"Independent." + name: axioms for axioms, names in GROUPS for name in names.split()}
 ROOTS.update({
+    "OmissionGraph.ArcFree": set(),
+    "OmissionGraph.Live": set(),
+    "OmissionGraph.Forced": set(),
+    "OmissionGraph.Forced.lift": set(),
+    "OmissionGraph.Guard": set(),
+    "OmissionGraph.fixAt": set(),
+    "OmissionGraph.ArcFree.drop": set(),
+    "OmissionGraph.ArcFree.extend": {"propext"},
+    "OmissionGraph.Forced.place": CLASSICAL,
+    "OmissionGraph.guarded": CLASSICAL,
+    "OmissionGraph.forced": CLASSICAL,
+    "OmissionGraph.Rows": set(),
+    "OmissionGraph.Enough": set(),
+    "OmissionGraph.Rows.enough": set(),
+    "OmissionGraph.Enough.split": BASE,
+    "OmissionGraph.Forced.read": BASE,
+    "OmissionGraph.bound": CLASSICAL,
+    "OmissionGraph.oneLabel": CLASSICAL,
     "TraceBound.valid": {"propext"},
     "TraceBound.obstruction": {"propext"},
     "TraceBound.split": {"propext"},
@@ -636,7 +654,7 @@ def verify(root):
         run(binaries / "leanexport", "Result", "Example", "EtaSwap", "RigidOrder", "RigidClosed",
             "RigidHom", "FiniteControls", "CubeControls", "Seven", "Uniform", "SpectrumThirty",
             "TaggedOrder", "TournamentTable", "LayerBound", "EndpointBound", "FamilyResult", "OmissionRank",
-            "TraceBound", "TraceBoundAdaptive", "TraceBoundCover", "PrivateFree",
+            "TraceBound", "OmissionGraph", "TraceBoundAdaptive", "TraceBoundCover", "PrivateFree",
             "PrivateBound", "LocalRank", "SharedOutputs", "PartnerBound",
             "FibreBound", "OmissionCost", "IncidenceCost", "Repricing", "OneExtra", "CommonCore", "BoundaryLift", "EntropyLoss",
             "UpwardSelector", "IntervalCode", "--", *ROOTS, stdout=stream)

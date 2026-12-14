@@ -1,0 +1,6 @@
+Seven labels, 35 triple winners, 65 outputs. Each bit occurs 35 times.
+Mask 120 shattered. Testing graph rank five.
+Size 5. 21 projections, 0 search nodes, no solution.
+Size 6. 7 projections, 2197 search nodes, no solution.
+Size 7. 1 projections, 42049 search nodes, no solution.
+Two-label requirement. Unique largest empty input 3, three guarded outputs.

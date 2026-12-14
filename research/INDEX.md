@@ -164,7 +164,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A040: What does deleting labels actually remove?](../research/approaches/A040.md) (active)
   - Owner: Codex TLCA-22
-  - Next: Prove the absolute count for activation rules. Test Shannon entropy and optimized paths after the stationary collision obstruction.
+  - Next: Test overlapping survival witnesses beyond fixed graphs. A sharp absolute omission count or an o(d) exponent loss under C030 would suffice.
 
 ## Claims
 

@@ -1965,7 +1965,7 @@
       "status": "active",
       "path": "research/approaches/A040.md",
       "owner": "Codex TLCA-22",
-      "next_step": "Prove the absolute count for activation rules. Test Shannon entropy and optimized paths after the stationary collision obstruction.",
+      "next_step": "Test overlapping survival witnesses beyond fixed graphs. A sharp absolute omission count or an o(d) exponent loss under C030 would suffice.",
       "depends_on": [
         "A019",
         "A038",
@@ -1982,7 +1982,11 @@
         "notes/2026-12-14-omission-flow.md",
         "notes/2026-12-14-omission-interior.md",
         "results/omission_rank_flow.py",
-        "results/omission_rank_flow.txt"
+        "results/omission_rank_flow.txt",
+        "standalone/OmissionGraph.lean",
+        "notes/2026-12-14-omission-activation.md",
+        "results/omission_rank_graph.py",
+        "results/omission_rank_graph.txt"
       ],
       "reviews": []
     },
