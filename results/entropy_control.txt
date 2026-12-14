@@ -1,0 +1,14 @@
+Tangent 2/5 lower bias 1697/5000 upper multiplier 5227/5000 integral below 1383/1000
+Tangent 4/5 lower bias 381/1250 upper multiplier 2507/2500 integral below 279/250
+Total strictly below 2499/1000
+Two copies: 41472 conditional tests with multiplicity. All one-copy marginal identities and aggregate bounds passed.
+Rejected shared suffix, wrong marginal and nonmonotone map.
+Delete first 1 on 4 labels, defect/d at least 1062 thousandths.
+Delete first 2 on 8 labels, defect/d at least 1216 thousandths.
+Delete first 8 on 32 labels, defect/d at least 1673 thousandths.
+Delete first 32 on 128 labels, defect/d at least 1888 thousandths.
+Delete first 128 on 512 labels, defect/d at least 1964 thousandths.
+1 labels, 2 maps. Defect > d by loss [0, 0]
+2 labels, 9 maps. Defect > d by loss [0, 3, 0]
+3 labels, 216 maps. Defect > d by loss [0, 39, 19, 0]
+4 labels, 160000 maps. Defect > d by loss [0, 2620, 33654, 1015, 0]
