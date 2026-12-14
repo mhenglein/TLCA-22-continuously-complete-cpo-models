@@ -1,0 +1,5 @@
+k 5 d=4..6, local min and max [(12, 84), (12, 142), (12, 228)]
+k 6 d=4..6, local min and max [(24, 178), (24, 319), (24, 546)]
+k 7 d=4..6, local min and max [(48, 368), (48, 686), (48, 1231)]
+k 8 d=4..6, local min and max [(96, 750), (96, 1435), (96, 2665)]
+samples 288 small distant inside 178 small nearby outside 288

@@ -1,0 +1,6 @@
+positive-rank (map,loss) cases [(1, 1), (2, 9), (3, 316), (4, 311526)] unsuccessful rows 0
+k=4, d=2, common positive subtrees 80/80, unsuccessful rows 0
+size threshold d=2..5, k=3..7, examples=20
+k=3 interval selection, eight leaf values (116, 70, 26, 104, 13, 81, 35, 127)
+greedy failures at seven labels [(1, 630), (3, 90)]
+fixed positive-branch obstruction on every pair at eleven labels
