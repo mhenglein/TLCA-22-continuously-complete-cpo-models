@@ -223,14 +223,15 @@ nine labels. The sink and extras are defined in \cref{sec:seven}.}
 Here and below these local estimates apply without requiring
 all sets missing one label, called \emph{coatoms}, to occur.
 In the reduction to a rank-five table, allow the coatoms as
-possible entries. For each retained set the coatom omitting
+possible entries. Only outputs obtained from actual inputs
+enter the count. For each retained set the coatom omitting
 a private label contains every other retained set and misses
 this one. This supplies the required witnesses. The counts
 of values actually used on the short inputs remain valid
 by~\cite[\S\S3--5]{counts} and~\cite[\S3]{shared}.
 The remaining local arguments use the cap, absence of a free
-five-set and the choices of partners. The selected positions
-all arise on inputs containing the given label.
+five-set and the choices of partners. All selected positions
+come from inputs containing the given label.
 
 The total allowance above the least row is
 $44\cdot420-9\cdot2049=39$. An incident value of size five
@@ -253,11 +254,13 @@ would cost at least $105-14>39$ more. A pair value of size at
 most three costs at least $140-105-14=21$ more at each
 endpoint. Hence all pair values have size four.
 
-Call these four-sets blocks. Each member of a block must be
-an endpoint of a pair giving that block. Indeed an unused
-position costs 105 units. Every selected value at a member
-contains an incident value there, which already has size four.
-Each label is therefore in six or seven blocks. There are at
+Call these four-sets blocks. Every position of a block must
+be selected, since even one unused position would cost 105
+units. At a member $i$, its selection comes from an input
+containing $i$ and some $j\ne i$. By monotonicity the block
+contains $C(\{i,j\})$, itself of size four. Equality follows.
+Thus every member is an endpoint and each label is in six or
+seven blocks. There are at
 least $\lceil9\cdot6/4\rceil=14$ blocks and every pair lies
 in a block.
 
@@ -370,8 +373,8 @@ $2,3,4$ retained indices. We claim
 \begin{equation}\label{eq:six}
                    w_i\ge8v_6+T+(v_5-v_4).
 \end{equation}
-An extra value, a ninth incident value, or one incident value
-of size below $m-6$ suffices, since
+A ninth incident value, one of size below $m-6$, or a further
+value on any input counted at $i$ suffices, since
 $\min(v_2,v_7-v_6)\ge v_5-v_4$. Assume none occurs.
 
 For each $a\in I$ choose $y_a\in B_a\setminus D_{I-\{a\}}$,
@@ -381,18 +384,24 @@ With $Y=\{y_a:a\in I\}$, monotonicity gives
 $D_J\cap Y=\{y_a:a\in J\}$. If a two-colour value has size
 below $m-4$, we have the gain. Otherwise all such values contain
 $V\setminus Y$, as do the listed three- and four-colour values.
+This uses the two-colour rows. The sets $B_a$ themselves
+may omit different members of $V\setminus Y$.
 
 Neither unchosen incident value can contain two members of $Y$.
 Otherwise take $i$, a partner of that colour and three retained
 partners with indices different from the two indicated indices.
 The output contains at least five members of $Y$. It is larger
 than every incident value because it contains distinct ones of
-the same size. This is an extra value on five input labels.
+the same size. The listed nonincident
+values meet $Y$ in at most four labels. This gives a further
+value on five input labels.
 
 Consequently at most two members of $Y$ have unchosen colours.
 Any five contain two whose actual colours are retained and
 distinct, by privacy. Adjoining these two to $i$ yields a
-nonincident output, necessarily containing $V\setminus Y$.
+nonincident output. Even for these new partners it must be a
+listed value since we assumed there is no further one. Thus
+it contains $V\setminus Y$.
 Adjoining all five to $i$ must therefore miss the remaining
 member. By monotonicity $Y$ is free, a contradiction.
 
@@ -428,8 +437,12 @@ We obtain
 Now take $7\le r\le11$. If $Q$ has a free five-set $W$, choose
 $a\notin Q(W)$. Subsets of $W$ of sizes two through four
 give $10,10,5$ different values by intersection with $W$.
-All omit $a$. For a disjoint collection adjoin $a$ to one,
-two or three representatives from a minimum cover at $a$.
+All omit $a$. For a disjoint collection take a new minimum
+cover of \emph{all} of $I$ by the values $Q(\{a,x\})$,
+allowing every $x\in I-\{a\}$. Adjoin $a$ to one, two or
+three representatives from this cover. By \cref{lem:parts}
+this projects to a proper assignment of rank five. Distinct
+projected outputs require distinct values containing $a$.
 The rank-five estimates of~\cite[\S3]{shared} give at least
 $5,15,24$ distinct values cumulatively on these three layers.
 Indeed the cover size $s$ is at least five, and the cumulative
@@ -569,9 +582,9 @@ The \lean{OmissionCost}{20}{inner bounds} and
 Lean rounds each nonnegative $v_j$ and $g_j$ down before
 summing. At $r=9$ it uses
 $g_j=(j-2)/((m-j)(m-2)(r-j))$ to avoid subtracting rounded
-values. The \lean{OmissionCost}{63}{finite comparison} and
-\lean{OmissionCost}{73}{conditional implication} require a
-listed cost at a label of at most average charge. The
+values. The \lean{OmissionCost}{63}{finite comparison} checks every
+listed cost. The \lean{OmissionCost}{73}{conditional implication}
+uses a listed cost at a label of at most average charge. The
 \lean{OmissionCost}{80}{negative control} shows why the gain
 in \eqref{eq:six} matters at $m=14$. The choices of positions,
 \cref{lem:nine} and the full statements of
