@@ -8,7 +8,7 @@ Let H be an increasing contraction of loss at most d on m=k+d labels V, k≥1. C
 
 In the [assignment problem](../research/approaches/A040.md#target-and-route) this counts proper outputs below one proper output, including that output. Each member of R is omitted by all these values.
 
-We ask whether **at least k labels are needed to meet all successful R**. Equivalently, for each set B of at most k−1 labels there must be a successful R disjoint from B. We prove this for d≤2 at every rank and for k≤4 at every loss. It also holds whenever every minimal large row has size at least d. Meeting all minimal rows always requires at least k labels, since h(B) contains a member disjoint from B. We must retain that property after discarding unsuccessful members.
+We ask whether **at least k labels are needed to meet all successful R**. Equivalently, for each set B of at most k−1 labels there must be a successful R disjoint from B. We prove this for d≤2 at every rank and for k≤4 at every loss. It also holds whenever every minimal large row has size at least d. Meeting all minimal rows always requires at least k labels, since h(B) contains a member disjoint from B. We must retain that property after discarding unsuccessful members. The [local theorem](2026-12-14-omission-local.md) subsequently lowers the uniform size condition for this conclusion to d−1.
 
 ## How strong is this question?
 
