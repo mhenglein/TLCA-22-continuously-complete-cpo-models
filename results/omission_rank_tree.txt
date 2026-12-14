@@ -1,0 +1,7 @@
+Labels 3 maps by number of unavailable roots [(2, 3)]
+Upward packing tests 60
+Labels 4 maps by number of unavailable roots [(0, 9), (1, 24), (2, 48)]
+Upward packing tests 13608
+Labels 5 maps by number of unavailable roots [(0, 19989), (1, 23640), (2, 15420)]
+Seven-cycle example, 7 empty pairs, all with common victims, 72 outputs, depth 5.
+Loss three, unavailable roots [1, 2, 4] no dead triple, 12 outputs, 4 per label.

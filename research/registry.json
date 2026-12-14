@@ -2034,7 +2034,10 @@
         "standalone/OmissionTwoPairs.lean",
         "notes/2026-12-14-omission-upward.md",
         "results/omission_rank_upward.py",
-        "results/omission_rank_upward.txt"
+        "results/omission_rank_upward.txt",
+        "notes/2026-12-14-omission-tree.md",
+        "results/omission_rank_tree.py",
+        "results/omission_rank_tree.txt"
       ],
       "reviews": []
     },
