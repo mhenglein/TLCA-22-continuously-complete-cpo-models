@@ -6,6 +6,8 @@
 
 [Free witnesses](notes/2026-12-14-omission-free.md) give a sharp bound of k. A separate [weighted argument](notes/2026-12-14-omission-cones.md) handles some families of empty sets. Both proofs are on paper. The general bound remains open.
 
+For an increasing contraction on m labels with loss at most d < m, [each of two input sizes](notes/2026-12-14-omission-layers.md) gives at least m − d outputs. A [projection](notes/2026-12-14-omission-coatom.md) can lose d ranks. These ordinary arguments leave the middle layers open.
+
 **Interim results · 14 December 2026.** Lean proves the sharp lower bound [with two extra labels](standalone/OmissionTwo.lean) at every rank, including a stronger [question-tree result](notes/2026-12-14-omission-tree.md). A [fixed order on labels](notes/2026-12-14-omission-order.md) gives the sharp count at any loss under a condition on which later labels are essential. The [finite checks](supplements/proof.md) count 61 completions of the prescribed rank-three slice. The general missing-range conjecture remains open.
 
 [Read the main paper](research/claims/TLCA22.pdf) · [Edit the LaTeX](research/claims/TLCA22.tex) · [Lean theorem](standalone/Model.lean#L89) · [Both exclusions](standalone/Result.lean#L19)
