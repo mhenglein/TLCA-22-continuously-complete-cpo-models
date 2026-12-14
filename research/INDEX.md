@@ -162,6 +162,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Test product laws tailored to individual maps. An entropy obstruction alone cannot refute the count.
 
+- [A040: What does deleting labels actually remove?](../research/approaches/A040.md) (active)
+  - Owner: Codex TLCA-22
+  - Next: Test whether a distribution on chains of surviving labels gives the absolute count. Relative proportions fail even near the target.
+
 ## Claims
 
 - [C001: Peng’s uniform closed equation excludes both theories](../research/claims/C001.md) (established)

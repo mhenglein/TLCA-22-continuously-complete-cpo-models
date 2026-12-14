@@ -1,0 +1,8 @@
+Thresholds. All 1024 inputs, 87 outputs, 46 after each deletion, target 16.
+Pairs. Rank 2 all 2 switches, all inputs, edges and free-set tests pass.
+Pairs. Rank 4 all 4 switches, all inputs, edges and free-set tests pass.
+Pairs. Rank 6 all 6 switches, all inputs, edges and free-set tests pass.
+Pairs. Rank 8 all 8 switches, all inputs, edges and free-set tests pass.
+Small switch without lift. Counts [70, 106] combined 704 after an old or new deletion 352 388 reverse switch fails.
+17 labels. All 131072 inputs, 600 outputs. Retained after one or two deletions [[310, 336], [156, 176, 284]]
+Exact exponential comparisons and count checks at t = 1, 3, 16 pass.

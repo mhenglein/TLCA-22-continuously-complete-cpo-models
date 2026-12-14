@@ -1960,6 +1960,28 @@
       ]
     },
     {
+      "id": "A040",
+      "title": "What does deleting labels actually remove?",
+      "status": "active",
+      "path": "research/approaches/A040.md",
+      "owner": "Codex TLCA-22",
+      "next_step": "Test whether a distribution on chains of surviving labels gives the absolute count. Relative proportions fail even near the target.",
+      "depends_on": [
+        "A019",
+        "A038",
+        "A039",
+        "C018",
+        "C030",
+        "C031"
+      ],
+      "evidence": [
+        "notes/2026-12-14-omission-split.md",
+        "results/omission_rank_control.py",
+        "results/omission_rank_control.txt"
+      ],
+      "reviews": []
+    },
+    {
       "id": "C031",
       "title": "Entropy loss under monotone deletion",
       "status": "established",
