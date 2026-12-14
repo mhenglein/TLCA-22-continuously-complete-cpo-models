@@ -451,16 +451,16 @@ Apply it at $s$ and, when $s<d$, at $s+1$.
 Use one law for each $s$-set, fixing its bits to one and
 making all other bits independent and fair. Repeat entries
 if necessary. Given $B$, use the law for its first $s$ labels.
-On the remaining $2d-s$ positions of $B$ stop at the
-$(d-s)$th one or at the end, whichever comes first. Stop at
-zero if $s=d$. As in Section~\ref{sec:ordered} the expected stopping time
-is at most $2(d-s)$. Conditional on its value, the bits after
+On the remaining $2d-s$ positions of $B$ let $T$ be the
+position of the $(d-s)$th one, capped at $2d-s$ if it never
+occurs. Put $T=0$ if $s=d$. As in Section~\ref{sec:ordered},
+$\mathbb E T\le 2(d-s)$. Conditional on $T$, the bits after
 the stop remain fair and independent, since the decision to
 stop uses only the bits up to that position. They all survive.
 The $m-2d$ outside bits also remain independent and fair.
-The output entropy is therefore at least
+For the output $Y$ we obtain
 \[
-                    m-2d+(2d-s)-2(d-s)=m-2d+s.
+ \Ent(Y)\ge\Ent(Y\mid T)\ge m-2d+(2d-s)-\mathbb E T\ge m-2d+s.
 \]
 
 For the upper bound fix an arbitrary list. Laws with input
@@ -505,9 +505,11 @@ $|Z-|L|/2|$.
 To control $Z$, generate the entire input in its natural
 order using independent uniform random variables $U_i$ on
 $[0,1]$. Set $X_i=1$ if $U_i$ lies below the conditional
-probability $P_i$ of a one given the preceding bits. Compare
+probability $P_i$ of a one given the preceding bits. Set
+$P_i=0$ on histories of probability zero. Compare
 with the fair bit $1_{\{U_i<1/2\}}$. Its chance of disagreeing
-with $X_i$ is $\mathbb E|P_i-1/2|$. For binary entropy $b$,
+with $X_i$ is $\mathbb E|P_i-1/2|$. For the binary entropy
+$b(p)=-p\log_2 p-(1-p)\log_2(1-p)$,
 \[
  1-b(p)\ge 2(p-1/2)^2/\ln2,
 \]
