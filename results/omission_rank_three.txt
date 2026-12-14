@@ -1,0 +1,15 @@
+3 (7,) good triple, required quarter 1 0
+4 (7,) good triple, required quarter 47 18
+4 (7, 11) good triple, required quarter 10 1
+5 (7,) good triple, required quarter 21263 21406
+5 (7, 11) good triple, required quarter 7022 3561
+5 (7, 25) good triple, required quarter 7333 1788
+separated lists by group {'P': 8, 'P,Q': 27, 'C3': 4, 'C3 masks': 10, 'C1 four': 12, 'C1 five': 909, 'C1 six': 192, 'C1 ordinary': 12, 'C1 paired': 3} total 1177
+comparisons 50816
+6 tables by number of exceptional triples [63, 64, 23] minimum 7
+7 tables by number of exceptional triples [41, 58, 51] minimum 15
+8 tables by number of exceptional triples [35, 46, 69] minimum 31
+6 sharp tables, good triple, forced highs, most low 96 26 368 3
+7 sharp tables, good triple, forced highs, most low 96 21 478 3
+8 sharp tables, good triple, forced highs, most low 96 11 634 3
+9 sharp tables, good triple, forced highs, most low 120 22 840 3
