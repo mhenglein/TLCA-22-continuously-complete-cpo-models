@@ -21,6 +21,7 @@ import PrivateFree
 import PrivateBound
 import LocalRank
 import SharedOutputs
+import PartnerBound
 
 #print axioms Independent.noBeta
 #print axioms Independent.noBetaEta
@@ -853,3 +854,13 @@ import SharedOutputs
 #print axioms SharedOutputs.Omissions.controls
 #print axioms SharedOutputs.regular
 #print axioms SharedOutputs.clash
+#print axioms PartnerBound.Low
+#print axioms PartnerBound.four
+#print axioms PartnerBound.seven
+#print axioms PartnerBound.controls
+#print axioms PartnerBound.scale
+#print axioms PartnerBound.row
+#print axioms PartnerBound.costs
+#print axioms PartnerBound.exactDiv
+#print axioms PartnerBound.margin
+#print axioms PartnerBound.count
