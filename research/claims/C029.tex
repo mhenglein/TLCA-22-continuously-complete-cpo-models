@@ -125,11 +125,12 @@ incident value meeting $Y$ at most once. It suffices to test
 $m=k+2d$ and assignments fixing the empty set and singletons.
 \end{theorem}
 
-\section{Counting by deletions}
+\section{Counting by deletions}\label{sec:deletions}
 A contraction $H$ on the subsets of a finite set $E$ is an
 increasing map with $H(A)\subseteq A$. Its loss is the largest
 $|A\setminus H(A)|$. This equals the largest size of an input
-with empty output, since $H(A\setminus H(A))=\varnothing$.
+with empty output, since
+$H(A\setminus H(A))\subseteq H(A)\cap(A\setminus H(A))=\varnothing$.
 
 \begin{lemma}\label{lem:contract}
 Let $|E|=q$ and $0\le b<q$. Then $P_{q-b}$ implies
@@ -158,7 +159,10 @@ shrink $F(A)$. Every value $C(S)$ has size at most $m-k+|S|$,
 since otherwise adjoining the missing labels would force $V$
 on an allowed input. Hence $|F(A)|\le m-1-|A|$.
 If $H(A)=\varnothing$ then $F(A)$ contains the union of the pair
-values, of size $m-d-1$. Thus the loss is at most $d$.
+values, of size $m-d-1$. Hence $|A|\le d$ for every
+empty observation. For arbitrary $A$ apply this to
+$A\setminus H(A)$, whose observation is empty. Thus the
+loss is at most $d$.
 Distinct observations force distinct actual values, as
 in~\cite[Theorem~2.3]{exception}.
 
@@ -205,8 +209,7 @@ Add a further set of $d$ labels, called holes. Assign one
 hole to each $y\in R$, with $h$ assigned to $j$. Assign the
 remaining $d-a$ holes to $j$ as well.
 
-Begin $C(S)$ with $S$ and apply the following rules. All
-conditions refer to the original $S$.
+Start with $S$. Test the following conditions on the original input.
 \begin{enumerate}
 \item If $U\subseteq S$, adjoin $z$.
 \item If $i\in S$ and $|S|\ge2$, adjoin all of $P$.
@@ -351,7 +354,9 @@ extend $C$ by $V$ on sets of size at least $k$. Then
               G(A)=V\setminus C(V\setminus A)
 \]
 is a contraction. Its empty outputs occur precisely on inputs
-of size at most $m-k$, so its loss is $m-k$. Its image has
+of size at most $m-k$. The largest such input has size
+$m-k$, which equals the loss by the identity at the start
+of Section~\ref{sec:deletions}. Its image has
 at least $2^k$ elements. Discarding the added value gives
 $P_k$.
 \end{proof}
@@ -494,6 +499,20 @@ restore $M$ and every other core label, forcing the full
 value.
 \end{example}
 
+\begin{remark}
+The assignment of \cref{th:free} itself has many values
+outside our count. It fixes all inputs of size at most $k-3$
+avoiding $i$. Choose $k+1$ labels other than $i$.
+In each complementary pair of subsets of these labels,
+one member has size at most $k-3$ since $k\ge17$.
+This gives at least $2^k$ distinct values omitting $i$.
+At a first failing rank every counterexample has
+at most $2^{k-1}-1$ values omitting any given label $v$.
+Indeed $S\mapsto C(S+v)\setminus\{v\}$ on the other labels
+has rank $k-1$, forcing at least $2^{k-1}-1$ values
+containing $v$ among at most $2^k-2$ values.
+\end{remark}
+
 \subsection{Application to finite ranges}
 Take a pointed bounded-complete algebraic directed-complete
 partial order. Directed sets are nonempty. Application is
@@ -509,8 +528,9 @@ Under $R_2$ the statement that every finite first failure is
 $2^n-1$ for some $n\ge2$ is equivalent to all the $P_k$
 by~\cite[Theorem~4.2]{family}. Thus it is also equivalent to
 the restricted local bound of \cref{th:equiv}. The examples
-of~\cite{models} attain every proposed size. A first failure means the least range size of a finite-range
-Scott-continuous self-map which is not a row, when one exists.
+of~\cite{models} attain every proposed size. A first failure
+means the least range size of a finite-range Scott-continuous
+self-map which is not a row, when one exists.
 The unrestricted bound remains open. The first unresolved interval is still
 111 through 126~\cite{exception}. Constructing a model from
 a failure uses the minimum at a first failing rank, as
