@@ -174,10 +174,11 @@ by a previously chosen word is at most
 The last inequality follows from
 $48\ell\,2^\ell\le24\cdot 2^{2\ell}\le M-3$.
 By \eqref{eq:balls} the excluded fractions sum to less than
-one. From the word for $T$ remove $|T|$ letters, including
-every letter in $T$. The remaining set $W_T$ lies in
-$D\setminus T$, has size $r-|T|$ and meets any other
-$W_{T'}$ in fewer than $32t$ labels.
+one. For $T$ let $B$ consist of its word's $r$ distinct letters.
+Delete $B\cap T$ first, then any $|T|-|B\cap T|$ remaining
+positions. This is possible since $|T|\le t<r$. The remainder
+$W_T\subseteq D\setminus T$ has size $r-|T|$. Deletion cannot
+enlarge intersections, so $|W_T\cap W_{T'}|<32t$ for $T\ne T'$.
 
 \subsection{The rule on every input}
 \begin{proof}[Proof of \cref{lem:change}]
@@ -553,7 +554,9 @@ for the \href{\repository/blob/f84a86411bef85b897e6db64749aa2b034fd5265/results/
 They include every short input in a two-witness example, all
 inputs of \cref{ex:six} and its square within their ranks,
 and selected inputs for 357 witnesses constructed from affine
-lines. These are checks of examples. The missing step is
+lines. An \href{\repository/blob/92d5b93ba524b9221c071c174c7f5535cbaf6580/results/avoidance_control.py}{additional check}
+tests 36,800 word and target pairs. These tests concern examples.
+The missing step is
 a uniform lower bound such as the one-label test of
 \cref{th:dense}, or a failing assignment.
 The project uses AI for research, writing and internal review.
