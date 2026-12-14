@@ -1,0 +1,14 @@
+e, sufficient h, first-failure h 1 3 3
+e, sufficient h, first-failure h 2 6 6
+e, sufficient h, first-failure h 3 9 9
+e, sufficient h, first-failure h 4 14 13
+e, sufficient h, first-failure h 5 24 16
+e, sufficient h, first-failure h 8 51 26
+e, sufficient h, first-failure h 16 119 55
+e, sufficient h, first-failure h 32 269 114
+e, sufficient h, first-failure h 64 585 235
+h 3 stopping sizes [(1, 10), (2, 54)] certified 3
+h 4 stopping sizes [(1, 5), (2, 10), (3, 49)] certified 10
+h 5 stopping sizes [(1, 4), (2, 1), (3, 7), (4, 52)] certified 28
+h 6 stopping sizes [(3, 6), (4, 58)] certified 27
+h 7 stopping sizes [(4, 64)] certified 32

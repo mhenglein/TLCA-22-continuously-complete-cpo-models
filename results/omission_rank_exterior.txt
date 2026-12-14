@@ -1,0 +1,5 @@
+B times Omega, including singular cases 5440
+synthetic k d 5 1 middle ranks 57 62 of 70 full 200 of 256 minimum defect 1
+synthetic k d 6 1 middle ranks 240 228 of 252 full 832 of 1024 minimum defect 5
+synthetic k d 5 2 middle ranks 226 222 of 252 full 768 of 1024 minimum defect 1
+synthetic k d 6 2 middle ranks 912 814 of 924 full 3264 of 4096 minimum defect 4

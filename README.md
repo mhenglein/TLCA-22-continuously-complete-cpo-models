@@ -2,7 +2,7 @@
 
 **[Honsell’s question](https://tlca.di.unito.it/opltlca/problem22.pdf)** asks whether a CPO λ-model representing every Scott-continuous self-map can have exactly λβ or exactly λβη as its theory on closed terms.
 
-[Local tests within three swaps](notes/2026-12-14-omission-local.md) can force a minimal output contained in at least 2^(k−1) large outputs. The proof gives a necessary condition on every input of a counterexample. The general spectrum remains open.
+[Local tests within three swaps](notes/2026-12-14-omission-local.md) can force a minimal output contained in at least 2^(k−1) large outputs. The proof gives a necessary condition on every input of a counterexample. A [random-order argument](notes/2026-12-14-omission-prefix.md) finds a frequent label under weaker size tests. The general spectrum remains open.
 
 [A theorem on nested sets](notes/2026-12-14-omission-matroid.md) forces a matroid basis among their labels. [Sparse examples](notes/2026-12-14-omission-sparse.md) show why the resulting tests alone cannot prove the sharp count. The general model spectrum remains open.
 
