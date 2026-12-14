@@ -284,10 +284,12 @@ too, so its capacity remains $4^r$.
 
 Finally, a good input for $J$ is good for $H^r$ since $J$ only
 discards outputs. Each projection must therefore be good for $H$.
-In a block containing at most two labels the state is empty.
-With at most one ordinary label, an outside ordinary label cannot
-survive adjunction. With two ordinary labels, the two missing
-ones would each have to be the successor of the other. Thus at
+Consider a block with at most two labels. If it contains no
+ordinary label, even the completed group $G$ cannot make an
+adjoined ordinary singleton survive. Otherwise no auxiliary group
+is complete. With one ordinary label, adjoining a second gives
+empty ordinary output. With two, the two missing ones would
+each have to be the successor of the other. Thus at
 least three labels per block are needed. Taking just an ordinary
 triple in each block works, since adjoining the missing ordinary
 label completes $D$ and adjoining an auxiliary label keeps it.
@@ -338,12 +340,17 @@ Use $0,1$ next except in state $B$, where $1,2$ work. In each
 case the two rules realize all four patterns. The 1468 outputs
 are fewer than $2^{11}$, so the maximum depth is ten. Depths add
 on products. Concatenation gives the lower bound. For the upper
-bound, at any query in a block choose a feasible answer that
-reduces its remaining maximum depth by at least one. If both
-answers retained that depth, placing the query above the two
-trees would increase it. Along a complete tree both answers are
-feasible, and the family left by any path is still a product.
-This strategy bounds the depth by the sum. Apply the equality
+bound write $d(\mathcal Y)$ for the depth of a nonempty family.
+If a query splits it into two nonempty parts $\mathcal Y_0$,
+$\mathcal Y_1$, then
+\[
+  1+\min_{b\in\{0,1\}}d(\mathcal Y_b)\le d(\mathcal Y)
+\]
+by placing that query above the two trees, trimmed to equal depth.
+Every path leaves a product of restricted families, since a query
+affects just one block. Both answers are feasible in a complete
+tree. Choose the answer decreasing that block's depth by at least
+one. The sum of depths bounds the path length. Apply the equality
 of images proved in \cref{th:products}.
 \end{proof}
 
