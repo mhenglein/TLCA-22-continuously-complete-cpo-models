@@ -1,0 +1,477 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{tlca22}
+\newcommand{\proofrev}{b00fb15ea2cf0254f757504e7322079a4e310129}
+\title{Counting monotone set assignments\\by the pairs they omit}
+\author{TLCA 22 verification project}
+\date{14 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Consider an increasing map on the subsets of size less than seven
+of a finite set. Assume each value contains its input and misses
+at least one label. We prove that there are at least 109 different
+values, improving the previous lower bound of 108. For a value missing
+two labels, we can usually exclude at least one further label
+from all the inputs counted for that value. In the exceptional case the image of the omitted
+pair can pay the difference. The counting principle applies at
+all ranks from five onwards. For the ordered combinatory algebras
+specified below, representation through 63 values implies
+representation through 108. The conjectured upper endpoint is 126.
+\end{abstract}
+
+\section{The bound}\label{sec:main}
+
+Let $V$ have $m$ elements and let $2\le k\le m$. An
+\emph{assignment of rank $k$} gives each $S\subseteq V$ with
+$|S|<k$, including $\varnothing$, a value $C(S)$ satisfying
+\[
+ S\subseteq C(S)\subsetneq V,\qquad
+ S\subseteq T\ \Longrightarrow\ C(S)\subseteq C(T)
+ \quad (|T|<k).
+\]
+Write $n$ for the number of distinct values. We do not assume
+idempotence. Adding a fixed set of $m-k$ labels to each input
+gives $2^k-1$ values. This is optimal through rank six~\cite{colours}.
+
+\begin{theorem}\label{th:main}
+Every assignment of rank seven has $n\ge109$.
+If $n=109$ is attainable, the least number of labels attaining
+it lies between $13$ and $19$ inclusive.
+\end{theorem}
+
+The previous estimate of 108~\cite{twice} counted each value
+$D$ with weight $1/|D|$ at every label occurring in an input
+for it, subject to restrictions on input size. We raise the weight
+for outputs omitting exactly two labels. The crucial case arises
+when every member of $D$ can occur. The value on its complement
+then has only two positions arising from pairs. We can
+lower their weights without affecting other pairs. We first prove this trade at general rank.
+
+\subsection{Consequence for finite ranges}
+
+Let $D$ be a pointed partially ordered set with directed suprema
+and suprema of bounded subsets. Directed sets are nonempty, with
+each pair bounded in the set. Assume algebraicity, so the compact
+points below each point form a directed set with that supremum.
+A compact point below a directed supremum lies below a member.
+Scott-continuous maps preserve order and directed suprema.
+Assume separately Scott-continuous application, written by
+juxtaposition, with
+\[
+ Kxy=x,\qquad Sxyz=xz(yz),\qquad Lxy=y,\qquad
+ (\forall x,\ px\le qx)\ \Longrightarrow\ p\le q.
+\]
+Write $R_j$ when every Scott-continuous self-map with at most
+$j$ values has the form $x\mapsto px$ for some $p\in D$.
+These are the hypotheses of~\cite{counts}. There is no
+countability or coherence assumption.
+
+\begin{corollary}\label{cor:domain}
+We have $R_{63}\Rightarrow R_{108}$. Under $R_2$ the possible
+least finite sizes of the range of an unrepresented map through
+108 are exactly $3,7,15,31,63$.
+\end{corollary}
+\begin{proof}
+If such a least size $b>63$ exists, the finite characterization
+in~\cite[\S\S1,4]{family} gives a downward closed family of proper
+subsets of a finite set, containing all singletons, on which the
+minimum number of assignment values is $b$. If a smallest set
+outside the family has size $k$, adjoining its complement to
+each input gives at most $2^k-1$ proper values. Hence $k\ge7$.
+Restrict an assignment attaining $b$ to inputs of size less than
+seven and apply \cref{th:main}. Thus $b\ge109$. Use the earlier
+exclusions~\cite{colours} and examples~\cite{examples} for the list.
+\end{proof}
+
+The classification at all ranks is equivalent to the proposed
+bound of $2^k-1$ for every assignment~\cite[Theorem~4.2]{family}.
+Realization there uses a minimum. The question differs from
+Honsell's problem about closed equations under representation
+of all Scott-continuous self-maps~\cite{honsell}.
+
+\section{Positions and omitted pairs}\label{sec:cost}
+
+Assume $k\ge5$. A \emph{middle value} has a generator $S$, that
+is, $C(S)=D$, with $2\le |S|\le k-2$. A position $(i,D)$ is
+\emph{used} if such an $S$ contains $i$. Count it once however
+many such $S$ exist. It is \emph{incident} if one such $S$ is
+a pair. We have
+\begin{equation}\label{eq:cap}
+              |C(S)|\le m-k+|S|,
+\end{equation}
+since otherwise adjoining all missing labels to $S$ would
+force the full output on a permitted input. Thus a middle
+value has size at most $m-2$ and a pair value at most
+$c=m-k+2\le m-3$.
+
+Call a pair $X$ \emph{exclusive} if $X\subseteq C(Y)$ for a pair
+$Y$ implies $Y=X$. It is not enough for $X$ to be the only
+pair with value $C(X)$.
+
+\begin{lemma}\label{lem:exclusive}
+Suppose $D=V\setminus X$ for a pair $X$. If $X\subseteq C(Y)$
+for a pair $Y$, no member of $Y$ is used at $D$. In particular,
+if every member of $D$ is used then $X$ is exclusive.
+For an exclusive pair $X$, the incident positions of $C(X)$
+are exactly the members of $X$. Distinct exclusive pairs have
+distinct values.
+\end{lemma}
+\begin{proof}
+A generator of $D$ of size at most $k-2$ meeting $Y$ would
+have union with $Y$ of size at most $k-1$. Its value would
+contain $D\cup X=V$. If all members are used this gives
+$Y\subseteq X$, hence equality. The last assertions follow
+from $C(Y)=C(X)\Rightarrow X\subseteq C(Y)$.
+\end{proof}
+
+Put $p=1/(m-3)$. Give a used position at $D$ of size $b$
+the following weight.
+\begin{enumerate}
+\item For a nonincident position use
+$v_{m-b}=1/\min\{m-3,\max\{c,b\}\}$.
+\item For an incident position use $1/b$, except at the value of
+an exclusive pair, where we use
+\begin{equation}\label{eq:u}
+        u(b)=\min\left\{\frac1b,\ \frac{1-p-(b-2)/c}{2}\right\}.
+\end{equation}
+\end{enumerate}
+The second entry of the minimum is positive since $b\le c$
+and $1/c\ge p$. Write $w_i$ for the sum of weights at $i$.
+
+\begin{proposition}\label{prop:pay}
+The sum $\sum_i w_i$ is at most the number of middle values.
+\end{proposition}
+\begin{proof}
+Each $D$ has at most $b$ used positions. For $b\le m-3$ each
+weight is at most $1/b$. Moreover, when $D$ is the value of an
+exclusive pair, its total is at most $2u(b)+(b-2)/c\le1-p$
+by \cref{lem:exclusive}. This allows nonincident uses of the
+same output.
+
+For $b=m-2$ there are no incident positions. At most $m-3$
+uses cost at most one. Otherwise the total is $1+p$.
+By \cref{lem:exclusive} we can pay the excess $p$ from
+$C(V\setminus D)$. These paying values are all different
+and have size at most $m-3$.
+\end{proof}
+
+\begin{example}\label{ex:pair}
+Take $V=\{0,\ldots,8\}$, $k=7$, $X=\{0,1\}$ and $D=V\setminus X$.
+Fix inputs of size below two. On all others adjoin $\{2,3\}$
+if $|S\cap D|<5$ and adjoin $D$ otherwise. This is increasing.
+In the first case the union has size at most eight. In the second
+it misses a member of $X$. The five-subsets of $D$ use all seven
+positions, costing $7/6$. The pair $X$ is exclusive and has
+value $B=\{0,1,2,3\}$. The two other positions on $B$ are used
+via triples. Thus $B$ costs $2(1/6)+2(1/4)=5/6$.
+
+For contrast, on the same labels adjoin $D$ when the input
+contains at least five members of $D\setminus\{2\}$ and adjoin
+$X$ when it contains $\{0,2\}$. Otherwise leave it unchanged.
+Both conditions are increasing. They cannot hold together on
+a permitted input. The first leaves at least one of $X$ absent
+and the second adds at most one label. Now $C(\{0,2\})$
+contains $X$. Label 2 is unavailable at $D$, while any five
+of its other six members generate it. The total cost is one.
+\end{example}
+
+\section{Local counts at rank seven}\label{sec:local}
+
+Fix any attainable budget $n\le109$ and use the fewest labels
+for at most $n$ values. By the result through rank six~\cite{colours},
+seven would be the first rank at which $2^k-1$ fails.
+The reduction of~\cite[\S3 and Theorem~5.1]{free} gives
+$9\le m\le33$, fixed empty set and singletons, and all
+$m$ coatoms $V\setminus\{i\}$ as outputs. A six-set $W$ is
+\emph{free} if each $x\in W$ is absent from $C(W\setminus\{x\})$.
+None is free, since then all 64 subsets have distinct traces
+on $W$ and omit a common label $i\notin C(W)$. Adjoining $i$
+to rank-six inputs on the remaining labels and deleting it
+from the outputs gives 63 more values before deletion.
+By \cref{prop:pay} and \eqref{eq:cap},
+\begin{equation}\label{eq:n}
+             2m+1+\sum_{i\in V}w_i\le n.
+\end{equation}
+
+Fix $i$. Write $e$ for the number of its incident values and $r$
+for the least number of them covering $V$. They cover by
+extensivity. Any five generating partners together with $i$
+form an input. Also a value $B$ can be extended to a cover by
+one partner per missing label. Hence
+\begin{equation}\label{eq:cover}
+ 6\le r\le e\le m-1,\qquad |B|\le m+1-r.
+\end{equation}
+Use the notation
+\[
+ v_2=v_3=p,\qquad v_4=\frac1{m-4},\qquad
+ v_j=\frac1{m-5}\ (j\ge5),\qquad a_j=u(m-j)\ (5\le j\le m-2).
+\]
+An incident value missing $j$ labels costs at least $a_j$.
+The sequence $a_j$ is nondecreasing by \eqref{eq:u}.
+We have $a_5=v_5-p/2$, $a_6\ge v_5$ and $2p\ge v_5$.
+Thus except for an exclusive pair of maximum size $m-5$,
+every used position with at least $j$ omissions costs at least
+$v_j$. Let $T=15v_4+35p$.
+
+\subsection{Small covers and maximum pair values}
+
+We use the selections of distinct values in~\cite[\S4]{twice}.
+We give the counts explicitly to distinguish which positions
+can take the smaller price.
+
+\begin{lemma}\label{lem:small}
+Use the first applicable row below to bound $w_i$ from below.
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+Condition & Lower bound\\
+\midrule
+An incident value has size $m-5$ & $6v_5+T+7p$\\
+$e=6$ & $4a_7+2a_6+18v_5+14v_4+18p$\\
+$e=7$ & $7a_6+T+\min\{2p,9(v_5-p)\}$\\
+$e\ge8,\ r=6$ & $8a_6+T$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{lemma}
+\begin{proof}
+The first row uses $6,15,20,15$ distinct values at successive
+input sizes two through five, with at least eight more,
+by~\cite[Lemma~2.1]{shared}. Before the discount these give
+$6v_5+T+8p$ by \eqref{eq:cap}. Fix an exclusive pair
+$\{i,x\}$ of maximum output size if one exists. Every other
+exclusive pair $\{i,y\}$ has $y\notin C(\{i,x\})$. By the
+proof of~\cite[Lemma~2.3]{free} at most one such outside
+partner has maximum output size. Indeed, two such outputs
+would replace the same member of $C(\{i,x\})$ by their
+respective partners by the triple cap. The complement of their
+common part would be a free six-set. Thus at most two positions
+lose $p/2$ each.
+
+In the remaining cases all incident values cost at least $a_6$.
+Colour partners by their incident values. For $e=6$, adjoin
+one representative of each colour in $J$ to $i$, varying
+representatives. Different $J$ give disjoint families.
+By~\cite[Lemma~2.2]{shared}, there are two distinguished colours
+such that, if $J$ omits $b$ of them and gives just one value,
+it misses at least $6-|J|+b$ labels. For singletons this gives
+$4a_7+2a_6$. For $2\le |J|\le4$, two distinct values would
+already supply $2p\ge v_5$. Counting $J$ with multiplicity
+$\binom2b\binom4{|J|-2+b}$ gives respectively
+$14v_5+v_4$, $4v_5+12v_4+4p$ and $v_4+14p$.
+
+For $e=7$ the tournament selection of~\cite[\S\S2--3]{colours}
+as applied in~\cite[\S4.1]{twice} gives the seven incident
+values and $15,20,15$ more through sizes three, four and five.
+Either there are two further values, or nine of the first
+fifteen and nine of the next twenty miss at least one extra
+label. In the latter case the gain is
+$9(v_5-v_4)+9(v_4-v_3)$. For $e\ge8$ and $r=6$ the same
+three counts beyond the incident values follow by projection
+as explained below. We need no further gain in this case.
+\end{proof}
+
+\subsection{Projection to a minimum cover}
+
+Choose a minimum cover by inclusion-maximal incident values
+$B_a=C(\{i,x_a\})$, indexed by $a\in I$. We can enlarge the
+members of any minimum cover within the incident family.
+No two can then coincide by minimality. Partition $V$ by
+assigning each label to a covering set. Write $F_a\subseteq B_a$
+for the parts. Each $B_a$ has a member in no other retained
+set. For $|J|<6$ let
+\[
+ D_J=C(\{i\}\cup\{x_a:a\in J\}),\qquad
+ Q(J)=\{a\in I:F_a\subseteq D_J\}.
+\]
+By~\cite[Lemma~2.1]{twice}, $Q$ is an assignment of rank six
+on $r$ labels fixing singletons and the empty set. Each incomplete
+part supplies its own missing label, so
+\[
+                  m-|D_J|\ge r-|Q(J)|.
+\]
+For $2\le |J|\le4$ no
+$D_J$ is incident, since it contains at least two distinct
+maximal incident values. Thus for each distinct such $Q(J)$
+we can add $v_{r-|Q(J)|}$ to the incident bound. For $r=6$
+the projection is the identity by \eqref{eq:cap}. This proves
+the last row of \cref{lem:small}.
+
+Suppose $e\ge8$ and $r\ge7$, still without any maximum incident
+value. The incident contribution is at least
+\[
+ A_r=r a_{r-1}+\begin{cases}a_7&r=7,\\0&r>7.\end{cases}
+\]
+For $r>7$ use \eqref{eq:cover}. For $r=7$ at least one of
+eight values, including the retained seven, has size below
+$m-6$. Otherwise, choosing one private label per retained set,
+each consists of its label and everything outside the seven.
+An eighth distinct set of this size would contain at least
+two of the seven labels, giving a six-cover with five retained
+sets.
+
+For $r\ge12$ the bound is
+\begin{equation}\label{eq:big}
+                    w_i\ge A_r+\max\{0,62-2r\}p .
+\end{equation}
+Enlarge values of $Q$ on five-sets to coatoms. The resulting
+assignment has at least 63 values and at most $1+2r$ on
+the empty set, singletons and five-sets together.
+
+For $7\le r\le11$ with a free five-set in $Q$, the selection
+of~\cite[\S4.3]{twice} gives
+\begin{equation}\label{eq:free}
+ w_i\ge A_r+15v_4+\begin{cases}35p&r=7,\\34p&r>7.\end{cases}
+\end{equation}
+Indeed the traces on the free set give $10,10,5$ values.
+Choose a label omitted by the value on the whole free set.
+The rank-five count through that label gives at least
+$5,15,24$ cumulatively at sizes two to four, with 25 at the
+last size for $r=7$. These are disjoint from the trace values.
+
+\subsection{The remaining projection}
+
+Suppose $7\le r\le11$ and $Q$ has no free five-set. Put
+\[
+ \lambda=\begin{cases}p&r=9,\\0&r\ne9,\end{cases}
+ \qquad g_j=\frac{v_j-\lambda}{r-j}\quad(2\le j\le r-2).
+\]
+At $r=9$, $Q$ has at least 45 middle values by
+\cite[Lemma~3.1]{twice}. Set aside $\lambda$ on each of them.
+Split the remainder among the members of the value. A member
+of a value missing $j$ labels now contributes $g_j$.
+These prices are nonnegative and nondecreasing, including
+$g_2=g_3=0$ when $r=9$.
+
+For clarity we reproduce the numerical rule of~\cite[\S4.4]{twice}.
+Write $P=6g_5+10g_3+10g_2$. For $r=7$ let $L$ be the lesser
+of $3g_5+3g_4+12g_3+11g_2$ and $P$. Otherwise let
+\begin{align*}
+ F={}&2g_5+3g_6+g_3+6\min(g_4,2g_3)+3\min(g_5,2g_3)\\
+    &+3g_2+6\min(g_3,2g_2)+\min(g_4,2g_2)
+\end{align*}
+and take $L$ to be the least of
+\begin{align*}
+ &3g_5+3g_4+12g_3+11g_2,\quad F,\quad P+2g_2,\\
+ &P+g_2+5(g_4-g_3),\quad P+6(g_4-g_3),\quad
+ P+g_5,\quad 7g_6+8g_3+9g_2 .
+\end{align*}
+These are the rank-six selections at each member of $I$.
+They use only the order and nonnegativity of the $g_j$.
+In particular $F$ takes the cheaper of a single value with
+additional omissions and two values at the basic price.
+The resulting bound is
+\begin{equation}\label{eq:inner}
+                     w_i\ge A_r+45\lambda+rL.
+\end{equation}
+
+\section{The comparison}
+
+\begin{proof}[Proof of \cref{th:main}]
+At a label of at most average weight take a bound $w$ from
+\cref{lem:small} or \eqref{eq:big}, \eqref{eq:free}, \eqref{eq:inner}.
+Then $2m+1+mw\le n$ by \eqref{eq:n}. The table gives the least
+excess $2m+1+mw-108$ by case. In each column of cases, take
+$m=9,\ldots,33$ and use only $r<m$.
+
+\begin{center}
+\begin{tabular}{lrr@{\qquad}lrr}
+\toprule
+Case & $m$ & Excess & Case & $m$ & Excess\\
+\midrule
+Maximum & 14 & $158/33$ & $r=7$ &14&$14/33$\\
+Six colours &16&$2891/1287$ & $r=8$ &15&$17/33$\\
+Seven colours &15&$73/88$ & $r=9$ &16&$321/715$\\
+Six-cover &14&$4/33$ & $r=10$ &18&$30/91$\\
+ & & & $r=11$ &19&$449/360$\\
+ & & & $r\ge12$ &20&$223/51$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+To reproduce the comparison, for each $m$ use the four rows
+of \cref{lem:small}, splitting the minimum in the third row.
+For $7\le r\le\min(11,m-1)$ take \eqref{eq:free} and
+\eqref{eq:inner}, testing each entry defining $L$. For
+$12\le r<m$ take \eqref{eq:big}. This gives 1,183 rational
+comparisons. For instance, at $m=14$, $a_6=(3/9-1/11)/2$,
+and the six-cover row gives
+\[
+  29+14\left(8a_6+\frac{15}{10}+\frac{35}{11}\right)
+       =108+\frac4{33}.
+\]
+Every excess is positive, forcing $n\ge109$. Restricting the loop to
+$m\notin[13,19]$ gives minimum $171/154>1$ at $m=20$.
+This proves both assertions.
+\end{proof}
+
+Two cautions are useful. With $\lambda=0$ throughout, the row
+for $m=16$, $r=9$ and a maximum projected pair would give an
+excess of $-2109/5005$. Also, a feasible local cost does not
+give an assignment. To reach 127 it may help to compare the
+pair values at different labels. For instance, if $B$ and
+$B'$ are both incident at $i$, they can be extended to a
+cover by adding one partner per missing label. Thus
+$|B\cup B'|\le m+2-r$, a constraint on the simultaneous
+choices of incident values.
+
+\section{Formal verification}
+
+In Lean 4.36.0, \lean{PrivateFree}{11}{assignments} are tested
+on lists by membership. The formal
+\lean{IncidenceCost}{13}{use predicate} allows any input with
+room for one more label, and only requires the output to cover
+the complement of the pair. The
+\lean{IncidenceCost}{17}{exclusion},
+\lean{IncidenceCost}{46}{saturation} and
+\lean{IncidenceCost}{55}{endpoint} lemmas prove the implications
+of \cref{lem:exclusive}. The \lean{IncidenceCost}{72}{identity
+assignment} and its \lean{IncidenceCost}{90}{positions} test the
+exception.
+
+The \lean{IncidenceCost}{111}{price checks} and
+\lean{IncidenceCost}{151}{cost list} use the common denominator
+\[
+                 2\operatorname{lcm}(1,\ldots,31)
+                  \operatorname{lcm}(1,\ldots,9).
+\]
+The first factor after 2 clears $b$, $m-3$, $m-4$, $m-5$.
+The last clears $r-j$ in the projection. Lean proves the
+\lean{IncidenceCost}{169}{strict comparison} and
+\lean{IncidenceCost}{178}{conditional bound} given a listed cost
+and its budget inequality. The
+\lean{IncidenceCost}{186}{boundary check} tests the arithmetic
+at fourteen labels. The sum over positions, the selection of
+local bounds, the finer label interval and both results in
+\cref{sec:main} are proved on paper.
+
+With Python 3.11 or later run
+\href{\repository/blob/\proofrev/results/incidence_control.py}{\texttt{python3 results/incidence\_control.py}}
+for the fraction calculation and two nine-label tables. Run
+\texttt{python3 standalone/check.py} for the exact axiom audit
+and kernel replay in Lean and Nanoda. The allowed axioms are
+propositional extensionality, classical choice and quotient
+soundness. This project uses AI for proofs, writing and internal
+review.
+
+\begin{thebibliography}{9}
+\bibitem{honsell} F.~Honsell.
+\href{https://tlca.di.unito.it/opltlca/problem22.pdf}{TLCA problem 22},
+submitted 2007, list updated 2014.
+\bibitem{examples} TLCA 22 verification project.
+\claim{C013.pdf}{Sharp finite tests for continuous representation}.
+\bibitem{counts} TLCA 22 verification project.
+\claim{C017.pdf}{Finite ranges of continuous maps in ordered combinatory algebras}.
+\bibitem{family} TLCA 22 verification project.
+\claim{C018.pdf}{A finite characterization of first failures of continuous representation}.
+\bibitem{free} TLCA 22 verification project.
+\claim{C020.pdf}{Free sets and local covers in monotone set assignments}.
+\bibitem{shared} TLCA 22 verification project.
+\claim{C021.pdf}{Counting shared outputs of monotone set assignments}.
+\bibitem{colours} TLCA 22 verification project.
+\claim{C022.pdf}{Omitted colours and finite ranges in ordered combinatory algebras}.
+\bibitem{twice} TLCA 22 verification project.
+\claim{C023.pdf}{Counting omitted labels twice in monotone set assignments}.
+\end{thebibliography}
+\end{document}
