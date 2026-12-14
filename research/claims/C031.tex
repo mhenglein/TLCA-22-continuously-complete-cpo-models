@@ -96,11 +96,12 @@ Consequently \cref{th:main} gives at least
 $2^{k-3d/2}-1$ values for every such assignment. In the
 regime $d\to\infty$, $d=o(k)$, a bound $2^{k-o(d)}$ on
 the restricted assignments of~\cite[Theorem~1.2]{omission}
-would settle the whole question. Indeed, on $k+d$ labels
-that many distinct values already give the required single
-omission count by the bias estimate and tail argument
-of~\cite[\S3.2]{omission}. A linear loss beyond $d$ in the
-image exponent leaves a gap.
+would settle the whole question. Indeed, if the conjecture
+fails, the last assertion of that theorem gives, for some
+$c>0$ and every sufficiently large $k$, a restricted assignment
+with fewer than $2^{k-cd}$ values in total. This contradicts
+even a uniform $2^{k-o(d)}$ bound at arbitrarily large $k$.
+A linear loss beyond $d$ in the image exponent leaves a gap.
 
 The motivation is a question about representation of
 continuous self-maps. Under the hypotheses of~\cite[\S1]{family}
@@ -202,11 +203,12 @@ probability on later bits of density $p$.
 
 Now average the status and the earlier bits. Every other
 input bit is independently present with probability
-$t/2+(1-t)p=q$. Thus the probability just obtained averages
-to $\Pr(i\notin H(X_q\cup\{i\}))$. For the unforced input,
-independence of bit $i$ gives
+$t/2+(1-t)p=q$. Write $X_q^{(i)}$ for this subset of
+$V\setminus\{i\}$. Adjoin $i$ independently with probability
+$q$ to obtain $X_q$. The forced event ignores this extra bit.
+Hence
 \[
- q\Pr(i\notin H(X_q\cup\{i\}))
+ q\Pr(i\notin H(X_q^{(i)}\cup\{i\}))
        =\Pr(i\in X_q\setminus H(X_q)).
 \]
 Summing gives \eqref{eq:mix}. The same $t$ is used to compute
@@ -368,8 +370,9 @@ Adding $d^2$ independent identity coordinates leaves the loss
 unchanged and makes $d=o(m)$.
 \end{proof}
 
-Already for $d=1$ on three labels the four fibre sizes are
-$4,2,1,1$, giving output entropy $7/4$ bits. For the entire
+Delete the first selected label on $\{1,2,3\}$. The outputs
+$\varnothing,\{3\},\{2\},\{2,3\}$ have respectively $4,2,1,1$
+preimages, giving output entropy $7/4$ bits. For the entire
 ordered family, forcing the first $d$ coordinates in
 \cref{cor:force} gives zero remaining deletions. Uniform input
 entropy and logarithmic image size can therefore give very
@@ -579,7 +582,8 @@ and the displayed hypothesis on costs holds for
 $c_{iw}=\lfloor n\sqrt{b_{iw}}\rfloor$. Divide by $nWL$ and
 let $n$ tend to infinity. Finite probabilities are continuous
 in $p,t$, so this count applies by limits to the two-copy
-argument. The sampling law, limiting argument, entropy rules,
+argument. Lean uses the worst-case $d$ in the sum.
+The sampling law, limiting argument, entropy rules,
 power refinement and constants are paper proofs. Lean does
 not prove \cref{th:main} end to end.
 
