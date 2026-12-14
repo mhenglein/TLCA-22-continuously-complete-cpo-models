@@ -27,6 +27,7 @@ import OmissionCost
 import IncidenceCost
 import Repricing
 import OneExtra
+import CommonCore
 import UpwardSelector
 import IntervalCode
 
@@ -945,6 +946,33 @@ import IntervalCode
 #print axioms OneExtra.count
 #print axioms OneExtra.control
 #print axioms OneExtra.nonemptyHalf
+#print axioms CommonCore.Row
+#print axioms CommonCore.Sub
+#print axioms CommonCore.Full
+#print axioms CommonCore.rest
+#print axioms CommonCore.fire
+#print axioms CommonCore.Map
+#print axioms CommonCore.inc
+#print axioms CommonCore.assign
+#print axioms CommonCore.extensive
+#print axioms CommonCore.increasing
+#print axioms CommonCore.bit
+#print axioms CommonCore.count
+#print axioms CommonCore.size
+#print axioms CommonCore.split
+#print axioms CommonCore.whole
+#print axioms CommonCore.proper
+#print axioms CommonCore.face
+#print axioms CommonCore.decode
+#print axioms CommonCore.encode
+#print axioms CommonCore.short
+#print axioms CommonCore.recover
+#print axioms CommonCore.uncode
+#print axioms CommonCore.restore
+#print axioms CommonCore.chosen
+#print axioms CommonCore.traces
+#print axioms CommonCore.unlisted
+#print axioms CommonCore.bridge
 #print axioms UpwardSelector.sub
 #print axioms UpwardSelector.base
 #print axioms UpwardSelector.states

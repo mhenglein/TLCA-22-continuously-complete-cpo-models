@@ -31,7 +31,7 @@ EndpointFive EndpointLocal EndpointCharge EndpointBound
 FamilyComplex FamilyExtract FamilyStage FamilyArrow FamilyFinite FamilyTower
 FamilySection FamilyLimit FamilyApply FamilyRel FamilyCode FamilyBind
 FamilyLift FamilyGround FamilyResult TraceBound TraceBoundAdaptive TraceBoundCover
-PrivateFree PrivateBound LocalRank SharedOutputs PartnerBound FibreBound OmissionCost IncidenceCost Repricing OneExtra
+PrivateFree PrivateBound LocalRank SharedOutputs PartnerBound FibreBound OmissionCost IncidenceCost Repricing OneExtra CommonCore
 UpwardSelector IntervalCode
 Machine Cone Tests Separation Joins Maximum Model Result""".split()
 BASE = {"propext", "Quot.sound"}
@@ -413,6 +413,33 @@ ROOTS.update({
     "OneExtra.count": CLASSICAL,
     "OneExtra.control": CLASSICAL,
     "OneExtra.nonemptyHalf": CLASSICAL,
+    "CommonCore.Row": set(),
+    "CommonCore.Sub": set(),
+    "CommonCore.Full": set(),
+    "CommonCore.rest": set(),
+    "CommonCore.fire": set(),
+    "CommonCore.Map": set(),
+    "CommonCore.inc": set(),
+    "CommonCore.assign": set(),
+    "CommonCore.extensive": set(),
+    "CommonCore.increasing": set(),
+    "CommonCore.bit": CLASSICAL,
+    "CommonCore.count": CLASSICAL,
+    "CommonCore.size": CLASSICAL,
+    "CommonCore.split": CLASSICAL,
+    "CommonCore.whole": CLASSICAL,
+    "CommonCore.proper": CLASSICAL,
+    "CommonCore.face": set(),
+    "CommonCore.decode": set(),
+    "CommonCore.encode": set(),
+    "CommonCore.short": CLASSICAL,
+    "CommonCore.recover": CLASSICAL,
+    "CommonCore.uncode": CLASSICAL,
+    "CommonCore.restore": CLASSICAL,
+    "CommonCore.chosen": set(),
+    "CommonCore.traces": BASE,
+    "CommonCore.unlisted": CLASSICAL,
+    "CommonCore.bridge": CLASSICAL,
     "UpwardSelector.sub": {"propext"},
     "UpwardSelector.base": set(),
     "UpwardSelector.states": set(),
@@ -547,7 +574,7 @@ def verify(root):
             "TaggedOrder", "TournamentTable", "LayerBound", "EndpointBound", "FamilyResult",
             "TraceBound", "TraceBoundAdaptive", "TraceBoundCover", "PrivateFree",
             "PrivateBound", "LocalRank", "SharedOutputs", "PartnerBound",
-            "FibreBound", "OmissionCost", "IncidenceCost", "Repricing", "OneExtra",
+            "FibreBound", "OmissionCost", "IncidenceCost", "Repricing", "OneExtra", "CommonCore",
             "UpwardSelector", "IntervalCode", "--", *ROOTS, stdout=stream)
     with proof.open("rb") as stream:
         print("Export SHA256", hashlib.file_digest(stream, "sha256").hexdigest(), flush=True)
