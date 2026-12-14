@@ -1,0 +1,25 @@
+Comparisons 1358
+Excess over 110 92/33 14 maximum
+Excess over 110 317/1287 16 six colours
+Excess over 110 103/165 14 seven no sink
+Excess over 110 85/88 15 seven zero
+Excess over 110 7/88 15 seven one
+Excess over 110 15/88 15 seven two
+Excess over 110 8/33 14 seven three
+Excess over 110 2/3 14 six-cover count
+Excess over 110 9/44 15 six-cover small
+Excess over 110 21/22 15 seven-cover count
+Excess over 110 9/44 15 seven-cover small
+Excess over 110 3737/1287 16 7 exact
+Excess over 110 157/1287 16 8 free 7
+Excess over 110 479/3640 17 9 maximum
+Excess over 110 34/91 18 10 large cover
+Excess over 110 5069/5760 19 11 large cover
+Excess over 110 121/51 20 large
+Outside 13 to 19 31/30 20 11 large cover
+Previous seven zero -3/8 15
+Previous six-cover -20/33 14
+Previous seven-cover -6/11 15
+Previous 8 free -41/44 15
+Previous 9 maximum -5/8 17
+Ranks 6 to 9: forced containment, two failures and outside-pair controls pass
