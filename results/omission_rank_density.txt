@@ -1,0 +1,16 @@
+m=2 d=1 winner choices=2 b=1/2
+m=3 d=1 winner choices=8 b=1/2
+m=3 d=2 winner choices=3 b=3/4
+m=4 d=1 winner choices=64 b=1/4
+m=4 d=2 winner choices=81 b=3/4
+m=4 d=3 winner choices=4 b=7/8
+m=5 d=1 winner choices=1024 b=1/4
+m=5 d=2 winner choices=59049 b=5/8
+m=5 d=3 winner choices=1024 b=7/8
+m=5 d=4 winner choices=5 b=15/16
+Balanced tournaments, all 1 <= d <= m <= 12. Exact losses checked.
+d=2 n=32 tail < 34/10^2
+d=2 n=64 tail < 58/10^4
+d=2 n=128 tail < 18/10^7
+d=2 n=256 tail < 16/10^14
+d=2 n=512 tail < 13/10^28

@@ -1986,7 +1986,10 @@
         "standalone/OmissionGraph.lean",
         "notes/2026-12-14-omission-activation.md",
         "results/omission_rank_graph.py",
-        "results/omission_rank_graph.txt"
+        "results/omission_rank_graph.txt",
+        "notes/2026-12-14-omission-density.md",
+        "results/omission_rank_density.py",
+        "results/omission_rank_density.txt"
       ],
       "reviews": []
     },
