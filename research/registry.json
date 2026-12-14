@@ -2076,7 +2076,10 @@
         "results/omission_rank_mesh.txt",
         "notes/2026-12-14-omission-candidates.md",
         "results/omission_rank_candidates.py",
-        "results/omission_rank_candidates.txt"
+        "results/omission_rank_candidates.txt",
+        "notes/2026-12-14-omission-spectral.md",
+        "results/omission_rank_spectral.py",
+        "results/omission_rank_spectral.txt"
       ],
       "reviews": []
     },
