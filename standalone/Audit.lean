@@ -20,6 +20,7 @@ import OmissionTwoModels
 import OmissionTwoTreeAssignment
 import TraceBound
 import OmissionGraph
+import OmissionOrder
 import TraceBoundAdaptive
 import TraceBoundCover
 import PrivateFree
@@ -1180,6 +1181,29 @@ import IntervalCode
 #print axioms Independent.OmissionWinners.all_of_single
 #print axioms Independent.OmissionWinners.iff_all
 #print axioms Independent.OmissionWinners.iff_algebras
+
+#print axioms Independent.OmissionOrder.Group
+#print axioms Independent.OmissionOrder.Test
+#print axioms Independent.OmissionOrder.Cap
+#print axioms Independent.OmissionOrder.Group.shrink
+#print axioms Independent.OmissionOrder.erase_groups
+#print axioms Independent.OmissionOrder.Covered
+#print axioms Independent.OmissionOrder.terminal
+#print axioms Independent.OmissionOrder.Plan
+#print axioms Independent.OmissionOrder.Plan.tree
+#print axioms Independent.OmissionOrder.scan
+#print axioms Independent.OmissionOrder.ordered
+#print axioms Independent.OmissionOrder.forced
+#print axioms Independent.OmissionOrder.test_of_unique
+#print axioms Independent.OmissionOrder.test_of_rules
+#print axioms Independent.OmissionOrder.Rows
+#print axioms Independent.OmissionOrder.Ready
+#print axioms Independent.OmissionOrder.Rows.ready
+#print axioms Independent.OmissionOrder.Ready.split
+#print axioms Independent.OmissionOrder.read_tree
+#print axioms Independent.OmissionOrder.bound
+#print axioms Independent.OmissionOrder.Plan.first
+#print axioms Independent.OmissionOrder.first_label
 
 #print axioms OmissionGraph.ArcFree
 #print axioms OmissionGraph.Live

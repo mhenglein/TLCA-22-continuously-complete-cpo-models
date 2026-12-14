@@ -1,0 +1,10 @@
+m=2 partial orientations=3 unions with collisions=[0, 0]
+m=3 partial orientations=27 unions with collisions=[0, 0]
+m=4 partial orientations=729 unions with collisions=[6, 6]
+m=5 partial orientations=59049 unions with collisions=[1290, 1290]
+d=2 ordered collisions at full union=2 tight
+d=3 ordered collisions at full union=4 tight
+d=4 ordered collisions at full union=8 tight
+d=5 ordered collisions at full union=16 tight
+d=6 ordered collisions at full union=32 tight
+PASS  c < 1.503, 1.503^5 < 8, bounds (1) and (2) on tested allocations

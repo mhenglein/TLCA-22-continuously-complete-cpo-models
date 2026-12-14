@@ -4,7 +4,7 @@
 
 **Both answers are no.** [Xuyang Peng, Theorem 1.3 and Proposition 5.3](https://hexagonmath.org/pdf/2612.01328v1) settled the question. See the [scope check](research/claims/C001.md) and [prior sources](sources/README.md).
 
-**Interim results · 14 December 2026.** Lean proves the sharp lower bound [with two extra labels](standalone/OmissionTwo.lean) at every rank, including a stronger [question-tree result](notes/2026-12-14-omission-tree.md). The [finite checks](supplements/proof.md) count 61 completions of the prescribed rank-three slice. The general missing-range conjecture remains open.
+**Interim results · 14 December 2026.** Lean proves the sharp lower bound [with two extra labels](standalone/OmissionTwo.lean) at every rank, including a stronger [question-tree result](notes/2026-12-14-omission-tree.md). A [fixed order on labels](notes/2026-12-14-omission-order.md) gives the sharp count at any loss under a condition on which later labels are essential. The [finite checks](supplements/proof.md) count 61 completions of the prescribed rank-three slice. The general missing-range conjecture remains open.
 
 [Read the main paper](research/claims/TLCA22.pdf) · [Edit the LaTeX](research/claims/TLCA22.tex) · [Lean theorem](standalone/Model.lean#L89) · [Both exclusions](standalone/Result.lean#L19)
 
