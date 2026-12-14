@@ -1,0 +1,2 @@
+d 7 s 9 k 18 representatives 238673 nonfree checks 105985 bad pair gives full value
+d 8 s 10 k 20 representatives 615442 nonfree checks 275795 bad pair gives full value
