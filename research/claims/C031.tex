@@ -1,0 +1,461 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{tlca22}
+\newcommand{\proofrev}{1d2b5d7dae219e7074f2da8a0272180a37b5cf6f}
+\newcommand{\Ent}{\mathsf H}
+\newcommand{\im}{\operatorname{im}}
+\title{Entropy loss under monotone deletion}
+\author{TLCA 22 verification project}
+\date{14 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let a map of the subsets of an $m$-element set preserve inclusion
+and delete at most $d$ elements from each input. We show that
+the image of a uniform input has entropy at least $m-5d/2$
+bits. More precisely, the entropy loss is bounded by $5/2$
+times the maximum expected deletion count over a short interval
+of input densities. The proof reveals the input in random order
+and compares the probability of losing one label at two densities.
+The coefficient for uniform entropy cannot be less than two.
+The conjectured lower bound $2^{m-d}$ for the number of distinct
+values remains open.
+\end{abstract}
+
+\section{A bound in terms of expected deletions}
+
+Let $V$ be a set of $m$ labels. A \emph{monotone contraction}
+is a map $H$ on its subsets with
+\[
+ H(A)\subseteq A,\qquad A\subseteq B\ \Longrightarrow\
+ H(A)\subseteq H(B).
+\]
+Write $X_p$ for a random subset containing each label independently
+with probability $p$. Let
+\[
+ d=\max_A |A\setminus H(A)|,\qquad
+ D(p)=\mathbb E|X_p\setminus H(X_p)|,\qquad
+ D_*=\max_{0.3394\le p\le 1/2} D(p).
+\]
+The maximum exists since $D$ is a polynomial. All entropies
+$\Ent$ use base two. Write $X=X_{1/2}$ and $Y=H(X)$.
+
+\begin{theorem}\label{th:main}
+For every monotone contraction,
+\[
+ m-\log_2|\im H|\ \le\ m-\Ent(Y)
+      =\Ent(X\mid Y)\ \le\ 2.499\,D_*\ \le\ \tfrac52 d.
+\]
+In particular, $D_*\le 2d/5$ implies $|\im H|\ge 2^{m-d}$.
+For any bound of the form $\Ent(X\mid Y)\le C d$ valid for
+all such maps one must have $C\ge2$, even for $d=o(m)$.
+\end{theorem}
+
+For an arbitrary rule deleting at most $d$ labels, a single
+output can have as many preimages as there are subsets of
+size at most $d$. The logarithm of this number can grow like
+$d\log_2(m/d)$ for $d=o(m)$.
+Monotonicity permits a bound linear in $d$ alone. Reveal the
+input one bit at a time. The probability of deleting a
+particular bit, conditional on that bit being present, can be
+small. Its entropy cost can then exceed a constant times this
+probability. We pay for the cost by estimating the chance of
+deletion on a sparser input. Random order lets us use a common
+input density for all labels.
+
+\subsection{The counting problem}
+The target $|\im H|\ge 2^{m-d}$ has an equivalent formulation.
+For $k=m-d>0$, let $C$ be an increasing assignment
+$S\subseteq C(S)\subsetneq V$ for $|S|<k$, including
+$\varnothing$. Must every such $C$ have at least $2^k-1$
+values? Extend $C$ by the full set on larger inputs and put
+\[
+                  H(A)=V\setminus C(V\setminus A).
+\]
+Then $H$ is a monotone contraction. Its largest input with
+empty value has size $d$. This equals the maximum deletion
+count since $H(A\setminus H(A))=\varnothing$. Conversely,
+given $H$, use the same complement formula for $C$ only on
+short inputs. Properness holds since $|V\setminus S|>d$.
+The empty value of $H$ is absent on these complements, so
+proving the assignment bound would prove the image bound.
+The case $d=m$ is immediate.
+
+Consequently \cref{th:main} gives at least
+$2^{k-3d/2}-1$ values for every such assignment. In the
+regime $d\to\infty$, $d=o(k)$, a bound $2^{k-o(d)}$ on
+the restricted assignments of~\cite[Theorem~1.2]{omission}
+would settle the whole question. Indeed, on $k+d$ labels
+that many distinct values already give the required single
+omission count by the bias estimate and tail argument
+of~\cite[\S3.2]{omission}. A linear loss beyond $d$ in the
+image exponent leaves a gap.
+
+The motivation is a question about representation of
+continuous self-maps. Under the hypotheses of~\cite[\S1]{family}
+one asks if the first missing finite range size, when it
+exists, always equals $2^n-1$ for some $n\ge2$. Those
+hypotheses specify a pointed algebraic bounded-complete dcpo,
+separately Scott-continuous application, $Kxy=x$, $Sxyz=xz(yz)$,
+$Lxy=y$, and $(\forall x,\ px\le qx)\Rightarrow p\le q$.
+Every continuous self-map with at most two outputs must have
+the form $x\mapsto px$. The spectrum assertion is equivalent
+to the universal assignment bound~\cite[Theorem~4.2]{family}.
+Honsell's original question~\cite{honsell} concerns closed
+equations under full representation.
+
+\section{Revealing a label}
+
+For a random variable on a finite set we use
+$\Ent(Z)=-\sum_z\Pr(Z=z)\log_2\Pr(Z=z)$ with $0\log_2 0=0$.
+Conditional entropy averages this quantity over the conditioning
+variable. We use the chain rule, the support bound and the
+decrease of conditional entropy under additional conditioning
+on average~\cite[\S1.1]{information}. They follow respectively
+by factoring joint probabilities, comparison with the uniform
+law, and concavity of entropy.
+
+\begin{lemma}\label{lem:conditional}
+Fix an order of the labels. For label $i$ and a realization
+of the earlier input bits, let $u_i$ be the probability that
+$i$ is absent from $Y$ when we set its input bit to one and
+use independent fair later bits. Then
+\begin{equation}\label{eq:cost}
+ \Ent(X\mid Y)\le\sum_i\mathbb E f(u_i),\qquad
+ f(u)=\frac{(1+u)\ln(1+u)-u\ln u}{2\ln2}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Use the chain rule in the given order. In the term for
+$X_i$ keep the earlier input bits but replace $Y$ by its
+$i$th bit. This can only increase the term. With the earlier
+bits fixed, the joint probabilities for $(X_i,Y_i)$ are
+$1/2,u_i/2,(1-u_i)/2$ on $(0,0),(1,0),(1,1)$ respectively.
+Here contractivity excludes $(0,1)$. If $Y_i=1$ there is no
+uncertainty. If $Y_i=0$ the posterior probability of $X_i=1$
+is $u_i/(1+u_i)$. Multiplying the binary entropy by
+$(1+u_i)/2$ gives $f(u_i)$.
+\end{proof}
+
+\begin{lemma}\label{lem:power}
+Let $\mathcal D$ be a decreasing family of subsets of a
+finite set, with $p$-biased measure $\mu_p(\mathcal D)$.
+If $0<\alpha\le1$ and $p\le1-2^{-\alpha}$, $p\ge0$, then
+\[
+                 \mu_p(\mathcal D)\ge
+                    \mu_{1/2}(\mathcal D)^\alpha.
+\]
+\end{lemma}
+\begin{proof}
+This is the increasing-family comparison of Ellis, Keller
+and Lifshitz~\cite[Lemma~2.3]{bias} after complementing the
+inputs. Here is a direct proof. By coupling, it suffices to
+take $p=1-2^{-\alpha}$. Induct on the number of coordinates,
+starting with constant events. The sections at zero and one
+are decreasing with fair measures $a\ge b$. By induction it
+suffices to prove
+\[
+          a^\alpha+(2^\alpha-1)b^\alpha\ge(a+b)^\alpha.
+\]
+For $b=0$ this is equality. Otherwise put $z=a/b\ge1$.
+The function $(z+1)^\alpha-z^\alpha$ is nonincreasing,
+so its value is at most $2^\alpha-1$.
+\end{proof}
+
+\begin{proposition}\label{prop:mix}
+Give each label an independent priority uniform on $[0,1]$,
+and reveal in increasing order. For fixed priority $t$ of
+the current label, suppose that
+\[
+ f(u)\le M u^\alpha\quad(0\le u\le1),\qquad
+ 0<\alpha\le1,\qquad 0<p\le1-2^{-\alpha}.
+\]
+Write $q=p+(1/2-p)t$. Then
+\begin{equation}\label{eq:mix}
+ \sum_i\mathbb E[f(u_i)\mid t_i=t]\ \le\ M\,D(q)/q .
+\end{equation}
+The parameters may depend on $t$. Integrating the left side
+over $t$ gives an upper bound on $\Ent(X\mid Y)$.
+\end{proposition}
+\begin{proof}
+For each summand separately give label $i$ priority $t$
+and draw all other priorities independently. Each other label
+is earlier with probability $t$, independently. Condition on
+their earlier or later status and on all earlier input bits.
+The event that forcing $i$ to be present still leaves it
+absent from the output is decreasing in the later bits, by
+monotonicity. Its fair probability is $u_i$.
+By \cref{lem:power}, $f(u_i)$ is at most $M$ times its
+probability on later bits of density $p$.
+
+Now average the status and the earlier bits. Every other
+input bit is independently present with probability
+$t/2+(1-t)p=q$. Thus the probability just obtained averages
+to $\Pr(i\notin H(X_q\cup\{i\}))$. For the unforced input,
+independence of bit $i$ gives
+\[
+ q\Pr(i\notin H(X_q\cup\{i\}))
+       =\Pr(i\in X_q\setminus H(X_q)).
+\]
+Summing gives \eqref{eq:mix}. The same $t$ is used to compute
+each marginal, without putting the different priorities equal
+in a single order. Ties have probability zero. Integrate and
+apply \cref{lem:conditional} averaged over orders.
+\end{proof}
+
+\section{Power estimates and the coefficient}
+
+\begin{lemma}\label{lem:tangent}
+For $0<x\le1$ set
+\[
+ \alpha_x=\frac{x\ln(1+1/x)}{\ln(1+x)+x\ln(1+1/x)},\qquad
+ M_x=f(x)x^{-\alpha_x}.
+\]
+Then $f(u)\le M_x u^{\alpha_x}$ for $0\le u\le1$.
+\end{lemma}
+\begin{proof}
+For $u>0$ the logarithmic derivative $u f'(u)/f(u)$
+equals $\alpha_u$. The ratio
+$\alpha_u/(1-\alpha_u)=u\ln(1+1/u)/\ln(1+u)$ decreases.
+Indeed, the derivative of its logarithm with respect to
+$\ln u$ is
+\[
+ 1-\frac{1}{(1+u)\ln(1+1/u)}
+   -\frac{u}{(1+u)\ln(1+u)}<0
+\]
+by $\ln(1+s)<s$ for $s>0$. Thus $\ln f(e^z)$ is concave
+and lies below its tangent at $\ln x$. Exponentiate and
+use $f(0)=0$.
+\end{proof}
+
+\subsection{A two-copy proof with a weaker coefficient}
+At $x=1$ the lemma gives $f(u)\le\sqrt u$. Take
+$p=1-1/\sqrt2$. The union of two independent $p$-biased
+sets has fair bits. For a decreasing event, occurrence on
+the union implies occurrence on each set. Independence gives
+$\mu_{1/2}(\mathcal D)\le\mu_p(\mathcal D)^2$.
+In this application the copies use the same fixed earlier
+bits. The later bits must be resampled independently.
+\Cref{prop:mix} now gives
+\[
+  \Ent(X\mid Y)\le d\int_0^1\frac{dt}{p+(1/2-p)t}
+   =d\,\frac{\ln((1/2)/p)}{1/2-p}.
+\]
+The coefficient is about $2.58224$. This proof uses only
+one power estimate.
+
+\subsection{Two choices of power}
+\begin{proof}[Proof of the upper bounds in \cref{th:main}]
+Use \cref{lem:tangent} at different points on the two halves
+of the priority interval. All terminating decimals in the
+table are exact rationals. For each row with interval $[l,h]$,
+use $\alpha=\alpha_x$, $p<1-2^{-\alpha}$ and $M>M_x$.
+The last column strictly bounds the integral
+\[
+ J=\int_l^h\frac{M\,dt}{p+(1/2-p)t}
+  =\frac M{1/2-p}\ln\frac{p+(1/2-p)h}{p+(1/2-p)l}.
+\]
+\begin{center}
+\begin{tabular}{ccccc}
+\toprule
+$[l,h]$ & $x$ & $p$ & $M$ & Upper bound on $J$\\
+\midrule
+$[0,1/2]$ & $2/5$ & $0.3394$ & $1.0454$ & $1.383$\\
+$[1/2,1]$ & $4/5$ & $0.3048$ & $1.0028$ & $1.116$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here are details for verifying the inequalities. For a
+positive rational $y$ set $z=(y-1)/(y+1)$. The geometric
+series, integrated between zero and $z$, gives
+\[
+ \left|\ln y-2\sum_{j=0}^{19}\frac{z^{2j+1}}{2j+1}\right|
+ \le\frac{2|z|^{41}}{41(1-z^2)} .
+\]
+Using lower and upper endpoints for the positive logarithms
+in $f(x)$ and $\alpha_x$ gives, in row order,
+\begin{align*}
+ 0.60418 < f(2/5) < 0.60419,&\quad
+ 0.59827 < \alpha_{2/5} < 0.59828,\\
+ 0.89196 < f(4/5) < 0.89197,&\quad
+ 0.52464 < \alpha_{4/5} < 0.52465 .
+\end{align*}
+For the endpoints $f_+$, $\alpha_-$, $\alpha_+$ displayed
+above the same series gives
+$\ln(1-p)+\alpha_-\ln2>0$ and
+$\ln(M/f_+)+\alpha_+\ln x>0$ in both rows. These certify
+$p$ and $M$. The upper estimate on the logarithm in $J$
+gives the last column.
+
+The mixed density $q$ is at least $0.3394$ in the first
+interval and at least $0.4024$ in the second. Apply
+\cref{prop:mix} and bound $D(q)$ by $D_*$ throughout.
+Adding the integrals gives the coefficient $2.499$.
+Since $Y$ is determined by $X$, the chain rule gives
+$\Ent(X\mid Y)=m-\Ent(Y)$, and
+$\Ent(Y)\le\log_2|\im H|$. Finally $D_*\le d$.
+\end{proof}
+
+\begin{corollary}\label{cor:force}
+Fix any set $Z$ of $s\le d$ labels. Draw $A$ at density $p$
+on $V\setminus Z$. If
+\[
+ \max_{0.3394\le p\le1/2}\mathbb E|A\setminus H(A\cup Z)|
+                     \le \tfrac25(d-s),
+\]
+then $|\im H|\ge 2^{m-d}$.
+\end{corollary}
+\begin{proof}
+The contraction $A\mapsto H(A\cup Z)\setminus Z$ has at
+most $|\im H|$ values. The expected-loss bound in
+\cref{th:main} on $m-s$ labels gives logarithmic image size
+at least $(m-s)-(d-s)$. We need no claim that the worst
+loss of the new contraction is at most $d-s$.
+\end{proof}
+
+\begin{example}
+Suppose the maximum loss is $d\ge1$, $m\ge 20d$ and $H(A)=A$
+whenever $|A|>2d$. For $p\ge0.3394$ the mean $\mu=mp$
+is at least $6d$. The variance of $|X_p|$ is at most $\mu$.
+Chebyshev's inequality gives
+\[
+ D(p)\le d\,\Pr(|X_p|\le2d)
+ \le\frac{d\mu}{(\mu-2d)^2}
+ \le\frac{9d}{4\mu}\le\frac38\le\tfrac25 d.
+\]
+For a concrete map take $H(A)=\varnothing$ for $|A|\le d$
+and $H(A)=A$ otherwise. Here $Z=\varnothing$ works.
+\end{example}
+
+\section{Why uniform inputs cannot give coefficient one}
+\begin{proof}[Proof of the lower limitation in \cref{th:main}]
+On ordered labels $1,\ldots,4d$, with $d\ge1$, delete the first
+$d$ selected labels of each input, or the whole input if smaller.
+A label survives exactly when it is selected and at least $d$
+earlier labels are selected. This proves monotonicity.
+The image consists of all subsets of the last $3d$ labels,
+since adjoining the first $d$ labels realizes each of them.
+It has exactly the conjectured size.
+
+Let $T$ be the position of the $d$th one of the fair input,
+capped at $4d$ if it does not occur. Since the event $T\ge j$
+depends only on bits before $j$,
+\[
+ \mathbb E\min(d,|X|)=\sum_{j=1}^{4d}\Pr(T\ge j,\ X_j=1)
+                    =\tfrac12\mathbb E T.
+\]
+The mean and variance of $|X|$ are $2d$ and $d$. By Chebyshev's
+inequality $\Pr(|X|<d)\le 1/d$, so $\mathbb E T\ge 2d-2$.
+Given $T$, only the last $4d-T$ output bits can vary. Thus
+\[
+ \Ent(Y)\le \Ent(T)+\Ent(Y\mid T)
+       \le \log_2(4d+1)+4d-\mathbb E T .
+\]
+The entropy loss is at least $2d-2-\log_2(4d+1)$.
+Adding $d^2$ independent identity coordinates leaves the loss
+unchanged and makes $d=o(m)$.
+\end{proof}
+
+Already for $d=1$ on three labels the four fibre sizes are
+$4,2,1,1$, giving output entropy $7/4$ bits. For the entire
+ordered family, forcing the first $d$ coordinates in
+\cref{cor:force} gives zero remaining deletions. Uniform input
+entropy and logarithmic image size can therefore give very
+different answers on the same example.
+
+\begin{proposition}\label{prop:and}
+Any universal bound $\Ent(X\mid Y)\le C D_*$ has
+$C\ge\tfrac32\log_2 3>2.377$.
+\end{proposition}
+\begin{proof}
+On two labels give only the full input a nonempty value,
+namely itself. This monotone contraction has $d=1$ and
+$D(p)=2p(1-p)$, so $D_*=1/2$. The empty value has three
+equiprobable preimages and the full value has one. Hence
+$\Ent(X\mid Y)=\tfrac34\log_2 3$. This proves the bound.
+Taking products adds the entropies and the expected losses
+at each density, preserving the ratio for any number of
+copies.
+\end{proof}
+
+The last example rules out even coefficient two for the
+expected-loss estimate. Whether $\Ent(X\mid Y)\le2d$ for
+the maximum loss remains open here. Even that estimate would
+leave the original image bound unresolved.
+
+\section{Verification and limits}
+
+\subsection{A finite calculation in Lean}
+\lean{EntropyLoss}{62}{Monotonicity} and
+\lean{EntropyLoss}{64}{contractivity} are separate hypotheses.
+The \lean{EntropyLoss}{69}{loss bound} starts with a bound
+on inputs with empty output. The \lean{EntropyLoss}{76}{decreasing
+event} and \lean{EntropyLoss}{98}{two-copy count} formalize
+the union argument. For fixed earlier data $w$ use a list of
+$L$ possible completions. If $s_{iw}$ completions lose the
+forced bit and $b_{iw}$ ordered pairs lose it on their union,
+then $b_{iw}\le s_{iw}^2$.
+
+For a list of $W$ equally weighted earlier data, suppose
+the common one-copy input has each bit present with
+probability $a/b$ independently of the other bits.
+The \lean{EntropyLoss}{120}{balance identity} expresses
+this by clearing denominators for every event on the other
+bits. The \lean{EntropyLoss}{128}{averaging step} uses it
+only for the event of losing a forced bit. Given integer
+costs $c_{iw}\ge0$ satisfying $c_{iw}^2\le n^2 b_{iw}$,
+the \lean{EntropyLoss}{169}{aggregate theorem} gives
+\[
+                     a\sum_{i,w} c_{iw}\le n b W L d .
+\]
+Rows may be repeated to implement rational weights. Use a
+complete list of labels without repetitions and positive
+denominators for the probabilistic interpretation.
+
+For example, with rational priority threshold $t$ choose an
+independent earlier flag of probability $t$ and a fair earlier
+bit for every label. These data index the rows $w$. Use
+independent suffix bits of rational density $p$ in each copy.
+Keep the earlier bit when the flag is set. Otherwise take the
+suffix bit. Ignore the current label's own flag and bit when
+forcing it. Then $a/b=p+(1/2-p)t$ for the unforced input,
+and the displayed hypothesis on costs holds for
+$c_{iw}=\lfloor n\sqrt{b_{iw}}\rfloor$. Divide by $nWL$ and
+let $n$ tend to infinity. Finite probabilities are continuous
+in $p,t$, so this count applies by limits to the two-copy
+argument. The sampling law, limiting argument, entropy rules,
+power refinement and constants are paper proofs. Lean does
+not prove \cref{th:main} end to end.
+
+\subsection{Reproduction}
+With Lean 4.36.0 and Python 3.12 run
+\texttt{python3 standalone/check.py} from the repository root.
+The script checks exact axiom sets and replays the export
+in the Lean kernel and Nanoda. The permitted axioms are
+propositional extensionality, classical choice and quotient
+soundness. The \href{\repository/blob/9b4878dbf62b661e32e5711f988d10c19eabfcbd/results/entropy_control.py}{direct checks}
+run with \texttt{python3 results/entropy\_control.py}. They
+verify the logarithm enclosures by rational arithmetic,
+check the two-copy inequality on all three-label maps of the
+specified kind, and compare the conditional entropy with $d$
+and $2d$ through four labels using integer powers. They reject
+reusing a suffix in both copies, using a fair marginal at a
+biased density and dropping monotonicity. These finite tests
+do not give bounds at other sizes. The project uses AI for
+research, writing and internal review.
+
+\begin{thebibliography}{5}
+\bibitem{bias} D.~Ellis, N.~Keller and N.~Lifshitz.
+\href{https://doi.org/10.4171/JEMS/1441}{Stability for the complete intersection theorem, and the forbidden intersection problem of Erd\H{o}s and S\'os}.
+\emph{J. Eur. Math. Soc.}, online first, Lemma 2.3.
+\bibitem{honsell} F.~Honsell.
+\href{https://tlca.di.unito.it/opltlca/problem22.pdf}{TLCA problem 22},
+submitted 2007, list updated 2014.
+\bibitem{information} Y.~Polyanskiy and Y.~Wu.
+\href{https://people.lids.mit.edu/yp/homepage/data/itbook-2022.pdf}{Information Theory}.
+Manuscript, October 2022, \S1.1.
+\bibitem{family} TLCA 22 verification project.
+\claim{C018.pdf}{A finite characterization of first failures of continuous representation}.
+\bibitem{omission} TLCA 22 verification project.
+\claim{C030.pdf}{Counting omissions in monotone set assignments}.
+\end{thebibliography}
+\end{document}
