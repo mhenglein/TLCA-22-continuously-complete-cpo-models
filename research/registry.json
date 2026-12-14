@@ -2103,7 +2103,13 @@
         "results/omission_rank_tiling.txt",
         "notes/2026-12-14-omission-local.md",
         "results/omission_rank_local.py",
-        "results/omission_rank_local.txt"
+        "results/omission_rank_local.txt",
+        "notes/2026-12-14-omission-avoid.md",
+        "results/omission_rank_avoid.py",
+        "results/omission_rank_avoid.txt",
+        "notes/2026-12-14-omission-exterior.md",
+        "results/omission_rank_exterior.py",
+        "results/omission_rank_exterior.txt"
       ],
       "reviews": []
     },
