@@ -1,0 +1,359 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{tlca22}
+\newcommand{\proofrev}{97b5a00f406cbd18f90c8e307a06c4434c43b93c}
+\newcommand{\Pow}{\mathcal P}
+\newcommand{\im}{\operatorname{im}}
+\title{Disjoint intervals and the number of outputs\\of a monotone contraction}
+\author{TLCA 22 verification project}
+\date{14 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A monotone contraction $H$ of a Boolean lattice sends each input $X$
+to a subset of $X$. If the largest input with empty output has size
+$d$ on $m$ labels, must there be $2^{m-d}$ different outputs?
+One sufficient condition would be that many pairwise disjoint
+intervals $[H(X),X]$. We construct examples of rank $k=m-d$
+with at most $k^{O(\log k)}$ disjoint intervals, although
+their actual outputs realize all patterns on $k(k-1)$ labels.
+The proof converts disjoint intervals to tournament codes.
+A binary query tree whose answers are valid throughout the chosen
+intervals has exact maximum depth $1+\lfloor\log_2 k\rfloor$.
+The image question remains open.
+\end{abstract}
+
+\section{The interval test}
+
+Let $V$ be a set of $m$ labels. A monotone contraction is a map
+$H\colon\Pow(V)\to\Pow(V)$ preserving inclusion and satisfying
+$H(X)\subseteq X$. Define its \emph{loss} $d$ and \emph{rank} $k$ by
+\[
+  d=\max_X |X\setminus H(X)|=\max_{H(X)=\varnothing}|X|,
+  \qquad k=m-d.
+\]
+The equality holds because $X\setminus H(X)$ has empty output.
+We study the question $|\im H|\ge 2^k$ from~\cite{selector}.
+It suffices to find $2^k$ pairwise disjoint intervals
+\[
+     I_X=\{Y:H(X)\subseteq Y\subseteq X\}.
+\]
+Indeed, any choice of one point per interval must then take that
+many different values, including the choice $Y=H(X)$. Write
+$\nu(H)$ for the maximum number of pairwise disjoint intervals.
+
+A more restrictive test uses a complete binary tree of questions
+about membership of a label. Each leaf requires an input $X$
+on which every answer on the path holds throughout $I_X$.
+A yes at $p$ requires $p\in H(X)$, and a no requires $p\notin X$.
+Call these \emph{forced answers}. The two subtrees at the first
+split of two paths require disjoint intervals. Thus depth $h$
+gives $2^h\le\nu(H)$. Ordinary output queries~\cite{queries}
+only need $p\notin H(X)$ for a no.
+
+\begin{theorem}\label{th:main}
+For each $k\ge2$ there is a monotone contraction of rank $k$
+whose outputs realize all patterns on $k(k-1)$ fixed labels.
+For these maps
+\[
+   \nu(H)\le k^{O(\log k)},\qquad
+   \max\{\text{depth with forced answers}\}
+      =1+\lfloor\log_2 k\rfloor .
+\]
+At $k=256$ we have $\nu(H)<2^{137}$.
+\end{theorem}
+
+The idea is to attach a symbol to each label and allow that label
+to hold a small set of other symbols. If a label survives, it holds
+the symbols of all missing labels. No missing label may hold
+the symbol of the survivor.
+This gives a direction to every disjoint pair of intervals.
+The resulting comparisons admit a short description by columns.
+We use the classical column argument for tournament
+codes~\cite{pul,gu}.
+
+\section{The construction}
+
+Put $r=k-1$ and take a set $D$ of $n=r(r+1)+1$ symbols.
+Let $V$ consist of all pairs $x=(t_x,A_x)$ with tag $t_x\in D$
+and $A_x\subseteq D\setminus\{t_x\}$ of size at most $r$.
+For a set $N$ of missing labels put
+\[
+  T_N=\{t_p:p\in N\},\qquad U_N=\bigcup_{p\in N} A_p.
+\]
+Our rule, on every input, is
+\begin{equation}\label{eq:rule}
+ H(V\setminus N)=\{x\in V:T_N\subseteq A_x,\ t_x\notin U_N\}.
+\end{equation}
+
+\begin{lemma}\label{lem:rank}
+The map in \cref{eq:rule} is a monotone contraction of rank $k$.
+\end{lemma}
+\begin{proof}
+Fewer missing labels weaken both conditions. A missing label
+cannot survive since it would have to hold its own tag.
+For $|N|\le r$, choose $a$ outside $T_N\cup U_N$, which has size
+at most $r(r+1)$. Then $(a,T_N)$ survives. Conversely, omitting
+$r+1$ labels with distinct tags leaves no survivor. Thus the
+largest input with empty output has size $m-(r+1)$.
+\end{proof}
+
+\begin{lemma}\label{lem:traces}
+The image realizes all patterns on $n-1$ fixed labels.
+\end{lemma}
+\begin{proof}
+Fix a symbol $b$. For each $a\ne b$ observe the label $(a,\{b\})$.
+To make precisely the observations indexed by $S\subseteq D\setminus\{b\}$
+false, omit the labels $(b,\{a\})$ for $a\in S$.
+Then $T_N\subseteq\{b\}$ and $U_N=S$.
+\end{proof}
+
+\begin{example}
+At rank three, $D=\{0,\ldots,6\}$ and there are
+$7(1+6+15)=154$ labels. Omit $(0,\{1\})$ and $(0,\{2\})$.
+A survivor holds $0$ and has tag outside $\{1,2\}$.
+Of the six observations with $b=0$, exactly those tagged
+$3,4,5,6$ succeed. Ordinary queries can ask all six questions.
+We will see that even three levels with forced answers are impossible.
+\end{example}
+
+\section{Counting disjoint intervals}
+
+\subsection{Directed comparisons}
+
+For two missing sets write $N\to M$ if some $p\in N$ survives
+when $M$ is missing. The intervals for $N$ and $M$ are disjoint
+if and only if $N\to M$ or $M\to N$. Either arrow forces
+opposite answers at a label. Without an arrow the union of the
+two outputs lies in both intervals.
+
+\begin{lemma}\label{lem:direction}
+If $N\to M$, then $T_N\not\subseteq U_M$ and $T_M\subseteq U_N$.
+\end{lemma}
+\begin{proof}
+For a witnessing $p\in N$, the tag $t_p$ lies outside $U_M$,
+and $T_M\subseteq A_p\subseteq U_N$.
+\end{proof}
+
+Consequently in a disjoint family exactly one of
+$T_N\setminus U_M$ and $T_M\setminus U_N$ is nonempty.
+Only this implication is needed. The two conditions on sets of
+symbols alone need not give a single witnessing label.
+
+\subsection{Tournament codes and a direct bound}
+
+A tournament code of length $s$ consists of words in
+$\{0,1,*\}^s$ such that each pair has a $1$ against a $0$ in
+exactly one direction. Several columns may witness that direction.
+Write $L(s)$ for the largest size. For $T_N\subseteq U_N$, mark
+a $1$ on $T_N$, a $0$ outside $U_N$ and a star elsewhere.
+By \cref{lem:direction} these rows in a disjoint family form
+a tournament code. In any other row choose a symbol of
+$T_N\setminus U_N$. Two such rows cannot choose the same symbol,
+as it would witness both directions. Therefore
+\begin{equation}\label{eq:comparison}
+                 L(r)\le \nu(H)\le L(n)+n .
+\end{equation}
+
+For the lower bound take a code on $r$ symbols in $D$. In a word
+let $T$ be its ones and $U$ its nonzero positions, so $T\subseteq U$.
+Use the missing set
+\[
+              N=\{(a,U\setminus\{a\}):a\in T\}.
+\]
+If $a$ is a one against a zero of another word $(T',U')$, then
+$T'\subseteq U$ by the absence of a reverse comparison, and
+$a\notin U'$. Hence $T'\subseteq U\setminus\{a\}$.
+The label indexed by $a$ survives the other omission since its
+tag lies outside $U'$, which contains the union of the sets held
+by the other missing labels. This gives disjoint intervals.
+A word with no ones uses the empty missing set. The argument
+does not require the union of the held sets to equal $U$.
+
+We include the halving argument, in a form allowing a row to
+carry both marks in a column. Its basis is the standard form
+in van Pul~\cite[\S4.3, Theorem 8]{pul}, who gives a proof of
+Graham's bound. See also Gu~\cite[\S2]{gu}. We need no optimal
+estimate for $L$.
+
+\begin{lemma}\label{lem:halve}
+Let each row carry two sets of marks, ones and zeros, on fewer
+than $2^t$ columns. Allow overlap within a row. For each pair of
+distinct rows suppose there is a one against a zero in exactly
+one direction. The number of rows is at most $B_t$, where
+\[
+    B_0=1,\qquad B_{t+1}=1+(2^{t+1}-1)(B_t+1).
+\]
+\end{lemma}
+\begin{proof}
+With no columns at most one row is possible. Assume the bound
+at $t$ and consider fewer than $2^{t+1}$ columns. At a column $c$
+let $P$ be the rows with a one, and $Q$ those with a zero and
+no one. Let $E$ be all columns having a zero somewhere in $P$.
+Within $P$ every comparison is witnessed in $E$. No row of $Q$
+can have a one in $E$, since this would reverse its comparison
+at $c$ with a row of $P$. Thus within $Q$ every comparison is
+witnessed outside $E$. One of these two column sets has size
+less than $2^t$. Project its corresponding rows to it. The
+comparison property persists, so there are at most $B_t$ such rows.
+
+At most one row carries both marks at $c$. We can therefore
+delete all the ones or all the zeros at $c$ by removing at most
+$B_t+1$ rows. Discard column $c$ and repeat. A discarded column
+cannot distinguish any remaining pair. At the end at most one
+row remains, proving the recurrence.
+\end{proof}
+
+Apply \cref{lem:halve} with ones on $T_N$ and zeros outside $U_N$.
+Since $B_{t+1}+1\le 2^{t+1}(B_t+1)$, we have
+$B_t+1\le 2^{1+t(t+1)/2}$. Take $t=\lceil\log_2(n+1)\rceil$.
+This proves the asymptotic estimate of \cref{th:main}.
+For $k=256$, $n=65281<2^{16}$ and $B_{16}<2^{137}$
+by the recurrence. In particular, the ratio to $2^k$ tends
+to zero exponentially.
+
+\section{Questions with forced answers}
+
+\begin{proposition}\label{prop:height}
+A complete tree of positive depth $h$ with forced answers exists
+for \cref{eq:rule} exactly when $2^{h-1}\le k$.
+\end{proposition}
+\begin{proof}
+Suppose $p$ is a question and $x$ is a question anywhere below
+its yes branch. Follow the path to $x$ and answer no there.
+Then $t_x\in A_p$. If $x$ instead lies below the no branch of $p$,
+answer yes at $x$. Then $t_x\notin A_p$ and $t_p\in A_x$.
+In either case $t_x\ne t_p$. Questions in incomparable positions
+have different tags too, since their first separating branch puts
+one tag inside the question's set and the other outside it.
+Thus the $2^{h-1}-1$ questions below the first yes have distinct
+tags in a single $r$-set.
+
+Conversely, label the internal nodes with distinct tags.
+There are $2^h-1\le2k-1\le n$ of them.
+At a node $p$ put in $A_p$ the tags of all questions in its yes
+subtree and the tags of the ancestors at which the path to $p$
+took a no. At depth $j$, starting with zero, this uses at most
+\[
+        2^{h-j-1}-1+j \ \le\ 2^{h-1}-1 \ \le\ r
+\]
+symbols. The expression on the left is nonincreasing in $j$.
+The tag of $p$ itself is absent. On a path omit exactly its no
+labels. Each yes label holds the tags of all no labels, whether
+above or below it. By the same placement rule, none of the omitted labels holds
+the tag of a yes label. Thus all yes labels survive and the path
+is realized.
+\end{proof}
+
+This completes \cref{th:main}. The upper bounds on both tests
+also hold if we replace the output by the empty set whenever
+$|N|>r$. This widens intervals and preserves rank by
+\cref{lem:rank}. The proof of \cref{lem:traces} uses unrestricted
+omissions. After this change one can still observe $r^2$ tags
+other than $b$. Group any desired exceptions into at most $r$
+sets of size at most $r$ and omit one label with tag $b$ holding
+each group.
+
+\section{What the examples leave open}
+
+Let $\tau$ be the minimum size of a set of points meeting all
+intervals. Equivalently it is the minimum image size of an arbitrary
+selection $H(X)\subseteq Y(X)\subseteq X$. For $\tau^*$ allow
+nonnegative weights on points, requiring total weight at least
+one on each interval, and minimize their sum. We have
+\[
+       \nu(H)\le\tau^*(H)\le\tau(H)\le |\im H|.
+\]
+The first inequality sums the constraints over disjoint intervals.
+The last uses $H$ itself. Our construction obstructs the first
+quantity as a universal lower bound of $2^k$. It does not decide
+that bound for the other three quantities.
+
+\begin{proposition}\label{prop:power}
+The universal inequalities $\tau^*(H)\ge 2^k$ and $\tau(H)\ge 2^k$
+are equivalent when testing all finite monotone contractions.
+\end{proposition}
+\begin{proof}
+Only one direction needs proof. Suppose a fractional cover has
+weight $w<2^k$. In the $s$-fold product on disjoint copies of $V$,
+losses add and the intervals are products. Multiplying point
+weights gives a cover of weight $w^s$. Draw points independently
+from this cover divided by $w^s$. After $\lceil w^s\rceil$
+draws the chance of missing a given interval is at most
+$\exp(-1)<1/2$. After $sm+1$ such rounds the expected number of
+missed intervals is less than one since there are at most $2^{sm}$
+intervals. Some selection meets them all. For large $s$ it has
+size at most $(sm+1)\lceil w^s\rceil<2^{sk}$, violating the
+integral inequality at rank $sk$.
+\end{proof}
+
+For the underlying image question, complement both inputs and
+outputs and restrict to inputs smaller than $k$. This gives a
+monotone extensive assignment with proper values. In the reverse
+direction extend an assignment by the whole set on larger inputs,
+then complement. The extended count includes exactly one extra
+value. For a general contraction the restricted assignment gives
+a lower bound for the image after adding the empty output.
+
+On a pointed bounded-complete algebraic dcpo, take separately
+Scott-continuous application, $Kxy=x$, $Sxyz=xz(yz)$, $Lxy=y$ and
+row order reflection $(\forall x,\ px\le qx)\Rightarrow p\le q$.
+Assume every Scott-continuous self-map with at most two outputs
+is an application row. By~\cite[Theorem~4.2]{family}, the image
+bound at all ranks is equivalent to every least missing finite
+range size, when one exists, being $2^k-1$ for some $k\ge2$.
+A failure of an auxiliary inequality does not supply a failing
+assignment. The rank-seven assignment bound remains 108 against
+a conjectured 127~\cite{omissions}. Honsell's original question
+concerns closed equations under full representation~\cite{honsell}.
+
+\section{Formal verification}
+
+With Lean 4.36.0 and its standard library, the
+\lean{IntervalCode}{175}{labels} use predicates represented by
+lists of length at most $r$. The \lean{IntervalCode}{185}{output rule}
+uses lists of missing labels and depends only on membership.
+Lean proves \lean{IntervalCode}{188}{contractivity},
+\lean{IntervalCode}{191}{monotonicity},
+\lean{IntervalCode}{204}{survival for short lists},
+\lean{IntervalCode}{281}{failure for distinct excess tags} and
+\lean{IntervalCode}{300}{all the observation patterns}.
+The \lean{IntervalCode}{240}{interval criterion} and
+\lean{IntervalCode}{261}{directed comparisons} give the
+\lean{IntervalCode}{268}{packing bound} by
+\lean{IntervalCode}{84}{halving} and
+\lean{IntervalCode}{128}{counting}. The
+\lean{IntervalCode}{319}{rank-256 instance} checks survival and the
+strict comparison with $2^{256}$ without enumerating the cube.
+The conversion to rank uses finite cardinalities on paper.
+The sharper arithmetic with $2^{137}$, the two comparisons in
+\cref{eq:comparison}, the exact query depth, the restriction to
+short omissions and \cref{prop:power} are paper arguments.
+
+Run \texttt{python3 standalone/check.py} with Python 3.11 or later
+to check exact axiom sets and replay in Lean and Nanoda.
+The permitted axioms are propositional extensionality, classical
+choice and quotient soundness. The independent
+\href{\repository/blob/0f675615dec9edeb80acf26ede368d80ccb89736/results/overlap_control.py}{\texttt{python3 results/overlap\_control.py}}
+tests small instances and the recurrence. The project uses AI
+for writing, proofs and internal review.
+
+\begin{thebibliography}{9}
+\bibitem{pul} C.~L.~M. van Pul.
+\href{https://pure.tue.nl/ws/portalfiles/portal/2409507/256674.pdf\#page=99}{Some distance problems in coding theory}.
+Doctoral thesis, Technische Universiteit Eindhoven, 1987, \S4.3.
+\bibitem{gu} B.~Gu.
+\href{https://math.mit.edu/research/highschool/rsi/documents/2015Gu.pdf}{Bounds on maximal tournament codes}.
+Research Science Institute, 2015, \S\S2--3.
+\bibitem{honsell} F.~Honsell.
+\href{https://tlca.di.unito.it/opltlca/problem22.pdf}{TLCA problem 22}.
+\bibitem{family} TLCA 22 verification project.
+\claim{C018.pdf}{A finite characterization of first failures of continuous representation}.
+\bibitem{queries} TLCA 22 verification project.
+\claim{C019.pdf}{Counting monotone set assignments by incidences and adaptive queries}.
+\bibitem{omissions} TLCA 22 verification project.
+\claim{C023.pdf}{Counting omitted labels twice in monotone set assignments}.
+\bibitem{selector} TLCA 22 verification project.
+\claim{C024.pdf}{Upward families and the number of outputs of a monotone contraction}.
+\end{thebibliography}
+\end{document}
