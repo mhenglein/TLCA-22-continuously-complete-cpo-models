@@ -2010,7 +2010,10 @@
         "results/omission_rank_product.txt",
         "notes/2026-12-14-omission-matching.md",
         "results/omission_rank_matching.py",
-        "results/omission_rank_matching.txt"
+        "results/omission_rank_matching.txt",
+        "notes/2026-12-14-omission-major.md",
+        "results/omission_rank_major.py",
+        "results/omission_rank_major.txt"
       ],
       "reviews": []
     },

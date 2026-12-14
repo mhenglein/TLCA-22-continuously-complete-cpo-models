@@ -1,0 +1,9 @@
+All maps 1 loss counts [(0, 1), (1, 1)]
+All maps 2 loss counts [(0, 1), (1, 7), (2, 1)]
+All maps 3 loss counts [(0, 1), (1, 99), (2, 115), (3, 1)]
+All maps 4 loss counts [(0, 1), (1, 7061), (2, 137402), (3, 15535), (4, 1)]
+Single winners 5 loss counts [(1, 1024)]
+Single winners 5 loss counts [(2, 59049)]
+Single winners 5 loss counts [(3, 1024)]
+Single winners 5 loss counts [(4, 5)]
+Below-half weight and overlapping cubes at two losses verified.
