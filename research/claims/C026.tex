@@ -40,6 +40,9 @@ If $n=109$ is attainable, the least number of labels attaining
 it lies between $13$ and $19$ inclusive.
 \end{theorem}
 
+The proof is an ordinary mathematical argument using the
+selections of~\cite{free,shared,colours,twice}. Section~\ref{sec:lean}
+specifies the parts checked in Lean.
 The previous estimate of 108~\cite{twice} counted each value
 $D$ with weight $1/|D|$ at every label occurring in an input
 for it, subject to restrictions on input size. We raise the weight
@@ -86,17 +89,19 @@ exclusions~\cite{colours} and examples~\cite{examples} for the list.
 
 The classification at all ranks is equivalent to the proposed
 bound of $2^k-1$ for every assignment~\cite[Theorem~4.2]{family}.
-Realization there uses a minimum. The question differs from
-Honsell's problem about closed equations under representation
-of all Scott-continuous self-maps~\cite{honsell}.
+Realization there uses a minimum. We study first failures of finite representation only.
+Honsell's original problem~\cite{honsell} asks about closed equations
+when every Scott-continuous self-map is represented.
 
 \section{Positions and omitted pairs}\label{sec:cost}
 
 Assume $k\ge5$. A \emph{middle value} has a generator $S$, that
 is, $C(S)=D$, with $2\le |S|\le k-2$. A position $(i,D)$ is
 \emph{used} if such an $S$ contains $i$. Count it once however
-many such $S$ exist. It is \emph{incident} if one such $S$ is
-a pair. We have
+many such $S$ exist. It is \emph{incident} at $i$ if some $x\ne i$ satisfies
+$C(\{i,x\})=D$. An input of size three through $i$ alone
+does not make that position incident, even if a pair elsewhere
+gives $D$. We have
 \begin{equation}\label{eq:cap}
               |C(S)|\le m-k+|S|,
 \end{equation}
@@ -149,11 +154,13 @@ exclusive pair, its total is at most $2u(b)+(b-2)/c\le1-p$
 by \cref{lem:exclusive}. This allows nonincident uses of the
 same output.
 
-For $b=m-2$ there are no incident positions. At most $m-3$
-uses cost at most one. Otherwise the total is $1+p$.
-By \cref{lem:exclusive} we can pay the excess $p$ from
-$C(V\setminus D)$. These paying values are all different
-and have size at most $m-3$.
+For $b=m-2$ there are no incident positions. Each use costs
+$p$, so a total above one requires more than $m-3$ uses.
+Then all $m-2$ members are used, at a total of $1+p$.
+By \cref{lem:exclusive} the pair $X=V\setminus D$ is exclusive.
+We can therefore pay the excess $p$ from $C(X)$. Different
+overruns have different complement pairs. The same lemma
+makes their paying values distinct, all of size at most $m-3$.
 \end{proof}
 
 \begin{example}\label{ex:pair}
@@ -178,12 +185,15 @@ of its other six members generate it. The total cost is one.
 
 \section{Local counts at rank seven}\label{sec:local}
 
-Fix any attainable budget $n\le109$ and use the fewest labels
-for at most $n$ values. By the result through rank six~\cite{colours},
-seven would be the first rank at which $2^k-1$ fails.
-The reduction of~\cite[\S3 and Theorem~5.1]{free} gives
-$9\le m\le33$, fixed empty set and singletons, and all
-$m$ coatoms $V\setminus\{i\}$ as outputs. A six-set $W$ is
+Suppose there is an assignment with at most $n\le109$ values.
+Choose one on the fewest labels at this budget. Seven would
+be the first failing rank by the bound through six~\cite{colours}.
+The reduction of~\cite[\S3 and Theorem~5.1]{free} applies at
+any such budget $n\le 2^7-2$. Its label inequality
+$2(2m+7)^2<(64+m+7)^2$ and the result on at most one extra
+label, as in~\cite[\S4]{twice}, give $9\le m\le33$.
+Minimality forces the empty set and singletons to be fixed
+and all $m$ coatoms $V\setminus\{i\}$ to occur as outputs. A six-set $W$ is
 \emph{free} if each $x\in W$ is absent from $C(W\setminus\{x\})$.
 None is free, since then all 64 subsets have distinct traces
 on $W$ and omit a common label $i\notin C(W)$. Adjoining $i$
@@ -318,6 +328,9 @@ For $r\ge12$ the bound is
 Enlarge values of $Q$ on five-sets to coatoms. The resulting
 assignment has at least 63 values and at most $1+2r$ on
 the empty set, singletons and five-sets together.
+For $2\le |J|\le4$ the rank-six cap gives
+$r-|Q(J)|\ge6-|J|\ge2$. Each distinct middle value
+therefore contributes at least $v_2=p$.
 
 For $7\le r\le11$ with a free five-set in $Q$, the selection
 of~\cite[\S4.3]{twice} gives
@@ -361,7 +374,12 @@ These are the rank-six selections at each member of $I$.
 They use only the order and nonnegativity of the $g_j$.
 In particular $F$ takes the cheaper of a single value with
 additional omissions and two values at the basic price.
-The resulting bound is
+For a projected middle value $U$ missing $j$ labels, every
+label through which it was selected belongs to $U$ by
+extensivity. It contributes at most once there. The selected
+charges on $U$ thus sum to at most $|U|g_j=v_j-\lambda$.
+Summing the local lower bound $L$ over all $r$ labels and
+restoring the amount set aside gives
 \begin{equation}\label{eq:inner}
                      w_i\ge A_r+45\lambda+rL.
 \end{equation}
@@ -416,7 +434,7 @@ cover by adding one partner per missing label. Thus
 $|B\cup B'|\le m+2-r$, a constraint on the simultaneous
 choices of incident values.
 
-\section{Formal verification}
+\section{Formal verification}\label{sec:lean}
 
 In Lean 4.36.0, \lean{PrivateFree}{11}{assignments} are tested
 on lists by membership. The formal
