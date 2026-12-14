@@ -8,17 +8,19 @@
 
 **What the independent proof adds.** One prefix sends every term in a fixed finite context to the same value and still distinguishes all βη classes syntactically. In particular T K and T I always agree, though they differ even modulo βη. The [standalone proof](standalone) uses Lean’s standard library. It derives bottom, allows nonunique representatives and assumes no extensionality. See the [exact conventions](research/problem.md), [independent AI reviews](reviews/context.md) and [earlier proof paths](formal/README.md).
 
-**Finite ranges.** The first missing size is the least number of values of any unrepresented continuous self-map, if such a minimum exists. Suppose all maps with at most two values are represented. Under the [Scott domain and combinator assumptions of C017](research/claims/C017.md), the only possible first missing sizes through 60 are **3, 7, 15 and 31**. Lean excludes [8–14](standalone/SpectrumGap.lean#L34), [16–30](standalone/SpectrumThirty.lean#L113) and [32–56](standalone/EndpointBound.lean#L76). [C020](research/claims/C020.pdf) excludes 57–59 on paper. The [new paper](research/claims/C021.pdf) excludes 60 by counting how pair outputs intersect. Lean checks [two varying classes](standalone/SharedOutputs.lean#L51) and [two final implications](standalone/SharedOutputs.lean#L91). The [examples](standalone/Uniform.lean#L46) attain every size 2^n − 1 for n ≥ 2, with all bounded maps represented and agreement on closed inputs.
+**Finite ranges.** The first missing size is the least number of values taken by an unrepresented Scott-continuous self-map of finite range, if one exists. Suppose all such maps with at most two values are represented. Under the [domain and application hypotheses](research/claims/C017.md), the only possible least missing sizes through 101 are **3, 7, 15, 31 and 63**. The [examples](standalone/Uniform.lean#L46) attain every size 2^n − 1 for n ≥ 2, represent all maps with bounded range and preserve the comparison on closed inputs.
+
+**What the new proof shows.** [Omitted colours](research/claims/C022.pdf) proves that representation through 31 implies representation through 62. Representation through 63 implies representation through 101. These are paper proofs. Lean checks [the tournament step and weight calculation](standalone/PartnerBound.lean), and proves [8–14](standalone/SpectrumGap.lean#L34), [16–30](standalone/SpectrumThirty.lean#L113) and [32–56](standalone/EndpointBound.lean#L76) end to end.
 
 **Finite characterization.** [A first failure is exactly a finite minimum](research/claims/C018.pdf). Lean checks [extraction and realization](standalone/FamilyResult.lean#L66). For each proposed size this gives a finite test. The paper proves that the whole list is exhaustive exactly when every monotone assignment of proper supersets or equal sets on inputs of size below k takes at least 2^k − 1 values.
 
-**Open question.** Can any other first size occur? [61 and 62 are the first open sizes](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/issues/57). The [weight table](research/claims/C021.pdf#page=5) and [nine-label proof](research/claims/C021.pdf#page=6) leave 10–12 labels for 61 and 9–14 for 62 after projection and minimization. At any first failing rank k, [Theorem 5.1](research/claims/C020.pdf#page=5) bounds the fewest labels m by **2(2m + 7)² < (2^(k−1) + m + 7)²**. Lean checks the [local count](standalone/LocalRank.lean#L91) used in this paper proof.
+**Open question.** Can any other first size occur? The next [unresolved interval](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/issues/57) is **102–126**. At rank seven the sharp target is 127 outputs. The [rank-seven comparison](research/claims/C022.pdf#page=8) still allows smaller counts. At any first failing rank k, [Theorem 5.1](research/claims/C020.pdf#page=5) bounds the fewest labels m by **2(2m + 7)² < (2^(k−1) + m + 7)²**. See the [general question](research/approaches/A019.md).
 
 **Rigidity.** Every surjective application endomorphism of these examples is the identity. Yet [every nontrivial combinatory algebra contains disjoint proper copies](research/claims/C015.pdf) if only application must be preserved.
 
 ## Papers
 
-[Download all LaTeX sources](research/claims/TLCA22-sources.zip) · [Build instructions](research/claims/BUILD.md) · [Current checks](results/complement.md) · [Label bound](results/local-rank.md) · [Endpoint checks](results/endpoints.md) · [Earlier count](results/layers.md) · [Complementary pairs](results/tournament.md) · [Ten-paper edition](results/journal.md)
+[Download all LaTeX sources](research/claims/TLCA22-sources.zip) · [Build instructions](research/claims/BUILD.md) · [Current checks](results/partner.md) · [Previous checks](results/complement.md) · [Label bound](results/local-rank.md) · [Endpoint checks](results/endpoints.md) · [Earlier count](results/layers.md) · [Complementary pairs](results/tournament.md) · [Ten-paper edition](results/journal.md)
 
 | Result | Reading copy | Source | Proof guide |
 | --- | --- | --- | --- |
@@ -38,20 +40,22 @@
 | Pair counts through 58 and adaptive queries | [PDF](research/claims/C019.pdf) | [LaTeX](research/claims/C019.tex) | [C019](research/claims/C019.md) |
 | Free sets and local covers through 59 | [PDF](research/claims/C020.pdf) | [LaTeX](research/claims/C020.tex) | [C020](research/claims/C020.md) |
 | Counting shared outputs through 60 | [PDF](research/claims/C021.pdf) | [LaTeX](research/claims/C021.tex) | [C021](research/claims/C021.md) |
+| Omitted colours and first failures through 101 | [PDF](research/claims/C022.pdf) | [LaTeX](research/claims/C022.tex) | [C022](research/claims/C022.md) |
 
 ## Reproduce
 
-Use Python 3.11 or later. With Lean 4.36.0, the first command builds in a fresh directory, checks 823 exact axiom sets and replays the proofs in Lean and Nanoda. The second command rebuilds the papers and ZIP with Tectonic 0.17.0.
+Use Python 3.11 or later. With Lean 4.36.0, the first command builds in a fresh directory, checks 833 exact axiom sets and replays the proofs in Lean and Nanoda. The second command rebuilds the papers and ZIP with Tectonic 0.17.0.
 
 ```sh
 python3 standalone/check.py
 python3 research/render_paper.py
+python3 results/partner_control.py
 ```
 
 The [trace controls](results/22-private/README.md) and [earlier integer counts](results/tables.md) run separately with the Python standard library.
 
-[Proof transcript](results/complement.txt) · [Checks and limits](results/complement.md) · [Earlier label count](results/local-rank.md) · [Earlier replay](results/22-private/README.md) · [Finite characterization](results/families.md) · [Previous spectrum checks](results/spectrum.md) · [Style](research/claims/tlca22.sty) · [Earlier edition](results/tidy.md) · [Uniform construction](results/uniform.md)
+[Proof transcript](results/partner.txt) · [Checks and limits](results/partner.md) · [Previous transcript](results/complement.txt) · [Earlier label count](results/local-rank.md) · [Earlier replay](results/22-private/README.md) · [Finite characterization](results/families.md) · [Previous spectrum checks](results/spectrum.md) · [Style](research/claims/tlca22.sty) · [Earlier edition](results/tidy.md) · [Uniform construction](results/uniform.md)
 
-The project used AI for research, writing and independent internal readings. See the [shared output review](reviews/complement.md), [label bound review](reviews/local-rank.md), [free-set reviews](reviews/private.md), [counting and trace reviews](reviews/tables.md), [finite characterization review](reviews/families.md), [endpoint review](reviews/endpoints.md), [earlier proof review](reviews/layers.md), [complementary pairs review](reviews/tournament.md), [spectrum reviews](reviews/spectrum.md) and [manuscript comparisons](reviews/journal.md). They are internal checks.
+The project used AI for research, writing and independent internal readings. See the [omitted-colour review](reviews/partner.md), [shared output review](reviews/complement.md), [label bound review](reviews/local-rank.md), [free-set reviews](reviews/private.md), [counting and trace reviews](reviews/tables.md), [finite characterization review](reviews/families.md), [endpoint review](reviews/endpoints.md), [earlier proof review](reviews/layers.md), [complementary pairs review](reviews/tournament.md), [spectrum reviews](reviews/spectrum.md) and [manuscript comparisons](reviews/journal.md). They are internal checks.
 
 [Current state](STATE.md) · [Plan](research/PLAN.md) · [Claims and evidence](research/INDEX.md) · [Earlier order proof](research/claims/C002.md) · [Contributing](CONTRIBUTING.md)

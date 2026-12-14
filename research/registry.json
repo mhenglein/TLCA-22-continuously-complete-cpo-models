@@ -479,7 +479,7 @@
       "status": "established",
       "path": "research/claims/C010.md",
       "owner": "",
-      "next_step": "C017 classifies first failures through 56 in Lean. C020 and C021 exclude 57 through 60 on paper. Test 61–62 under the C011 assumptions. See C015 for proper embeddings.",
+      "next_step": "C017 reaches 56 in Lean. C022 classifies through 101 on paper. Test 102–126. See C015 for proper embeddings.",
       "depends_on": [
         "A013",
         "C009"
@@ -567,7 +567,7 @@
       "status": "established",
       "path": "research/claims/C011.md",
       "owner": "",
-      "next_step": "C017 classifies first failures through 56 in Lean. C020 and C021 exclude 57 through 60 on paper. Test 61–62 under the C011 assumptions. See C015 for proper embeddings.",
+      "next_step": "C017 reaches 56 in Lean. C022 classifies through 101 on paper. Test 102–126. See C015 for proper embeddings.",
       "depends_on": [
         "A014",
         "C009",
@@ -664,7 +664,7 @@
       "status": "established",
       "path": "research/claims/C012.md",
       "owner": "",
-      "next_step": "C017 classifies first failures through 56 in Lean. C020 and C021 exclude 57 through 60 on paper. Test 61–62 under the C011 assumptions. See C015 for proper embeddings.",
+      "next_step": "C017 reaches 56 in Lean. C022 classifies through 101 on paper. Test 102–126. See C015 for proper embeddings.",
       "depends_on": [
         "A016",
         "C010",
@@ -758,7 +758,7 @@
       "status": "established",
       "path": "research/claims/C013.md",
       "owner": "",
-      "next_step": "C017 classifies first failures through 56 in Lean. C020 and C021 exclude 57 through 60 on paper. Test 61–62 under the C011 assumptions. See C015 for proper embeddings.",
+      "next_step": "C017 reaches 56 in Lean. C022 classifies through 101 on paper. Test 102–126. See C015 for proper embeddings.",
       "depends_on": [
         "A018",
         "C011",
@@ -852,7 +852,7 @@
       "status": "established",
       "path": "research/claims/C014.md",
       "owner": "",
-      "next_step": "Prove or refute the support count for arbitrary rank. A counterexample still needs a model.",
+      "next_step": "Prove or refute the uniform inequality. For realization use C018 at a first failing rank and a minimum.",
       "depends_on": [
         "A019",
         "C010",
@@ -913,7 +913,7 @@
       "status": "completed",
       "path": "research/approaches/A021.md",
       "owner": "",
-      "next_step": "C017 uses this count to exclude 32–56. Check the remaining tables on 8 to 15 labels.",
+      "next_step": "Use C022 to study more than two omitted colours. The first possible failing rank is seven.",
       "depends_on": [
         "A019",
         "C014"
@@ -934,7 +934,7 @@
       "status": "established",
       "path": "research/claims/C016.md",
       "owner": "",
-      "next_step": "Try the general count with more than one extra label. C021 leaves 61–62 as the first unclassified interval.",
+      "next_step": "Test the omission counts when the contraction on colours may vanish on pairs.",
       "depends_on": [
         "A021",
         "C014"
@@ -960,7 +960,7 @@
       "status": "completed",
       "path": "research/approaches/A022.md",
       "owner": "",
-      "next_step": "Use the necessary conditions on pair supports to test 61–62. A numerical tuple alone cannot establish realization.",
+      "next_step": "Try endpoint restrictions at rank seven. C022 now excludes failures at smaller ranks.",
       "depends_on": [
         "A019",
         "C014",
@@ -985,7 +985,7 @@
       "status": "established",
       "path": "research/claims/C017.md",
       "owner": "",
-      "next_step": "Use the finite characterization of C018 to test the remaining first sizes, starting with 61–62.",
+      "next_step": "Use C018 at the first failing rank. The ordinary argument now reaches 101 in C022.",
       "depends_on": [
         "A022",
         "C014",
@@ -1028,7 +1028,7 @@
       "status": "completed",
       "path": "research/approaches/A023.md",
       "owner": "",
-      "next_step": "Test whether a compatible family of supports can give 61–62. Use C018 for minima and C020 for the local cover count.",
+      "next_step": "Formalize the complete C022 row selection. Use C018 for minima.",
       "depends_on": [
         "A022",
         "C017"
@@ -1121,7 +1121,7 @@
       "status": "completed",
       "path": "research/approaches/A025.md",
       "owner": "",
-      "next_step": "Use the two-erasure obstruction to test restricted tree hypotheses and the joint losses to test the remaining rank-six budgets.",
+      "next_step": "Use the two-erasure obstruction to test tree hypotheses. Study overlapping covers at general rank.",
       "depends_on": [
         "A019",
         "C016",
@@ -1146,7 +1146,7 @@
       "status": "established",
       "path": "research/claims/C019.md",
       "owner": "",
-      "next_step": "Resolve the general uniform inequality. The first numerical gap is 61–62 on paper. Lean proves the representation bound through 56.",
+      "next_step": "Resolve the uniform inequality. Paper proofs reach 101, the full Lean bound is 56.",
       "depends_on": [
         "A025",
         "C013",
@@ -1242,7 +1242,7 @@
       "status": "established",
       "path": "research/claims/C020.md",
       "owner": "",
-      "next_step": "Prove the uniform assignment bound at all ranks. At rank six test 61–62, starting with 10–12 labels for 61 after minimization.",
+      "next_step": "Use the label bound at the first failing rank. C022 now gives k ≥ 7.",
       "depends_on": [
         "A026",
         "C013",
@@ -1281,7 +1281,7 @@
       "status": "completed",
       "path": "research/approaches/A028.md",
       "owner": "",
-      "next_step": "Bound the intersection losses when a member of a block is not an endpoint.",
+      "next_step": "Test intersection losses at rank seven. C022 now completes the rank-six argument.",
       "depends_on": [
         "A019",
         "A027",
@@ -1309,7 +1309,7 @@
       "status": "established",
       "path": "research/claims/C021.md",
       "owner": "",
-      "next_step": "Use the complement and varying-class lemmas at general rank. Test 61 with 10–12 labels and 62 with 9–14 after minimization.",
+      "next_step": "Use the two restrictions at higher ranks. C022 closes 61–62 and excludes first failures at 64–101.",
       "depends_on": [
         "A028",
         "C013",
@@ -1331,6 +1331,67 @@
       ],
       "reviews": [
         "reviews/complement.md"
+      ]
+    },
+    {
+      "id": "A029",
+      "title": "Counting omissions by partner class",
+      "status": "completed",
+      "path": "research/approaches/A029.md",
+      "owner": "",
+      "next_step": "Test the uniform count when the number of partner colours exceeds the rank.",
+      "depends_on": [
+        "A019",
+        "A028",
+        "C016",
+        "C017",
+        "C020",
+        "C021"
+      ],
+      "evidence": [
+        "research/claims/C022.tex",
+        "research/claims/C022.pdf",
+        "standalone/PartnerBound.lean",
+        "results/partner_control.py",
+        "results/partner_control.txt",
+        "results/partner.md",
+        "results/partner.txt",
+        "sources/tables.md"
+      ],
+      "reviews": [
+        "reviews/partner.md"
+      ]
+    },
+    {
+      "id": "C022",
+      "title": "Omitted colours and finite ranges in ordered combinatory algebras",
+      "status": "established",
+      "path": "research/claims/C022.md",
+      "owner": "",
+      "next_step": "Close the gap from 102 to 127 at rank seven and seek the same bound at all ranks.",
+      "depends_on": [
+        "A029",
+        "C010",
+        "C013",
+        "C014",
+        "C016",
+        "C017",
+        "C018",
+        "C020",
+        "C021"
+      ],
+      "evidence": [
+        "research/claims/C022.tex",
+        "research/claims/C022.pdf",
+        "standalone/PartnerBound.lean",
+        "results/partner_control.py",
+        "results/partner_control.txt",
+        "results/partner.md",
+        "results/partner.txt",
+        "sources/tables.md"
+      ],
+      "reviews": [
+        "reviews/partner.md"
       ]
     }
   ]

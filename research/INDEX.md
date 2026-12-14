@@ -88,15 +88,15 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A021: Counting by complementary pairs](../research/approaches/A021.md) (completed)
   - Owner: unassigned
-  - Next: C017 uses this count to exclude 32–56. Check the remaining tables on 8 to 15 labels.
+  - Next: Use C022 to study more than two omitted colours. The first possible failing rank is seven.
 
 - [A022: Counting overlapping sets of outputs](../research/approaches/A022.md) (completed)
   - Owner: unassigned
-  - Next: Use the necessary conditions on pair supports to test 61–62. A numerical tuple alone cannot establish realization.
+  - Next: Try endpoint restrictions at rank seven. C022 now excludes failures at smaller ranks.
 
 - [A023: Formal bounds from the endpoints of pairs](../research/approaches/A023.md) (completed)
   - Owner: unassigned
-  - Next: Test whether a compatible family of supports can give 61–62. Use C018 for minima and C020 for the local cover count.
+  - Next: Formalize the complete C022 row selection. Use C018 for minima.
 
 - [A024: A finite characterization of least missing sizes](../research/approaches/A024.md) (completed)
   - Owner: unassigned
@@ -104,7 +104,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A025: Incidences and adaptive queries](../research/approaches/A025.md) (completed)
   - Owner: unassigned
-  - Next: Use the two-erasure obstruction to test restricted tree hypotheses and the joint losses to test the remaining rank-six budgets.
+  - Next: Use the two-erasure obstruction to test tree hypotheses. Study overlapping covers at general rank.
 
 - [A026: Free sets and minimum incident covers](../research/approaches/A026.md) (completed)
   - Owner: unassigned
@@ -116,7 +116,11 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A028: Sharing values between labels](../research/approaches/A028.md) (completed)
   - Owner: unassigned
-  - Next: Bound the intersection losses when a member of a block is not an endpoint.
+  - Next: Test intersection losses at rank seven. C022 now completes the rank-six argument.
+
+- [A029: Counting omissions by partner class](../research/approaches/A029.md) (completed)
+  - Owner: unassigned
+  - Next: Test the uniform count when the number of partner colours exceeds the rank.
 
 ## Claims
 
@@ -158,23 +162,23 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C010: Three outputs suffice through six](../research/claims/C010.md) (established)
   - Owner: unassigned
-  - Next: C017 classifies first failures through 56 in Lean. C020 and C021 exclude 57 through 60 on paper. Test 61–62 under the C011 assumptions. See C015 for proper embeddings.
+  - Next: C017 reaches 56 in Lean. C022 classifies through 101 on paper. Test 102–126. See C015 for proper embeddings.
 
 - [C011: Testing full representation with finite cubes](../research/claims/C011.md) (established)
   - Owner: unassigned
-  - Next: C017 classifies first failures through 56 in Lean. C020 and C021 exclude 57 through 60 on paper. Test 61–62 under the C011 assumptions. See C015 for proper embeddings.
+  - Next: C017 reaches 56 in Lean. C022 classifies through 101 on paper. Test 102–126. See C015 for proper embeddings.
 
 - [C012: A rigid model with first failure at seven](../research/claims/C012.md) (established)
   - Owner: unassigned
-  - Next: C017 classifies first failures through 56 in Lean. C020 and C021 exclude 57 through 60 on paper. Test 61–62 under the C011 assumptions. See C015 for proper embeddings.
+  - Next: C017 reaches 56 in Lean. C022 classifies through 101 on paper. Test 102–126. See C015 for proper embeddings.
 
 - [C013: Sharp finite tests for continuous representation](../research/claims/C013.md) (established)
   - Owner: unassigned
-  - Next: C017 classifies first failures through 56 in Lean. C020 and C021 exclude 57 through 60 on paper. Test 61–62 under the C011 assumptions. See C015 for proper embeddings.
+  - Next: C017 reaches 56 in Lean. C022 classifies through 101 on paper. Test 102–126. See C015 for proper embeddings.
 
 - [C014: Gaps in the finite representation spectrum](../research/claims/C014.md) (established)
   - Owner: unassigned
-  - Next: Prove or refute the support count for arbitrary rank. A counterexample still needs a model.
+  - Next: Prove or refute the uniform inequality. For realization use C018 at a first failing rank and a minimum.
 
 - [C015: Disjoint copies in combinatory algebras](../research/claims/C015.md) (established)
   - Owner: unassigned
@@ -182,11 +186,11 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C016: Counting the outputs of a monotone map by complementary pairs](../research/claims/C016.md) (established)
   - Owner: unassigned
-  - Next: Try the general count with more than one extra label. C021 leaves 61–62 as the first unclassified interval.
+  - Next: Test the omission counts when the contraction on colours may vanish on pairs.
 
 - [C017: Finite ranges of continuous maps in ordered combinatory algebras](../research/claims/C017.md) (established)
   - Owner: unassigned
-  - Next: Use the finite characterization of C018 to test the remaining first sizes, starting with 61–62.
+  - Next: Use C018 at the first failing rank. The ordinary argument now reaches 101 in C022.
 
 - [C018: A finite characterization of first failures of continuous representation](../research/claims/C018.md) (established)
   - Owner: unassigned
@@ -194,15 +198,19 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C019: Counting monotone set assignments by incidences and adaptive queries](../research/claims/C019.md) (established)
   - Owner: unassigned
-  - Next: Resolve the general uniform inequality. The first numerical gap is 61–62 on paper. Lean proves the representation bound through 56.
+  - Next: Resolve the uniform inequality. Paper proofs reach 101, the full Lean bound is 56.
 
 - [C020: Free sets and local covers in monotone set assignments](../research/claims/C020.md) (established)
   - Owner: unassigned
-  - Next: Prove the uniform assignment bound at all ranks. At rank six test 61–62, starting with 10–12 labels for 61 after minimization.
+  - Next: Use the label bound at the first failing rank. C022 now gives k ≥ 7.
 
 - [C021: Counting shared outputs of monotone set assignments](../research/claims/C021.md) (established)
   - Owner: unassigned
-  - Next: Use the complement and varying-class lemmas at general rank. Test 61 with 10–12 labels and 62 with 9–14 after minimization.
+  - Next: Use the two restrictions at higher ranks. C022 closes 61–62 and excludes first failures at 64–101.
+
+- [C022: Omitted colours and finite ranges in ordered combinatory algebras](../research/claims/C022.md) (established)
+  - Owner: unassigned
+  - Next: Close the gap from 102 to 127 at rank seven and seek the same bound at all ranks.
 
 ## Experiments
 
