@@ -30,13 +30,22 @@ EndpointTrace EndpointGroup EndpointCount EndpointWeights
 EndpointFive EndpointLocal EndpointCharge EndpointBound
 FamilyComplex FamilyExtract FamilyStage FamilyArrow FamilyFinite FamilyTower
 FamilySection FamilyLimit FamilyApply FamilyRel FamilyCode FamilyBind
-FamilyLift FamilyGround FamilyResult TraceBound TraceBoundAdaptive TraceBoundCover
+FamilyLift FamilyGround FamilyResult OmissionRank TraceBound TraceBoundAdaptive TraceBoundCover
 PrivateFree PrivateBound LocalRank SharedOutputs PartnerBound FibreBound OmissionCost IncidenceCost Repricing OneExtra CommonCore BoundaryLift EntropyLoss
 UpwardSelector IntervalCode
 Machine Cone Tests Separation Joins Maximum Model Result""".split()
 BASE = {"propext", "Quot.sound"}
 CLASSICAL = BASE | {"Classical.choice"}
 GROUPS = [
+    (set(), "OmissionRank.Short OmissionRank.Proposed"),
+    (BASE, """OmissionRank.skeleton OmissionRank.Bound OmissionRank.AllRanks
+        OmissionRank.Uncovered OmissionRank.minimum_le OmissionRank.gap"""),
+    (CLASSICAL, """OmissionRank.shortest OmissionRank.upper
+        OmissionRank.classify_minimum OmissionRank.classify OmissionRank.contains
+        OmissionRank.contains_iff OmissionRank.insert OmissionRank.positive
+        OmissionRank.partition OmissionRank.all_omit_less OmissionRank.OneLabel
+        OmissionRank.initial OmissionRank.sufficient OmissionRank.between
+        OmissionRank.counterexample OmissionRank.iff_models OmissionRank.iff_algebras"""),
     (set(), """Family.Subset"""),
     (BASE, """Family.blank Family.atom Family.Complex Family.Complex.Input
         Family.Complex.empty Family.Complex.point Family.Complex.Assignment
@@ -626,7 +635,7 @@ def verify(root):
     with proof.open("wb") as stream:
         run(binaries / "leanexport", "Result", "Example", "EtaSwap", "RigidOrder", "RigidClosed",
             "RigidHom", "FiniteControls", "CubeControls", "Seven", "Uniform", "SpectrumThirty",
-            "TaggedOrder", "TournamentTable", "LayerBound", "EndpointBound", "FamilyResult",
+            "TaggedOrder", "TournamentTable", "LayerBound", "EndpointBound", "FamilyResult", "OmissionRank",
             "TraceBound", "TraceBoundAdaptive", "TraceBoundCover", "PrivateFree",
             "PrivateBound", "LocalRank", "SharedOutputs", "PartnerBound",
             "FibreBound", "OmissionCost", "IncidenceCost", "Repricing", "OneExtra", "CommonCore", "BoundaryLift", "EntropyLoss",

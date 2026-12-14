@@ -14,6 +14,7 @@ import TournamentTable
 import LayerBound
 import EndpointBound
 import FamilyResult
+import OmissionRank
 import TraceBound
 import TraceBoundAdaptive
 import TraceBoundCover
@@ -1094,3 +1095,29 @@ import IntervalCode
 #print axioms IntervalCode.letter
 #print axioms IntervalCode.traces
 #print axioms IntervalCode.example256
+
+#print axioms Independent.OmissionRank.Short
+#print axioms Independent.OmissionRank.skeleton
+#print axioms Independent.OmissionRank.Bound
+#print axioms Independent.OmissionRank.AllRanks
+#print axioms Independent.OmissionRank.Proposed
+#print axioms Independent.OmissionRank.Uncovered
+#print axioms Independent.OmissionRank.shortest
+#print axioms Independent.OmissionRank.upper
+#print axioms Independent.OmissionRank.minimum_le
+#print axioms Independent.OmissionRank.classify_minimum
+#print axioms Independent.OmissionRank.classify
+#print axioms Independent.OmissionRank.contains
+#print axioms Independent.OmissionRank.contains_iff
+#print axioms Independent.OmissionRank.insert
+#print axioms Independent.OmissionRank.positive
+#print axioms Independent.OmissionRank.partition
+#print axioms Independent.OmissionRank.all_omit_less
+#print axioms Independent.OmissionRank.OneLabel
+#print axioms Independent.OmissionRank.initial
+#print axioms Independent.OmissionRank.sufficient
+#print axioms Independent.OmissionRank.between
+#print axioms Independent.OmissionRank.gap
+#print axioms Independent.OmissionRank.counterexample
+#print axioms Independent.OmissionRank.iff_models
+#print axioms Independent.OmissionRank.iff_algebras
