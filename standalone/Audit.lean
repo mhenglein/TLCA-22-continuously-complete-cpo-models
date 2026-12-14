@@ -15,6 +15,7 @@ import LayerBound
 import EndpointBound
 import FamilyResult
 import OmissionRank
+import OmissionWinners
 import TraceBound
 import OmissionGraph
 import TraceBoundAdaptive
@@ -1122,6 +1123,61 @@ import IntervalCode
 #print axioms Independent.OmissionRank.counterexample
 #print axioms Independent.OmissionRank.iff_models
 #print axioms Independent.OmissionRank.iff_algebras
+
+#print axioms Independent.OmissionWinners.Size
+#print axioms Independent.OmissionWinners.Table
+#print axioms Independent.OmissionWinners.live
+#print axioms Independent.OmissionWinners.live.sub
+#print axioms Independent.OmissionWinners.Single
+#print axioms Independent.OmissionWinners.size_of_list
+#print axioms Independent.OmissionWinners.map_distinct
+#print axioms Independent.OmissionWinners.listed
+#print axioms Independent.OmissionWinners.live_some
+#print axioms Independent.OmissionWinners.column
+#print axioms Independent.OmissionWinners.column_has
+#print axioms Independent.OmissionWinners.of_all
+#print axioms Independent.OmissionWinners.Rule
+#print axioms Independent.OmissionWinners.old
+#print axioms Independent.OmissionWinners.old_cover
+#print axioms Independent.OmissionWinners.Slot
+#print axioms Independent.OmissionWinners.Label
+#print axioms Independent.OmissionWinners.pairs
+#print axioms Independent.OmissionWinners.pairs_length
+#print axioms Independent.OmissionWinners.pairs_mem
+#print axioms Independent.OmissionWinners.pairs_nd
+#print axioms Independent.OmissionWinners.slots
+#print axioms Independent.OmissionWinners.slot_mem
+#print axioms Independent.OmissionWinners.base
+#print axioms Independent.OmissionWinners.ground
+#print axioms Independent.OmissionWinners.base_size
+#print axioms Independent.OmissionWinners.ground_size
+#print axioms Independent.OmissionWinners.ground_mem
+#print axioms Independent.OmissionWinners.ground_nd
+#print axioms Independent.OmissionWinners.trace
+#print axioms Independent.OmissionWinners.UsesFresh
+#print axioms Independent.OmissionWinners.old_wins
+#print axioms Independent.OmissionWinners.Tag
+#print axioms Independent.OmissionWinners.Correct
+#print axioms Independent.OmissionWinners.choose
+#print axioms Independent.OmissionWinners.encode
+#print axioms Independent.OmissionWinners.correct
+#print axioms Independent.OmissionWinners.no_dummy
+#print axioms Independent.OmissionWinners.only_old
+#print axioms Independent.OmissionWinners.Full
+#print axioms Independent.OmissionWinners.decode
+#print axioms Independent.OmissionWinners.proper_rows
+#print axioms Independent.OmissionWinners.all_rows
+#print axioms Independent.OmissionWinners.tuples
+#print axioms Independent.OmissionWinners.join
+#print axioms Independent.OmissionWinners.combine
+#print axioms Independent.OmissionWinners.combine_live
+#print axioms Independent.OmissionWinners.encode_cover
+#print axioms Independent.OmissionWinners.bernoulli
+#print axioms Independent.OmissionWinners.negligible
+#print axioms Independent.OmissionWinners.count_rule
+#print axioms Independent.OmissionWinners.all_of_single
+#print axioms Independent.OmissionWinners.iff_all
+#print axioms Independent.OmissionWinners.iff_algebras
 
 #print axioms OmissionGraph.ArcFree
 #print axioms OmissionGraph.Live

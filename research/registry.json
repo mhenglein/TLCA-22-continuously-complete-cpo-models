@@ -1995,7 +1995,10 @@
         "results/omission_rank_conflict.txt",
         "notes/2026-12-14-omission-winners.md",
         "results/omission_rank_winners.py",
-        "results/omission_rank_winners.txt"
+        "results/omission_rank_winners.txt",
+        "standalone/OmissionWinners.lean",
+        "results/omission_rank_export.py",
+        "results/omission_rank_export.txt"
       ],
       "reviews": []
     },

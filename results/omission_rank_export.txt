@@ -1,0 +1,3 @@
+Excluded module, exit status 0
+The audit rejected the incomplete environment.
+Empty diagnostic accepted.

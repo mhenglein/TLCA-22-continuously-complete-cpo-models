@@ -30,7 +30,7 @@ EndpointTrace EndpointGroup EndpointCount EndpointWeights
 EndpointFive EndpointLocal EndpointCharge EndpointBound
 FamilyComplex FamilyExtract FamilyStage FamilyArrow FamilyFinite FamilyTower
 FamilySection FamilyLimit FamilyApply FamilyRel FamilyCode FamilyBind
-FamilyLift FamilyGround FamilyResult OmissionRank TraceBound OmissionGraph TraceBoundAdaptive TraceBoundCover
+FamilyLift FamilyGround FamilyResult OmissionRank OmissionWinners TraceBound OmissionGraph TraceBoundAdaptive TraceBoundCover
 PrivateFree PrivateBound LocalRank SharedOutputs PartnerBound FibreBound OmissionCost IncidenceCost Repricing OneExtra CommonCore BoundaryLift EntropyLoss
 UpwardSelector IntervalCode
 Machine Cone Tests Separation Joins Maximum Model Result""".split()
@@ -46,6 +46,27 @@ GROUPS = [
         OmissionRank.partition OmissionRank.all_omit_less OmissionRank.OneLabel
         OmissionRank.initial OmissionRank.sufficient OmissionRank.between
         OmissionRank.counterexample OmissionRank.iff_models OmissionRank.iff_algebras"""),
+    (set(), """OmissionWinners.Size OmissionWinners.Table OmissionWinners.live
+        OmissionWinners.live.sub OmissionWinners.Single OmissionWinners.size_of_list
+        OmissionWinners.Rule OmissionWinners.Slot OmissionWinners.Label
+        OmissionWinners.pairs OmissionWinners.slots OmissionWinners.base
+        OmissionWinners.ground OmissionWinners.trace OmissionWinners.UsesFresh
+        OmissionWinners.Tag OmissionWinners.Correct OmissionWinners.Full
+        OmissionWinners.join OmissionWinners.combine"""),
+    ({"propext"}, """OmissionWinners.pairs_length OmissionWinners.base_size
+        OmissionWinners.ground_size"""),
+    (BASE, """OmissionWinners.map_distinct OmissionWinners.pairs_mem
+        OmissionWinners.pairs_nd OmissionWinners.slot_mem OmissionWinners.ground_mem
+        OmissionWinners.ground_nd OmissionWinners.tuples OmissionWinners.bernoulli"""),
+    (CLASSICAL, """OmissionWinners.listed OmissionWinners.live_some
+        OmissionWinners.column OmissionWinners.column_has OmissionWinners.of_all
+        OmissionWinners.old OmissionWinners.old_cover OmissionWinners.old_wins
+        OmissionWinners.choose OmissionWinners.encode OmissionWinners.correct
+        OmissionWinners.no_dummy OmissionWinners.only_old OmissionWinners.decode
+        OmissionWinners.proper_rows OmissionWinners.all_rows
+        OmissionWinners.combine_live OmissionWinners.encode_cover
+        OmissionWinners.negligible OmissionWinners.count_rule
+        OmissionWinners.all_of_single OmissionWinners.iff_all OmissionWinners.iff_algebras"""),
     (set(), """Family.Subset"""),
     (BASE, """Family.blank Family.atom Family.Complex Family.Complex.Input
         Family.Complex.empty Family.Complex.point Family.Complex.Assignment
@@ -602,6 +623,15 @@ def audit(report):
             raise ValueError(f"{name} expected {expected}, got {found}")
 
 
+def check_export(stderr):
+    # Lean 4.36 can report missing export roots with a zero exit status.
+    if stderr:
+        message = stderr.decode("utf-8", errors="replace")
+        if "PANIC" in message or "not found in environment" in message:
+            raise ValueError("Incomplete leanexport output\n" + message)
+        print(message, end="", flush=True)
+
+
 def verify(root):
     env = dict(os.environ, LEAN_PATH=str(root))
     env.setdefault("LEAN_NUM_THREADS", "2")
@@ -631,6 +661,7 @@ def verify(root):
             policy["unpermitted_axiom_hard_error"] is not True):
         raise ValueError("Unexpected independent kernel policy")
 
+    export_modules = []
     allowed = {"Std"}
     for module in ORDER + ["Audit"]:
         file = module + ".lean"
@@ -642,6 +673,7 @@ def verify(root):
             raise ValueError(f"Unexpected proof escape in {file}")
         command = ["lean", "-DwarningAsError=true", file]
         if module == "Audit":
+            export_modules = imports
             report = read(*command)
             print(report, flush=True)
             audit(report)
@@ -651,13 +683,9 @@ def verify(root):
 
     proof = root / "proof.ndjson"
     with proof.open("wb") as stream:
-        run(binaries / "leanexport", "Result", "Example", "EtaSwap", "RigidOrder", "RigidClosed",
-            "RigidHom", "FiniteControls", "CubeControls", "Seven", "Uniform", "SpectrumThirty",
-            "TaggedOrder", "TournamentTable", "LayerBound", "EndpointBound", "FamilyResult", "OmissionRank",
-            "TraceBound", "OmissionGraph", "TraceBoundAdaptive", "TraceBoundCover", "PrivateFree",
-            "PrivateBound", "LocalRank", "SharedOutputs", "PartnerBound",
-            "FibreBound", "OmissionCost", "IncidenceCost", "Repricing", "OneExtra", "CommonCore", "BoundaryLift", "EntropyLoss",
-            "UpwardSelector", "IntervalCode", "--", *ROOTS, stdout=stream)
+        result = run(binaries / "leanexport", *export_modules, "--", *ROOTS,
+                     stdout=stream, stderr=subprocess.PIPE)
+    check_export(result.stderr)
     with proof.open("rb") as stream:
         print("Export SHA256", hashlib.file_digest(stream, "sha256").hexdigest(), flush=True)
     lean = read(binaries / "leanchecker", "--from-export", proof)
