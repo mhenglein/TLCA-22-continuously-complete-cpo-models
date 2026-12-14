@@ -2070,7 +2070,10 @@
         "results/omission_rank_three.txt",
         "notes/2026-12-14-omission-merge.md",
         "results/omission_rank_merge.py",
-        "results/omission_rank_merge.txt"
+        "results/omission_rank_merge.txt",
+        "notes/2026-12-14-omission-mesh.md",
+        "results/omission_rank_mesh.py",
+        "results/omission_rank_mesh.txt"
       ],
       "reviews": []
     },
