@@ -1,0 +1,7 @@
+local weights [(2, (13, 15))] available 1 required 2
+transfer examples {'equal': 0, 'tests': 2, 'transfer': 3, 'sink': 2, 'end': 2, 'longest': 2, 'spent': 6}
+examples and sampled maps {'equal': 69, 'tests': 482, 'transfer': 827, 'sink': 762, 'end': 825, 'longest': 2, 'spent': 25437}
+complete n 1 {'maps': 2, 'orbits': 2, 'partitions': 3, 'equal': 3, 'tests': 3}
+complete n 2 {'maps': 8, 'orbits': 5, 'partitions': 17, 'equal': 21, 'tests': 25}
+complete n 3 {'maps': 100, 'orbits': 23, 'partitions': 361, 'equal': 305, 'tests': 578}
+complete n 4 {'maps': 7062, 'orbits': 356, 'partitions': 95151, 'equal': 32911, 'tests': 143090}

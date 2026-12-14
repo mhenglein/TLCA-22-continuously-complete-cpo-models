@@ -1,23 +1,41 @@
 # TLCA 22 · Research checkpoint
 
-14 December 2026 · [Current baseline](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/tree/7442cde9607cb93ce860ef79ea91f19eb8eef3bc) · [Research issue](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/issues/174) · [Previous snapshot](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/tree/3348cddc05d363ef819107da5b2158a26c8f0a7a)
+14 December 2026 · [Research issue](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/issues/174) · [Earlier snapshot](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/tree/c8b59dc6059e276e8909f18b29652ff9f54ff5db)
 
-Main includes the verified work through `af5360b98d46e7a241cf8cc3c14e337d0e04dd2a` and supersedes the earlier draft for those results. This snapshot uses research revision `af5360b98d46e7a241cf8cc3c14e337d0e04dd2a`. This draft now matches the published research. Earlier work is preserved in the branch history.
+[Main at capture](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/tree/9185af720817a291c4c5e0d4a927602442218410) is the published baseline and supersedes earlier drafts for results already there. Keep this file off main.
 
-## Where to resume
+## Verification and limits
 
-The three-swap and variable stopping tests are on main. Test whether the smaller rows avoiding both bounds can coexist in a single assignment. The full spectrum remains open.
+The directed-triangle projection and subsequent one-label count assume local winner conditions. The corrected three-coordinate control ran. Independent review of the new ordinary proofs remains pending. No general spectrum theorem follows.
 
-## Verification
+This snapshot includes work through `500159ea6bcdb39dbfef1471b43f1e762c9b1486` with 0 additional selected working files. Integration checks covered file integrity and scope. The full provisional tree has not been certified.
 
-Read the latest issue and check ownership before editing. Use the pinned tools from a clean checkout.
+## Next test
 
-```sh
-python3 -B standalone/check.py
-```
+Reproduce results/omission_rank_triangle.py and results/omission_rank_empty.py. Verify that the projection applies to arbitrary winner patterns before extending the bound through 110.
 
-Only file integrity was checked for the unfinished changes. Shared inventories and release notes may still need updating. Confirm the imports, proof assumptions, coverage and review records before integration. Rebuild any manuscripts from source. Carry verified changes onto a fresh branch from main and keep RESUME.md off main.
+Recheck ownership and the current default branch before resuming. Preserve later changes and keep source claims distinct from checked results.
 
-## Differences from the baseline
+## Files changed from the baseline
 
-The previous draft is superseded by main. Only this resumption note differs.
+- `STATE.md`
+- `notes/2026-12-14-omission-empty.md`
+- `notes/2026-12-14-omission-marks.md`
+- `notes/2026-12-14-omission-skewcheck.md`
+- `notes/2026-12-14-omission-triangle.md`
+- `research/INDEX.md`
+- `research/approaches/A019.md`
+- `research/approaches/A040.md`
+- `research/registry.json`
+- `results/omission_rank.md`
+- `results/omission_rank_empty.py`
+- `results/omission_rank_empty.txt`
+- `results/omission_rank_lean.txt`
+- `results/omission_rank_marks.py`
+- `results/omission_rank_marks.txt`
+- `results/omission_rank_skewcheck.py`
+- `results/omission_rank_skewcheck.txt`
+- `results/omission_rank_sources.sha256`
+- `results/omission_rank_triangle.py`
+- `results/omission_rank_triangle.txt`
+- `reviews/omission_rank.md`

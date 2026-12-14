@@ -1965,7 +1965,7 @@
       "status": "active",
       "path": "research/approaches/A040.md",
       "owner": "Codex TLCA-22",
-      "next_step": "Can the count reach 2^(k−o(d)) under C030 for unions of one winner per (d+1)-set with q=o(2^d) disjoint witnesses at each label?",
+      "next_step": "At a first failing rank every d-set has two outsiders disappearing together. Can one still force one label omitted by at least 2^(k−1) values?",
       "depends_on": [
         "A019",
         "A038",
@@ -2112,9 +2112,26 @@
         "results/omission_rank_exterior.txt",
         "notes/2026-12-14-omission-prefix.md",
         "results/omission_rank_prefix.py",
-        "results/omission_rank_prefix.txt"
+        "results/omission_rank_prefix.txt",
+        "notes/2026-12-14-omission-marks.md",
+        "results/omission_rank_marks.py",
+        "results/omission_rank_marks.txt",
+        "notes/2026-12-14-omission-skewcheck.md",
+        "results/omission_rank_skewcheck.py",
+        "results/omission_rank_skewcheck.txt",
+        "results/omission_rank.md",
+        "results/omission_rank_lean.txt",
+        "results/omission_rank_sources.sha256",
+        "notes/2026-12-14-omission-triangle.md",
+        "results/omission_rank_triangle.py",
+        "results/omission_rank_triangle.txt",
+        "notes/2026-12-14-omission-empty.md",
+        "results/omission_rank_empty.py",
+        "results/omission_rank_empty.txt"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/omission_rank.md"
+      ]
     },
     {
       "id": "C031",

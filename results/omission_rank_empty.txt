@@ -1,0 +1,25 @@
+t 0 trace bound 1 twice baseline 2
+t 1 trace bound 5 twice baseline 8
+t 2 trace bound 25 twice baseline 32
+t 3 trace bound 125 twice baseline 128
+t 4 trace bound 558 twice baseline 512
+t 5 trace bound 2333 twice baseline 2048
+t 6 trace bound 9483 twice baseline 8192
+t 7 trace bound 38137 twice baseline 32768
+t 8 trace bound 152808 twice baseline 131072
+t 9 trace bound 611545 twice baseline 524288
+coincident steps 2 traces 19 least scaled share 19
+coincident steps 3 traces 64 least scaled share 64
+coincident steps 4 traces 229 least scaled share 229
+coincident steps 5 traces 862 least scaled share 862
+nonfull 1 samples 40 least scaled share 4 least observed 4
+nonfull 2 samples 80 least scaled share 16 least observed 16
+nonfull 3 samples 80 least scaled share 64 least observed 64
+nonfull 4 samples 30 least scaled share 256 least observed 256
+nonfull 5 samples 3 least scaled share 1024 least observed 1024
+tournament 1 [('sink', 1, 1)]
+tournament 2 [('sink', 2, 2)]
+tournament 3 [('sink', 6, 4), ('terminal triangle', 2, 4)]
+tournament 4 [('other', 24, 9), ('sink', 32, 8), ('terminal triangle', 8, 8)]
+tournament 5 [('other', 664, 18), ('sink', 320, 16), ('terminal triangle', 40, 16)]
+tournament 6 [('other', 26304, 36), ('sink', 6144, 32), ('terminal triangle', 320, 32)]

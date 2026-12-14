@@ -1,0 +1,5 @@
+root partitions 4140 surviving 880 lower bounds [(8, 367), (9, 389), (10, 118), (11, 6)]
+cycles 2 plain proper 73 counts [(16, 9)] passing d-sets 0
+cycles 2 merge proper 72 counts [(15, 3), (16, 3), (17, 3)] passing d-sets 0
+cycles 2 extra proper 74 counts [(16, 8), (20, 1)] passing d-sets 0
+cycles 3 plain proper 467 counts [(64, 27)] passing d-sets not tested
