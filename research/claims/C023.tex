@@ -51,7 +51,9 @@ of how many labels a value misses.
 \subsection{Finite ranges}
 
 Let $D$ be a pointed algebraic directed-complete partial order
-with joins of bounded subsets. Directed sets are nonempty.
+with joins of bounded subsets. A directed set is nonempty and
+each pair in it has an upper bound in the set. We assume neither
+countability nor any fixed coherence bound.
 Each point is the directed supremum of the compact points below
 it, where a compact point below a directed supremum lies below
 some member. Scott-continuous maps preserve the order and
@@ -369,8 +371,10 @@ These give
 
 \subsection{At least eight incident values and a six-cover}
 
-Assume $e\ge8$ and $r=6$. The projection in \cref{lem:parts}
-is the identity by \eqref{eq:cap}. Hence we have the incident
+Assume $e\ge8$ and $r=6$. By \cref{lem:parts}, $Q$ has rank
+six on six labels. Applying \eqref{eq:cap} to $Q$ itself gives
+$|Q(J)|\le6-6+|J|=|J|$, so $J\subseteq Q(J)$ forces equality.
+Hence we have the incident
 values and the $15,20,15$ distinct additional $D_J$ on
 $2,3,4$ retained indices. We claim
 \begin{equation}\label{eq:six}
@@ -576,7 +580,9 @@ The \lean{FibreBound}{19}{partition},
 \lean{FibreBound}{35}{injection of incomplete parts},
 \lean{FibreBound}{60}{rank reduction} and
 \lean{FibreBound}{99}{singleton identity} use the indicated
-cover and private-label hypotheses. The
+cover and private-label hypotheses. The choice of a minimum
+cover, the private labels and the finite count from the injection
+are justified on paper. The
 \lean{FibreBound}{111}{partial-part test} distinguishes meeting
 a part from containing it.
 
