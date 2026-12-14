@@ -1,12 +1,12 @@
 # TLCA 22 · Research checkpoint
 
-14 December 2026 · [Current baseline](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/tree/1bf225a44dc899af6730c42f717b2a26ce91281d) · [Research issue](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/issues/174) · [Previous snapshot](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/tree/32b15ab76b8bd7f0283ec942aea14d8f0b3dd4df)
+14 December 2026 · [Current baseline](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/tree/be67ace03fba6b6e3036aaabdf2545d3a495db3e) · [Research issue](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/issues/174) · [Previous snapshot](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/tree/2df722d67790c40b19cd9a0ac4333410ec527cf3)
 
-Main includes the verified work through `de0af4970a4b743b4abc1cafa4feea2f84716d16` and supersedes the earlier draft for those results. This snapshot uses research revision `46bf0244c2f2e26840f77b08fe8c2ffe7447d4ef`. This snapshot includes selected working files. Cite main for established results. Changes below are provisional.
+Main includes the verified work through `b38e4bca3e164f69c7dd5977355a56e160dbdf26` and supersedes the earlier draft for those results. This snapshot uses research revision `b38e4bca3e164f69c7dd5977355a56e160dbdf26`. This draft now matches the published research. Earlier work is preserved in the branch history.
 
 ## Where to resume
 
-Check the proposed counterexamples for large candidate intervals starting at rank four. Reproduce the counts independently and test which hypotheses suffice beyond upper intervals that are lattices.
+Basis tests alone allow sparse examples. Check how the forced traces overlap when counting the middle layer. The unrestricted spectrum remains open.
 
 ## Verification
 
@@ -20,9 +20,4 @@ Only file integrity was checked for the unfinished changes. Confirm the imports,
 
 ## Differences from the baseline
 
-- `notes/2026-12-14-omission-candidates.md`
-- `notes/2026-12-14-omission-mesh.md`
-- `research/approaches/A040.md`
-- `research/registry.json`
-- `results/omission_rank_candidates.py`
-- `results/omission_rank_candidates.txt`
+The previous draft is superseded by main. Only this resumption note differs.

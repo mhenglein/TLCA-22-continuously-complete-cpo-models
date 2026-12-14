@@ -1,0 +1,22 @@
+d 1 layers per side 720 criterion points / colors 720 720 certified all, max seed offset 0
+d 2 layers per side 504 criterion points / colors 161 134 certified all, max seed offset 1
+d 3 layers per side 324 criterion points / colors 85 78 certified all, max seed offset 1
+d 4 layers per side 180 criterion points / colors 42 38 certified all, max seed offset 1
+one component sees all pairs except 18 rows [14, 5, 9, 12, 14]
+k=5 d=1 colors r=3,...,3 [17]
+k=5 d=2 colors r=3,...,3 [22]
+k=5 d=3 colors r=3,...,3 [23]
+k=6 d=1 colors r=3,...,4 [32, 30]
+k=6 d=2 colors r=3,...,4 [38, 45]
+k=6 d=3 colors r=3,...,4 [39, 51]
+k=7 d=1 colors r=3,...,5 [53, 62, 49]
+k=7 d=2 colors r=3,...,5 [60, 83, 84]
+k=7 d=3 colors r=3,...,5 [61, 90, 105]
+k=8 d=1 colors r=3,...,6 [81, 115, 111, 75]
+k=8 d=2 colors r=3,...,6 [89, 143, 167, 145]
+k=8 d=3 colors r=3,...,6 [90, 151, 195, 201]
+k=9 d=1 colors r=3,...,7 [117, 196, 226, 186, 109]
+k=9 d=2 colors r=3,...,7 [126, 232, 310, 312, 235]
+k=9 d=3 colors r=3,...,7 [127, 241, 346, 396, 361]
+pair colors m 4 valid / unique omission / repetitions 729 0 566
+pair colors m 5 valid / unique omission / repetitions 42550 0 33720
