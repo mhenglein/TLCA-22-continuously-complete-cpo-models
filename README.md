@@ -8,6 +8,8 @@
 
 For an increasing contraction on m labels with loss at most d < m, [each of two input sizes](notes/2026-12-14-omission-layers.md) gives at least m − d outputs. A [projection](notes/2026-12-14-omission-coatom.md) can lose d ranks. These ordinary arguments leave the middle layers open.
 
+[A topological argument](notes/2026-12-14-omission-mesh.md) gives the sharp 2ᵏ − 1 count at every rank when each upper interval of the image is a lattice. The [loss-three argument](notes/2026-12-14-omission-three.md) handles disjoint empty triples or at most two of them. These ordinary proofs leave the unrestricted model spectrum open.
+
 **Interim results · 14 December 2026.** Lean proves the sharp lower bound [with two extra labels](standalone/OmissionTwo.lean) at every rank, including a stronger [question-tree result](notes/2026-12-14-omission-tree.md). A [fixed order on labels](notes/2026-12-14-omission-order.md) gives the sharp count at any loss under a condition on which later labels are essential. The [finite checks](supplements/proof.md) count 61 completions of the prescribed rank-three slice. The general missing-range conjecture remains open.
 
 [Read the main paper](research/claims/TLCA22.pdf) · [Edit the LaTeX](research/claims/TLCA22.tex) · [Lean theorem](standalone/Model.lean#L89) · [Both exclusions](standalone/Result.lean#L19)

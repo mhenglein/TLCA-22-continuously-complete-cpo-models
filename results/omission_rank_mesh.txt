@@ -1,0 +1,9 @@
+1 {'assignments': 1, 'global': 1, 'local only': 0, 'nonlocal': 0}
+2 {'assignments': 4, 'global': 4, 'local only': 0, 'nonlocal': 0}
+3 {'assignments': 44, 'global': 44, 'local only': 0, 'nonlocal': 0}
+4 {'assignments': 5926, 'global': 4342, 'local only': 1584, 'nonlocal': 0}
+family-rank pairs 1993
+five-label tournaments {'global': 360, 'local only': 120, 'nonlocal': 544}
+k ground inputs image obstruction a-frequency flags boundary-rank
+4 25 2626 22 17 6 28 27
+5 36 66712 39 33 10 132 131
