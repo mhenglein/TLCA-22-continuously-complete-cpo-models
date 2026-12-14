@@ -2061,7 +2061,10 @@
         "results/omission_rank_coatom.txt",
         "notes/2026-12-14-omission-layers.md",
         "results/omission_rank_layers.py",
-        "results/omission_rank_layers.txt"
+        "results/omission_rank_layers.txt",
+        "notes/2026-12-14-omission-small.md",
+        "results/omission_rank_small.py",
+        "results/omission_rank_small.txt"
       ],
       "reviews": []
     },

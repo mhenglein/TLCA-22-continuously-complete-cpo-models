@@ -1,0 +1,5 @@
+m 1 maps, cores, traces, cones 2 3 4 5
+m 2 maps, cores, traces, cones 9 22 37 62
+m 3 maps, cores, traces, cones 216 811 1736 4035
+m 4 maps, cores, traces, cones 160000 755681 1843856 6749087
+steps, some unsaturated, mixed, tight 890 659 579 0
