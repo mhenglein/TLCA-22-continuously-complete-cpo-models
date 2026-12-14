@@ -243,11 +243,14 @@ and four on three~\cite[\S3]{shared}. The two additional
 improvements from five to four cost at least
 $2(105-84)=42$, impossible.
 
-Only rows three, four and six remain. The first two count
+Only rows three, four and six of \cref{tab:nine} remain.
+Rows three and four count
 all six incident values with cap four. Row six starts with
 seven at cap four and ten further values at each cap six and
 seven. It includes a gain of $420/5-420/6=14$ above this
-starting cost. Before that gain one may count every additional
+starting cost. Its total is
+$7\cdot105+84+9\cdot70+10\cdot60=2049$.
+Before that gain one may count every additional
 incident value and every improvement of the incident cap,
 by~\cite[equation~(3)]{shared}. An eighth incident value
 would cost at least $105-14>39$ more. A pair value of size at
@@ -260,9 +263,9 @@ units. At a member $i$, its selection comes from an input
 containing $i$ and some $j\ne i$. By monotonicity the block
 contains $C(\{i,j\})$, itself of size four. Equality follows.
 Thus every member is an endpoint and each label is in six or
-seven blocks. There are at
-least $\lceil9\cdot6/4\rceil=14$ blocks and every pair lies
-in a block.
+seven blocks. There are at least
+$\lceil9\cdot6/4\rceil=14$ blocks. Every pair lies in a block,
+namely its own output.
 
 Two meeting blocks share at least two labels. At a common
 member both are incident, so their union lies in the output
