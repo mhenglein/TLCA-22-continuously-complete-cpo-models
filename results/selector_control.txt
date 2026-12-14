@@ -7,4 +7,5 @@ state 5 slices 7 outputs 7 maximum 6
 state 6 slices 3 outputs 10 maximum 10
 state 7 slices 1 outputs 10 maximum 10
 All 4096 inputs and 24576 cover edges pass. 1468 outputs, maximum 971 < 1024.
+Reset at r=1. Same image, same selector bound, all labels win and lose on triples.
 Fixed trace dimension 9. Eight flags then two conditional questions work.

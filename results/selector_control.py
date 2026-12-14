@@ -68,6 +68,36 @@ def transfers(s):
     assert max(loads.values()) <= 4
 
 
+def reset(x):
+    if len(x) <= 2:
+        return frozenset()
+    if len(x) == 3:
+        return frozenset({sorted(x)[1] if x <= flags else min(H(x))})
+    return H(x)
+
+
+def normalized(table, selected):
+    # The base case of the power argument, with a changed first layer.
+    J = {x: reset(x) for x in table}
+    assert set(J.values()) == set(table.values())
+    assert all(y <= table[x] and len(x-y) <= 2 for x, y in J.items())
+    assert all(J[x] <= J[x | {i}] for x in J for i in (V | flags)-x)
+    assert all(len(J[x]) == 1 for x in J if len(x) == 3)
+    for i in V | flags:
+        assert any(len(x) == 3 and J[x] == {i} for x in J)
+        assert any(len(x) == 3 and i in x-J[x] for x in J)
+    assert all(len(x & V) >= 2 for x in selected)
+    for x in J:
+        if len(x & V) >= 2:
+            assert J[x] == table[x]
+        else:
+            i = min(x & V, default=0)
+            a = flags | {i}
+            b = a | {(i+2) % 4}
+            assert x <= a < b and J[a] == J[b]
+    print("Reset at r=1. Same image, same selector bound, all labels win and lose on triples.")
+
+
 def main():
     ups = filters()
     assert len(ups) == 168
@@ -110,6 +140,7 @@ def main():
     good = [x for x in full if all(i in table[x | {i}] for i in (V | flags) - x)]
     assert min(map(len, good)) == 3
     print("All 4096 inputs and 24576 cover edges pass. 1468 outputs, maximum 971 < 1024.")
+    normalized(table, selected)
     # Independent cross-check of the two notions of query depth.
     assert all(len({y & b for y in ys}) < 1024 for b in full if len(b) == 10)
     assert len({y & (flags | {0}) for y in ys}) == 512
