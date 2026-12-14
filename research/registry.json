@@ -2073,7 +2073,10 @@
         "results/omission_rank_merge.txt",
         "notes/2026-12-14-omission-mesh.md",
         "results/omission_rank_mesh.py",
-        "results/omission_rank_mesh.txt"
+        "results/omission_rank_mesh.txt",
+        "notes/2026-12-14-omission-candidates.md",
+        "results/omission_rank_candidates.py",
+        "results/omission_rank_candidates.txt"
       ],
       "reviews": []
     },
