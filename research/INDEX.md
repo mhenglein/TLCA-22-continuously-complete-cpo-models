@@ -80,7 +80,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A019: Which smallest missing ranges are possible?](../research/approaches/A019.md) (active)
   - Owner: Codex TLCA-22
-  - Next: Prove the uniform image bound or realize a first failing minimum via C018. C028 leaves 111–126. Test matching and the stronger cover condition in A033.
+  - Next: Prove the uniform image bound or realize a first failing minimum via C018. C028 leaves 111–126. Compare the bounds on all labels in C029, Remark 4.4.
 
 - [A020: Academic edition of the TLCA 22 papers](../research/approaches/A020.md) (completed)
   - Owner: unassigned
@@ -148,7 +148,11 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A036: How many unlisted values does one failed omission force?](../research/approaches/A036.md) (completed)
   - Owner: unassigned
-  - Next: Compare the pair values a shared output must contain with the cap on its smallest input. Control overlaps between the unlisted families.
+  - Next: C029 counts overlapping families with a common part. Compare constraints at different central labels.
+
+- [A037: How do overlapping failures change the local count?](../research/approaches/A037.md) (completed)
+  - Owner: unassigned
+  - Next: At a first failure compare the numbers of outputs omitting each label. Test the simultaneous upper bound of 2^(k−1)−1.
 
 ## Claims
 
@@ -263,6 +267,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C028: Exceptional values in monotone set assignments](../research/claims/C028.md) (established)
   - Owner: unassigned
   - Next: Prove the general inequality or realize the smallest failure. If 111 occurs at rank seven, the smallest example has 13–19 labels.
+
+- [C029: Overlapping failures of a common omission in monotone set assignments](../research/claims/C029.md) (established)
+  - Owner: unassigned
+  - Next: Prove the unconditional local estimate in Theorem 4.2, or use the extra global restriction in Remark 4.4. The rank-seven interval remains 111–126.
 
 ## Experiments
 

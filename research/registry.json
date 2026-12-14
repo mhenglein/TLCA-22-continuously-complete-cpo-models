@@ -807,7 +807,7 @@
       "status": "active",
       "path": "research/approaches/A019.md",
       "owner": "Codex TLCA-22",
-      "next_step": "Prove the uniform image bound or realize a first failing minimum via C018. C028 leaves 111–126. Test matching and the stronger cover condition in A033.",
+      "next_step": "Prove the uniform image bound or realize a first failing minimum via C018. C028 leaves 111–126. Compare the bounds on all labels in C029, Remark 4.4.",
       "depends_on": [
         "C010",
         "C011",
@@ -1740,7 +1740,7 @@
       "status": "completed",
       "path": "research/approaches/A036.md",
       "owner": "",
-      "next_step": "Compare the pair values a shared output must contain with the cap on its smallest input. Control overlaps between the unlisted families.",
+      "next_step": "C029 counts overlapping families with a common part. Compare constraints at different central labels.",
       "depends_on": [
         "A019",
         "A034",
@@ -1800,6 +1800,75 @@
       ],
       "reviews": [
         "reviews/one_extra.md"
+      ]
+    },
+    {
+      "id": "A037",
+      "title": "How do overlapping failures change the local count?",
+      "status": "completed",
+      "path": "research/approaches/A037.md",
+      "owner": "",
+      "next_step": "At a first failure compare the numbers of outputs omitting each label. Test the simultaneous upper bound of 2^(k−1)−1.",
+      "depends_on": [
+        "A019",
+        "A036",
+        "C016",
+        "C018",
+        "C020",
+        "C022",
+        "C028"
+      ],
+      "evidence": [
+        "research/claims/C029.tex",
+        "research/claims/C029.pdf",
+        "standalone/CommonCore.lean",
+        "results/common_core_control.py",
+        "results/common_core_control.txt",
+        "results/common_core.txt",
+        "results/common_core.md",
+        "sources/tables.md",
+        "results/common_core_free.py",
+        "results/common_core_free.txt",
+        "results/common_core_coatom.py",
+        "results/common_core_coatom.txt"
+      ],
+      "reviews": [
+        "reviews/common_core.md"
+      ]
+    },
+    {
+      "id": "C029",
+      "title": "Overlapping failures of a common omission in monotone set assignments",
+      "status": "established",
+      "path": "research/claims/C029.md",
+      "owner": "",
+      "next_step": "Prove the unconditional local estimate in Theorem 4.2, or use the extra global restriction in Remark 4.4. The rank-seven interval remains 111–126.",
+      "depends_on": [
+        "A037",
+        "C013",
+        "C016",
+        "C017",
+        "C018",
+        "C020",
+        "C022",
+        "C028"
+      ],
+      "evidence": [
+        "research/claims/C029.tex",
+        "research/claims/C029.pdf",
+        "standalone/CommonCore.lean",
+        "results/common_core_control.py",
+        "results/common_core_control.txt",
+        "results/common_core.txt",
+        "results/common_core.md",
+        "sources/tables.md",
+        "results/common_core_free.py",
+        "results/common_core_free.txt",
+        "results/common_core_coatom.py",
+        "results/common_core_coatom.txt"
+      ],
+      "reviews": [
+        "reviews/common_core.md"
       ]
     }
   ]
