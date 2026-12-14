@@ -1998,7 +1998,10 @@
         "results/omission_rank_winners.txt",
         "standalone/OmissionWinners.lean",
         "results/omission_rank_export.py",
-        "results/omission_rank_export.txt"
+        "results/omission_rank_export.txt",
+        "notes/2026-12-14-omission-blocks.md",
+        "results/omission_rank_blocks.py",
+        "results/omission_rank_blocks.txt"
       ],
       "reviews": []
     },

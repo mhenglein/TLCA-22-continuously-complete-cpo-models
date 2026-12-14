@@ -1,0 +1,2 @@
+Counter({'checks': 165665, 'free': 84022, 'graphs': 18528, 'loop': 16606, 'source': 11217, 'split': 5319, 'marked': 2448, 'activated': 1374, 'core': 960, 'guard_skip': 144})
+Full thresholds, cycle lengths 1 through 7. 56 packings with 10752 intervals.
