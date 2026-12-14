@@ -29,6 +29,7 @@ import Repricing
 import OneExtra
 import CommonCore
 import BoundaryLift
+import EntropyLoss
 import UpwardSelector
 import IntervalCode
 
@@ -1003,6 +1004,32 @@ import IntervalCode
 #print axioms BoundaryLift.dropOne
 #print axioms BoundaryLift.Free
 #print axioms BoundaryLift.transfer
+#print axioms EntropyLoss.total
+#print axioms EntropyLoss.bound
+#print axioms EntropyLoss.factor
+#print axioms EntropyLoss.constSum
+#print axioms EntropyLoss.addSum
+#print axioms EntropyLoss.swap
+#print axioms EntropyLoss.Row
+#print axioms EntropyLoss.Map
+#print axioms EntropyLoss.bit
+#print axioms EntropyLoss.size
+#print axioms EntropyLoss.force
+#print axioms EntropyLoss.join
+#print axioms EntropyLoss.fails
+#print axioms EntropyLoss.inc
+#print axioms EntropyLoss.contract
+#print axioms EntropyLoss.lost
+#print axioms EntropyLoss.lossBound
+#print axioms EntropyLoss.down
+#print axioms EntropyLoss.event
+#print axioms EntropyLoss.single
+#print axioms EntropyLoss.pairs
+#print axioms EntropyLoss.square
+#print axioms EntropyLoss.Balanced
+#print axioms EntropyLoss.average
+#print axioms EntropyLoss.localCost
+#print axioms EntropyLoss.aggregate
 #print axioms UpwardSelector.sub
 #print axioms UpwardSelector.base
 #print axioms UpwardSelector.states
