@@ -1,0 +1,26 @@
+11 non-eight minimum 137/21 at 7 eight 263/42
+12 non-eight minimum 41/10 at 7 eight 19/6
+13 non-eight minimum 116/45 at 7 eight 64/45
+14 non-eight minimum 78/55 at 7 eight 2/165
+15 non-eight minimum 195/154 at 7 eight -35/44
+  max deficit 2 witnesses 4 minimum 1135/308 at 10 gap 1845/308
+  eight minimizing e, added deficit, x, z 8 10 0 0
+16 non-eight minimum 13379/15015 at 9 eight -49/39
+  max deficit 2 witnesses 4 minimum 7549/1365 at 11 gap 9616/1365
+  eight minimizing e, added deficit, x, z 8 10 0 0
+17 non-eight minimum 261/520 at 9 eight -465/364
+  max deficit 2 witnesses 4 minimum 96/7 at 13 gap 153/4
+  eight minimizing e, added deficit, x, z 8 10 0 0
+18 non-eight minimum 227/455 at 9 eight -27/28
+  max deficit 2 witnesses 4 minimum 172/5 at 15 gap 1241/10
+  eight minimizing e, added deficit, x, z 8 10 0 0
+19 non-eight minimum 5/14 at 10 eight -283/720
+  max deficit 2 witnesses 4 minimum 6877/96 at 17 gap 13471/48
+  eight minimizing e, added deficit, x, z 8 10 0 0
+20 non-eight minimum 3221/4284 at 10 eight 285/748
+21 non-eight minimum 1/2 at 12 eight 739/561
+22 non-eight minimum 28/45 at 12 eight 3535/1482
+23 non-eight minimum 69/55 at 12 eight 3519/988
+24 non-eight minimum 145/77 at 12 eight 63/13
+25 non-eight minimum 1545/572 at 12 eight 955/154
+Least non-eight excess 5/14
