@@ -1,0 +1,26 @@
+Tree middle leaves 50 under each positive root 25
+Two extras, maximum pair losses 2 of six
+Equal incident sizes at 9 remaining cases 8
+Equal incident sizes at 10 remaining cases 0
+Equal incident sizes at 11 remaining cases 0
+11 other minimum 34/7 at 7 eight 761/168
+12 other minimum 115/42 at 7 eight 7/6
+13 other minimum 139/90 at 7 eight -23/30
+  t 0 h 5 witness minimum 157/36 at 9 gap 2821/180
+14 other minimum 164/165 at 7 eight -59/33
+  t 1 h 4 witness minimum 5249/990 at 10 gap 1648/495
+15 other minimum 10/11 at 7 eight -337/154
+  t 1 h 4 witness minimum 4099/560 at 11 gap 729/140
+16 other minimum 2553/5005 at 9 eight -251/117
+  t 2 h 3 witness minimum 701/39 at 13 gap 3046/117
+17 other minimum 6823/32760 at 9 eight -415/234
+  t 2 h 3 witness minimum 565/12 at 15 gap 54485/468
+18 other minimum 73/364 at 10 eight -443/385
+  t 2 h 3 witness minimum 497/5 at 17 gap 108162/385
+19 other minimum 443/1260 at 10 eight -175/528
+  t 1 h 4 no witness
+20 other minimum 97/306 at 12 eight 1709/2652
+21 other minimum 2/5 at 12 eight 2317/1326
+22 other minimum 4/5 at 12 eight 393/133
+23 other minimum 238/165 at 12 eight 9689/2280
+Least uncompressed inner excess 73/364 at r 10 row 3
