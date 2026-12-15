@@ -1,0 +1,42 @@
+Ten labels, good, unrestricted, inactive 16/21 -47/7 178/21
+  inactive count 2 active floor -1 excess 188/21
+  inactive count 3 active floor -1 excess 129/7
+  inactive count 4 active floor -19/7 excess 370/21
+12 reciprocal upper bound 5 < 29
+13 reciprocal upper bound 11 < 35
+  nonreciprocal excess with at most 0 active marks 2
+14 reciprocal upper bound 7913/200 < 41
+  nonreciprocal excess with at most 1 active marks 11/3
+15 reciprocal upper bound 4669/200 < 47
+  nonreciprocal excess with at most 6 active marks 8
+16 reciprocal upper bound 519/20 < 53
+  nonreciprocal excess with at most 6 active marks 18
+17 reciprocal upper bound 69/5 < 59
+  nonreciprocal excess with at most 6 active marks 28
+18 reciprocal upper bound 11/4 < 65
+  nonreciprocal excess with at most 6 active marks 32
+11 initial pool 146
+  eleven after further charge 869/336
+  largest trace 1 factor 5 pool 1 six-tuples 1 after private requirements 1
+12 initial pool 441
+13 initial pool 995
+14 initial pool 1841
+  largest trace 1 factor 1 pool 10 six-tuples 0 after private requirements 0
+  largest trace 2 factor 1 pool 4 six-tuples 0 after private requirements 0
+  largest trace 3 factor 1 pool 27 six-tuples 0 after private requirements 0
+15 initial pool 2596
+  largest trace 1 factor 1 pool 52 six-tuples 286 after private requirements 10
+  largest trace 1 factor 9 pool 3 six-tuples 3 after private requirements 2
+  largest trace 2 factor 1 pool 18 six-tuples 33 after private requirements 3
+  largest trace 3 factor 1 pool 46 six-tuples 752 after private requirements 0
+  largest trace 4 factor 1 pool 41 six-tuples 392 after private requirements 0
+  largest trace 5 factor 1 pool 18 six-tuples 64 after private requirements 0
+  largest trace 6 factor 1 pool 9 six-tuples 26 after private requirements 0
+16 initial pool 2830
+17 initial pool 2495
+18 initial pool 2012
+19 initial pool 1228
+20 initial pool 895
+21 initial pool 736
+22 initial pool 658
+23 initial pool 247
