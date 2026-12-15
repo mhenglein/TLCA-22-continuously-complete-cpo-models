@@ -448,9 +448,9 @@ def upper(d, e, A, K):
     return max(A*t+K*f for t, f in capacities(d, e))
 
 
-def components(m, r, e):
+def components(m, r, e, weights, correction):
     """Costs at s=q and slopes in s and V. Amounts scaled by BASE."""
-    lam, beta, mu, _ = WEIGHTS[m]
+    lam, beta, mu, _ = weights[m]
     assert min(lam, beta) >= 0 and all(v >= 0 for row in mu.values() for v in row.values())
     b, H = m+1-r, e+1
     pair = F(1, H//2)+F(1, (H+1)//2)
@@ -464,6 +464,8 @@ def components(m, r, e):
                 factor = mu.get(q, {}).get(c, 0)
                 low = h*pair+F(k-2*h, e-1)
                 common = lam*(k*g-F(m-3, m-2)*u*(u-1))+beta*low+factor*(2*g-u-F(2*c, q))
+                if correction is not None:
+                    common += correction(q, u, h)
                 cost = integer(BASE*(SCALE*fee+common))
                 yield q, u, k, h, cost, slope, integer(BASE*low), lam*(k+1-g)
 
@@ -505,15 +507,15 @@ def local(m, r, e, G, d, vector, rows):
     return G*best[1]+(e-G)*best[0]
 
 
-def central(m, projected, frontier):
+def central(m, projected, frontier, weights=WEIGHTS, correction=None):
     """Yield scores for all profiles, ending vector search at the running minimum."""
     assert 13 <= m <= 23
-    lam, beta, _, bank = WEIGHTS[m]
+    lam, beta, _, bank = weights[m]
     target = F(125)
     for r in range(7, m):
         start = 1+2*m+m*projected(m, r)
         for e in range(r, m):
-            rows = tuple(components(m, r, e))
+            rows = tuple(components(m, r, e, weights, correction))
             tables = [(v, tuple(reduced(m, r, e, v, rows))) for v in bank]
             for G in range(e if e == r else 0, e+1):
                 count, gain, reverse, excess = isolated(r, e, G)
