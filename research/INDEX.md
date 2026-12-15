@@ -80,7 +80,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A019: Which smallest missing ranges are possible?](../research/approaches/A019.md) (active)
   - Owner: Codex TLCA-22
-  - Next: Prove the uniform count or realize a first failing minimum via C018. Test a product law chosen after seeing the map. The gap is 120–126.
+  - Next: Prove the uniform count or realize a first failing minimum via C018. Test a product law chosen after seeing the map. The gap is 121–126.
 
 - [A020: Academic edition of the TLCA 22 papers](../research/approaches/A020.md) (completed)
   - Owner: unassigned
@@ -206,19 +206,19 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C010: Three outputs suffice through six](../research/claims/C010.md) (established)
   - Owner: unassigned
-  - Next: C017 reaches 56 in Lean. The A040 notes classify through 119 on paper. Test 120–126. See C015 for proper embeddings.
+  - Next: C017 reaches 56 in Lean. The A040 notes classify through 120 on paper. Test 121–126. See C015 for proper embeddings.
 
 - [C011: Testing full representation with finite cubes](../research/claims/C011.md) (established)
   - Owner: unassigned
-  - Next: C017 reaches 56 in Lean. The A040 notes classify through 119 on paper. Test 120–126. See C015 for proper embeddings.
+  - Next: C017 reaches 56 in Lean. The A040 notes classify through 120 on paper. Test 121–126. See C015 for proper embeddings.
 
 - [C012: A rigid model with first failure at seven](../research/claims/C012.md) (established)
   - Owner: unassigned
-  - Next: C017 reaches 56 in Lean. The A040 notes classify through 119 on paper. Test 120–126. See C015 for proper embeddings.
+  - Next: C017 reaches 56 in Lean. The A040 notes classify through 120 on paper. Test 121–126. See C015 for proper embeddings.
 
 - [C013: Sharp finite tests for continuous representation](../research/claims/C013.md) (established)
   - Owner: unassigned
-  - Next: C017 reaches 56 in Lean. The A040 notes classify through 119 on paper. Test 120–126. See C015 for proper embeddings.
+  - Next: C017 reaches 56 in Lean. The A040 notes classify through 120 on paper. Test 121–126. See C015 for proper embeddings.
 
 - [C014: Gaps in the finite representation spectrum](../research/claims/C014.md) (established)
   - Owner: unassigned
@@ -234,7 +234,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C017: Finite ranges of continuous maps in ordered combinatory algebras](../research/claims/C017.md) (established)
   - Owner: unassigned
-  - Next: Use C018 at the first failing rank. The A040 notes reach 119 on paper.
+  - Next: Use C018 at the first failing rank. The A040 notes reach 120 on paper.
 
 - [C018: A finite characterization of first failures of continuous representation](../research/claims/C018.md) (established)
   - Owner: unassigned
@@ -242,7 +242,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C019: Counting monotone set assignments by incidences and adaptive queries](../research/claims/C019.md) (established)
   - Owner: unassigned
-  - Next: Resolve the uniform inequality. Paper proofs reach 119, the full Lean bound is 56.
+  - Next: Resolve the uniform inequality. Paper proofs reach 120, the full Lean bound is 56.
 
 - [C020: Free sets and local covers in monotone set assignments](../research/claims/C020.md) (established)
   - Owner: unassigned
@@ -278,15 +278,15 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C028: Exceptional values in monotone set assignments](../research/claims/C028.md) (established)
   - Owner: unassigned
-  - Next: Prove the general inequality or realize the smallest failure. The A040 notes leave 120–126 at rank seven.
+  - Next: Prove the general inequality or realize the smallest failure. The A040 notes leave 121–126 at rank seven.
 
 - [C029: Overlapping failures of a common omission in monotone set assignments](../research/claims/C029.md) (established)
   - Owner: unassigned
-  - Next: Prove the unconditional local estimate in Theorem 4.2, or use the extra global restriction in Remark 4.4. The rank-seven interval remains 120–126.
+  - Next: Prove the unconditional local estimate in Theorem 4.2, or use the extra global restriction in Remark 4.4. The rank-seven interval remains 121–126.
 
 - [C030: Counting omissions in monotone set assignments](../research/claims/C030.md) (established)
   - Owner: unassigned
-  - Next: Prove the one-label estimate of Theorem 1.2 or realize a first failing minimum. The gap is 120–126.
+  - Next: Prove the one-label estimate of Theorem 1.2 or realize a first failing minimum. The gap is 121–126.
 
 - [C031: Entropy loss under monotone deletion](../research/claims/C031.md) (established)
   - Owner: unassigned
