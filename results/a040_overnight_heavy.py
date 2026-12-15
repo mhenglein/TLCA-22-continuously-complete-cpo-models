@@ -6,7 +6,7 @@ from math import comb
 
 
 # Minimum used positions, including the cover, indexed by its size.
-POSITIONS = dict(enumerate((67, 60, 58, 57, 56, 52, 51, 51, 50, 50, 51), 7))
+POSITIONS = dict(enumerate((67, 60, 58, 57, 56, 52, 51, 51, 50, 50, 51, 51, 51), 7))
 
 
 @cache
@@ -65,7 +65,7 @@ def heavy(n, m, e, G, d, L=5):
     G may be an upper bound on the number of good positions, d a lower
     bound on the number of repeated partners. Use G=e, d=0 if unknown.
     """
-    assert 122 <= n <= 124 and 15 <= m <= 18 and 8 <= e < m
+    assert 122 <= n <= 124 and 15 <= m <= 20 and 8 <= e < m
     assert 0 <= G <= e and 0 <= d < m and 2 <= L <= 35
     q, t = e-8, m-9
     cost = accessible(n, m, e, L)
