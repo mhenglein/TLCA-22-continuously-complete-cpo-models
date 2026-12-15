@@ -1,0 +1,1 @@
+tournaments 8, lifted intervals 8192 point copies 20736 capped half-unit hits 22240

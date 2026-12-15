@@ -1,15 +1,13 @@
 # TLCA 22 · Research checkpoint
 
-14 December 2026 · [Main](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/tree/b422ae9dc015546d5003d884e87187e7837ed493) · [Issue 174](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/issues/174) · [Previous draft](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/tree/5c46a3919c2d0c0944e7f302a75d2ed290bdc079)
+15 December 2026 · [Main](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/tree/b422ae9dc015546d5003d884e87187e7837ed493) · [Issue 174](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/issues/174) · [Previous draft](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/tree/1962659af7d572414559d3ee1fc23ac1c49caf20)
 
-Main supersedes the previously published parts of this draft. Older snapshots remain in the history. Do not merge these resumption notes onto main.
+**Draft for review.** Keep this checkpoint separate from main.
 
-The new feedback and scalar arguments concern sufficient conditions at arbitrary rank. The exact feedback and scalar controls reproduced their transcripts. The research gate passed. Independent mathematical review of these extensions and the earlier tournament and projection obligations is pending.
+The [interval-cover transfer](notes/2026-12-14-omission-transfer.md) and [varying blocks](notes/2026-12-14-omission-vary.md) extend A040. Both manifests and all 50 finite transcripts matched. The infrastructure gate passed. Independent review remains pending for the ordinary arguments listed in [the review](reviews/omission_rank.md). The unchanged Lean audit does not cover them.
 
 ## Next check
 
-Check the simultaneous scalar choices with overlapping physical labels, then test which parts survive for vector responses. The general spectrum and the one-label omission conjecture remain open.
+Review the lifting of fractional covers and the order of the guard choices before integration. The unrestricted image bound and the spectrum at 111–126 remain open.
 
-## Scope
-
-Research checkout through `b7d20b63cdf98a47115c27981af9637466bd4d35`. Only the selected research files are captured. Draft results are provisional.
+Research checkout through `a4ce3c6c8110f9ed7c54b9bdbf691733fb6a03cf`. The linked issue records ownership and review status.

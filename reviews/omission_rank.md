@@ -24,3 +24,11 @@ The three independent lines of work covered model interpretation, alternate proo
 ## Outstanding obligation
 
 A failure of a collision estimate, a weighting, a projection, a rank calculation or a prescribed choice of label does not give a model outside the list. Neither the [C030 restricted bound](../research/claims/C030.md) nor the uniform all-ranks count is proved here. The two-loss theorem and the new local tests restrict what a failure could look like. At a first failing rank every d-set would have two outsiders disappearing together. Can one still force a single label with 2^(k−1) omissions in that case?
+
+## Handoff review
+
+The author's [variation check](../notes/2026-12-14-omission-vary.md) fixes the guard inputs before combining the blocks. It allows different completions at different positions because the actual assignment on the selected labels is fixed. In the [scalar argument](../notes/2026-12-14-omission-scalar.md) the same nonsingular principal block must work for every mixed coordinate choice. Maximality forces every nonempty principal minor of the remaining Schur complement to vanish.
+
+For the [transfer](../notes/2026-12-14-omission-transfer.md), disjoint intervals rule out a good core set even if the actual image is large. A cover point on the core can be extended using the selected new labels and the selected exceptional old labels. This uses only an upper inclusion for old winners, valid even on sparse encoding inputs. Choosing points from a small cover need not preserve inclusion between inputs. A negative answer for fractional covers would leave the model problem open.
+
+Independent review remains pending for the variable-cost prefix refinement, the tournament and pair notes and all seven [supplemental arguments](../results/omission_rank.md#seven-further-controls-through-d3cef0a). The checks above are author checks. The [remaining question](../research/approaches/A040.md#next-decisive-question) is sufficient for the spectrum.

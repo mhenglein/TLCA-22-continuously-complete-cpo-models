@@ -1962,10 +1962,10 @@
     {
       "id": "A040",
       "title": "What does deleting labels actually remove?",
-      "status": "active",
+      "status": "completed",
       "path": "research/approaches/A040.md",
-      "owner": "Codex TLCA-22",
-      "next_step": "At a first failing rank every d-set has two outsiders disappearing together. Can one still force one label omitted by at least 2^(k−1) values?",
+      "owner": "",
+      "next_step": "Open. At logarithmic excess with maximum disjoint witnesses, can weights on short S total 2^(k−o(d)) if each Y receives at most one unit from S⊆Y whose available winners all miss Y?",
       "depends_on": [
         "A019",
         "A038",
@@ -2136,7 +2136,14 @@
         "results/omission_rank_feedback.txt",
         "notes/2026-12-14-omission-scalar.md",
         "results/omission_rank_scalar.py",
-        "results/omission_rank_scalar.txt"
+        "results/omission_rank_scalar.txt",
+        "notes/2026-12-14-omission-vary.md",
+        "results/omission_rank_vary.py",
+        "results/omission_rank_vary.txt",
+        "notes/2026-12-14-omission-transfer.md",
+        "results/omission_rank_transfer.py",
+        "results/omission_rank_transfer.txt",
+        "results/omission_rank_supplement.sha256"
       ],
       "reviews": [
         "reviews/omission_rank.md"

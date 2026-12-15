@@ -162,9 +162,9 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Test product laws tailored to individual maps. An entropy obstruction alone cannot refute the count.
 
-- [A040: What does deleting labels actually remove?](../research/approaches/A040.md) (active)
-  - Owner: Codex TLCA-22
-  - Next: At a first failing rank every d-set has two outsiders disappearing together. Can one still force one label omitted by at least 2^(k−1) values?
+- [A040: What does deleting labels actually remove?](../research/approaches/A040.md) (completed)
+  - Owner: unassigned
+  - Next: Open. At logarithmic excess with maximum disjoint witnesses, can weights on short S total 2^(k−o(d)) if each Y receives at most one unit from S⊆Y whose available winners all miss Y?
 
 ## Claims
 
