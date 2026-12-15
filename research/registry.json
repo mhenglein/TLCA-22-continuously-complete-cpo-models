@@ -479,7 +479,7 @@
       "status": "established",
       "path": "research/claims/C010.md",
       "owner": "",
-      "next_step": "C017 reaches 56 in Lean. C028 classifies through 110 on paper. Test 111–126. See C015 for proper embeddings.",
+      "next_step": "C017 reaches 56 in Lean. The A040 notes classify through 113 on paper. Test 114–126. See C015 for proper embeddings.",
       "depends_on": [
         "A013",
         "C009"
@@ -567,7 +567,7 @@
       "status": "established",
       "path": "research/claims/C011.md",
       "owner": "",
-      "next_step": "C017 reaches 56 in Lean. C028 classifies through 110 on paper. Test 111–126. See C015 for proper embeddings.",
+      "next_step": "C017 reaches 56 in Lean. The A040 notes classify through 113 on paper. Test 114–126. See C015 for proper embeddings.",
       "depends_on": [
         "A014",
         "C009",
@@ -664,7 +664,7 @@
       "status": "established",
       "path": "research/claims/C012.md",
       "owner": "",
-      "next_step": "C017 reaches 56 in Lean. C028 classifies through 110 on paper. Test 111–126. See C015 for proper embeddings.",
+      "next_step": "C017 reaches 56 in Lean. The A040 notes classify through 113 on paper. Test 114–126. See C015 for proper embeddings.",
       "depends_on": [
         "A016",
         "C010",
@@ -758,7 +758,7 @@
       "status": "established",
       "path": "research/claims/C013.md",
       "owner": "",
-      "next_step": "C017 reaches 56 in Lean. C028 classifies through 110 on paper. Test 111–126. See C015 for proper embeddings.",
+      "next_step": "C017 reaches 56 in Lean. The A040 notes classify through 113 on paper. Test 114–126. See C015 for proper embeddings.",
       "depends_on": [
         "A018",
         "C011",
@@ -807,7 +807,7 @@
       "status": "active",
       "path": "research/approaches/A019.md",
       "owner": "Codex TLCA-22",
-      "next_step": "Prove the uniform count or realize a first failing minimum via C018. Test a product law chosen after seeing the map. The gap is 111–126.",
+      "next_step": "Prove the uniform count or realize a first failing minimum via C018. Test a product law chosen after seeing the map. The gap is 114–126.",
       "depends_on": [
         "C010",
         "C011",
@@ -985,7 +985,7 @@
       "status": "established",
       "path": "research/claims/C017.md",
       "owner": "",
-      "next_step": "Use C018 at the first failing rank. The ordinary argument now reaches 110 in C028.",
+      "next_step": "Use C018 at the first failing rank. The A040 notes reach 113 on paper.",
       "depends_on": [
         "A022",
         "C014",
@@ -1146,7 +1146,7 @@
       "status": "established",
       "path": "research/claims/C019.md",
       "owner": "",
-      "next_step": "Resolve the uniform inequality. Paper proofs reach 110, the full Lean bound is 56.",
+      "next_step": "Resolve the uniform inequality. Paper proofs reach 113, the full Lean bound is 56.",
       "depends_on": [
         "A025",
         "C013",
@@ -1774,7 +1774,7 @@
       "status": "established",
       "path": "research/claims/C028.md",
       "owner": "",
-      "next_step": "Prove the general inequality or realize the smallest failure. If 111 occurs at rank seven, the smallest example has 13–19 labels.",
+      "next_step": "Prove the general inequality or realize the smallest failure. The A040 notes leave 114–126 at rank seven.",
       "depends_on": [
         "A036",
         "C013",
@@ -1842,7 +1842,7 @@
       "status": "established",
       "path": "research/claims/C029.md",
       "owner": "",
-      "next_step": "Prove the unconditional local estimate in Theorem 4.2, or use the extra global restriction in Remark 4.4. The rank-seven interval remains 111–126.",
+      "next_step": "Prove the unconditional local estimate in Theorem 4.2, or use the extra global restriction in Remark 4.4. The rank-seven interval remains 114–126.",
       "depends_on": [
         "A037",
         "C013",
@@ -1906,7 +1906,7 @@
       "status": "established",
       "path": "research/claims/C030.md",
       "owner": "",
-      "next_step": "Prove the one-label estimate of Theorem 1.2 or realize a first failing minimum. The gap is 111–126.",
+      "next_step": "Prove the one-label estimate of Theorem 1.2 or realize a first failing minimum. The gap is 114–126.",
       "depends_on": [
         "A038",
         "C013",
