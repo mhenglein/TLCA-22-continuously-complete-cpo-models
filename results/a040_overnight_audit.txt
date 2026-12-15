@@ -1,0 +1,5 @@
+alphabet 2 paths 16 no joint completion 2 lists 64 mass 8 max 1
+alphabet 3 paths 8 no joint completion 1 lists 512 mass 8 max 1
+ternary dependencies 6, deletable 0, fixed tuples 0
+core maps 9 map/cover pairs 97 intervals 24832 max-instead-of-sum failures 96
+completion unions, tournaments 64, short inputs 704
