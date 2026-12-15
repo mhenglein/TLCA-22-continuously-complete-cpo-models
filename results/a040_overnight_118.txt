@@ -1,0 +1,34 @@
+10 initial floor 2627/21
+11 initial floor 2573/21
+12 initial floor 1201/10
+13 initial floor 5336/45
+14 initial floor 6458/55
+15 initial floor 18059/154
+16 initial floor 10651/91
+17 initial floor 595523/5096
+  labels 554 roots 3
+  r 9 roots 2 least gap 35479/10920
+  r 10 roots 1 least gap 22457/5096
+18 initial floor 6061/52
+  labels 9467 roots 7
+  r 9 roots 2 least gap 11033/1820
+  r 10 roots 5 least gap 671/130
+19 initial floor 1629/14
+  labels 30541 roots 13
+  r 10 roots 13 least gap 127927/88200
+20 initial floor 500165/4284
+  labels 3325 roots 5
+  r 10 roots 5 least gap 257402/16065
+21 initial floor 10517729/89760
+22 initial floor 14385905/122094
+23 initial floor 6449/55
+24 initial floor 9077/77
+25 initial floor 67897/572
+26 initial floor 19267/161
+27 initial floor 640111/5440
+28 initial floor 1232053/10350
+29 initial floor 7141457/59280
+30 initial floor 109757/900
+31 initial floor 5393567/43680
+32 initial floor 489551/3915
+33 initial floor 233027/1840

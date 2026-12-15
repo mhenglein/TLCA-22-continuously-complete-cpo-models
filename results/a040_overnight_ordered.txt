@@ -1,0 +1,6 @@
+Maps on 1..3 labels = 227, thresholds = 895, auxiliary maps = 2469
+Identity splits = 115, ordered split thresholds = 1548, strict = 380
+Adaptive map, m=15 d=8, largest static component = 14
+Unreset values = 2738, reset values = 2675
+Weighted counts through thresholds 0..15 = (574592, 574592, 574592, 574592, 574592, 574592, 574592, 580864, 684800, 1164800, 1419264, 1071104, 499712, 139264, 32768, 32768)
+Shattered size bounds, each seven-label block = 3, pentagon = 3

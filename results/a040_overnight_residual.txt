@@ -1,0 +1,13 @@
+m=1..3, direct = 2463
+m=1..3, empty at delta = 560
+m=1..3, exact = 2606
+m=1..3, hitting, maximal empty = 3768
+m=1..3, map, d = 553
+m=1..3, maps = 227
+m=1..3, partitions s>0 = 2840
+m=1..3, positive at delta = 174
+No common requirement, two nonempty slice values, four values overall
+Injective slice on three bits passes reachability alone
+Conditional requirements pass on all four slices, both counting branches used
+Two-element block lifts with zero or one extra identity, checks = 652
+Pentagon lift, m=12 d=6 k=6, 88 reset values, largest shattered set size 5

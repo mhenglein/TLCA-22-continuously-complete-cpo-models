@@ -1,0 +1,14 @@
+Required high-trace multiplicities 0 1 2 2 1 0
+Pairs of candidate triangles involving distinct lows 576
+Edges, graphs, tested, least U bound, least H bound at U<25 10 86395 2 20 10
+Edges, graphs, tested, least U bound, least H bound at U<25 11 138612 7 20 10
+Edges, graphs, tested, least U bound, least H bound at U<25 12 197240 68 20 10
+Edges, graphs, tested, least U bound, least H bound at U<25 13 226331 250 20 10
+Edges, graphs, tested, least U bound, least H bound at U<25 14 207346 613 19 10
+Edges, graphs, tested, least U bound, least H bound at U<25 15 133196 74 19 10
+m, guaranteed gain beyond p in units of g 14 30
+m, guaranteed gain beyond p in units of g 15 159/5
+m, guaranteed gain beyond p in units of g 16 347/11
+m, guaranteed gain beyond p in units of g 17 94/3
+m, guaranteed gain beyond p in units of g 18 405/13
+m, guaranteed gain beyond p in units of g 19 31

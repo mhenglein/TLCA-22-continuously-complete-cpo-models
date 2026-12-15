@@ -1,15 +1,13 @@
-# Separate the rank-seven bound from the other counting estimates
+# Separate the rank-seven proof from the next local estimates
 
-15 December 2026 · [Issue 174](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/issues/174) · [Source](notes/2026-12-15-a040-entropy.md)
+15 December 2026 · [Issue 174](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/issues/174) · [Source](notes/2026-12-15-a040-six121.md)
 
-Main reference [c26e950](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/commit/c26e950176f8ac47ad8be21c183428b3b47054ce) at `c26e950176f8ac47ad8be21c183428b3b47054ce`. Extends [the previous draft](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/commit/b667039df39aea3d1ca923a9309874c138dbb712). Research tracked through `efdf088d0695cceaa04ce9a35171031a59afb057`.
+Main reference [9b2d1c0](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/commit/9b2d1c07c7853abc0146d5f7a6bb366a43db675b) at `9b2d1c07c7853abc0146d5f7a6bb366a43db675b`. This extends [the earlier draft](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/commit/04d70a0746071ddbbbfb2c056e65150faa5333be) with research through `68246e7cac014ded2838a46198191e83e526415c`.
 
-The five rank-seven notes through e362158 are now on the linked main revision. They prove R(63) ⇒ R(116) under C017 on paper. This branch additionally records an adapted product input giving an image bound of 2^(m−51d/25) and the [selector obstruction](notes/2026-12-15-a040-selectors.md). All seven new transcripts matched and infrastructure passed. The product input depends on the contraction.
-
-An [eight-cover calculation](notes/2026-12-15-a040-eight.md) studies equality in the fifty-lift tree bound. Its transcript matched. The rank-seven bound on main is unchanged.
+Main integrates the eight rank-seven steps through 3a97056 and gives R(63) ⇒ R(119) under C017. This draft retains the separate residual and block arguments, the six-mark tests at budgets 120 and 121 and prior cover investigations. Eleven new transcripts matched and infrastructure passed. The six-mark tests are local exclusions only. No formal result changed.
 
 ## Next test
 
-Check how much the other output bits reveal about deleted labels. The unrestricted spectrum and 117–126 remain open. Keep the remaining cover and selector notes separate from main.
+Check whether the costs at the other centres contradict a total budget of 120 without a retained six-mark list. The interval 120–126 and the general image bound remain open.
 
-Keep this resumption note off main. Use the current main revision when reviewing any further result.
+Keep this resumption note off main and review further results separately.

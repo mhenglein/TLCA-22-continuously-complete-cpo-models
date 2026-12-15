@@ -1,0 +1,42 @@
+Antichain summaries 360
+Triple shadow minima 7 11 13
+10 centre factor 1 pool sizes 152 0
+10 centre factor 4 pool sizes 152 0
+11 centre factor 1 pool sizes 1067 0
+11 centre factor 5 pool sizes 1067 26 0
+12 reciprocal bounds 8 -1 sum 39
+12 centre factor 1 pool sizes 2902 1892 0
+12 centre factor 6 pool sizes 2902 189 1 0
+13 triple incidences 6 < 8
+13 centre factor 1 pool sizes 6067 5248 0
+13 centre factor 7 pool sizes 6067 318 0
+14 triple incidences 18/5 < 12
+14 centre factor 1 pool sizes 9211 8555 36 24
+  G, B, eights, lower excess 4 0 2 -266/165
+  G, B, eights, lower excess 4 0 2 -301/330
+  G, B, eights, lower excess 4 0 2 -7/33
+  G, B, eights, lower excess 4 1 1 -35/22
+  G, B, eights, lower excess 5 0 1 -189/22
+  G, B, eights, lower excess 5 0 1 -434/55
+  G, B, eights, lower excess 5 1 0 -266/55
+    with public marks 427/55
+  G, B, eights, lower excess 5 1 0 -91/22
+    with public marks 931/110
+  G, B, eights, lower excess 5 1 0 -189/55
+    with public marks 504/55
+  G, B, eights, lower excess 5 1 0 -301/110
+    with public marks 217/22
+  G, B, eights, lower excess 6 0 0 -2569/165
+    with public marks 203/165
+14 centre factor 8 pool sizes 9211 0
+15 triple incidences 9/5 < 16
+15 centre factor 1 pool sizes 12349 9809 0
+15 centre factor 9 pool sizes 12349 12041 0
+16 centre factor 1 pool sizes 14660 6696 0
+16 centre factor 10 pool sizes 14660 10415 30 0
+17 centre factor 1 pool sizes 14521 2761 0
+17 centre factor 11 pool sizes 14521 5161 32 0
+18 centre factor 1 pool sizes 10593 1372 0
+18 centre factor 12 pool sizes 10593 1863 0
+19 centre factor 1 pool sizes 4764 445 0
+19 centre factor 13 pool sizes 4764 447 0
