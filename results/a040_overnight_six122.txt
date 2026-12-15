@@ -1,0 +1,43 @@
+Unit bound at 10 1825/42 positions 54
+Unit bound at 11 23017/560 positions 53
+Ten labels, eight saturated centres, excess 8/3
+Closure minima, K from 15 through 26 42 46 49 52 54 57 59 61 64 66 68 70
+12 reciprocal upper bound 26 < 42
+13 reciprocal upper bound 9661/200 < 49
+  nonreciprocal excess 4
+14 reciprocal upper bound 7543/200 < 54
+  nonreciprocal excess 2
+15 reciprocal upper bound 2837/100 < 59
+  nonreciprocal excess 6
+16 reciprocal upper bound 449/20 < 64
+  nonreciprocal excess 16
+17 reciprocal upper bound 463/40 < 68
+  nonreciprocal excess 23
+10 factor 1 pool 23 to 0
+10 factor 4 pool 23 to 0
+11 factor 1 pool 128 to 0
+11 factor 5 pool 128 to 0
+12 factor 1 pool 382 to 0
+12 factor 6 pool 382 to 0
+13 factor 1 pool 849 to 0
+13 factor 7 pool 849 to 0
+14 factor 1 pool 1517 to 108
+  six-tuples 319 after private requirements 0
+14 factor 8 pool 1517 to 0
+15 factor 1 pool 2075 to 122
+  six-tuples 18432 after private requirements 0
+15 factor 9 pool 2075 to 0
+16 factor 1 pool 2262 to 0
+16 factor 10 pool 2262 to 0
+17 factor 1 pool 2239 to 0
+17 factor 11 pool 2239 to 0
+18 factor 1 pool 2349 to 0
+18 factor 12 pool 2349 to 0
+19 factor 1 pool 1837 to 0
+19 factor 13 pool 1837 to 0
+20 factor 1 pool 1539 to 0
+20 factor 14 pool 1539 to 0
+21 factor 1 pool 715 to 0
+21 factor 15 pool 715 to 0
+22 factor 1 pool 274 to 0
+22 factor 16 pool 274 to 0
