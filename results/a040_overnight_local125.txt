@@ -1,0 +1,13 @@
+10 weight 0 floor 879/7 r e G D 8 9 -1 -1
+11 weight 0 floor 7085/56 r e G D 9 9 -1 -1
+12 weight 0 floor 125 r e G D 9 9 9 5
+24 weight 42 floor 35025050419/281627500 r e G D 10 10 10 25
+25 weight 38 floor 23704627/189750 r e G D 13 13 13 22
+26 weight 36 floor 28797/230 r e G D 18 18 -1 -1
+27 weight 33 floor 55303486741/442750000 r e G D 9 9 9 30
+28 weight 32 floor 93779/750 r e G D 8 26 -1 -1
+29 weight 30 floor 2625311/21000 r e G D 9 25 -1 -1
+30 weight 28 floor 1497023/11970 r e G D 12 24 -1 -1
+31 direct floor 16501/133
+32 direct floor 489551/3915
+33 direct floor 233027/1840

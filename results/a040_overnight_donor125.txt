@@ -1,0 +1,20 @@
+Single graphs and greatest sum of signed coefficients for m = 17
+2 2 0
+3 4 0
+4 11 0
+5 34 0
+6 156 0
+7 1044 0
+8 12346 0
+m profiles floor r e G d
+17 3012 11284437571/91000000 9 9 9 6
+Single graphs and greatest sum of signed coefficients for m = 18
+2 2 0
+3 4 0
+4 11 0
+5 34 0
+6 156 0
+7 1044 0
+8 12346 0
+m profiles floor r e G d
+18 4248 2821133583/22750000 9 9 9 3

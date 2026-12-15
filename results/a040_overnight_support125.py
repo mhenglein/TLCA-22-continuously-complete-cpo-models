@@ -68,8 +68,8 @@ def fours(l):
 def verify():
     for l in (7, 8):
         fours(l)
-    for r in range(7, 22):
-        for e in range(r+1, 22):
+    for r in range(7, 23):
+        for e in range(r+1, 23):
             for G in range(e+1):
                 count, P, Q, E = isolated(r, e, G)
                 assert min(count, P, Q, E) >= 0
@@ -77,7 +77,7 @@ def verify():
                     for g in (0, 1):
                         if g and not G:
                             continue
-                        m = 22
+                        m = 23
                         need = m-size_cap(m, r, e, G, g)
                         for v in range(G+1):
                             for x in range(g+1):
@@ -85,7 +85,7 @@ def verify():
                                     continue
                                 missed = v-x+turan(r, e, v+1-x)
                                 assert max(r-1, missed) >= need
-    print('Support sizes and gains checked through 21 incidents')
+    print('Support sizes and gains checked through 22 incidents')
 
 
 if __name__ == '__main__':

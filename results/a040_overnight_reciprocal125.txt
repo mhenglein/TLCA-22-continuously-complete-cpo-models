@@ -1,0 +1,4 @@
+13 unrestricted nonreciprocal gap -40
+13 singleton charge 6 reciprocal only -3
+14 unrestricted nonreciprocal gap -24
+14 singleton charge 7 reciprocal only 2

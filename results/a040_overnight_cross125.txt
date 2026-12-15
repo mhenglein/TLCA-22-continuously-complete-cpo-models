@@ -1,0 +1,18 @@
+m 12 K 12 singleton charge 4
+  reciprocal gap 1
+m 15 K 18 singleton charge 6
+  nonreciprocal -7 -5 gap -8
+  reciprocal gap 5
+  final nonreciprocal gap 4
+m 16 K 20 singleton charge 7
+  nonreciprocal -5 -4 gap 8
+  reciprocal gap 15
+m 17 K 22 singleton charge 8
+  nonreciprocal -3 -11/3 gap 20
+  reciprocal gap 25
+m 18 K 24 singleton charge 19/2
+  nonreciprocal -1 -4 gap 22
+  reciprocal gap 51/2
+m 19 K 26 singleton charge 10
+  nonreciprocal 5 -4 gap 26
+  reciprocal gap 30
