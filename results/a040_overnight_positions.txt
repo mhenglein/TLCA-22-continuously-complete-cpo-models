@@ -1,0 +1,11 @@
+lists 321   total 31/2
+units of 1/128
+active   partials   min   at_min   max
+0 1 128 1 128
+1 32 128 32 128
+2 384 128 192 180
+3 2048 128 128 249
+4 4096 130 64 428
+pair [0, 8]   units 128   admissible omissions [18, 22, 26, 30]
+pair [1, 8]   units 128   admissible omissions [19, 23, 27, 31]
+common admissible omissions at [0, 1, 8]   0
