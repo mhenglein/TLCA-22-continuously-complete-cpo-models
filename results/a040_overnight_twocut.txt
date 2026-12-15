@@ -1,0 +1,6 @@
+Witness minima checked at sizes 2 through 33
+Only two small supports at r=7 survive the first comparison
+t, surplus allowance, failed first-cut profiles 5 3 1
+t, surplus allowance, failed first-cut profiles 6 3 1
+t, surplus allowance, failed first-cut profiles 7 4 8
+At r=9, t=5..10 15 16 18 19 20 21
