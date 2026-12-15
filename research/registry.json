@@ -1965,7 +1965,7 @@
       "status": "active",
       "path": "research/approaches/A040.md",
       "owner": "Codex TLCA-22",
-      "next_step": "Can the count reach 2^(k−o(d)) under C030 for unions of one winner per (d+1)-set with q=o(2^d) disjoint witnesses at each label?",
+      "next_step": "At 125 test shared omissions for an active list and repeated occurrences for the inactive case. For the separate uniform question, can the count reach 2^(k−o(d)) under C030 for unions of one winner per (d+1)-set with q=o(2^d) disjoint witnesses at each label?",
       "depends_on": [
         "A019",
         "A038",
@@ -2112,9 +2112,22 @@
         "results/omission_rank_exterior.txt",
         "notes/2026-12-14-omission-prefix.md",
         "results/omission_rank_prefix.py",
-        "results/omission_rank_prefix.txt"
+        "results/omission_rank_prefix.txt",
+        "research/claims/A040.tex",
+        "research/claims/A040.pdf",
+        "notes/2026-12-15-a040-focus125.md",
+        "notes/2026-12-15-a040-focus125-ten.md",
+        "notes/2026-12-15-a040-focus125-limits.md",
+        "results/a040_focus125.py",
+        "results/a040_focus125.txt",
+        "results/a040_focus125_marks.py",
+        "results/a040_focus125_marks.txt",
+        "results/a040_focus125_overlap.py",
+        "results/a040_focus125_overlap.txt"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/a040_focus125.md"
+      ]
     },
     {
       "id": "C031",

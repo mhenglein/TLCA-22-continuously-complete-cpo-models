@@ -164,7 +164,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A040: What does deleting labels actually remove?](../research/approaches/A040.md) (active)
   - Owner: Codex TLCA-22
-  - Next: Can the count reach 2^(k−o(d)) under C030 for unions of one winner per (d+1)-set with q=o(2^d) disjoint witnesses at each label?
+  - Next: At 125 test shared omissions for an active list and repeated occurrences for the inactive case. For the separate uniform question, can the count reach 2^(k−o(d)) under C030 for unions of one winner per (d+1)-set with q=o(2^d) disjoint witnesses at each label?
 
 ## Claims
 
