@@ -1,0 +1,4 @@
+binary triples 4096 pass order 4080 of which cyclic 3592 need partial ranges 2240
+two ternary blocks, direct trees 12
+two ternary blocks, roots from the proof 12
+specified first value can fail
