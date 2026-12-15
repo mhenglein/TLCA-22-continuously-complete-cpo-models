@@ -1,0 +1,47 @@
+six colours, changed pairs at most 3 tight sink-free tournaments 320 of 32768 orientations
+unit payment at eight 237/5 losses 0 1 4 11
+outside m = 12..22, minimum C028 excess 77/3744
+First comparison, excesses over the middle budget
+12 six high / twelve heavy 1/3 1/210
+13 twelve heavy, at least six high / fewer 61/400 239/240
+13 z = 0..5 19/40 297/800 107/400 553/2400 9/25 121/160
+14 z = 0..5 15/22 7748/17325 7367/34650 533/5775 3979/34650 40/99
+15 z = 0..5 5391/4400 11841/12320 32587/46200 35907/61600 18289/30800 161027/184800
+16 six heavy 13381/12870
+17 six heavy 26157/3640
+18 six heavy 1149/65
+19 six heavy 495/14
+20 no heavy label
+21 no heavy label
+22 no heavy label
+Second comparison, scaled excesses
+12 initial minimum 103/105 least positive 103/105
+  all excesses positive 103/105
+13 initial minimum -11/120 least positive 7/30
+  r 7 D >= 1 gap 55/4 excess -11/120 -> 23/80
+  all excesses positive 7/30
+14 initial minimum -26/33 least positive 46/55
+  r 7 D >= 2 gap 27143/3960 excess -92/165 -> 13/165
+  r 8 D >= 2 gap 7/132 excess -26/33 -> -4/33
+  heavy witness 679/330 gap 53/110
+15 initial minimum -387/308 least positive 131/308
+  r 7 D >= 3 gap 3023/176 excess -51/88 -> 69/308
+  r 8 D >= 3 gap 4951/924 excess -387/308 -> -4/11
+  r 8 D >= 4 gap 179/231 excess -4/11 -> -1/154
+  heavy witness 873/308 gap 845/308
+16 initial minimum -1702/1287 least positive 58/385
+  r 7 D >= 2 gap 211546/6435 excess -344/1287 -> 22/117
+  r 8 D >= 4 gap 283433/45045 excess -1702/1287 -> -730/3003
+  heavy witness 492/65 gap 19634/5005
+17 initial minimum -3401/3276 least positive 109/32760
+  heavy witness 538/21 gap 1054/117
+18 initial minimum -2437/5005 least positive 201/910
+  heavy witness 292/5 gap 250863/5005
+19 initial minimum 3/11 least positive 3/11
+  all excesses positive 3/11
+20 initial minimum 6217/7854 least positive 6217/7854
+  all excesses positive 6217/7854
+21 initial minimum 7/5 least positive 7/5
+  all excesses positive 7/5
+22 initial minimum 9/5 least positive 9/5
+  all excesses positive 9/5
