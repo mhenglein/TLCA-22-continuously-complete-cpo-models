@@ -1,0 +1,26 @@
+Tournament checks 11030 triangle 18 other minimum 60
+10 weight 0 floor 856/7 at r e good deficit 8 8 -1 -1
+11 weight 0 floor 6843/56 at r e good deficit 8 10 -1 -1
+12 weight 0 floor 243/2 at r e good deficit 7 7 -1 -1
+13 weight 0 floor 10763/90 at r e good deficit 8 8 8 8
+14 weight 48 floor 491099/4125 at r e good deficit 8 8 8 11
+15 weight 52 floor 9217141/77000 at r e good deficit 8 8 8 13
+16 weight 56 floor 44749937/375375 at r e good deficit 9 9 9 13
+17 weight 56 floor 65007443/546000 at r e good deficit 9 9 9 15
+18 weight 52 floor 3903563/32760 at r e good deficit 9 9 9 17
+19 weight 50 floor 5674793/47600 at r e good deficit 9 9 9 18
+20 weight 45 floor 60851/510 at r e good deficit 8 9 6 16
+21 weight 40 floor 309779879/2584000 at r e good deficit 9 9 9 20
+22 weight 35 floor 5390414797/44767800 at r e good deficit 10 10 10 20
+23 weight 0 floor 10739/90 at r e good deficit 13 13 13 17
+24 weight 0 floor 46129/385 at r e good deficit 13 13 13 19
+25 weight 0 floor 2647/22 at r e good deficit 13 13 13 20
+26 weight 0 floor 8351/69 at r e good deficit 13 13 13 21
+27 weight 0 floor 3385/28 at r e good deficit 12 12 12 24
+28 raw 1232053/10350
+29 raw 7141457/59280
+30 raw 109757/900
+31 raw 5393567/43680
+32 raw 489551/3915
+33 raw 233027/1840
+Least excess 403/10350
