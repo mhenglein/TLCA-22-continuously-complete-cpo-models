@@ -1,0 +1,5 @@
+Maximum 315 314 317
+Five incidents 315
+Six incidents 318 314 314
+Seven or more incidents 947/3 339 360
+Total 2826 exceeds 2820 so at least 48 middle values

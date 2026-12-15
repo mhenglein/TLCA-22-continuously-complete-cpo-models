@@ -1,0 +1,25 @@
+10 weight 0 floor 856/7 at r e good deficit 8 8 -1 -1
+11 weight 0 floor 6843/56 at r e good deficit 8 10 -1 -1
+12 weight 0 floor 3667/30 at r e good deficit 8 8 8 7
+13 weight 65 floor 27083/225 at r e good deficit 8 8 8 8
+14 weight 60 floor 1209/10 at r e good deficit 8 8 8 10
+15 weight 50 floor 371111/3080 at r e good deficit 8 8 8 13
+16 weight 55 floor 24024969/200200 at r e good deficit 8 8 8 14
+17 weight 52 floor 65524031/546000 at r e good deficit 9 9 9 15
+18 weight 48 floor 163843/1365 at r e good deficit 9 9 9 17
+19 weight 48 floor 4084241/34000 at r e good deficit 9 9 9 18
+20 weight 46 floor 829397357/6885000 at r e good deficit 9 9 9 19
+21 weight 46 floor 51569802377/426360000 at r e good deficit 9 9 9 20
+22 weight 45 floor 135783291389/1119195000 at r e good deficit 11 11 11 19
+23 weight 43 floor 200149828/1645875 at r e good deficit 8 9 6 19
+24 weight 40 floor 12913423/105875 at r e good deficit 13 13 13 19
+25 weight 38 floor 28196249/231000 at r e good deficit 7 7 -1 -1
+26 weight 36 floor 155094/1265 at r e good deficit 16 25 -1 -1
+27 weight 30 floor 267132197/2189600 at r e good deficit 11 25 -1 -1
+28 weight 30 floor 31731/260 at r e good deficit 16 24 -1 -1
+29 raw 7141457/59280
+30 raw 109757/900
+31 raw 5393567/43680
+32 raw 489551/3915
+33 raw 233027/1840
+Least excess 969/200200

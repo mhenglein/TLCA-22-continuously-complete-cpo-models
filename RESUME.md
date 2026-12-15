@@ -1,13 +1,13 @@
-# Separate the rank-seven proof from the next local estimates
+# Keep the local six-mark exclusions separate from the rank-seven bound
 
-15 December 2026 · [Issue 174](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/issues/174) · [Source](notes/2026-12-15-a040-six121.md)
+15 December 2026 · [Issue 174](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/issues/174) · [Source](notes/2026-12-15-a040-six123.md)
 
-Main reference [9b2d1c0](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/commit/9b2d1c07c7853abc0146d5f7a6bb366a43db675b) at `9b2d1c07c7853abc0146d5f7a6bb366a43db675b`. This extends [the earlier draft](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/commit/04d70a0746071ddbbbfb2c056e65150faa5333be) with research through `68246e7cac014ded2838a46198191e83e526415c`.
+Main reference [85463a8](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/commit/85463a8a9785c5c7b34d89cc7721bca1cb477dfc) at `85463a8a9785c5c7b34d89cc7721bca1cb477dfc`. This extends [the earlier draft](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/commit/1a415d2f2b55f1d1878a54cca3c6834e51bfc3c5) with research through `44c633ee3a6c40fb32e364624241bdda5c0f3e23`.
 
-Main integrates the eight rank-seven steps through 3a97056 and gives R(63) ⇒ R(119) under C017. This draft retains the separate residual and block arguments, the six-mark tests at budgets 120 and 121 and prior cover investigations. Eleven new transcripts matched and infrastructure passed. The six-mark tests are local exclusions only. No formal result changed.
+The linked main revision now gives R(63) ⇒ R(120) under C017 and includes the rank-seven argument through 890aa2c. The higher-budget six-mark exclusions on this draft only constrain a possible minimum. They do not exclude total budgets 121, 122 or 123. Eight new draft transcripts matched. Infrastructure passed. No new Lean proof.
 
 ## Next test
 
-Check whether the costs at the other centres contradict a total budget of 120 without a retained six-mark list. The interval 120–126 and the general image bound remain open.
+Test how many incident values a pair can share at total budget 121. The interval 121–126 and the general image inequality remain open.
 
 Keep this resumption note off main and review further results separately.
