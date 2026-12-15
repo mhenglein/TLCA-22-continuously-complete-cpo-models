@@ -1,0 +1,40 @@
+Closure minima, K from 16 through 26 46 49 52 54 57 59 61 64 66 68 70
+12 reciprocal upper bound 201/5 < 46
+13 reciprocal upper bound 1274/25 < 52
+  nonreciprocal excess 6
+14 reciprocal upper bound 1087/25 < 57
+  nonreciprocal excess 12
+15 reciprocal upper bound 194/5 < 61
+  nonreciprocal excess 11
+16 reciprocal upper bound 291/10 < 66
+  nonreciprocal excess 18
+17 reciprocal upper bound 35/2 < 70
+  nonreciprocal excess 116/5
+10 factor 1 pool 23 to 0
+10 factor 4 pool 23 to 0
+11 factor 1 pool 126 to 0
+11 factor 5 pool 126 to 0
+12 factor 1 pool 360 to 0
+12 factor 6 pool 360 to 0
+13 factor 1 pool 774 to 0
+13 factor 7 pool 774 to 0
+14 factor 1 pool 1368 to 32
+  six-tuples 51 after private requirements 0
+14 factor 8 pool 1368 to 0
+15 factor 1 pool 1960 to 125
+  six-tuples 4735 after private requirements 0
+15 factor 9 pool 1960 to 0
+16 factor 1 pool 2335 to 0
+16 factor 10 pool 2335 to 0
+17 factor 1 pool 2418 to 0
+17 factor 11 pool 2418 to 0
+18 factor 1 pool 2293 to 1
+  excess with one further incident 573/1820
+  six-tuples 1 after private requirements 1
+18 factor 12 pool 2293 to 0
+19 factor 1 pool 1618 to 0
+19 factor 13 pool 1618 to 0
+20 factor 1 pool 787 to 0
+20 factor 14 pool 787 to 0
+21 factor 1 pool 300 to 0
+21 factor 15 pool 300 to 0
