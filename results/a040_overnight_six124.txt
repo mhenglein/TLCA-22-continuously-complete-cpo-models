@@ -1,0 +1,41 @@
+Ten labels, universal and inactive excess -54/7 173/21
+12 reciprocal minimum excess 15/2
+13 reciprocal minimum excess 1/2
+  nonreciprocal excess with at most 0 active marks 4
+14 reciprocal upper bound 2429/50 < 49
+  nonreciprocal excess with at most 1 active marks 2/3
+15 reciprocal upper bound 783/25 < 54
+  nonreciprocal excess with at most 6 active marks 0
+16 reciprocal upper bound 559/20 < 59
+  nonreciprocal excess with at most 6 active marks 16
+17 reciprocal upper bound 573/40 < 64
+  nonreciprocal excess with at most 6 active marks 20
+18 reciprocal upper bound 57/10 < 68
+  nonreciprocal excess with at most 6 active marks 24
+11 initial pool 151
+  largest trace 1 factor 5 pool 2 six-tuples 2 after private requirements 2
+  minimum after further charge 55/14
+12 initial pool 453
+13 initial pool 1008
+14 initial pool 1819
+  largest trace 1 factor 1 pool 70 six-tuples 25 after private requirements 3
+  minimum after further charge 133/330
+  largest trace 1 factor 8 pool 3 six-tuples 0 after private requirements 0
+  largest trace 2 factor 1 pool 37 six-tuples 29 after private requirements 0
+  largest trace 3 factor 1 pool 125 six-tuples 8 after private requirements 0
+15 initial pool 2509
+  largest trace 1 factor 1 pool 108 six-tuples 2575 after private requirements 35
+  largest trace 1 factor 9 pool 11 six-tuples 6 after private requirements 2
+  largest trace 2 factor 1 pool 70 six-tuples 1416 after private requirements 18
+  largest trace 3 factor 1 pool 97 six-tuples 7810 after private requirements 8
+  largest trace 4 factor 1 pool 108 six-tuples 7376 after private requirements 0
+  largest trace 5 factor 1 pool 75 six-tuples 3184 after private requirements 0
+  largest trace 6 factor 1 pool 61 six-tuples 2051 after private requirements 0
+16 initial pool 2694
+17 initial pool 2589
+18 initial pool 2249
+19 initial pool 2082
+20 initial pool 1254
+21 initial pool 220
+22 initial pool 0
+23 initial pool 0
