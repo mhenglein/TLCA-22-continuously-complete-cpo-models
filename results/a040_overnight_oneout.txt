@@ -1,0 +1,4 @@
+profiles 66 remaining [(4, 3, 3, 2, 1, 1, 1, 1)]
+u demand arbitrary listed
+0 17 20 20
+1 10 27 9
