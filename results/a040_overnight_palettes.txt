@@ -1,0 +1,13 @@
+seven tags, rank 3, labels 49 short inputs 1226
+  direct minimum over nonempty inputs 256/3125 bound 1/14
+  successful triples by tag alone 0, across seven changes 7
+  membership patterns checked 56
+six tags, tournaments 32768 no tested wins
+  disjoint pairs 81/256 overlapping pairs 25/64
+existence inequalities checked at ranks 2 through 256
+rank 49 groups [25, 12, 6, 3, 2] factors [3266, 1569, 786, 395, 264]
+  D 420012961204320 L 298705
+  fractional 420012961204322 integral 87821980103575483922 target 562949953421312
+rank 84 groups [42, 21, 11, 5, 3, 1] factors [9481, 4742, 2485, 1131, 680, 229]
+  D 19676556151743800400 L 1394401
+  fractional 19676556151743800402 integral 19205906702183394915092282 target 19342813113834066795298816
