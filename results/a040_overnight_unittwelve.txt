@@ -1,0 +1,17 @@
+10 exact case 627/14 ordinary cases 1849/42
+10 unit floor 1849/42 middle 45 positions 55
+11 exact case 23783/560 ordinary cases 23529/560
+  five receivers 3363/80 gap over 42 3/80
+11 unit floor 23529/560 middle 43 positions 54
+12 unit floor 1171/30 middle 40 positions 52
+13 unit floor 11804/315 middle 38 positions 51
+14 unit floor 7977/220 middle 37 positions 51
+15 unit floor 35 middle 35 positions 50
+16 unit floor 3968/117 middle 34 positions 50
+17 unit floor 1156/35 middle 34 positions 51
+18 unit floor 1776/55 middle 33 positions 51
+19 unit floor 95/3 middle 32 positions 51
+20 unit floor 6880/221 middle 32 positions 52
+21 unit floor 92/3 middle 31 positions 52
+22 unit floor 8624/285 middle 31 positions 53
+23 unit floor 299/10 middle 30 positions 53
