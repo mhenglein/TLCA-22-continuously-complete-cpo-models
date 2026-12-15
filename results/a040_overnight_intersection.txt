@@ -1,0 +1,15 @@
+outside 12..21, minimum excess 3137/19380
+m, six witnesses / free five-set / unrestricted price after exclusions
+12 71/84 1013/504 40/21
+13 16/15 167/160 4/5
+14 1627/1386 709/1260 53/165
+15 6491/4400 1747/8800 13/44
+16 16259/2574 3247/3432 -289/5005
+  peak <= 9 below nine <= 1 next excess 163/715 omissions 236 > 225
+17 58657/3640 43969/16380 -883/4095
+  peak <= 11 below nine <= 4 next excess 671/32760 omissions 236 > 234
+18 2124/65 2599/468 -11/130
+  peak <= 11 below nine <= 1 next excess 3/26 omissions 236 > 216
+19 - - 701/2520
+20 - - 167/231
+21 - - 793/660
