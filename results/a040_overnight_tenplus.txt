@@ -1,0 +1,14 @@
+Adjusted floor by listed case
+maximum 7012/975
+five 371/50
+six nonsink 4663/650
+six sink at least three 727/100
+six sink at most two 16169/1950
+seven 369/50
+three marks 2281/300
+No short index, maximum at g<=3 1241/156
+m, price, ratio to p, gain over 124 in units of p
+17 85/24 595/12 7/12
+18 214/65 642/13 7/13
+19 689/224 689/14 1/2
+20 736/255 736/15 103/210
