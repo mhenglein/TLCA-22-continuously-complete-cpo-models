@@ -1,0 +1,4 @@
+Profiles, envelope, six-label minimum 40 (6, 5, 4, 3, 3, 3, 2, 2) 27
+Groups, least five-label deficit 41 19
+Survivors, four blocked, forced crossing 0 58 63
+Below price 149/42 Delta at e=r=9 and X=0 is at least 22
