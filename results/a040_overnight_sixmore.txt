@@ -1,0 +1,36 @@
+Triple shadow minima 7 11 13 14
+Reciprocal lower bound 49
+12 reciprocal, high rows 6 excess 45/14
+13 reciprocal upper bound 2343/50
+13 active recipients 1 excess 8137/720
+13 active recipients 2 excess 8561/720
+13 active recipients 3 excess 407/48
+13 active recipients 4 excess 3649/720
+13 active recipients 5 excess 1193/720
+13 active recipients 6 excess 2833/5040
+14 triple incidences 42/5 < 10
+10 centre factor 1 pool sizes 23 0
+10 centre factor 4 pool sizes 23 0
+11 centre factor 1 pool sizes 122 0
+11 centre factor 5 pool sizes 122 36 6 3 2 1 0
+12 centre factor 1 pool sizes 362 234 0
+12 centre factor 6 pool sizes 362 316 108 21 7 0
+13 centre factor 1 pool sizes 748 734 8 0
+13 centre factor 7 pool sizes 748 601 70 11 0
+14 centre factor 1 pool sizes 1182 1142 190 160 145
+  six-tuples 5575 after private requirements 31
+  final cases 3 largest slack 3/2 least gap with two more members 59/55
+14 centre factor 8 pool sizes 1182 799 49 13 12 0
+15 centre factor 1 pool sizes 1639 1490 106 99 88 87
+  six-tuples 11517 after private requirements 0
+15 centre factor 9 pool sizes 1639 328 0
+16 centre factor 1 pool sizes 1965 1288 0
+16 centre factor 10 pool sizes 1965 1775 60 0
+17 centre factor 1 pool sizes 1770 391 0
+17 centre factor 11 pool sizes 1770 905 34 0
+18 centre factor 1 pool sizes 1362 63 0
+18 centre factor 12 pool sizes 1362 186 22 0
+19 centre factor 1 pool sizes 847 33 0
+19 centre factor 13 pool sizes 847 38 5 0
+20 centre factor 1 pool sizes 331 15 0
+20 centre factor 14 pool sizes 331 17 0
