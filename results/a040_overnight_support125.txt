@@ -1,0 +1,5 @@
+7 T 5 graphs by edge count 1 1 2 5 10
+7 minimum rounded contributions 90 65 50 35 20
+8 T 7 graphs by edge count 1 1 2 5 11 24 56
+8 minimum rounded contributions 140 110 95 70 55 40 20
+Support sizes and gains checked through 21 incidents

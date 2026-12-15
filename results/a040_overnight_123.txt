@@ -1,0 +1,25 @@
+10 weight 0 floor 879/7 r e G deficit 8 9 -1 -1
+11 weight 0 floor 7085/56 r e G deficit 9 9 -1 -1
+12 weight 0 floor 5233/42 r e G deficit 7 7 -1 -1
+13 weight 65 floor 3093/25 r e G deficit 8 8 8 10
+14 profiles 829 floor 109896317/900000 r e G d 8 8 8 0
+15 profiles 1345 floor 3356391/27500 r e G d 8 8 8 0
+16 profiles 2060 floor 1745455039/14300000 r e G d 7 7 7 4
+17 profiles 3012 floor 793204663/6500000 r e G d 9 9 9 7
+18 profiles 4248 floor 1665875153/13650000 r e G d 8 11 2 13
+19 profiles 5819 floor 1537559561/12600000 r e G d 9 9 9 9
+20 profiles 7766 floor 87868579/720000 r e G d 9 11 6 7
+21 weight 48 floor 510006817/4180000 r e G deficit 10 10 10 19
+22 weight 46 floor 721882907/5890500 r e G deficit 10 10 10 20
+23 weight 45 floor 48633077/395010 r e G deficit 12 12 12 19
+24 weight 42 floor 215783/1750 r e G deficit 7 13 -1 -1
+25 weight 38 floor 14249351/115500 r e G deficit 7 8 -1 -1
+26 weight 36 floor 85099/690 r e G deficit 15 25 -1 -1
+27 weight 33 floor 2676797/21875 r e G deficit 12 12 12 24
+28 weight 32 floor 92371/750 r e G deficit 8 22 -1 -1
+29 weight 30 floor 10210783/82992 r e G deficit 11 26 -1 -1
+30 weight 28 floor 2631643/21375 r e G deficit 12 27 -1 -1
+31 raw 5393567/43680
+32 raw 489551/3915
+33 raw 233027/1840
+Least excess 46817/4180000

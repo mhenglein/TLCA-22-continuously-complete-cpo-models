@@ -1,0 +1,3 @@
+W size, first families, collapsed patterns, six-trace patterns
+W 6 1 1 38
+W 7 256 1 92
