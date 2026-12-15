@@ -1,0 +1,4 @@
+color sizes (3, 1, 1, 1, 1) choices 72 four-color comparisons 360 small-set enlargements 540
+color sizes (2, 2, 1, 1, 1) choices 128 four-color comparisons 640 small-set enlargements 960
+color orders 24 invariant replacements 96
+tree and price comparisons passed
