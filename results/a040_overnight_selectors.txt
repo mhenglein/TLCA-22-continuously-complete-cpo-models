@@ -1,0 +1,15 @@
+(2, 3): rows=13 height=4 complex_dimension=2 all_induced_acyclic=True
+(3, 3): rows=25 height=5 complex_dimension=2 all_induced_acyclic=True
+(3, 3, 3): rows=79 height=7 complex_dimension=2 all_induced_acyclic=True
+(4, 4, 4): rows=295 height=10 complex_dimension=3 all_induced_acyclic=True
+(2, 3, 4, 2): rows=127 height=8 complex_dimension=3 all_induced_acyclic=True
+selector_count_by_number_of_rainbow_chains={1: 1728, 2: 1152, 3: 192}
+rank_three_assignment_inputs=22 image=[1, 2, 3, 4, 8, 12, 15, 16, 32, 48, 51, 60, 63]
+k=3 n=6 atoms=3 normalized_cases=2 priority_orders_tried=4 all_avoidable=True
+k=3 n=6 atoms=4 normalized_cases=3 priority_orders_tried=3 all_avoidable=True
+k=4 n=12 atoms=4 normalized_cases=56 priority_orders_tried=126 all_avoidable=True
+k=4 n=12 atoms=5 normalized_cases=35420 priority_orders_tried=76554 all_avoidable=True
+k=4 n=12 atoms=6 normalized_cases=248040 priority_orders_tried=658576 all_avoidable=True
+k=4 n=12 atoms=7 normalized_cases=135720 priority_orders_tried=403364 all_avoidable=True
+k=4 n=12 atoms=8 normalized_cases=8540 priority_orders_tried=8540 all_avoidable=True
+k=4 n=12 atoms=9 normalized_cases=56 priority_orders_tried=56 all_avoidable=True

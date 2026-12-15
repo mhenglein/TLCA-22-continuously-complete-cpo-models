@@ -1,0 +1,15 @@
+Listed values containing two prescribed marks 11
+Two distinct marks, first present and second absent 15
+9 unit minimum 228/5 positions 55
+10 unit minimum 1775/42 positions 53
+11 unit minimum 22231/560 positions 51
+11 unrestricted -307/112 row bounds 20/7 425/168 3919/336 1249/56 gap 165/112
+12 unrestricted -9/2 row bounds 31/42 -5/6 6 103/7 2963/105 gap 13/6
+12 cap for six / seven with sink / eight and higher 5 4 3 6 8 10
+13 unrestricted -1301/240 row bounds -41/90 -83/30 85/36 23377/3024 31063/1680 153/5 gap 290251/15120
+13 cap for six / seven with sink / eight and higher 3 2 1 4 6 8 9
+14 cap for six / seven with sink / eight and higher 1 0 -1 2 4 6 7 8
+15 only eligible r below m-5 9 slack 0
+16 only eligible r below m-5 10 slack 0
+17 only eligible r below m-5 11 slack 0
+Outside 11..25, minimum excess 2/7 10
