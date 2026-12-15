@@ -1,0 +1,8 @@
+List / missing one / missing two 56 30 15
+Widths on nonempty subsets of 0..3 labels 0 1 2 3
+12 reciprocal marks would require 44 omissions, available at most 40
+13 reciprocal marks would require 48 omissions, available at most 35
+Outside 11..23, least C028 excess 16/665 at 24
+11 incident addition 3/16 excesses for all / at 7 / above -83/112 107/56 151/56 gap 869/112
+12 eight-cover without a free five-set 617/210
+12 incident addition 3/20 excesses for all / at 8 / above -5/2 7/6 257/70 gap 6/7
