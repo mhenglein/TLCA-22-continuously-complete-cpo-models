@@ -1,0 +1,13 @@
+Singleton minima at 14, 16, 17 6 7 9
+13 input rows 27590 11696
+13 reciprocal peer floors, inactive and reciprocal -5 -11/2
+  cheap profiles 2 correction 4 gap 1
+13 excess 0 floor pairs 0:(5,5) 1:(-5,-1) 2:(-16/5,-16/5) minimum 16/5
+13 excess 1 floor pairs 0:(5,5) 1:(-5,-1) 2:(-16/5,-16/5) minimum 26/5
+13 excess 2 floor pairs 0:(1/2,1/2) 1:(-5,-1) 2:(-13/3,-13/3) minimum 8/3
+14 input rows 31380 21030
+14 reciprocal peer floors, inactive and reciprocal -5 -18/5
+14 subindices required by zero to five triples 0 7 11 13 14 18
+14 excess 0 floor pairs 0:(5,5) 1:(-17/3,-3) 2:(-3,-3) 3:(-2,-2) minimum 2
+14 excess 1 floor pairs 0:(4,4) 1:(-17/3,-3) 2:(-3,-3) 3:(-2,-2) minimum 4
+14 excess 2 floor pairs 0:(-22/5,-22/5) 1:(-17/3,-7/2) 2:(-4,-4) 3:(-2,-2) minimum 21/10

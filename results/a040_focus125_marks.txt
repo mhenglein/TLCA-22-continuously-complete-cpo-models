@@ -1,0 +1,18 @@
+10 universal, inactive, total -61/7 152/21 60/7
+m priced rows, surviving row counts for A = 1..6 at each endpoint
+17 2853 5 5 6 8 10 13 0 0 0 0 0 0
+18 2420 0 0 0 0 0 0 0 0 0 0 0 0
+19 2056 0 0 0 0 0 0 0 0 0 0 0 0
+20 1753 0 0 0 0 0 0 0 0 0 0 0 0
+21 909 0 0 0 0 0 0 0 0 0 0 0 0
+m number of rows and minimum load in tenths
+22 5064 100
+23 0 empty
+24 0 empty
+25 1 140
+26 2 150
+27 3 160
+A = 1, k = 1. Six equal rows in the relaxation
+14 -5257/275 Mark(r=9, t=4, l=3, v=0, p=3, h=3, b=3, d=3, public=True, s=5, load=0, price=Fraction(4681, 550))
+15 -2615/77 Mark(r=8, t=5, l=5, v=3, p=3, h=3, b=5, d=3, public=True, s=3, load=0, price=Fraction(4437, 616))
+16 -908/1001 Mark(r=8, t=5, l=5, v=0, p=0, h=0, b=3, d=3, public=True, s=1, load=-10, price=Fraction(18581, 1287))
