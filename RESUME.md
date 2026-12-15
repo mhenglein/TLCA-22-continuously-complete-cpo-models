@@ -1,15 +1,13 @@
-# TLCA 22 · Research checkpoint
+# Separate interval covers from rank-seven image bounds
 
-15 December 2026 · [Main](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/tree/b422ae9dc015546d5003d884e87187e7837ed493) · [Issue 174](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/issues/174) · [Previous draft](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/tree/aa3e98a0a3e48530d9c34c1ad7ad9f022df62454)
+15 December 2026 · [Issue 174](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/issues/174) · [Research note](notes/2026-12-15-a040-114.md)
 
-This is a provisional research checkpoint. Keep the review notes on this branch. Integrate only reviewed changes into current main.
+Main reference [b422ae9](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/commit/b422ae9dc015546d5003d884e87187e7837ed493) at `b422ae9dc015546d5003d884e87187e7837ed493`. This extends [the earlier draft](https://github.com/mhenglein/TLCA-22-continuously-complete-cpo-models/commit/b8094022578b95dc8d8f9127d398dda9bd295ee5) with research tracked through `864070e881b400b53d3f64ce345698063d065cc2`.
 
-## [Audit the transfer and vary guard choices after local tests](reviews/a040_overnight.md)
+The rank-seven argument gives R(63) ⇒ R(113) under C017. The two-level tags in notes/2026-12-15-a040-tags.md contradict the universal fractional cover inequality at rank 53. They leave the monotone image bound open. All six new Python transcripts matched. These are paper arguments. Review the current main for the integrated rank bound before resuming. Keep all other work here, including the earlier draft history. The infrastructure checks passed.
 
-Independent readings covered varying blocks and the interval transfer. The new guard argument allows distinct completions. The four transcripts matched, including 24,832 interval checks. The infrastructure check passed. Other A040 obligations in reviews/omission_rank.md still need review.
+## Next test
 
-## Next check
+Test whether actual endpoints of pair values improve the payment at 114. The interval 114–126 is still open.
 
-Try to lift the conditional guard criterion beyond the small examples. Neither the unrestricted inequality nor the spectrum at 111–126 is established.
-
-Research checkout through `be4c02ea9bea1e6b5fc2e6d19d2b3e9d1607583f`. Recheck the issue for current ownership before resuming.
+Keep draft notes off main. Integrate reviewed results separately.

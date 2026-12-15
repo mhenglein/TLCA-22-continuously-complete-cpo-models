@@ -1,0 +1,8 @@
+rank 2 tags 16 labels 52 short tag sets 17 max chosen 1
+rank 3 tags 333 labels 462825 short tag sets 55612 max chosen 1
+rank 2 direct short intervals 53 image incl full 18
+multisets on four tags, all asymmetric relations 58320
+rank 53 groups [27, 13, 7, 3, 2] batches 1752817
+  fractional 5739487067897858 integral 10060270503891516260354 target 9007199254740992
+rank 93 groups [47, 23, 12, 6, 3, 1] batches 11139913
+  fractional 579917690445081083906 integral 6460232618719134552636260354 target 9903520314283042199192993792

@@ -1,0 +1,8 @@
+lists 151   units 727   total 727/91
+active   inputs   histogram (units: count) in units of 1/91
+0 1 {91: 1}
+1 768 {91: 768}
+2 196608 {91: 24576, 92: 172032}
+3 16777216 {91: 529920, 92: 4355328, 93: 9768960, 94: 1979904, 95: 139776, 96: 3328}
+all 768 singletons force exactly their 32 forbidden omissions
+position 0 letters 0 and 2 force disjoint omissions
